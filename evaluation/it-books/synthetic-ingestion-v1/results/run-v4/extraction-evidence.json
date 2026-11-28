@@ -1,0 +1,75 @@
+{
+  "runId": "synthetic-ingestion-v1-run4",
+  "operationId": "5711541f-b724-4eef-bee8-15a7754d0610",
+  "sourceVersionId": "6937e6eb-0f26-570d-aed0-76b37c91cde1",
+  "scep": {
+    "payloadStatus": "PRESENT",
+    "descriptor": {
+      "schema_version": "1.0",
+      "processor_version": "1.0",
+      "processor_id": "text-adapter",
+      "schema_id": "synanton.extraction.document",
+      "schema_digest": "",
+      "format": "SERIALIZATION_PROTOBUF",
+      "payload_digest": "05f380480926a96c124ff8669761dca447290b77410ec7984c8d8dbbd316ea8b"
+    },
+    "featureStates": {
+      "embeddedImages": "FEATURE_UNSUPPORTED",
+      "layout": "FEATURE_NOT_APPLICABLE",
+      "ocr": "FEATURE_NOT_APPLICABLE",
+      "tables": "FEATURE_APPLIED",
+      "text": "FEATURE_APPLIED",
+      "transcription": "FEATURE_NOT_REQUESTED"
+    },
+    "mediaType": "text/markdown",
+    "elementCount": 51,
+    "sourceLocationCount": 51,
+    "canonicalRangeCount": 51,
+    "projectionCount": 1,
+    "projections": [
+      {
+        "projection_id": "canonical-text",
+        "format": "text/plain; charset=utf-8",
+        "contract_id": "synanton.canonical-text",
+        "contract_version": "1",
+        "outcome": "PROJECTION_OUTCOME_SUCCESS_LOSSLESS",
+        "digest": "sha256:5b26f0b3e7708d4f9ec57bbc7134ed5144a4d9674a044b50ac188731f4ed30cf",
+        "unsupported_reason": "",
+        "content_available": true
+      }
+    ],
+    "executionCount": 0,
+    "flattenedTextPresent": true,
+    "extractionTextSha256": "fa35d31acb542609238c842b97572812634bc2ff194d4a2806274d9c76da9c68",
+    "schemaDigest": "",
+    "payloadDigest": "05f380480926a96c124ff8669761dca447290b77410ec7984c8d8dbbd316ea8b",
+    "sourceDigest": "db4f2e992df82deb62578b0245eed4e99c04cb6bc16c88674820fbcb73add063",
+    "sourceVersion": "",
+    "sourceFormat": "markdown",
+    "documentId": "73ca6582-709d-5239-a870-16bf2a22f021"
+  },
+  "platformCanonicalEvidence": {
+    "accepted": false,
+    "reason": "CANONICAL_ELEMENT_RANGE_INVALID",
+    "reproduction": "Generated the same runtime payload with a blank ObjectRef version and passed it to Platform CanonicalTextEvidence.",
+    "cause": "extraction_source_version is blank",
+    "projectionCount": 1,
+    "canonicalRangeCount": 51,
+    "sourceVersionInIdentity": "",
+    "rawPayloadRetained": false
+  },
+  "persistence": {
+    "processingRunId": "c07c1552-775a-3a00-9892-37c4186f60ed",
+    "status": "COMPLETED",
+    "producerVersion": "semantic-benchmark:1",
+    "chunkCount": 14,
+    "contentRefId": "73ca6582-709d-5239-a870-16bf2a22f021",
+    "contentCacheReference": "v1:tenant_id=synthetic-ingestion&artifact_id=38765c07-c586-40b2-a97c-d8fa89e6f184&digest=sha256%3Adb4f2e992df82deb62578b0245eed4e99c04cb6bc16c88674820fbcb73add063&generation=1&serializer_version=1"
+  },
+  "extractionResults": {
+    "rows": 0,
+    "consumerEnabled": false
+  },
+  "status": "PARTIAL",
+  "reason": "SCEP payload contains one canonical projection and 51 ranges, but extraction_source_version is blank; Platform rejects the canonical identity and all offsets remain unmapped."
+}

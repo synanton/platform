@@ -1,0 +1,106 @@
+{
+  "runId": "synthetic-ingestion-v1-run4",
+  "operationId": "5711541f-b724-4eef-bee8-15a7754d0610",
+  "gold": {
+    "chunkCount": 14,
+    "uniqueSectionPaths": 14
+  },
+  "generated": {
+    "chunkCount": 14,
+    "uniqueSectionPaths": 14,
+    "allDocumentOffsetsNonNegative": false,
+    "chunkTypes": {
+      "HEADING": 3,
+      "SUBSECTION": 10,
+      "TABLE": 1
+    }
+  },
+  "coverage": {
+    "matchedSectionPaths": 14,
+    "missingSectionPaths": [],
+    "unexpectedSectionPaths": [],
+    "duplicateSectionPaths": {}
+  },
+  "containerChunks": [
+    "Distributed Systems: A Short Technical Primer",
+    "Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication",
+    "Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability"
+  ],
+  "bookChunk": {
+    "tenant_id": "synthetic-ingestion",
+    "content_ref_id": "73ca6582-709d-5239-a870-16bf2a22f021",
+    "chunk_ordinal": 0,
+    "chunk_sha256": "c9a956f202dd5659e3c4e61cad16dee85dcb2d2aaa5038e622c116eee180e085",
+    "chunk_text": "Distributed Systems: A Short Technical Primer",
+    "chunk_type": "HEADING",
+    "classification": [
+      "PUBLIC"
+    ],
+    "document_offset_end": -1,
+    "document_offset_start": -1,
+    "heading": "Distributed Systems: A Short Technical Primer",
+    "heading_level": 1,
+    "is_partial_section": false,
+    "page_end": 0,
+    "page_start": 0,
+    "parent_section_id": "",
+    "processing_run_id": "c07c1552-775a-3a00-9892-37c4186f60ed",
+    "section_id": "s0",
+    "section_path": "Distributed Systems: A Short Technical Primer",
+    "source_elements": "[\"e1\"]",
+    "source_version_ids": [
+      "6937e6eb-0f26-570d-aed0-76b37c91cde1"
+    ],
+    "structured_content": "",
+    "token_count": 11
+  },
+  "tableConditionalComparison": {
+    "appendixA": {
+      "sectionPath": "Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference",
+      "emittedRange": [
+        -1,
+        -1
+      ],
+      "expectedConditionalRange": [
+        2265,
+        2593
+      ],
+      "goldRange": [
+        2235,
+        2635
+      ],
+      "classification": "BLOCKED_CANONICAL_BINDING",
+      "reason": "Observed offsets are -1, not the approved conditional table range."
+    },
+    "appendixB": {
+      "sectionPath": "Distributed Systems: A Short Technical Primer > Appendix B: Code Example",
+      "emittedRange": [
+        -1,
+        -1
+      ],
+      "expectedConditionalRange": [
+        2594,
+        2791
+      ],
+      "goldRange": [
+        2636,
+        2833
+      ],
+      "classification": "BLOCKED_CANONICAL_BINDING",
+      "reason": "Observed offsets are -1; Appendix B conditional shift could not be exercised."
+    },
+    "status": "BLOCKED",
+    "reason": "Platform rejected all canonical ranges; the approved conditional table comparison was not exercised. Follow-up: #979."
+  },
+  "findings": [
+    "14 generated chunks match 14 gold section paths; no duplicate section path.",
+    "Book, Chapter 1, and Chapter 2 are emitted as HEADING container chunks.",
+    "Appendix A is emitted once as a TABLE chunk; descendant table rows/cells are consumed.",
+    "SCEP supplied one canonical projection and 51 canonical ranges, but Platform rejected them.",
+    "All document offsets remain -1; Appendix A/B conditional ranges are blocked, not CONDITIONAL.",
+    "Book chunk is heading-only; metadata preamble is absent because canonical binding failed.",
+    "Benchmark text has no breadcrumb prefix and no repeated heading."
+  ],
+  "status": "PARTIAL",
+  "followUpIssue": "#979"
+}

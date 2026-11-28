@@ -1,0 +1,52 @@
+{
+  "runId": "synthetic-ingestion-v1-run4",
+  "operationId": "5711541f-b724-4eef-bee8-15a7754d0610",
+  "metadataSurfaces": [
+    "SPDX-License-Identifier",
+    "Author",
+    "Edition",
+    "Document ID"
+  ],
+  "metadataSurfacesFoundInChunks": [],
+  "metadataPreambleInBookChunk": false,
+  "assertions": [
+    {
+      "id": "gold:negative:no-spdx-mention",
+      "kind": "NO_MENTION",
+      "surface": "SPDX-License-Identifier",
+      "reason": "Metadata comment is not a knowledge mention.",
+      "chunkLevel": "PASS",
+      "mentionLevel": "NOT_RUN",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "gold:negative:no-author-label",
+      "kind": "NO_MENTION",
+      "surface": "Author",
+      "reason": "Metadata field label is not a domain mention.",
+      "chunkLevel": "PASS",
+      "mentionLevel": "NOT_RUN",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "gold:negative:no-replication-fault-tolerance",
+      "kind": "NO_RELATION",
+      "reason": "Text explicitly denies that replication alone guarantees fault tolerance.",
+      "forbiddenPredicate": "DEPENDS_ON",
+      "chunkLevel": "NOT_APPLICABLE",
+      "relationLevel": "NOT_RUN",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "gold:negative:no-code-arrows",
+      "kind": "NO_RELATION",
+      "reason": "Code arrows and table rows are illustrative formatting.",
+      "forbiddenPredicate": "ANY",
+      "chunkLevel": "NOT_APPLICABLE",
+      "relationLevel": "NOT_RUN",
+      "status": "NOT_RUN"
+    }
+  ],
+  "status": "PARTIAL",
+  "reason": "Metadata surfaces are absent from chunks, but the preamble is missing from the book chunk and mention/relation extraction did not run."
+}
