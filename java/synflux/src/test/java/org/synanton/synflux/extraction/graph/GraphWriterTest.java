@@ -202,7 +202,7 @@ class GraphWriterTest {
 
     private GraphWriter writer(boolean enabled) {
         return new GraphWriter(cache, validator, graphClient,
-                new ExtractionGraphProperties(enabled, "http://syntology", "http://relix", "1.0.0"), CLOCK);
+                new ExtractionGraphProperties(enabled, "http://syntology", "http://relix", "1.0.0", null), CLOCK);
     }
 
     private static ExtractionRequestRow request() {

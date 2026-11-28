@@ -57,7 +57,8 @@ result. If an LLM is used, those fields are mandatory and non-blank.
 - [ ] Images are built from the authorized commits and digests are recorded before startup.
 - [ ] Resolved Compose configuration shows `EXTRACTION_PROVIDER=regex`,
       `EXTRACTION_CONSUMER_ENABLED=true`, `RESOLUTION_CONSUMER_ENABLED=false`,
-      `EXTRACTION_GRAPH_ENABLED=false`, and `CHUNK_STRATEGY=semantic-benchmark`.
+      `EXTRACTION_GRAPH_ENABLED=false`, `EXTRACTION_ONTOLOGY_ID=it-books`, and
+      `CHUNK_STRATEGY=semantic-benchmark`.
 - [ ] Production extraction remains SCEP-only; no local Tika/PDFBox/Markdown/
       `DocumentStructureService` fallback.
 - [ ] Provider identity is persisted before extraction starts.

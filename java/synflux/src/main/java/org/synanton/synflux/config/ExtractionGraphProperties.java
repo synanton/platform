@@ -8,7 +8,8 @@ public record ExtractionGraphProperties(
         boolean enabled,
         String syntologyUrl,
         String relixUrl,
-        String ontologyVersion) {
+        String ontologyVersion,
+        String ontologyId) {
 
     public String syntologyUrlOrDefault() {
         return syntologyUrl == null || syntologyUrl.isBlank() ? "http://syntology:8080" : syntologyUrl;
@@ -20,5 +21,10 @@ public record ExtractionGraphProperties(
 
     public String ontologyVersionOrDefault() {
         return ontologyVersion == null || ontologyVersion.isBlank() ? "active" : ontologyVersion;
+    }
+
+    /** Explicit ontology selection; preserves the historical supply-chain default when unset. */
+    public String ontologyIdOrDefault() {
+        return ontologyId == null || ontologyId.isBlank() ? "supply-chain" : ontologyId;
     }
 }
