@@ -136,12 +136,14 @@ public class ExtractionStage implements PipelineStage<AcquiredDocument, ParsedDo
                 doc.mimeType()
         );
 
-        ObjectReference source = ObjectReference.newBuilder()
+        ObjectReference.Builder source = ObjectReference.newBuilder()
                 .setBucket(hotBucket)
                 .setKey(key)
                 .setSha256(doc.sha256())
-                .setSizeBytes(doc.bytes().length)
-                .build();
+                .setSizeBytes(doc.bytes().length);
+        if (ctx.sourceVersionId() != null) {
+            source.setVersion(ctx.sourceVersionId().toString());
+        }
 
         ExtractionRequestItem item = ExtractionRequestItem.newBuilder()
                 .setContentRefId(doc.contentRefId().toString())
