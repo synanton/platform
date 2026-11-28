@@ -1,0 +1,10 @@
+field,observed,classification
+prompt_version,unknown,NOT_APPLICABLE
+prompt_compiled_digest,,NOT_APPLICABLE
+prompt_rendered_digest,,NOT_APPLICABLE
+schema_version,,NOT_APPLICABLE
+schema_digest,,NOT_APPLICABLE
+finish_reason,,NOT_APPLICABLE
+gateway_request_id,,NOT_APPLICABLE
+gateway_execution_id,,NOT_APPLICABLE
+extraction_generation,b23ed587-7fea-4e10-94df-605d1df63937,PRESENT

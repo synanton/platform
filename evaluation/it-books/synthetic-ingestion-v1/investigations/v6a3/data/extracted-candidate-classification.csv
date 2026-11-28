@@ -1,0 +1,86 @@
+chunk_ordinal,section_path,surface_form,proposed_type,document_start,document_end,char_start,char_end,category
+0,Distributed Systems: A Short Technical Primer,1.0,Identifier,176,179,176,179,IDENTIFIER_OR_METRIC
+0,Distributed Systems: A Short Technical Primer,Distributed Systems,Concept,0,19,0,19,TITLE_FRAGMENT
+0,Distributed Systems: A Short Technical Primer,A Short Technical Primer,Concept,21,45,21,45,TITLE_FRAGMENT
+0,Distributed Systems: A Short Technical Primer,A Short,Concept,21,28,21,28,TITLE_FRAGMENT
+0,Distributed Systems: A Short Technical Primer,Short Technical,Concept,23,38,23,38,TITLE_FRAGMENT
+0,Distributed Systems: A Short Technical Primer,Technical Primer,Concept,29,45,29,45,TITLE_FRAGMENT
+0,Distributed Systems: A Short Technical Primer,Author,Concept,48,54,48,54,METADATA_LEAKAGE
+0,Distributed Systems: A Short Technical Primer,Alex Morgan,Concept,58,69,58,69,EXACT_TYPE_MISMATCH
+0,Distributed Systems: A Short Technical Primer,Edition,Concept,72,79,72,79,METADATA_LEAKAGE
+0,Distributed Systems: A Short Technical Primer,Document ID,Concept,87,98,87,98,METADATA_LEAKAGE
+0,Distributed Systems: A Short Technical Primer,SPDX-License-Identifier,Concept,147,170,147,170,METADATA_LEAKAGE
+0,Distributed Systems: A Short Technical Primer,CC0-1,Concept,172,177,172,177,METADATA_LEAKAGE
+0,Distributed Systems: A Short Technical Primer,Source,Concept,189,195,189,195,METADATA_LEAKAGE
+0,Distributed Systems: A Short Technical Primer,Version,Concept,257,264,257,264,METADATA_LEAKAGE
+1,Distributed Systems: A Short Technical Primer > Preface,Preface\n\nThis,Concept,309,321,0,13,BOUNDARY_CROSSING
+1,Distributed Systems: A Short Technical Primer > Preface,It,Concept,413,415,105,107,STOPWORD
+2,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication,Chapter,Concept,534,541,0,7,HEADING_FRAGMENT
+2,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication,Nodes,Concept,545,550,11,16,HEADING_FRAGMENT
+2,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication,Communication,Concept,555,568,21,34,HEADING_FRAGMENT
+3,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.1 Distributed Systems,1.1,Identifier,569,572,0,3,IDENTIFIER_OR_METRIC
+3,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.1 Distributed Systems,Distributed Systems\n\nA,Concept,573,594,4,26,BOUNDARY_CROSSING
+3,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.1 Distributed Systems,Distributed Systems,Concept,573,592,4,23,TITLE_FRAGMENT
+3,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.1 Distributed Systems,Systems\n\nA,Concept,585,594,16,26,BOUNDARY_CROSSING
+3,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.1 Distributed Systems,The,Concept,702,705,134,137,STOPWORD
+4,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.2 Definition: Node,1.2,Identifier,752,755,0,3,IDENTIFIER_OR_METRIC
+4,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.2 Definition: Node,Definition,Concept,756,766,4,14,HEADING_FRAGMENT
+4,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.2 Definition: Node,Node\n\nA,Concept,768,774,16,23,BOUNDARY_CROSSING
+5,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.3 Definition: Message,1.3,Identifier,905,908,0,3,IDENTIFIER_OR_METRIC
+5,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.3 Definition: Message,Definition,Concept,909,919,4,14,HEADING_FRAGMENT
+5,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.3 Definition: Message,Message\n\nA,Concept,921,930,16,26,BOUNDARY_CROSSING
+5,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.3 Definition: Message,Message,Concept,993,1000,89,96,UNANNOTATED_GOLD_SURFACE
+5,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.3 Definition: Message,The,Concept,1114,1117,211,214,STOPWORD
+6,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.4 Acronym: RPC,1.4,Identifier,1180,1183,0,3,IDENTIFIER_OR_METRIC
+6,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.4 Acronym: RPC,Acronym,Concept,1184,1191,4,11,HEADING_FRAGMENT
+6,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.4 Acronym: RPC,RPC,Concept,1193,1196,13,16,UNANNOTATED_GOLD_SURFACE
+6,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.4 Acronym: RPC,Remote Procedure Call,Concept,1199,1220,20,41,OTHER_CANDIDATE
+6,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.4 Acronym: RPC,Remote Procedure,Concept,1199,1215,20,36,PHRASE_FRAGMENT
+6,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.4 Acronym: RPC,Procedure Call,Concept,1206,1220,27,41,PHRASE_FRAGMENT
+6,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.4 Acronym: RPC,RPC,Concept,1222,1225,43,46,EXACT_TYPE_OK
+6,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.4 Acronym: RPC,In,Concept,1314,1316,135,137,STOPWORD
+6,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.4 Acronym: RPC,RPC,Concept,1331,1334,152,155,UNANNOTATED_GOLD_SURFACE
+7,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability,Chapter,Concept,1433,1440,0,7,HEADING_FRAGMENT
+7,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability,Coordination,Concept,1444,1456,11,23,HEADING_FRAGMENT
+7,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability,Reliability,Concept,1461,1472,28,39,HEADING_FRAGMENT
+8,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.1 Consensus,2.1,Identifier,1473,1476,0,3,IDENTIFIER_OR_METRIC
+8,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.1 Consensus,Consensus,Concept,1477,1486,4,13,UNANNOTATED_GOLD_SURFACE
+8,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.1 Consensus,Consensus,Concept,1489,1498,17,26,EXACT_TYPE_OK
+8,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.1 Consensus,Consensus,Concept,1573,1582,101,110,UNANNOTATED_GOLD_SURFACE
+9,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.2 Raft,2.2,Identifier,1627,1630,0,3,IDENTIFIER_OR_METRIC
+9,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.2 Raft,Raft,Concept,1631,1635,4,8,UNANNOTATED_GOLD_SURFACE
+9,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.2 Raft,Raft,Concept,1638,1642,12,16,EXACT_TYPE_MISMATCH
+9,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.2 Raft,It,Concept,1671,1673,45,47,STOPWORD
+10,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.3 Replicated Log,2.3,Identifier,1773,1776,0,3,IDENTIFIER_OR_METRIC
+10,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.3 Replicated Log,Replicated Log\n\nA,Concept,1777,1793,4,21,BOUNDARY_CROSSING
+10,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.3 Replicated Log,Replicated Log,Concept,1777,1791,4,18,UNANNOTATED_GOLD_SURFACE
+10,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.3 Replicated Log,Log\n\nA,Concept,1788,1793,15,21,BOUNDARY_CROSSING
+10,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.3 Replicated Log,In,Concept,1881,1883,109,111,STOPWORD
+10,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.3 Replicated Log,Raft,Concept,1888,1892,116,120,UNANNOTATED_GOLD_SURFACE
+11,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.4 Fault Tolerance,2.4,Identifier,1996,1999,0,3,IDENTIFIER_OR_METRIC
+11,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.4 Fault Tolerance,Fault Tolerance,Concept,2000,2015,4,19,UNANNOTATED_GOLD_SURFACE
+11,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.4 Fault Tolerance,Fault,Concept,2018,2023,23,28,HEADING_FRAGMENT
+11,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.4 Fault Tolerance,Replication,Concept,2143,2154,148,159,OTHER_CANDIDATE
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Appendix A,Concept,,,0,10,UNMAPPED_CHUNK_PREFIX
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Compact Reference\n\nTerm,Concept,,2271,12,35,UNMAPPED_CHUNK_PREFIX
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Compact Reference,Concept,,,12,29,UNMAPPED_CHUNK_PREFIX
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Reference\n\nTerm,Concept,,2271,20,35,UNMAPPED_CHUNK_PREFIX
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Short,Concept,2274,2279,38,43,HEADING_FRAGMENT
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Node,Concept,2306,2310,56,60,UNANNOTATED_GOLD_SURFACE
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,An,Concept,2313,2315,63,65,STOPWORD
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Message,Concept,2344,2351,90,97,UNANNOTATED_GOLD_SURFACE
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Information,Concept,2354,2365,100,111,OTHER_CANDIDATE
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,RPC,Concept,2394,2397,136,139,UNANNOTATED_GOLD_SURFACE
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Remote Procedure Call\nConsensus,Concept,2400,2435,142,173,BOUNDARY_CROSSING
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Remote Procedure,Concept,2400,2416,142,158,PHRASE_FRAGMENT
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Procedure Call,Concept,2407,2423,149,163,PHRASE_FRAGMENT
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Call\nConsensus,Concept,2417,2435,159,173,BOUNDARY_CROSSING
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Agreement,Concept,2438,2447,176,185,OTHER_CANDIDATE
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Raft,Concept,2475,2479,209,213,UNANNOTATED_GOLD_SURFACE
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Replicated,Concept,2508,2518,238,248,HEADING_FRAGMENT
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,An,Concept,2525,2527,255,257,STOPWORD
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Fault,Concept,2571,2576,297,302,HEADING_FRAGMENT
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Continued,Concept,2589,,315,324,OTHER_CANDIDATE
+13,Distributed Systems: A Short Technical Primer > Appendix B: Code Example,Appendix B,Concept,2636,2646,0,10,OTHER_CANDIDATE
+13,Distributed Systems: A Short Technical Primer > Appendix B: Code Example,Code Example,Concept,2648,2660,12,24,OTHER_CANDIDATE
+13,Distributed Systems: A Short Technical Primer > Appendix B: Code Example,The,Concept,2718,2721,84,87,STOPWORD

@@ -1,0 +1,26 @@
+gold_id,type,surface,annotated_start,annotated_end,occurrence_count,unannotated_count,all_occurrences
+gold:book:primer,Book,Distributed Systems: A Short Technical Primer,0,45,1,0,0
+gold:author:alex-morgan,Author,Alex Morgan,58,69,1,0,58
+gold:chapter:1,Chapter,Chapter 1: Nodes and Communication,534,568,1,0,534
+gold:chapter:2,Chapter,Chapter 2: Coordination and Reliability,1433,1472,1,0,1433
+gold:section:1-1,Section,1.1 Distributed Systems,569,592,1,0,569
+gold:section:1-2,Section,1.2 Definition: Node,752,772,1,0,752
+gold:section:1-3,Section,1.3 Definition: Message,905,928,1,0,905
+gold:section:1-4,Section,1.4 Acronym: RPC,1180,1196,1,0,1180
+gold:section:2-1,Section,2.1 Consensus,1473,1486,1,0,1473
+gold:section:2-2,Section,2.2 Raft,1627,1635,1,0,1627
+gold:section:2-3,Section,2.3 Replicated Log,1773,1791,1,0,1773
+gold:section:2-4,Section,2.4 Fault Tolerance,1996,2015,1,0,1996
+gold:appendix:a,Section,Appendix A: Compact Reference,2235,2264,1,0,2235
+gold:appendix:b,Section,Appendix B: Code Example,2636,2660,1,0,2636
+gold:concept:distributed-system,Concept,distributed system,597,615,2,1,597;829
+gold:concept:node,Concept,node,777,781,18,17,659;706;777;851;986;1052;1076;1108;1128;1537;1766;1874;1938;2384;2661;2682;2689;2711
+gold:concept:message,Concept,message,933,940,5,4,933;1089;1147;2671;2756
+gold:concept:message-passing,Concept,Message passing,993,1008,1,0,993
+gold:concept:rpc,Concept,RPC,1222,1225,4,3,1193;1222;1331;2394
+gold:concept:consensus,Concept,Consensus,1489,1498,4,3,1477;1489;1573;2426
+gold:algorithm:raft,Algorithm,Raft,1638,1642,4,3,1631;1638;1888;2475
+gold:concept:leader-election,Concept,leader election,1679,1694,1,0,1679
+gold:concept:log-replication,Concept,log replication,1699,1714,2,1,1699;1902
+gold:concept:replicated-log,Concept,replicated log,1796,1810,2,1,1731;1796
+gold:concept:fault-tolerance,Concept,fault tolerance,2173,2188,1,0,2173

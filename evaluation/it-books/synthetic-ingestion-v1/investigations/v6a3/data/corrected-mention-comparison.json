@@ -1,0 +1,70 @@
+{
+  "goldMentionCount": 25,
+  "extractedMentionCount": 85,
+  "exactSpanMatchCount": 4,
+  "exactSpanAndTypeMatchCount": 2,
+  "exactTypeMismatchCount": 2,
+  "overlapMatchCount": 0,
+  "exactRecall": 0.16,
+  "exactTypeRecall": 0.08,
+  "unmatchedExtractedCount": 81,
+  "categoryCounts": {
+    "BOUNDARY_CROSSING": 9,
+    "EXACT_TYPE_MISMATCH": 2,
+    "EXACT_TYPE_OK": 2,
+    "HEADING_FRAGMENT": 13,
+    "IDENTIFIER_OR_METRIC": 9,
+    "METADATA_LEAKAGE": 7,
+    "OTHER_CANDIDATE": 7,
+    "PHRASE_FRAGMENT": 4,
+    "STOPWORD": 9,
+    "TITLE_FRAGMENT": 6,
+    "UNANNOTATED_GOLD_SURFACE": 13,
+    "UNMAPPED_CHUNK_PREFIX": 4
+  },
+  "exactMatches": [
+    {
+      "goldId": "gold:concept:rpc",
+      "surface": "RPC",
+      "goldType": "Concept",
+      "extractedType": "Concept",
+      "span": [
+        1222,
+        1225
+      ]
+    },
+    {
+      "goldId": "gold:concept:consensus",
+      "surface": "Consensus",
+      "goldType": "Concept",
+      "extractedType": "Concept",
+      "span": [
+        1489,
+        1498
+      ]
+    },
+    {
+      "goldId": "gold:author:alex-morgan",
+      "surface": "Alex Morgan",
+      "goldType": "Author",
+      "extractedType": "Concept",
+      "span": [
+        58,
+        69
+      ]
+    },
+    {
+      "goldId": "gold:algorithm:raft",
+      "surface": "Raft",
+      "goldType": "Algorithm",
+      "extractedType": "Concept",
+      "span": [
+        1638,
+        1642
+      ]
+    }
+  ],
+  "overlapMatches": [],
+  "status": "FAIL",
+  "note": "Corrected chunk-to-canonical mapping via SequenceMatcher; old overlap count was a coordinate-mapping artifact."
+}
