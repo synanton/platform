@@ -1,6 +1,6 @@
 # Synthetic Ingestion Run v6a Preflight
 
-**Status:** Preflight prepared; owner decisions confirmed; execution not authorized<br>
+**Status:** Executed; run-v6a FAILED at ontology-release resolution; follow-up #987<br>
 **Tracker:** [#984 — run-v6a mention extraction](https://github.com/synanton/platform/issues/984)<br>
 **Parent:** [#936 — Synthetic Ingestion Benchmark v1](https://github.com/synanton/platform/issues/936)<br>
 **Reference baseline:** run-v5 canonical evidence, merged in #983 at `265748db`
@@ -61,9 +61,23 @@ result. If an LLM is used, those fields are mandatory and non-blank.
 - [ ] Production extraction remains SCEP-only; no local Tika/PDFBox/Markdown/
       `DocumentStructureService` fallback.
 - [ ] Provider identity is persisted before extraction starts.
+- [ ] An active ontology release exists for tenant `synthetic-ingestion`, or an approved V6-A
+      no-ontology configuration is in place; do not fabricate release identity in Cassandra.
 - [ ] The run records model/prompt/schema provenance fields, or explicit `NOT_APPLICABLE` for
       deterministic regex.
 - [ ] No GPU model, graph write, ontology promotion, or production endpoint is enabled.
+
+## Run-v6a result
+
+Run-v6a executed on the authorized baseline and FAILED before mention extraction.
+
+- Operation `50f62621-a65b-4f35-8f64-d8556d50ff01`; ingestion run `f2a910fc-3b64-3dae-94f0-33e51e942d9a`.
+- Canonical/chunk baseline PASS: 14/14 paths, populated offsets, preamble, conditional table ranges.
+- Extraction consumer failed: `No active ontology release for tenant synthetic-ingestion`.
+- `extraction_status=EXTRACTION_FAILED`; `extraction_results` rows `0`.
+- Mention extraction FAIL; mention typing, canonical resolution, ontology validation, evidence binding, and graph remain NOT_RUN. Relation candidates NOT_EVALUATED.
+- Follow-up: #987. No mentions were produced, so V6-A is not passed.
+- Artifacts: `evaluation/it-books/synthetic-ingestion-v1/results/run-v6a/`.
 
 ## V6-A acceptance checks
 
@@ -89,6 +103,7 @@ result. If an LLM is used, those fields are mandatory and non-blank.
 Stop before execution if any of the following is true:
 
 - baseline commits or frozen input identities do not match;
+- no active ontology release exists for the tenant and no approved no-ontology V6-A configuration is in place;
 - the resolved configuration enables resolution, graph writes, or ontology promotion;
 - a model/prompt/schema identity is required but missing;
 - relation candidates could be promoted or written to a graph;
