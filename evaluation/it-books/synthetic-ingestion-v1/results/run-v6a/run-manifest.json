@@ -1,0 +1,135 @@
+{
+  "runManifestVersion": "synthetic-ingestion-run-v1",
+  "runId": "synthetic-ingestion-v1-run6a",
+  "gitCommit": "265748dbfb99d390555caa62373cbc9bb7952662",
+  "configurationCommit": "265748dbfb99d390555caa62373cbc9bb7952662",
+  "extractorCommit": "c58a097c3a6bb0744b3ea929a5a8a5512375d72e",
+  "startedAt": "2026-11-28T16:52:30.703Z",
+  "completedAt": "2026-11-28T16:52:31.726Z",
+  "fixture": {
+    "fixtureVersion": "synthetic-ingestion-v1",
+    "sourcePath": "evaluation/it-books/synthetic-ingestion-v1/source/distributed-systems-primer.md",
+    "sourceSha256": "db4f2e992df82deb62578b0245eed4e99c04cb6bc16c88674820fbcb73add063",
+    "goldPath": "evaluation/it-books/synthetic-ingestion-v1/gold/manifest.json",
+    "goldSha256": "f12619bd00056e7e996c776f288c2c814840dae31549936e9cbb61b41f04411b"
+  },
+  "ontology": {
+    "ontologyId": "it-books",
+    "releaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+    "releaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c"
+  },
+  "authorization": {
+    "approved": true,
+    "policy": "V6-A mention extraction only",
+    "source": "https://github.com/synanton/platform/issues/984",
+    "text": "Owner granted V6-A execution authorization on 2026-11-28. The authorized scope is pinned to Platform `265748dbfb99d390555caa62373cbc9bb7952662` and Content Extractor `c58a097c3a6bb0744b3ea929a5a8a5512375d72e`, with the frozen fixture/gold/ontology identities and activation matrix recorded in this issue and #985.\n\nEnable canonical extraction/chunking baseline plus mention extraction/typing using deterministic `regex`. Keep canonical resolution, ontology validation, evidence binding, and graph construction `NOT_RUN`. Relation candidates are `NOT_EVALUATED`, excluded from V6-A scoring/acceptance, and must not be promoted, resolved, persisted as accepted relations, or graphed. No fixture, gold, ontology, scoring, denominator, persistence, or production changes."
+  },
+  "pipeline": {
+    "source": "existing local-real-demo API",
+    "composeProject": "synanton-local-real-demo",
+    "profile": "local-real-demo",
+    "tenant": "synthetic-ingestion",
+    "chunkStrategy": "semantic-benchmark",
+    "imageTag": "run6a-265748db",
+    "imageIds": {
+      "synflux": "sha256:bdf21b233f48c7df34fe29c212ed7c79519c3bfd34389473f50fd12ef3ec6aa7",
+      "synquest": "sha256:a1e7838724a8a569b0b25ae963ece18e35550dece162546a01b220a5c716e1da",
+      "security": "sha256:fa9c057d97e81f71ab66f5d65b6ac733e7b4448bf48d696c94c5981a9a257519",
+      "relix": "sha256:8041fe74d8b113e24853fd2a8f91177a3baaa001a5e4aae5217924f32409ab30",
+      "syntology": "sha256:3a5f4b0a8bf94628ce5d4ca1b28ada4e16591500dc80683df7814de6ceb34ed9",
+      "extraction-gateway": "sha256:709445539a12078bc82f7ff362357a2fe98f94a61b906b1fe993aa51890e83e7"
+    },
+    "extractionProvider": "regex",
+    "extractionConsumerEnabled": true,
+    "resolutionConsumerEnabled": false,
+    "graphEnabled": false,
+    "productionGraphWrites": false,
+    "modelId": "NOT_APPLICABLE",
+    "promptVersion": "NOT_APPLICABLE",
+    "schemaDigest": "NOT_APPLICABLE"
+  },
+  "source": {
+    "sourceId": "synthetic-distributed-systems-primer-v1",
+    "runId": "f2a910fc-3b64-3dae-94f0-33e51e942d9a",
+    "operationId": "50f62621-a65b-4f35-8f64-d8556d50ff01",
+    "operationStatus": "SUCCEEDED",
+    "operationOutcome": "PARTIAL",
+    "versionId": "6937e6eb-0f26-570d-aed0-76b37c91cde1",
+    "contentDigest": "db4f2e992df82deb62578b0245eed4e99c04cb6bc16c88674820fbcb73add063",
+    "processingRunId": "c07c1552-775a-3a00-9892-37c4186f60ed",
+    "contentRefId": "73ca6582-709d-5239-a870-16bf2a22f021",
+    "contentCacheReference": "v1:tenant_id=synthetic-ingestion&artifact_id=e037f4db-cddf-488a-85d3-8172010f7254&digest=sha256%3Adb4f2e992df82deb62578b0245eed4e99c04cb6bc16c88674820fbcb73add063&generation=1&serializer_version=1"
+  },
+  "stages": {
+    "preflight": "FAIL",
+    "sourceRegistration": "PASS",
+    "extractionPayload": "PASS",
+    "canonicalEvidenceBinding": "PASS",
+    "structuralParsing": "PASS",
+    "semanticChunking": "PASS",
+    "headingContext": "PASS",
+    "chunkOrdering": "PASS",
+    "chunkCoverage": "PASS",
+    "tableAtomicity": "PASS",
+    "canonicalOffsetComparison": "PASS",
+    "conditionalTableComparison": "CONDITIONAL",
+    "mentionExtraction": "FAIL",
+    "mentionTyping": "NOT_RUN",
+    "canonicalResolution": "NOT_RUN",
+    "relationExtraction": "NOT_EVALUATED",
+    "ontologyValidation": "NOT_RUN",
+    "evidenceBinding": "NOT_RUN",
+    "graphProjection": "NOT_RUN",
+    "retrieval": "CONDITIONAL"
+  },
+  "counts": {
+    "goldChunks": 14,
+    "generatedChunks": 14,
+    "uniqueSectionPaths": 14,
+    "containerChunks": 3,
+    "tableChunks": 1,
+    "scepElements": 51,
+    "canonicalRanges": 51,
+    "offsetsPopulated": 14,
+    "goldMentions": 25,
+    "extractedMentions": 0,
+    "extractionResultsRows": 0
+  },
+  "findings": [
+    "Canonical/chunk baseline PASS: 14/14 section paths, populated offsets, preamble, conditional table ranges.",
+    "Mention extraction did not run: extraction consumer failed at ontology release resolution.",
+    "Canonical resolution NOT_RUN; relation candidates NOT_EVALUATED; graph writes 0.",
+    "No gold, scoring, ontology, or production changes."
+  ],
+  "errors": [
+    "No active ontology release for tenant synthetic-ingestion; extraction consumer marked EXTRACTION_FAILED.",
+    "Mention extraction and typing were not evaluated.",
+    "Follow-up: #987."
+  ],
+  "followUpIssues": [
+    "#987"
+  ],
+  "environmentDeviations": [],
+  "checksums": {
+    "REPORT.md": "8f8fe282965287371baf439274d0ac3cacdf220781151ab6b3a1ebfaa76089ec",
+    "authorization.md": "c97604f1f5bf802dc387c11a01ea05bf8b44c3205918e29bd10288722e37134e",
+    "chunk-comparison.json": "27b0c22028fd9ab844a0c243e44dcf6433d54cdb5f30525f81f18bed75d18990",
+    "chunks.csv": "a11d430ae5f4fe59619408938bb8fef88adc8911c88d595b72a465aca6f135d4",
+    "extraction-evidence.json": "9b50e872c7126a0775b29c7b0365ce06e6038dc7fca3415f8eaefa75d5c91605",
+    "negative-assertions.json": "b2de9675cc65e740a43c11a6056e977bf2d7163c21f2fe1b5d2208f088d0a0f5",
+    "operation.json": "009f5546b4dd6b8e98370cfb47dbe66d15a12d2c933ced6936f92373716586a4",
+    "preflight.md": "94e0c8a8a90004242c4619b76846ad4590a1d0a2415574496ae3dead58ef280a",
+    "raw/chunks-json.txt": "b5749398c601140a069159b3dda0fafd8321746b9b7d65fcf2c5fcafc9fbb7e4",
+    "raw/extraction-results-json.txt": "f9ab6a92572a0af6301c39980b060d10d7329ac4a59718253c94dd76dbb31cd9",
+    "raw/image-digests.txt": "9698e2a53c84a7fb5455d16ba859f87d0e68da32bae802555d5dbc8cce89a0bf",
+    "raw/processing-runs-json.txt": "92051211f823f17057264b835c8f7fe4200a34cc0c1100a0e0a50e00fac97e13",
+    "raw/runs-response.json": "c2c8dffaacb1f7e9bcda57b74f0398af67739982c6d47a6a4597be81b4010c60",
+    "raw/source-versions-json.txt": "02bc362dab30597301bb6b8c5b1b0c1cfe42263db84917b044f7cee383d10b36",
+    "raw/synflux-extraction.log": "2433f839f08f21242c424639bdf519a543c221b0e1e2f462d7d8dbf6ab1538d9",
+    "runs.csv": "f22ca6b0f16a3c8e6fdb96a1b3b53b43a04280218de9eb50df04e50741f571cc",
+    "source.json": "45edf03bfee99b47ff59b40b1ec7e80ecc7fc48473153a56cbf2bbaaaa0ee1ba",
+    "stage-results.json": "5d1767cd25e058e5c25951027d17d601d297bbbd8c5d389ca2fdf2f24cfe61b9",
+    "submit.json": "c5ae39ba89afccdac8abd30885caf8e50bc10c75ba9f248d69611fd967a2e171",
+    "versions.json": "e7c6fa324fdd89cb5e255b2132d96fdd1e7dec5948d1c70aff84cd9b023df801"
+  }
+}

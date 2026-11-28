@@ -1,0 +1,38 @@
+{
+  "runId": "synthetic-ingestion-v1-run6a",
+  "operationId": "50f62621-a65b-4f35-8f64-d8556d50ff01",
+  "stages": {
+    "preflight": "FAIL",
+    "sourceRegistration": "PASS",
+    "extractionPayload": "PASS",
+    "canonicalEvidenceBinding": "PASS",
+    "structuralParsing": "PASS",
+    "semanticChunking": "PASS",
+    "headingContext": "PASS",
+    "chunkOrdering": "PASS",
+    "chunkCoverage": "PASS",
+    "tableAtomicity": "PASS",
+    "canonicalOffsetComparison": "PASS",
+    "conditionalTableComparison": "CONDITIONAL",
+    "mentionExtraction": "FAIL",
+    "mentionTyping": "NOT_RUN",
+    "canonicalResolution": "NOT_RUN",
+    "relationExtraction": "NOT_EVALUATED",
+    "ontologyValidation": "NOT_RUN",
+    "evidenceBinding": "NOT_RUN",
+    "graphProjection": "NOT_RUN",
+    "retrieval": "CONDITIONAL"
+  },
+  "reasons": {
+    "preflight": "Missing active ontology release for tenant synthetic-ingestion; the preflight did not include ontology activation.",
+    "mentionExtraction": "Extraction consumer failed at ontology release resolution before the regex provider ran.",
+    "mentionTyping": "No mentions extracted.",
+    "canonicalResolution": "Not enabled; zero mentions available.",
+    "relationExtraction": "No provider execution; no relation candidates; NOT_EVALUATED.",
+    "ontologyValidation": "Not enabled.",
+    "evidenceBinding": "Not wired.",
+    "graphProjection": "Disabled; no graph writes.",
+    "retrieval": "Not evaluated.",
+    "conditionalTableComparison": "Approved conditional table ranges match; classification CONDITIONAL."
+  }
+}

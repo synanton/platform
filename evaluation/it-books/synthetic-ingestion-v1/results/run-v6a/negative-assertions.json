@@ -1,0 +1,26 @@
+{
+  "runId": "synthetic-ingestion-v1-run6a",
+  "operationId": "50f62621-a65b-4f35-8f64-d8556d50ff01",
+  "status": "NOT_RUN",
+  "reason": "Mention extraction did not start; mention-level negative assertions could not be evaluated.",
+  "metadataPreambleInBookChunk": true,
+  "metadataSurfacesAsMentions": "NOT_RUN",
+  "assertions": [
+    {
+      "id": "gold:negative:no-spdx-mention",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "gold:negative:no-author-label",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "gold:negative:no-replication-fault-tolerance",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "gold:negative:no-code-arrows",
+      "status": "NOT_RUN"
+    }
+  ]
+}
