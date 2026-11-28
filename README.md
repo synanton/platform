@@ -101,6 +101,49 @@ See the [implementation documentation](docs/implementation) and [research plans]
 
 This is a component map, not a roll-up of design status. Code or contracts may exist while a broader design plane remains incomplete. The authoritative per-design status and evidence are in [Architecture 1.0 §15](docs/architecture/synanton-platform-architecture-1.0.md#15-current-implementation-status).
 
+## SCEP integration and canonical evidence
+
+The production ingestion path consumes the Content Extractor's `DocumentPayload`
+through the versioned SCEP contract. Platform owns the source-registration
+context and must pass the registered immutable source version in the extraction
+request (`ObjectReference.version`). The extractor uses that source identity
+when producing document and canonical-text evidence.
+
+Canonical text is a distinct evidence coordinate system:
+
+- The `synanton.canonical-text` v1 projection identifies canonical UTF-8 text
+  with a SHA-256 digest and canonical-text identity.
+- Element ranges are half-open UTF-16 code-unit offsets into that canonical
+  projection. They are not UTF-8 byte offsets into the original source.
+- Original-source `SourceSpan` values remain a separate evidence type with
+  UTF-8 byte offsets into immutable original bytes.
+- Metadata preambles and comments may be present in the canonical projection
+  without becoming semantic document elements.
+- For tables, the TABLE element's declared canonical range is authoritative;
+  nested row/cell ranges must remain within it. Platform does not synthesize a
+  table range from descendant ranges.
+
+Platform validates projection identity, digest, source identity, and range
+bounds before canonical evidence can be consumed by semantic chunking. Missing
+or inconsistent identity and invalid ranges fail closed. The chunker consumes
+verified canonical ranges; it does not search text to reconstruct offsets,
+translate original-source byte spans, or infer missing ranges.
+
+Extraction success and canonical-evidence binding are separate outcomes. A
+valid extraction payload does not imply that its evidence has been accepted or
+that chunks have verified canonical offsets.
+
+```mermaid
+flowchart LR
+  A[Source registration] --> B[Platform extraction request]
+  B -->|ObjectReference.version| C[Content Extractor]
+  C --> D[DocumentPayload]
+  D --> E[CanonicalTextEvidence validation]
+  E -->|Valid| F[SemanticChunker]
+  E -->|Invalid| G[Fail closed]
+  F --> H[Chunks with canonical ranges]
+```
+
 ## Security
 
 The shared security contract spans [platform, UI, and security-provider](docs/security/security-model.md). Platform must fail closed on missing or untrusted tenant context and must not treat caller-supplied tenant headers as identity.
