@@ -225,6 +225,7 @@ and the [async extraction consumer design](docs/planning/extraction-consumer-pha
 - [Vertical-slice acceptance and diagnostic runbook](docs/implementation/vertical-slice/INDEX.md)
 - [Vector-engine selection and benchmark evidence](docs/architecture/vector-engine-selection.md) · [Retrieval evaluation plan](docs/research/retrieval-evaluation-benchmark-plan.md)
 - [Extraction engine architecture (ADR-022)](docs/architecture/decisions/adr-022-extraction-engine-architecture.md) · [Extraction baseline report](docs/research/extraction-baseline-report.md)
+- [Reverse-generated synthetic fixtures](docs/research/reverse-generated-synthetic-fixtures.md) — generate controlled source documents from independent expected semantic results.
 
 ## Current implementation status (2026-11-08)
 
