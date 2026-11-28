@@ -1,0 +1,51 @@
+{
+  "runId": "synthetic-ingestion-v1-run5",
+  "operationId": "274751d5-2bf1-4e8f-92db-3d6737eca05d",
+  "metadataSurfaces": [
+    "SPDX-License-Identifier",
+    "Author",
+    "Edition",
+    "Document ID"
+  ],
+  "metadataSurfacesPresentInBookChunk": true,
+  "metadataPreambleInBookChunk": true,
+  "metadataSurfacesAsMentions": "NOT_RUN",
+  "assertions": [
+    {
+      "id": "gold:negative:no-spdx-mention",
+      "kind": "NO_MENTION",
+      "surface": "SPDX-License-Identifier",
+      "reason": "Metadata comment is not a knowledge mention.",
+      "chunkContent": "EXPECTED_PRESENT",
+      "mentionLevel": "NOT_RUN",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "gold:negative:no-author-label",
+      "kind": "NO_MENTION",
+      "surface": "Author",
+      "reason": "Metadata field label is not a domain mention.",
+      "chunkContent": "EXPECTED_PRESENT",
+      "mentionLevel": "NOT_RUN",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "gold:negative:no-replication-fault-tolerance",
+      "kind": "NO_RELATION",
+      "reason": "Text explicitly denies that replication alone guarantees fault tolerance.",
+      "forbiddenPredicate": "DEPENDS_ON",
+      "relationLevel": "NOT_RUN",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "gold:negative:no-code-arrows",
+      "kind": "NO_RELATION",
+      "reason": "Code arrows and table rows are illustrative formatting.",
+      "forbiddenPredicate": "ANY",
+      "relationLevel": "NOT_RUN",
+      "status": "NOT_RUN"
+    }
+  ],
+  "status": "PARTIAL",
+  "reason": "Metadata preamble is present as canonical chunk content (expected A2); mention/relation extraction did not run."
+}
