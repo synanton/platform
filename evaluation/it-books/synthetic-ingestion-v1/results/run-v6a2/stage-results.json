@@ -1,0 +1,42 @@
+{
+  "runId": "synthetic-ingestion-v1-run6a2",
+  "operationId": "c3958c1f-7d93-45e5-83a8-ab6bb109d3a2",
+  "stages": {
+    "preflight": "FAIL",
+    "sourceRegistration": "PASS",
+    "extractionPayload": "PASS",
+    "canonicalEvidenceBinding": "PASS",
+    "structuralParsing": "PASS",
+    "semanticChunking": "PASS",
+    "headingContext": "PASS",
+    "chunkOrdering": "PASS",
+    "chunkCoverage": "PASS",
+    "tableAtomicity": "PASS",
+    "canonicalOffsetComparison": "PASS",
+    "conditionalTableComparison": "CONDITIONAL",
+    "mentionExtraction": "FAIL",
+    "mentionTyping": "NOT_RUN",
+    "canonicalResolution": "NOT_RUN",
+    "relationExtraction": "NOT_EVALUATED",
+    "ontologyValidation": "NOT_RUN",
+    "evidenceBinding": "NOT_RUN",
+    "graphProjection": "NOT_RUN",
+    "retrieval": "CONDITIONAL"
+  },
+  "reasons": {
+    "preflight": "IT Books was activated with the pinned digest, but the extraction resolver resolves the default supply-chain ontology and receives 404.",
+    "mentionExtraction": "Extraction consumer failed at ontology resolution before the regex provider ran: default supply-chain ontology has no active release; it-books is active only for explicit ontologyId=it-books.",
+    "mentionTyping": "No mentions extracted.",
+    "canonicalResolution": "Not enabled; zero mentions available.",
+    "relationExtraction": "No provider execution; no relation candidates; NOT_EVALUATED.",
+    "ontologyValidation": "Not enabled.",
+    "evidenceBinding": "Not wired.",
+    "graphProjection": "Disabled; no graph writes.",
+    "retrieval": "Not evaluated.",
+    "conditionalTableComparison": "Approved conditional table ranges match; classification CONDITIONAL."
+  },
+  "followUpIssues": [
+    "#987",
+    "#989"
+  ]
+}

@@ -1,6 +1,6 @@
 # Synthetic Ingestion Run v6a Preflight
 
-**Status:** Executed; run-v6a FAILED at ontology-release resolution; follow-up #987<br>
+**Status:** Executed; run-v6a/v6a2 FAILED at ontology selection; follow-up #987/#989<br>
 **Tracker:** [#984 — run-v6a mention extraction](https://github.com/synanton/platform/issues/984)<br>
 **Parent:** [#936 — Synthetic Ingestion Benchmark v1](https://github.com/synanton/platform/issues/936)<br>
 **Reference baseline:** run-v5 canonical evidence, merged in #983 at `265748db`
@@ -61,8 +61,9 @@ result. If an LLM is used, those fields are mandatory and non-blank.
 - [ ] Production extraction remains SCEP-only; no local Tika/PDFBox/Markdown/
       `DocumentStructureService` fallback.
 - [ ] Provider identity is persisted before extraction starts.
-- [ ] An active ontology release exists for tenant `synthetic-ingestion`, or an approved V6-A
-      no-ontology configuration is in place; do not fabricate release identity in Cassandra.
+- [ ] The intended ontology is explicitly selected for extraction (`it-books`), not the global default `supply-chain`.
+- [ ] `GET /v1/tenants/synthetic-ingestion/active-ontology-version?ontologyId=it-books` returns exactly one active release, and its digest matches the pinned `3a4a5edf...` value.
+- [ ] The extraction resolver selects that intended ontology and records the resolved release; do not fabricate release identity in Cassandra.
 - [ ] The run records model/prompt/schema provenance fields, or explicit `NOT_APPLICABLE` for
       deterministic regex.
 - [ ] No GPU model, graph write, ontology promotion, or production endpoint is enabled.
@@ -78,6 +79,19 @@ Run-v6a executed on the authorized baseline and FAILED before mention extraction
 - Mention extraction FAIL; mention typing, canonical resolution, ontology validation, evidence binding, and graph remain NOT_RUN. Relation candidates NOT_EVALUATED.
 - Follow-up: #987. No mentions were produced, so V6-A is not passed.
 - Artifacts: `evaluation/it-books/synthetic-ingestion-v1/results/run-v6a/`.
+
+## Run-v6a2 result
+
+Run-v6a2 activated the pinned IT Books schema for tenant `synthetic-ingestion`, then retried V6-A. It also FAILED before mention extraction.
+
+- Operation `c3958c1f-7d93-45e5-83a8-ab6bb109d3a2`; ingestion run `1fdb0b91-8a5f-3780-b63f-6eab60833211`.
+- Canonical/chunk baseline PASS: 14/14 paths, populated offsets, preamble, conditional table ranges.
+- IT Books schema activated with digest `3a4a5edf...`, matching the pinned release digest.
+- Active IT Books release ID `bf3deca4-5d87-45ba-b1a3-3c575d09fc4f` (new activation UUID; pinned `47fe...`).
+- The extraction resolver requests the default `supply-chain` ontology and receives 404; it does not select `it-books`.
+- `extraction_status=EXTRACTION_FAILED`; `extraction_results` rows `0`; zero mentions/types.
+- Follow-up: #989 (ontology selection); #987 (environment prerequisite). V6-A is not passed.
+- Artifacts: `evaluation/it-books/synthetic-ingestion-v1/results/run-v6a2/`.
 
 ## V6-A acceptance checks
 
@@ -103,7 +117,8 @@ Run-v6a executed on the authorized baseline and FAILED before mention extraction
 Stop before execution if any of the following is true:
 
 - baseline commits or frozen input identities do not match;
-- no active ontology release exists for the tenant and no approved no-ontology V6-A configuration is in place;
+- the intended ontology is not explicitly selected, or the resolved active release digest does not match the pinned digest;
+- no active ontology release exists for the intended ontology and no approved no-ontology V6-A configuration is in place;
 - the resolved configuration enables resolution, graph writes, or ontology promotion;
 - a model/prompt/schema identity is required but missing;
 - relation candidates could be promoted or written to a graph;
