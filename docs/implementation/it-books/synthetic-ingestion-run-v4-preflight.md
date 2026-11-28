@@ -15,8 +15,7 @@ payload:
 - [x] `content_extractor` #34 — merged in PR #35; metadata preamble included as non-semantic canonical content and verified on the actual fixture.
 - [x] #33/#34 payload contracts verified directly from the actual fixture payload through Platform `CanonicalTextEvidence`.
 - [x] `content_extractor` #21 table decision — Option A approved: preserve the current table representation and record Appendix A/B as `CONDITIONAL_TABLE_REPRESENTATION` differences.
-- [ ] #32 (`schema_digest`) state recorded; it is independent and non-blocking unless the benchmark
-      owner explicitly changes the gate.
+- **#32 (`schema_digest`) — recorded as OPEN; independent and non-blocking.** Record its state in the run manifest; it is not a run-v4 gate.
 - [ ] Final run-v4 authorization recorded after reviewing this preflight.
 
 If any required gate is missing or inconsistent, stop before ingestion. Do not substitute source
