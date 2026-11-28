@@ -1,9 +1,9 @@
 # Synthetic Ingestion Run v4 Preflight
 
-**Status:** Prepared; #21 table policy approved; execution not authorized<br>
+**Status:** Executed; run-v4 recorded PARTIAL. #21 table policy approved.<br>
 **Tracker:** [#974](https://github.com/synanton/platform/issues/974)<br>
 **Parent:** [#936 — Synthetic Ingestion Benchmark v1](https://github.com/synanton/platform/issues/936)<br>
-**Baseline:** Platform `main` at `8adc516b`; Content Extractor `main` at `c58a097`; merged benchmark implementation #972 at `7af7ff98`<br>
+**Baseline:** Platform `main` at `e0c55a1c12ad337a85d81af2afc9235fc76b12ba`; Content Extractor `main` at `c58a097c3a6bb0744b3ea929a5a8a5512375d72e`; merged benchmark implementation #972 at `7af7ff98`<br>
 **Current benchmark evidence:** immutable run-v3 under `evaluation/it-books/synthetic-ingestion-v1/results/run-v3/`
 
 ## Gate
@@ -16,10 +16,26 @@ payload:
 - [x] #33/#34 payload contracts verified directly from the actual fixture payload through Platform `CanonicalTextEvidence`.
 - [x] `content_extractor` #21 table decision — Option A approved: preserve the current table representation and record Appendix A/B as `CONDITIONAL_TABLE_REPRESENTATION` differences.
 - **#32 (`schema_digest`) — recorded as OPEN; independent and non-blocking.** Record its state in the run manifest; it is not a run-v4 gate.
-- [ ] Final run-v4 authorization recorded after reviewing this preflight.
+- [x] Final run-v4 authorization recorded: Platform #974 comment `7240261182`; execution completed.
 
 If any required gate is missing or inconsistent, stop before ingestion. Do not substitute source
 bytes, reparse text, or synthesize evidence.
+
+## Run result
+
+Run-v4 was executed on the authorized baselines and recorded as `PARTIAL`.
+
+- Operation: `5711541f-b724-4eef-bee8-15a7754d0610`
+- Ingestion run: `c6ea62f8-468d-3cf6-b185-3fb7b322ffc9`
+- Processing run: `c07c1552-775a-3a00-9892-37c4186f60ed`
+- Artifacts: `evaluation/it-books/synthetic-ingestion-v1/results/run-v4/`
+- 14/14 section paths, container headings, and atomic Appendix A table passed.
+- SCEP supplied one canonical projection and 51 canonical ranges, but Platform rejected them with
+  `CANONICAL_ELEMENT_RANGE_INVALID` because `extraction_source_version` is blank.
+- All offsets remain `-1`. The approved Appendix A/B conditional table comparison is `BLOCKED`,
+  not `CONDITIONAL`, because the expected conditional ranges were not observed.
+- Book preamble is absent because canonical binding failed.
+- Follow-up defect: [#979](https://github.com/synanton/platform/issues/979).
 
 ## Preflight checklist
 

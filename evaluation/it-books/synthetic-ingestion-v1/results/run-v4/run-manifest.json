@@ -1,0 +1,137 @@
+{
+  "runManifestVersion": "synthetic-ingestion-run-v1",
+  "runId": "synthetic-ingestion-v1-run4",
+  "gitCommit": "e0c55a1c12ad337a85d81af2afc9235fc76b12ba",
+  "configurationCommit": "e0c55a1c12ad337a85d81af2afc9235fc76b12ba",
+  "extractorCommit": "c58a097c3a6bb0744b3ea929a5a8a5512375d72e",
+  "startedAt": "2026-11-28T14:01:50.615Z",
+  "completedAt": "2026-11-28T14:01:51.592Z",
+  "fixture": {
+    "fixtureVersion": "synthetic-ingestion-v1",
+    "sourcePath": "evaluation/it-books/synthetic-ingestion-v1/source/distributed-systems-primer.md",
+    "sourceSha256": "db4f2e992df82deb62578b0245eed4e99c04cb6bc16c88674820fbcb73add063",
+    "goldPath": "evaluation/it-books/synthetic-ingestion-v1/gold/manifest.json",
+    "goldSha256": "f12619bd00056e7e996c776f288c2c814840dae31549936e9cbb61b41f04411b"
+  },
+  "ontology": {
+    "ontologyId": "it-books",
+    "releaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+    "releaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c"
+  },
+  "authorization": {
+    "approved": true,
+    "policy": "CONDITIONAL_TABLE_REPRESENTATION Option A",
+    "source": "https://github.com/synanton/platform/issues/974#issuecomment-7240261182",
+    "text": "Confirmed. I authorize run-v4 on the following baselines:\n\n- Platform: e0c55a1c\n- Content Extractor: c58a097\n\nUsing the unchanged IT Books fixture, gold, and ontology.\n\nAppendix A/B are accepted as CONDITIONAL_TABLE_REPRESENTATION differences under the merged preflight. This authorization does not permit changes to gold, scoring, or production behavior."
+  },
+  "pipeline": {
+    "source": "existing local-real-demo API",
+    "composeProject": "synanton-local-real-demo",
+    "profile": "local-real-demo",
+    "tenant": "synthetic-ingestion",
+    "chunkStrategy": "semantic-benchmark",
+    "imageTag": "run4-e0c55a1c12ad",
+    "imageIds": {
+      "synflux": "sha256:d02d14d6636605fe54e677c1b1a958699d16c31ed38d80f3c489da3179dfd53c",
+      "synquest": "sha256:a1e7838724a8a569b0b25ae963ece18e35550dece162546a01b220a5c716e1da",
+      "security": "sha256:fa9c057d97e81f71ab66f5d65b6ac733e7b4448bf48d696c94c5981a9a257519",
+      "relix": "sha256:8041fe74d8b113e24853fd2a8f91177a3baaa001a5e4aae5217924f32409ab30",
+      "syntology": "sha256:3a5f4b0a8bf94628ce5d4ca1b28ada4e16591500dc80683df7814de6ceb34ed9",
+      "extraction-gateway": "sha256:709445539a12078bc82f7ff362357a2fe98f94a61b906b1fe993aa51890e83e7"
+    },
+    "extractionProvider": "regex",
+    "extractionClientEnabled": true,
+    "extractionConsumerEnabled": false,
+    "semanticModelInvoked": false,
+    "graphEnabled": false,
+    "productionGraphWrites": false
+  },
+  "source": {
+    "sourceId": "synthetic-distributed-systems-primer-v1",
+    "runId": "c6ea62f8-468d-3cf6-b185-3fb7b322ffc9",
+    "operationId": "5711541f-b724-4eef-bee8-15a7754d0610",
+    "operationStatus": "SUCCEEDED",
+    "operationOutcome": "PARTIAL",
+    "versionId": "6937e6eb-0f26-570d-aed0-76b37c91cde1",
+    "contentDigest": "db4f2e992df82deb62578b0245eed4e99c04cb6bc16c88674820fbcb73add063",
+    "contentCacheReference": "v1:tenant_id=synthetic-ingestion&artifact_id=38765c07-c586-40b2-a97c-d8fa89e6f184&digest=sha256%3Adb4f2e992df82deb62578b0245eed4e99c04cb6bc16c88674820fbcb73add063&generation=1&serializer_version=1",
+    "processingRunId": "c07c1552-775a-3a00-9892-37c4186f60ed",
+    "contentRefId": "73ca6582-709d-5239-a870-16bf2a22f021"
+  },
+  "stages": {
+    "preflight": "PASS",
+    "sourceRegistration": "PASS",
+    "extractionPayload": "PASS",
+    "canonicalEvidenceBinding": "FAIL",
+    "structuralParsing": "PARTIAL",
+    "semanticChunking": "PARTIAL",
+    "headingContext": "PASS",
+    "chunkOrdering": "PASS",
+    "chunkCoverage": "PASS",
+    "tableAtomicity": "PASS",
+    "canonicalOffsetComparison": "FAIL",
+    "conditionalTableComparison": "BLOCKED",
+    "metadataNegativeAssertions": "PARTIAL",
+    "mentionExtraction": "NOT_RUN",
+    "canonicalResolution": "NOT_RUN",
+    "relationExtraction": "NOT_RUN",
+    "ontologyValidation": "NOT_RUN",
+    "evidenceBinding": "NOT_RUN",
+    "graphProjection": "NOT_RUN",
+    "retrieval": "CONDITIONAL"
+  },
+  "counts": {
+    "goldChunks": 14,
+    "generatedChunks": 14,
+    "uniqueSectionPaths": 14,
+    "containerChunks": 3,
+    "tableChunks": 1,
+    "scepElements": 51,
+    "sourceLocations": 51,
+    "canonicalRanges": 51,
+    "canonicalProjectionCount": 1,
+    "extractionResultRows": 0
+  },
+  "findings": [
+    "14/14 gold section paths represented.",
+    "Book, Chapter 1, and Chapter 2 containers emitted as HEADING.",
+    "Appendix A emitted once as TABLE; child rows/cells consumed.",
+    "SCEP supplied one canonical projection and 51 canonical ranges.",
+    "Platform rejected canonical evidence: extraction source version is blank; all offsets remain -1.",
+    "Appendix A/B approved conditional table ranges were not exercised (observed -1).",
+    "Book chunk is heading-only; metadata preamble is absent.",
+    "schema_digest remains empty; content_extractor #32 is independent and non-blocking."
+  ],
+  "errors": [
+    "Canonical evidence rejected with CANONICAL_ELEMENT_RANGE_INVALID because extraction_source_version is blank.",
+    "All document offsets remain -1; Appendix A/B conditional table comparison is BLOCKED, not CONDITIONAL.",
+    "Metadata preamble is absent from the book chunk.",
+    "schema_digest is empty (content_extractor #32, non-blocking)."
+  ],
+  "environmentDeviations": [
+    "The first attempt used the default semantic strategy because CHUNK_STRATEGY was not set; the stack was reset and the recorded run uses semantic-benchmark.",
+    "No Relix startup failure; the #968 constraint is present."
+  ],
+  "checksums": {
+    "REPORT.md": "6f6214d3587e070f4b4f2c16fd9ae679d30d444acc0080dfffc3bc912b369717",
+    "authorization.md": "9fb79316fce6295d1fbfc248bc7d4843e27ed33f5f6dd60a6c89bfa19a9dc7a0",
+    "chunk-comparison.json": "1c7a34936bbfe76666900a0715df4dd3c98bee04274cf5aab6958a4979f36b9f",
+    "chunks.csv": "0cbc0f30b180e9ea533acf7a20b3391b65103957125e04c3718e4f82b3f957da",
+    "extraction-evidence.json": "f521165fa6affa4023d0fb7787cabb2e3a5fa08162860ea51683c7f784178f08",
+    "negative-assertions.json": "7d08bd97880bf6ffc1e1b4b2a51163d636042171691a74a30f8661e9c1a003ed",
+    "operation.json": "947951faf9d0d09f100143b7dd798601c4e6beca8226f35756efa73255390e0e",
+    "preflight.md": "96ea2f41cac6d624a7b1b1e3b8f393efd1703dc8c978947e8f0aa2683daa849a",
+    "raw/chunks-json.txt": "81ab4d754f1b3fa388cc1d3c933e63846df92b859c7339b1111ada250eb101b7",
+    "raw/image-digests.txt": "6ebbcbf6159583ebb8b5466dde2a6d92159230915e0bacb50a8e8ff95aed87e6",
+    "raw/processing-runs-json.txt": "3917e5504e4113eed88f534ca7ae63b9bf54583686c78fb073ba61b6023c4458",
+    "raw/runs-response.json": "ee161c33641eaffebe82d674487f4e8cbda22c0143be2a3674b6c675e0bc0e35",
+    "runs.csv": "9016219fe061b2d657fd5e510b4c382ecdd4353ca60b56ed2d9d8570d52d469c",
+    "source.json": "94b2447991ea19518931656f0ea84388d5c4421a13ae2eef1b447402d38f274f",
+    "stage-results.json": "575fb29508c4998e83be5291828527e453f3570fd19ade0c8a8881f384cb918a",
+    "submit.json": "ff1e1dfa57c8df8c4207c82e57349927defbc935d8ceae7679524967070c91da",
+    "versions.json": "366f3b01ac1fc3f46b4e2496c60919533fdd5e2e2f0e3a87a41cb79fb3b4f860"
+  },
+  "followUpIssues": [
+    "#979"
+  ]
+}

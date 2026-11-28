@@ -1,0 +1,42 @@
+{
+  "runId": "synthetic-ingestion-v1-run4",
+  "operationId": "5711541f-b724-4eef-bee8-15a7754d0610",
+  "stages": {
+    "preflight": "PASS",
+    "sourceRegistration": "PASS",
+    "extractionPayload": "PASS",
+    "canonicalEvidenceBinding": "FAIL",
+    "structuralParsing": "PARTIAL",
+    "semanticChunking": "PARTIAL",
+    "headingContext": "PASS",
+    "chunkOrdering": "PASS",
+    "chunkCoverage": "PASS",
+    "tableAtomicity": "PASS",
+    "canonicalOffsetComparison": "FAIL",
+    "conditionalTableComparison": "BLOCKED",
+    "metadataNegativeAssertions": "PARTIAL",
+    "mentionExtraction": "NOT_RUN",
+    "canonicalResolution": "NOT_RUN",
+    "relationExtraction": "NOT_RUN",
+    "ontologyValidation": "NOT_RUN",
+    "evidenceBinding": "NOT_RUN",
+    "graphProjection": "NOT_RUN",
+    "retrieval": "CONDITIONAL"
+  },
+  "reasons": {
+    "canonicalEvidenceBinding": "Platform CanonicalTextEvidence rejected the runtime payload with CANONICAL_ELEMENT_RANGE_INVALID because extraction_source_version is blank; follow-up #979.",
+    "structuralParsing": "51 elements and 51 canonical ranges are present, but Platform rejects the identity and every chunk offset is -1.",
+    "semanticChunking": "14 section-path chunks generated with semantic-benchmark; offsets and preamble remain unavailable.",
+    "canonicalOffsetComparison": "Observed Appendix A/B offsets are -1, not the approved conditional ranges; investigate canonical binding before treating table parity as CONDITIONAL.",
+    "conditionalTableComparison": "The approved conditional table ranges were not exercised because canonical binding failed.",
+    "metadataNegativeAssertions": "Metadata surfaces are absent from chunks because the book chunk is heading-only; mention-level checks did not run.",
+    "mentionExtraction": "EXTRACTION_CONSUMER_ENABLED=false.",
+    "canonicalResolution": "No resolver run.",
+    "relationExtraction": "No extraction result rows.",
+    "ontologyValidation": "Graph validation disabled.",
+    "evidenceBinding": "Not wired into this path.",
+    "graphProjection": "Graph projection disabled.",
+    "retrieval": "Projection timestamp exists; not evaluated."
+  },
+  "followUpIssue": "#979"
+}
