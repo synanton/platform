@@ -141,6 +141,15 @@ slice-* fixture roots) — \`git commit --no-verify\` is the deliberate escape.
 - Method/member order: static → fields → constructors → methods (public → protected → package → private)
 - Multi-line builder patterns over one-liners
 
+## Synthetic fixture methodology
+
+- For controlled synthetic benchmarks, prefer **reverse-generated fixtures**: define the expected semantic result first, then distribute it into a document and render the source (Markdown first where practical). Keep the semantic specification/gold projector outside the runtime inference path; extraction and downstream stages receive only the rendered source and ordinary request context.
+- Derive expected evidence coordinates from the rendered source, not from intended offsets in the semantic specification. Record generator version/seed and keep source, gold, ontology, configuration, and run artifacts independently versioned and immutable.
+- Include negative cases (ambiguous, unresolved, contradictory, missing, and unsupported facts), and preserve the distinction between extraction correctness and downstream resolution/acceptance.
+- Treat Markdown as a convenient initial renderer, not as a privileged production format. Test PDF and other adapters with format-specific evidence semantics and independent acceptance criteria.
+- Do not rewrite frozen fixtures, gold, scoring, or historical runs. A reverse-generated successor must have a distinct fixture/version.
+- Method: [Reverse-Generated Synthetic Fixtures](docs/research/reverse-generated-synthetic-fixtures.md).
+
 ## Testing
 
 - Unit tests: `{ClassName}Test.java`, no Spring context, Mockito for isolation
