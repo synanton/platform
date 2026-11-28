@@ -1,0 +1,33 @@
+{
+  "runId": "synthetic-ingestion-v1-run6a3",
+  "operationId": "1582429b-a059-400b-b41c-1f2ca1a1313a",
+  "metadataPreambleInBookChunk": true,
+  "assertions": [
+    {
+      "id": "gold:negative:no-spdx-mention",
+      "kind": "NO_MENTION",
+      "forbiddenSurface": "SPDX-License-Identifier",
+      "found": 1,
+      "status": "FAIL"
+    },
+    {
+      "id": "gold:negative:no-author-label",
+      "kind": "NO_MENTION",
+      "forbiddenSurface": "Author",
+      "found": 1,
+      "status": "FAIL"
+    },
+    {
+      "id": "gold:negative:no-replication-fault-tolerance",
+      "kind": "NO_RELATION",
+      "status": "NOT_EVALUATED"
+    },
+    {
+      "id": "gold:negative:no-code-arrows",
+      "kind": "NO_RELATION",
+      "status": "NOT_EVALUATED"
+    }
+  ],
+  "status": "FAIL",
+  "reason": "Regex extraction emitted forbidden metadata surfaces as mentions. Relation-level assertions are NOT_EVALUATED."
+}

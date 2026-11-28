@@ -1,6 +1,6 @@
 # Synthetic Ingestion Run v6a Preflight
 
-**Status:** Executed; run-v6a/v6a2 FAILED at ontology selection; follow-up #987/#989<br>
+**Status:** Executed; V6-A3 ontology selection PASS, mention extraction/typing FAIL; follow-up #992<br>
 **Tracker:** [#984 — run-v6a mention extraction](https://github.com/synanton/platform/issues/984)<br>
 **Parent:** [#936 — Synthetic Ingestion Benchmark v1](https://github.com/synanton/platform/issues/936)<br>
 **Reference baseline:** run-v5 canonical evidence, merged in #983 at `265748db`
@@ -93,6 +93,21 @@ Run-v6a2 activated the pinned IT Books schema for tenant `synthetic-ingestion`, 
 - `extraction_status=EXTRACTION_FAILED`; `extraction_results` rows `0`; zero mentions/types.
 - Follow-up: #989 (ontology selection); #987 (environment prerequisite). V6-A is not passed.
 - Artifacts: `evaluation/it-books/synthetic-ingestion-v1/results/run-v6a2/`.
+
+## Run-v6a3 result
+
+Run-v6a3 executed V6-A end to end. Ontology selection passed; mention extraction and typing failed acceptance.
+
+- Operation `1582429b-a059-400b-b41c-1f2ca1a1313a`; ingestion run `3e70ac62-78c8-399e-af64-ade073a87a56`.
+- Platform `6308462b`; Content Extractor `c58a097`; `EXTRACTION_ONTOLOGY_ID=it-books`; provider `regex`.
+- Canonical/chunk baseline PASS: 14/14, offsets, preamble, conditional table ranges.
+- Ontology selection PASS: active release `7f627815-b9f8-43a0-8785-751188e7d944`, digest matches pinned `3a4a5edf...`.
+- Mention extraction FAIL: 85 extracted, 1 exact match, 17 overlap matches, 68 false positives against 25 gold mentions.
+- Mention typing FAIL: 3/17 matched mentions typed correctly; only `Concept`/`Identifier` emitted.
+- Negative mention assertions FAIL: `SPDX-License-Identifier` and `Author` label emitted as mentions.
+- Resolution/ontology/evidence/graph `NOT_RUN`; relation candidates `NOT_EVALUATED`; graph writes 0.
+- Follow-up: #992. V6-A is not passed; V6-B remains unauthorized.
+- Artifacts: `evaluation/it-books/synthetic-ingestion-v1/results/run-v6a3/`.
 
 ## V6-A acceptance checks
 
