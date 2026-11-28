@@ -137,15 +137,19 @@ A record is a **typed, evidence-bound lexical mention**, not a raw provider cand
 
 ### 4.2 Required and optional fields
 
+**Normative evidence authority:** [`evidence-provenance.md`](evidence-provenance.md) §§3, 5, and 6 defines the single authoritative evidence/provenance schema. The table and illustrative schema in this section are a presentation subset for input eligibility. Authoritative records MUST satisfy the complete evidence contract. If this section and `evidence-provenance.md` differ, `evidence-provenance.md` is normative.
+
 | Group | Required fields | Optional fields | Contract meaning |
 |---|---|---|---|
 | Envelope | `schemaVersion`, `inputMode`, `run`, `inputDigest`, `mentions` | `resolutionContext` | Input identity and shared run binding. |
 | Run | `runId`, `tenantId`, `source`, `canonicalProjection`, `extraction`, `v6aAcceptance` | — | Authoritative run, source, projection, extraction, and V6-A acceptance binding. |
 | Mention identity | `mentionId`, `surface`, `semanticType`, `producerTrack` | `surfaceDigest` | Stable occurrence identity and accepted semantics. |
-| Source | `source.documentId`, `source.versionId`, `source.digest` | — | Source document/version identity. |
+| Source | `source.tenantId`, `source.connectorId`, `source.sourceId`, `source.resourceId`, `source.documentId`, `source.versionId`, `source.digest`, `source.mediaType`, `source.registeredVersionVerified` | `source.sourceRevision` | Full registered source identity per `evidence-provenance.md` §3.1. |
 | Canonical projection | `projectionId`, `contractId`, `contractVersion`, `format`, `outcome`, `digest`, `canonicalTextId`, `encoding`, `normalization`, `normalizationProfile`, `normalizationVersion`, `lineEndings` | — | Canonical projection identity and digest. |
 | Span | `start`, `end`, `unit`, `coordinateSpace`, `boundary`, `normalization`, `lineEndings` | — | Canonical half-open UTF-16 span. |
-| Extraction | `executionId`, `generation`, `provider`, `engine` | `engineVersion`, `providerRecordId`, `modelId`, `promptVersion`, `schemaVersion`, `schemaDigest`, `extractedAt` | Extraction execution, generation, and provider provenance. |
+| Extraction | `executionId`, `generation`, `provider`, `providerVersion`, `engine`, `engineVersion` | `providerRecordId`, `modelId`, `promptVersion`, `schemaVersion`, `schemaDigest`, `extractedAt` | Full extraction provenance per `evidence-provenance.md` §§3.5, 5. |
+| Ontology | `ontologyId`, `releaseId`, `releaseDigest` | `environmentDeviation` | Explicit pinned ontology release, no default fallback. |
+| Provenance | configuration digest, matching policy, normalization policies, source/canonical/execution identities | — | See `evidence-provenance.md` §§5–6. |
 | V6-A acceptance | `decision`, `acceptanceId`, `evaluatorVersion`, `acceptanceManifestDigest`, `acceptedSpan`, `acceptedType`, `evidenceValid` | — | Per-mention V6-A acceptance binding. |
 | Context | — | `text`, `window.start`, `window.end`, `chunkId`, `sectionPath` | Optional context. It cannot rescue invalid evidence or expand eligibility. |
 | Integrity | — | `recordDigest` | Optional canonical record digest for deduplication and audit. |

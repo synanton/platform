@@ -31,6 +31,10 @@ The input contract defines `mentionId` as `v6b:mention:<sha256>` from the source
 - Invalid evidence cannot produce `RESOLVED`.
 - Ontology selection is explicit; no tenant-default fallback.
 
+## Reference identity helper
+
+`tools/it-books-synthetic/v6b_identity.py` implements the #997 occurrence identity formula for contract tests. `test_v6b_identity.py` rejects malformed/legacy IDs and verifies that semantic type and provider identity are not identity inputs.
+
 ## Next work
 
 - #1000 builds the isolated harness after these contracts stabilize.
