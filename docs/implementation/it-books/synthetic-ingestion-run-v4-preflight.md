@@ -1,9 +1,9 @@
 # Synthetic Ingestion Run v4 Preflight
 
-**Status:** Prepared; execution not authorized  
-**Tracker:** [#974](https://github.com/synanton/platform/issues/974)  
-**Parent:** [#936 — Synthetic Ingestion Benchmark v1](https://github.com/synanton/platform/issues/936)  
-**Baseline:** `main` at `1e048d5b`; merged benchmark implementation #972 at `7af7ff98`  
+**Status:** Prepared; #21 table policy approved; execution not authorized<br>
+**Tracker:** [#974](https://github.com/synanton/platform/issues/974)<br>
+**Parent:** [#936 — Synthetic Ingestion Benchmark v1](https://github.com/synanton/platform/issues/936)<br>
+**Baseline:** Platform `main` at `8adc516b`; Content Extractor `main` at `c58a097`; merged benchmark implementation #972 at `7af7ff98`<br>
 **Current benchmark evidence:** immutable run-v3 under `evaluation/it-books/synthetic-ingestion-v1/results/run-v3/`
 
 ## Gate
@@ -11,11 +11,13 @@
 Do not start run-v4 until all required upstream gates are merged and verified against a real fixture
 payload:
 
-- [ ] `content_extractor` #33 — canonical text projection, identity, and UTF-16 element ranges.
-- [ ] `content_extractor` #34 — approved metadata-preamble canonical evidence.
-- [ ] #33/#34 payload contracts verified directly from a real fixture payload.
+- [x] `content_extractor` #33 — merged in PR #35 at `c58a097`; canonical projection, identity, and UTF-16 ranges verified with the actual fixture payload.
+- [x] `content_extractor` #34 — merged in PR #35; metadata preamble included as non-semantic canonical content and verified on the actual fixture.
+- [x] #33/#34 payload contracts verified directly from the actual fixture payload through Platform `CanonicalTextEvidence`.
+- [x] `content_extractor` #21 table decision — Option A approved: preserve the current table representation and record Appendix A/B as `CONDITIONAL_TABLE_REPRESENTATION` differences.
 - [ ] #32 (`schema_digest`) state recorded; it is independent and non-blocking unless the benchmark
       owner explicitly changes the gate.
+- [ ] Final run-v4 authorization recorded after reviewing this preflight.
 
 If any required gate is missing or inconsistent, stop before ingestion. Do not substitute source
 bytes, reparse text, or synthesize evidence.
@@ -63,6 +65,44 @@ For at least one real fixture payload, verify:
 - [ ] Metadata preamble is present only through producer-supplied canonical text/evidence.
 - [ ] Missing, mixed, invalid, or out-of-bounds evidence fails closed.
 
+### 4a. Approved conditional table representation
+
+`content_extractor` #21 Option A is approved: preserve the current canonical table representation
+and classify only the resulting Appendix A/B offset differences as
+`CONDITIONAL_TABLE_REPRESENTATION`.
+
+Current representation:
+
+- TABLE text joins cells with ` | ` and rows with LF.
+- Outer pipes and the separator row are excluded from TABLE element/canonical text.
+- TABLE range remains authoritative under A3; TABLE_ROW/TABLE_CELL ranges stay nested inside it.
+
+Measured on the merged fixture (Content Extractor `c58a097`, Platform `8adc516b`):
+
+| Chunk | Emitted range | Gold range | Classification |
+|---|---|---|---|
+| Appendix A | `[2265,2593)` | `[2235,2635)` | `CONDITIONAL_TABLE_REPRESENTATION` |
+| Appendix B | `[2594,2791)` | `[2636,2833)` | `CONDITIONAL_TABLE_REPRESENTATION` |
+| Canonical length | `2791` | `2833` | 42-unit table representation difference |
+
+Comparison rules:
+
+- [ ] Only the table-related Appendix A/B offsets and the 42-unit canonical-length shift may be
+      classified `CONDITIONAL`.
+- [ ] All non-table section paths still require exact gold offset equality.
+- [ ] Container chunks may differ only by the trailing LF (`WHITESPACE_ONLY`).
+- [ ] Independently enforce identity consistency, digest, UTF-8, source identity, normalization,
+      range bounds, TABLE ownership, nested row/cell ranges, section ordering, atomic table behavior,
+      and metadata non-semantic checks.
+- [ ] A failure in any independent check is `FAIL`, never `CONDITIONAL`. The conditional exception
+      must not mask missing, invalid, discontiguous, out-of-bounds, or mis-owned evidence.
+- [ ] `chunk-comparison.json` records observed and expected offsets, classification, and reason for
+      Appendix A/B. `report.md` states the 42-character difference explicitly.
+- [ ] If observed table offsets differ from the recorded conditional values, fail and investigate;
+      do not generalize the exception.
+- [ ] Do not modify gold or scoring. If table parity changes later, update this preflight before
+      rerunning.
+
 ### 5. Run artifacts
 
 Produce a new immutable result set under:
@@ -74,8 +114,9 @@ Produce a new immutable result set under:
 - [ ] `stage-results.json` — explicit `PASS`, `PARTIAL`, `FAIL`, `NOT_RUN`, or `CONDITIONAL` with
       denominators and artifact references.
 - [ ] `extraction-evidence.json` — canonical projection/range evidence captured from the run.
-- [ ] `chunk-comparison.json` — 14/14 section-path coverage, container headings, and atomic table
-      behavior.
+- [ ] `chunk-comparison.json` — 14/14 section-path coverage, container headings, atomic table
+      behavior, and Appendix A/B `CONDITIONAL_TABLE_REPRESENTATION` records with observed and
+      expected offsets.
 - [ ] `negative-assertions.json` — metadata non-semantic checks and other prohibited inferences.
 - [ ] `raw/` — raw stage captures needed for reproducibility.
 - [ ] `SHA256SUMS` — checksums for every artifact.
@@ -85,7 +126,10 @@ Produce a new immutable result set under:
 - [ ] Canonical offsets are populated from verified SCEP ranges, not `-1` fallbacks.
 - [ ] Book-container range starts at canonical offset zero and includes the metadata preamble.
 - [ ] 14/14 section paths and expected container headings are preserved.
+- [ ] Non-table section offsets match gold exactly; container chunks differ only by the trailing LF.
 - [ ] Appendix A remains one atomic TABLE chunk with no duplicate row/cell chunk.
+- [ ] Appendix A/B offsets match the recorded conditional values and are classified
+      `CONDITIONAL_TABLE_REPRESENTATION`; they are not reported as plain `PASS`.
 - [ ] Metadata remains non-semantic and creates no mentions or relations.
 - [ ] Downstream stages report explicit status with denominators: source evidence, mentions,
       typing, resolution, relations, ontology validation, and evidence binding.
@@ -99,6 +143,9 @@ Stop and report rather than run if:
 
 - #33 or #34 is not merged or its real payload contract is not verified;
 - canonical identity, digest, source identity, normalization, or ranges are inconsistent;
+- TABLE ownership, nested row/cell ranges, ordering, or atomic table behavior fails independently;
+- Appendix A/B offsets differ from the recorded conditional values;
+- any attempt is made to classify an evidence defect as `CONDITIONAL`;
 - any step requires source-byte translation, text search, reparsing, min/max synthesis, or guessed
   evidence;
 - the run would require editing the fixture, gold, ontology, scoring, or denominators;
