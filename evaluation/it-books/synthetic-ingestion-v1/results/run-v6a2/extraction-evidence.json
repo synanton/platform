@@ -1,0 +1,117 @@
+{
+  "runId": "synthetic-ingestion-v1-run6a2",
+  "operationId": "c3958c1f-7d93-45e5-83a8-ab6bb109d3a2",
+  "sourceVersionId": "6937e6eb-0f26-570d-aed0-76b37c91cde1",
+  "scep": {
+    "payloadStatus": "PRESENT",
+    "descriptor": {
+      "payload_digest": "57414b3536881ccd12ff87d57b6e2733c7d110278c903e6c2384fe9323df7a52",
+      "format": "SERIALIZATION_PROTOBUF",
+      "schema_digest": "",
+      "schema_id": "synanton.extraction.document",
+      "processor_id": "text-adapter",
+      "processor_version": "1.0",
+      "schema_version": "1.0"
+    },
+    "featureStates": {
+      "embeddedImages": "FEATURE_UNSUPPORTED",
+      "layout": "FEATURE_NOT_APPLICABLE",
+      "ocr": "FEATURE_NOT_APPLICABLE",
+      "tables": "FEATURE_APPLIED",
+      "text": "FEATURE_APPLIED",
+      "transcription": "FEATURE_NOT_REQUESTED"
+    },
+    "mediaType": "text/markdown",
+    "elementCount": 51,
+    "sourceLocationCount": 51,
+    "canonicalRangeCount": 51,
+    "projectionCount": 1,
+    "projections": [
+      {
+        "projection_id": "canonical-text",
+        "format": "text/plain; charset=utf-8",
+        "contract_id": "synanton.canonical-text",
+        "contract_version": "1",
+        "outcome": "PROJECTION_OUTCOME_SUCCESS_LOSSLESS",
+        "digest": "sha256:5b26f0b3e7708d4f9ec57bbc7134ed5144a4d9674a044b50ac188731f4ed30cf",
+        "unsupported_reason": "",
+        "content_available": true
+      }
+    ],
+    "sourceDigest": "db4f2e992df82deb62578b0245eed4e99c04cb6bc16c88674820fbcb73add063",
+    "sourceVersion": "6937e6eb-0f26-570d-aed0-76b37c91cde1",
+    "documentId": "73ca6582-709d-5239-a870-16bf2a22f021"
+  },
+  "sourceVersionPropagation": {
+    "registeredSourceVersion": "6937e6eb-0f26-570d-aed0-76b37c91cde1",
+    "extractionRequestSourceVersion": "6937e6eb-0f26-570d-aed0-76b37c91cde1",
+    "matches": true
+  },
+  "platformCanonicalEvidence": {
+    "accepted": true,
+    "acceptedRangeCount": 51,
+    "allOffsetsPopulated": true
+  },
+  "mentionExtraction": {
+    "status": "FAIL",
+    "extractionStatus": "EXTRACTION_FAILED",
+    "extractionProvider": "regex",
+    "extractionResultsRows": 0,
+    "extractedMentionCount": 0,
+    "goldMentionCount": 25,
+    "typing": "NOT_RUN",
+    "reason": "Extraction consumer resolved the default supply-chain ontology and received 404; IT Books is active for explicit ontologyId=it-books but not selected. Provider did not run.",
+    "ontologyReleaseId": null,
+    "ontologyReleaseDigest": null,
+    "error": "IllegalStateException: No active ontology release for tenant synthetic-ingestion",
+    "attemptsObserved": 3,
+    "retryPending": true
+  },
+  "relationCandidates": {
+    "status": "NOT_EVALUATED",
+    "reason": "Provider was not executed; no relation candidates were produced. Relations are excluded from V6-A scoring/acceptance.",
+    "candidates": 0,
+    "acceptedRelations": 0,
+    "persistedRelations": 0,
+    "graphWrites": 0
+  },
+  "providerProvenance": {
+    "provider": "regex",
+    "modelId": "NOT_APPLICABLE",
+    "promptVersion": "NOT_APPLICABLE",
+    "promptCompiledDigest": "NOT_APPLICABLE",
+    "promptRenderedDigest": "NOT_APPLICABLE",
+    "schemaVersion": "NOT_APPLICABLE",
+    "schemaDigest": "NOT_APPLICABLE"
+  },
+  "persistence": {
+    "processingRunId": "c07c1552-775a-3a00-9892-37c4186f60ed",
+    "status": "COMPLETED",
+    "producerVersion": "semantic-benchmark:1",
+    "chunkCount": 14,
+    "contentRefId": "73ca6582-709d-5239-a870-16bf2a22f021",
+    "contentCacheReference": "v1:tenant_id=synthetic-ingestion&artifact_id=3b8ad598-e3ea-486b-a95f-c301a0f685ca&digest=sha256%3Adb4f2e992df82deb62578b0245eed4e99c04cb6bc16c88674820fbcb73add063&generation=1&serializer_version=1"
+  },
+  "status": "FAILED",
+  "reason": "Mention extraction blocked before provider execution by missing active ontology release. Canonical/chunk baseline passed.",
+  "ontologyActivation": {
+    "publishedVersion": "it-books-v1",
+    "activeReleaseId": "bf3deca4-5d87-45ba-b1a3-3c575d09fc4f",
+    "activeReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+    "pinnedReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+    "pinnedReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+    "digestMatchesPinned": true,
+    "releaseIdMatchesPinned": false,
+    "note": "Syntology creates a new activation UUID; ontology content digest matches the pinned release."
+  },
+  "defaultOntologyResolution": {
+    "requestedOntologyId": "supply-chain",
+    "httpStatus": 404,
+    "error": "no_active_ontology",
+    "reason": "Extraction resolver omits ontologyId, so OntologyService resolves the default supply-chain ontology; it-books is active only for explicit ontologyId=it-books."
+  },
+  "followUpIssues": [
+    "#987",
+    "#989"
+  ]
+}
