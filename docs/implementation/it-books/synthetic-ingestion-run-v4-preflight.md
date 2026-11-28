@@ -1,6 +1,6 @@
 # Synthetic Ingestion Run v4 Preflight
 
-**Status:** Executed; run-v4 recorded PARTIAL. #21 table policy approved.<br>
+**Status:** Executed; run-v5 canonical evidence PASS (overall PARTIAL). #21 table policy approved.<br>
 **Tracker:** [#974](https://github.com/synanton/platform/issues/974)<br>
 **Parent:** [#936 — Synthetic Ingestion Benchmark v1](https://github.com/synanton/platform/issues/936)<br>
 **Baseline:** Platform `main` at `e0c55a1c12ad337a85d81af2afc9235fc76b12ba`; Content Extractor `main` at `c58a097c3a6bb0744b3ea929a5a8a5512375d72e`; merged benchmark implementation #972 at `7af7ff98`<br>
@@ -36,6 +36,26 @@ Run-v4 was executed on the authorized baselines and recorded as `PARTIAL`.
   not `CONDITIONAL`, because the expected conditional ranges were not observed.
 - Book preamble is absent because canonical binding failed.
 - Follow-up defect: [#979](https://github.com/synanton/platform/issues/979).
+
+## Run-v5 result
+
+Run-v5 was executed after the #979 fix and recorded as `PARTIAL` overall with the canonical-evidence
+gate passing.
+
+- Platform: `d56f4ef412e226762e9f5b930bf91221a7c656d9`
+- Content Extractor: `c58a097c3a6bb0744b3ea929a5a8a5512375d72e`
+- Operation: `274751d5-2bf1-4e8f-92db-3d6737eca05d`
+- Ingestion run: `3d2cb525-0fcf-33ae-8515-4f034e4d26a4`
+- Processing run: `c07c1552-775a-3a00-9892-37c4186f60ed`
+- Artifacts: `evaluation/it-books/synthetic-ingestion-v1/results/run-v5/`
+- Source version `6937e6eb-0f26-570d-aed0-76b37c91cde1` propagated into the extraction request.
+- All 51 canonical ranges accepted; all 14 chunk offsets populated.
+- Book container `[0,309)` includes the metadata/comments preamble.
+- Appendix A `[2265,2593)` and Appendix B `[2594,2791)` match the approved conditional ranges.
+- Non-table sections match gold; containers differ only by the allowed trailing LF.
+- Downstream mention/resolution/relation/ontology/evidence/graph stages remain NOT_RUN;
+  retrieval is CONDITIONAL.
+- Run-v4 remains unchanged.
 
 ## Preflight checklist
 

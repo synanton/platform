@@ -1,0 +1,40 @@
+{
+  "runId": "synthetic-ingestion-v1-run5",
+  "operationId": "274751d5-2bf1-4e8f-92db-3d6737eca05d",
+  "stages": {
+    "preflight": "PASS",
+    "sourceRegistration": "PASS",
+    "extractionPayload": "PASS",
+    "sourceVersionPropagation": "PASS",
+    "canonicalEvidenceBinding": "PASS",
+    "structuralParsing": "PASS",
+    "semanticChunking": "PASS",
+    "headingContext": "PASS",
+    "chunkOrdering": "PASS",
+    "chunkCoverage": "PASS",
+    "tableAtomicity": "PASS",
+    "canonicalOffsetComparison": "PASS",
+    "conditionalTableComparison": "CONDITIONAL",
+    "metadataNegativeAssertions": "PARTIAL",
+    "mentionExtraction": "NOT_RUN",
+    "canonicalResolution": "NOT_RUN",
+    "relationExtraction": "NOT_RUN",
+    "ontologyValidation": "NOT_RUN",
+    "evidenceBinding": "NOT_RUN",
+    "graphProjection": "NOT_RUN",
+    "retrieval": "CONDITIONAL"
+  },
+  "reasons": {
+    "sourceVersionPropagation": "extraction_source_version matches the registered source version 6937e6eb-0f26-570d-aed0-76b37c91cde1.",
+    "canonicalEvidenceBinding": "Platform accepted the canonical projection and all 51 ranges; all chunk offsets are populated.",
+    "conditionalTableComparison": "Appendix A/B match the approved conditional ranges; classified CONDITIONAL_TABLE_REPRESENTATION, not a failure.",
+    "metadataNegativeAssertions": "Preamble is present in the book chunk as expected; mention/relation-level checks did not run.",
+    "mentionExtraction": "EXTRACTION_CONSUMER_ENABLED=false.",
+    "canonicalResolution": "No resolver run.",
+    "relationExtraction": "No extraction result rows.",
+    "ontologyValidation": "Graph validation disabled.",
+    "evidenceBinding": "Not wired into this path.",
+    "graphProjection": "Graph projection disabled.",
+    "retrieval": "Projection timestamp exists; not evaluated."
+  }
+}
