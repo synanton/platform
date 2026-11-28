@@ -1,6 +1,6 @@
 # Synthetic Ingestion Run v6a Preflight
 
-**Status:** Prepared; execution not authorized<br>
+**Status:** Preflight prepared; owner decisions confirmed; execution not authorized<br>
 **Tracker:** [#984 — run-v6a mention extraction](https://github.com/synanton/platform/issues/984)<br>
 **Parent:** [#936 — Synthetic Ingestion Benchmark v1](https://github.com/synanton/platform/issues/936)<br>
 **Reference baseline:** run-v5 canonical evidence, merged in #983 at `265748db`
@@ -31,23 +31,17 @@ Do not start the run until the owner explicitly authorizes this baseline and con
 | Evidence binding | DISABLED / `NOT_RUN` | Not enabled for V6-A |
 | Graph construction | DISABLED / `NOT_RUN` | `EXTRACTION_GRAPH_ENABLED=false`; no graph writes |
 
-**Important provider behavior:** the reference extraction engine currently returns mention and
-relation candidates from the same extraction call. V6-A evaluates mentions/types only. Relation
-candidates may be persisted as raw extraction output but must be recorded as `NOT_EVALUATED` and
-must not be promoted or graphed. Strict relation suppression would require a separate, approved
-implementation change and is not part of V6-A.
+**Important provider behavior — owner decision confirmed:** the extraction engine may return mention and relation candidates from the same extraction call. V6-A evaluates mentions/types only. Every relation candidate is `NOT_EVALUATED`: it is excluded from V6-A scoring and acceptance and must not be promoted, resolved, persisted as an accepted relation, or written to a graph. Raw extraction capture may retain the unjudged candidate solely as run evidence. Strict suppression at the provider boundary would require a separate, approved implementation change and is not part of V6-A.
 
-## Proposed reference provider
+## Confirmed reference provider
 
-Use the deterministic `regex` provider as the stable reference configuration:
+**Owner decision: approved — deterministic `regex` is the authoritative V6-A reference configuration.**
 
 - `EXTRACTION_PROVIDER=regex`
 - `EXTRACTION_CONSUMER_TENANT=synthetic-ingestion`
 - No GPU model is loaded for the authoritative V6-A baseline.
 
-If the owner requires an LLM reference instead, authorization must name the exact model ID,
-prompt version/digest, and schema version/digest before execution. GPU-5/GPU-7 model comparisons
-remain a separate parallel research track and are not part of V6-A.
+An LLM reference is not part of this V6-A authorization. Any later LLM comparison is a separate immutable experiment and must name the exact model ID, prompt version/digest, and schema version/digest. GPU-5/GPU-7 model comparisons remain a separate parallel research track.
 
 Under `regex`, model/prompt/schema fields are `NOT_APPLICABLE`; the run still records the provider,
 engine version, configuration snapshot, and any provenance fields returned by the extraction
@@ -81,7 +75,7 @@ result. If an LLM is used, those fields are mandatory and non-blank.
 - [ ] Every accepted mention has a canonical source range and source identity.
 - [ ] Negative mention assertions are evaluated at mention level.
 - [ ] Canonical resolution is explicitly `NOT_RUN`.
-- [ ] Relation/ontology/evidence/graph stages are `NOT_RUN` or `NOT_EVALUATED`; relation candidates are not promoted.
+- [ ] Relation candidates are `NOT_EVALUATED` and excluded from V6-A scoring/acceptance; no relation is promoted or persisted as an accepted relation. Canonical resolution, ontology validation, evidence binding, and graph construction remain `NOT_RUN`.
 - [ ] Execution provenance includes provider/engine identity, configuration, and model/prompt/schema state.
 - [ ] Immutable run-v6a artifacts include manifest, raw captures, comparisons, image digests, and `SHA256SUMS`.
 - [ ] No gold, scoring, ontology, fixture, or production behavior changes.
