@@ -3,7 +3,7 @@
 **Status:** Executed; run-v4 recorded PARTIAL. #21 table policy approved.<br>
 **Tracker:** [#974](https://github.com/synanton/platform/issues/974)<br>
 **Parent:** [#936 — Synthetic Ingestion Benchmark v1](https://github.com/synanton/platform/issues/936)<br>
-**Baseline:** Platform `main` at `8adc516b`; Content Extractor `main` at `c58a097`; merged benchmark implementation #972 at `7af7ff98`<br>
+**Baseline:** Platform `main` at `e0c55a1c12ad337a85d81af2afc9235fc76b12ba`; Content Extractor `main` at `c58a097c3a6bb0744b3ea929a5a8a5512375d72e`; merged benchmark implementation #972 at `7af7ff98`<br>
 **Current benchmark evidence:** immutable run-v3 under `evaluation/it-books/synthetic-ingestion-v1/results/run-v3/`
 
 ## Gate
