@@ -73,7 +73,7 @@ class GraphCommitConsumerTest {
     private GraphCommitConsumer consumer(boolean enabled) {
         return new GraphCommitConsumer(cache, graphWriter,
                 new ExtractionConsumerProperties(true, TENANT, 1, 5, 30, 5000L),
-                new ExtractionGraphProperties(enabled, "http://syntology", "http://relix", "1.0.0"),
+                new ExtractionGraphProperties(enabled, "http://syntology", "http://relix", "1.0.0", null),
                 Clock.fixed(NOW, ZoneOffset.UTC));
     }
 

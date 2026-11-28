@@ -51,7 +51,7 @@ class A4IsolatedGraphPersistenceTest {
         when(graph.upsertRelations(any())).thenReturn(1);
 
         GraphWriter writer = new GraphWriter(cache, validator, graph,
-            new ExtractionGraphProperties(true, "http://unused", "http://unused", "it-books-v1"), CLOCK);
+            new ExtractionGraphProperties(true, "http://unused", "http://unused", "it-books-v1", null), CLOCK);
 
         ExtractionResult result = new ExtractionResult(
             List.of(
@@ -95,7 +95,7 @@ class A4IsolatedGraphPersistenceTest {
         when(graph.upsertMentions(any())).thenReturn(3);
 
         GraphWriter writer = new GraphWriter(cache, invalid, graph,
-            new ExtractionGraphProperties(true, "http://unused", "http://unused", "it-books-v1"), CLOCK);
+            new ExtractionGraphProperties(true, "http://unused", "http://unused", "it-books-v1", null), CLOCK);
         ExtractionResult result = new ExtractionResult(
             List.of(new PreEntity("b", "Book", "Book", 0, 4, "ctx"),
                 new PreEntity("c", "Chapter", "Chapter", 5, 12, "ctx")),

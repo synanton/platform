@@ -11,12 +11,6 @@ public record ExtractionGraphProperties(
         String ontologyVersion,
         String ontologyId) {
 
-    /** Backward-compatible constructor for callers that do not select an ontology explicitly. */
-    public ExtractionGraphProperties(
-            boolean enabled, String syntologyUrl, String relixUrl, String ontologyVersion) {
-        this(enabled, syntologyUrl, relixUrl, ontologyVersion, null);
-    }
-
     public String syntologyUrlOrDefault() {
         return syntologyUrl == null || syntologyUrl.isBlank() ? "http://syntology:8080" : syntologyUrl;
     }

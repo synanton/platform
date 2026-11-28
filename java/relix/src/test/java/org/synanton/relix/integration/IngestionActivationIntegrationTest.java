@@ -913,7 +913,7 @@ class IngestionActivationIntegrationTest {
                 (tenantId, subjectType, predicate, objectType, ontologyVersion) ->
                         new RelationValidation(true, List.of()),
                 new Neo4jGraphWriteClient(graph),
-                new ExtractionGraphProperties(true, null, null, "active"),
+                new ExtractionGraphProperties(true, null, null, "active", null),
                 Clock.systemUTC(), activations);
         ExtractionConsumer extraction = new ExtractionConsumer(cache,
                 new TwoMentionExtractionAdapter(),
