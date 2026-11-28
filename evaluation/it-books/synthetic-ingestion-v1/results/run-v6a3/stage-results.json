@@ -1,0 +1,41 @@
+{
+  "runId": "synthetic-ingestion-v1-run6a3",
+  "operationId": "1582429b-a059-400b-b41c-1f2ca1a1313a",
+  "stages": {
+    "preflight": "PASS",
+    "sourceRegistration": "PASS",
+    "extractionPayload": "PASS",
+    "sourceVersionPropagation": "PASS",
+    "canonicalEvidenceBinding": "PASS",
+    "structuralParsing": "PASS",
+    "semanticChunking": "PASS",
+    "headingContext": "PASS",
+    "chunkOrdering": "PASS",
+    "chunkCoverage": "PASS",
+    "tableAtomicity": "PASS",
+    "canonicalOffsetComparison": "PASS",
+    "conditionalTableComparison": "CONDITIONAL",
+    "ontologySelection": "PASS",
+    "mentionExtraction": "FAIL",
+    "mentionTyping": "FAIL",
+    "canonicalResolution": "NOT_RUN",
+    "relationExtraction": "NOT_EVALUATED",
+    "ontologyValidation": "NOT_RUN",
+    "evidenceBinding": "NOT_RUN",
+    "graphProjection": "NOT_RUN",
+    "retrieval": "CONDITIONAL"
+  },
+  "reasons": {
+    "ontologySelection": "EXTRACTION_ONTOLOGY_ID=it-books selected active release 7f627815-b9f8-43a0-8785-751188e7d944 with pinned digest.",
+    "mentionExtraction": "85 mentions extracted but only 1 exact match and 17 matched by overlap against 25 gold mentions; 68 false positives.",
+    "mentionTyping": "Only 3 of 17 matched mentions had the expected type; extractor emitted only Concept/Identifier.",
+    "canonicalResolution": "Disabled for V6-A.",
+    "relationExtraction": "8 relation candidates emitted; NOT_EVALUATED; no promotion or graph writes.",
+    "ontologyValidation": "Disabled.",
+    "evidenceBinding": "Not wired.",
+    "graphProjection": "Disabled.",
+    "retrieval": "Not evaluated.",
+    "conditionalTableComparison": "Approved conditional table ranges match."
+  },
+  "followUpIssue": "#992"
+}
