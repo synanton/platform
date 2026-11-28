@@ -132,7 +132,7 @@ public class SynfluxConfig {
     public OntologyReleaseResolver ontologyReleaseResolver(ExtractionGraphProperties properties,
                                                            @Value("${SYNANTON_JWT_SECRET}") String jwtSecret) {
         return new HttpSyntologyOntologyReleaseResolver(properties.syntologyUrlOrDefault(),
-                new ObjectMapper(), new ServiceTokenMinter(jwtSecret));
+                properties.ontologyIdOrDefault(), new ObjectMapper(), new ServiceTokenMinter(jwtSecret));
     }
 
     @Bean

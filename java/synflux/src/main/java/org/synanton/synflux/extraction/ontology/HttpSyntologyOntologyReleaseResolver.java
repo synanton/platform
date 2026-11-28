@@ -17,16 +17,18 @@ public final class HttpSyntologyOntologyReleaseResolver implements OntologyRelea
 
     private final HttpClient client;
     private final String baseUrl;
+    private final String ontologyId;
     private final ObjectMapper mapper;
     private final ServiceTokenMinter tokenMinter;
 
-    public HttpSyntologyOntologyReleaseResolver(String baseUrl, ObjectMapper mapper) {
-        this(baseUrl, mapper, null);
+    public HttpSyntologyOntologyReleaseResolver(String baseUrl, String ontologyId, ObjectMapper mapper) {
+        this(baseUrl, ontologyId, mapper, null);
     }
 
-    public HttpSyntologyOntologyReleaseResolver(String baseUrl, ObjectMapper mapper,
+    public HttpSyntologyOntologyReleaseResolver(String baseUrl, String ontologyId, ObjectMapper mapper,
                                                 ServiceTokenMinter tokenMinter) {
         this.baseUrl = baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
+        this.ontologyId = ontologyId == null || ontologyId.isBlank() ? "supply-chain" : ontologyId;
         this.mapper = mapper;
         this.tokenMinter = tokenMinter;
         this.client = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1)
@@ -37,7 +39,8 @@ public final class HttpSyntologyOntologyReleaseResolver implements OntologyRelea
     public Optional<OntologyRelease> resolve(String tenantId) {
         try {
             String path = "/v1/tenants/" + URLEncoder.encode(tenantId, StandardCharsets.UTF_8)
-                    + "/active-ontology-version";
+                    + "/active-ontology-version?ontologyId="
+                    + URLEncoder.encode(ontologyId, StandardCharsets.UTF_8);
             HttpRequest.Builder builder = HttpRequest.newBuilder(URI.create(baseUrl + path))
                     .timeout(Duration.ofSeconds(15))
                     .header("X-Tenant-ID", tenantId)
