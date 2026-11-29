@@ -167,3 +167,31 @@ class ReviewRevisionTest(unittest.TestCase):
         self.assertEqual(second['occurrences'][1]['annotationStatus'], 'POSITIVE')
         self.assertEqual(first['occurrences'][1]['annotationStatus'], 'NEGATIVE')
         self.assertEqual(validate_dataset(second)['statusCounts'], {'POSITIVE': 2})
+
+
+class ReviewProposalFieldTest(unittest.TestCase):
+    def _decisions(self, doc, statuses):
+        return {
+            'reviewSession': SESSION,
+            'decisions': [
+                {'occurrenceId': occurrence['occurrenceId'], 'annotationStatus': status}
+                for occurrence, status in zip(doc['occurrences'], statuses)
+            ],
+        }
+
+    def test_rationale_and_source_context_are_preserved_in_decision_log(self):
+        original = dataset()
+        decisions = self._decisions(original, ['POSITIVE', 'NEGATIVE'])
+        decisions['decisions'][0]['rationale'] = 'clear domain term'
+        decisions['decisions'][0]['sourceContext'] = '[RPC] Node'
+        result = apply_decisions(original, decisions)
+        entry = result['reviewSession']['decisionLog'][0]
+        self.assertEqual(entry['rationale'], 'clear domain term')
+        self.assertEqual(entry['sourceContext'], '[RPC] Node')
+
+    def test_ai_proposed_document_is_rejected(self):
+        original = dataset()
+        decisions = self._decisions(original, ['POSITIVE', 'NEGATIVE'])
+        decisions['documentType'] = 'AI_PROPOSED_REVIEW_NOT_HUMAN_DECISIONS'
+        with self.assertRaisesRegex(ReviewError, 'AI-proposed'):
+            apply_decisions(original, decisions)

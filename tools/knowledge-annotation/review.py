@@ -58,6 +58,10 @@ def apply_decisions(dataset: dict, decisions_doc: dict) -> dict:
     for field in ['sessionId', 'reviewer', 'reviewedAt', 'policyVersion']:
         if not isinstance(session.get(field), str) or not session[field].strip():
             raise ReviewError(f'reviewSession: missing {field}')
+    document_type = decisions_doc.get('documentType', '')
+    if isinstance(document_type, str) and (
+            'AI_PROPOSED' in document_type.upper() or 'NOT_HUMAN' in document_type.upper()):
+        raise ReviewError('AI-proposed review documents cannot be applied as human decisions')
     decisions = decisions_doc.get('decisions')
     if not isinstance(decisions, list) or not decisions:
         raise ReviewError('decisions must be a non-empty array')
@@ -87,6 +91,11 @@ def apply_decisions(dataset: dict, decisions_doc: dict) -> dict:
             'reviewedAt': decision.get('reviewedAt', session['reviewedAt']),
             'notes': decision.get('notes', ''),
         }
+        for field in ['rationale', 'sourceContext']:
+            if field in decision:
+                if not isinstance(decision[field], str):
+                    raise ReviewError(f'decisions[{index}]: {field} must be a string')
+                entry[field] = decision[field]
         grouped.setdefault(entry['occurrenceId'], []).append(entry)
         normalized.append(entry)
 

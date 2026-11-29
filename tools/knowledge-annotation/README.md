@@ -12,12 +12,14 @@ This directory provides a format-neutral, ontology-aware annotation schema for a
 | `gold-v2.schema.json` | JSON Schema for annotation datasets |
 | `occurrence_identity.py` | Stable occurrence identity helper |
 | `build_candidate_inventory.py` | Reproducible candidate inventory builder from canonical text + seed surfaces |
-| `review.py` | Review queue + human-adjudication workflow; preserves disagreements and lineage |
+| `review.py` | Review queue + human-adjudication workflow; preserves disagreements, rationale/sourceContext, and lineage; rejects AI-proposed documents |
+| `review_packet.py` | Human-readable review packet + per-track coverage/gap report; can merge AI proposal rationale/sourceContext |
 | `validate_gold_v2.py` | Structural/semantic validation without modifying the dataset |
 | `test_validate_gold_v2.py` | Regression tests for valid and invalid datasets |
 | `test_occurrence_identity.py` | Identity determinism and malformed-ID tests |
 | `test_build_candidate_inventory.py` | Inventory generation/determinism tests |
-| `test_review.py` | Queue, adjudication, disagreement, and lineage tests |
+| `test_review.py` | Queue, adjudication, disagreement, determinism, and lineage tests |
+| `test_review_packet.py` | Context-window, gap, packet, and coverage tests |
 
 ## Design
 
