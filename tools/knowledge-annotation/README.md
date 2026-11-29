@@ -10,8 +10,10 @@ This directory provides a format-neutral, ontology-aware annotation schema for a
 | File | Purpose |
 |---|---|
 | `gold-v2.schema.json` | JSON Schema for annotation datasets |
+| `occurrence_identity.py` | Stable occurrence identity helper |
 | `validate_gold_v2.py` | Structural/semantic validation without modifying the dataset |
 | `test_validate_gold_v2.py` | Regression tests for valid and invalid datasets |
+| `test_occurrence_identity.py` | Identity determinism and malformed-ID tests |
 
 ## Design
 
@@ -23,13 +25,44 @@ This directory provides a format-neutral, ontology-aware annotation schema for a
 - **Model candidates:** `MODEL` provenance requires model, prompt, schema, configuration, and ontology release identities. Model output is never auto-promoted.
 - **Adjudicated datasets:** every occurrence must be `HUMAN_ADJUDICATED` with reviewer and review timestamp; `UNREVIEWED` is rejected.
 
+### Annotation lifecycle
+
+| Lifecycle state | Representation |
+|---|---|
+| Candidate | `reviewStatus=PROPOSED` |
+| Reviewed | `reviewStatus=HUMAN_ADJUDICATED` with an explicit semantic status |
+| Accepted | `reviewStatus=HUMAN_ADJUDICATED` and `annotationStatus=POSITIVE` |
+| Rejected | `reviewStatus=REJECTED`, or `HUMAN_ADJUDICATED` with `annotationStatus=NEGATIVE` |
+| Ambiguous | `annotationStatus=AMBIGUOUS` after human adjudication |
+| Out of scope | `annotationStatus=OUT_OF_SCOPE` after human adjudication |
+
+Model agreement never implies acceptance. An adjudicated dataset cannot contain `UNREVIEWED` occurrences.
+
+### Occurrence identity
+
+`occurrence_identity.py` derives:
+
+```text
+gold2:occ:<sha256>
+```
+
+from source document/version/digest, canonical projection digest, producer track, canonical span, and NFC surface. Model IDs, provider IDs, annotation generation, and review status are not identity inputs. Repeated occurrences at different canonical spans have different IDs.
+
+### Dataset versioning and scope
+
+- `datasetRevision` is an increasing integer.
+- `datasetDigest` is the canonical JSON SHA-256 over the dataset excluding `datasetDigest`.
+- Revisions greater than 1 require `previousDatasetDigest`.
+- `annotationPolicy.scope` records the source scope, included tracks, and included/excluded regions. An inventory is exhaustive only relative to that declared scope.
+- Creating a new revision MUST NOT silently rewrite an already evaluated dataset.
+
 ## Validation
 
 ```bash
 python3 tools/knowledge-annotation/validate_gold_v2.py path/to/dataset.json
 ```
 
-The validator checks required fields, enums, source/canonical consistency, span validity, surface/canonical-slice equality, duplicate occurrence identities, model provenance completeness, and adjudication requirements. It does not verify the ontology content or the canonical text bytes; those remain separate evidence checks.
+The validator checks required fields, enums, source/canonical consistency, stable occurrence identity, dataset revision/digest, span validity, surface/canonical-slice equality, duplicate occurrence identities, model provenance completeness, scope declaration, and adjudication requirements. It does not verify the ontology content or the canonical text bytes; those remain separate evidence checks.
 
 ## Tests
 

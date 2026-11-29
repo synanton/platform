@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import argparse
 import collections
+import hashlib
 import json
 import re
 from pathlib import Path
+
+from occurrence_identity import is_valid_occurrence_id, occurrence_id as compute_occurrence_id
 
 TRACKS = {'STRUCTURAL', 'METADATA', 'LEXICAL', 'RELATION', 'ONTOLOGY'}
 STATUSES = {'POSITIVE', 'NEGATIVE', 'AMBIGUOUS', 'OUT_OF_SCOPE', 'UNREVIEWED'}
@@ -30,8 +33,9 @@ def _require(node, fields, where):
 def validate_dataset(doc):
     if not isinstance(doc, dict):
         raise AnnotationError('root: dataset must be an object')
-    _require(doc, ['schemaVersion', 'datasetId', 'datasetVersion', 'datasetStatus',
-                   'ontology', 'source', 'annotationPolicy', 'occurrences'], 'root')
+    _require(doc, ['schemaVersion', 'datasetId', 'datasetVersion', 'datasetRevision',
+                   'datasetDigest', 'datasetStatus', 'ontology', 'source',
+                   'annotationPolicy', 'occurrences'], 'root')
     if doc['schemaVersion'] != 'knowledge-annotation-v1':
         raise AnnotationError('root: unsupported schemaVersion')
     for field in ['datasetId', 'datasetVersion']:
@@ -39,6 +43,17 @@ def validate_dataset(doc):
             raise AnnotationError(f'root: {field} must be non-blank')
     if doc['datasetStatus'] not in {'CANDIDATE', 'ADJUDICATED'}:
         raise AnnotationError('root: datasetStatus must be CANDIDATE or ADJUDICATED')
+    if not isinstance(doc['datasetRevision'], int) or doc['datasetRevision'] < 1:
+        raise AnnotationError('root: datasetRevision must be an integer >= 1')
+    if not isinstance(doc['datasetDigest'], str) or not DIGEST.fullmatch(doc['datasetDigest']):
+        raise AnnotationError('root: datasetDigest must be sha256:<64 lowercase hex>')
+    if doc['datasetDigest'] != dataset_digest(doc):
+        raise AnnotationError('root: datasetDigest does not match the canonical dataset content')
+    if doc['datasetRevision'] > 1 and 'previousDatasetDigest' not in doc:
+        raise AnnotationError('root: datasetRevision > 1 requires previousDatasetDigest')
+    if 'previousDatasetDigest' in doc and (not isinstance(doc['previousDatasetDigest'], str)
+                                           or not DIGEST.fullmatch(doc['previousDatasetDigest'])):
+        raise AnnotationError('root: previousDatasetDigest must be sha256:<64 lowercase hex>')
 
     ontology = doc['ontology']
     if not isinstance(ontology, dict):
@@ -63,7 +78,7 @@ def validate_dataset(doc):
     policy = doc['annotationPolicy']
     if not isinstance(policy, dict):
         raise AnnotationError('annotationPolicy: must be an object')
-    _require(policy, ['spanUnit', 'boundary', 'normalization', 'lineEndings'], 'annotationPolicy')
+    _require(policy, ['spanUnit', 'boundary', 'normalization', 'lineEndings', 'scope'], 'annotationPolicy')
     if policy['spanUnit'] != 'UTF16_CODE_UNIT':
         raise AnnotationError('annotationPolicy: spanUnit must be UTF16_CODE_UNIT')
     if policy['boundary'] != 'HALF_OPEN':
@@ -72,6 +87,17 @@ def validate_dataset(doc):
         raise AnnotationError('annotationPolicy: normalization must be NFC')
     if policy['lineEndings'] != 'LF':
         raise AnnotationError('annotationPolicy: lineEndings must be LF')
+    scope = policy['scope']
+    if not isinstance(scope, dict):
+        raise AnnotationError('annotationPolicy.scope: must be an object')
+    _require(scope, ['sourceScope', 'includedTracks'], 'annotationPolicy.scope')
+    if not isinstance(scope['sourceScope'], str) or not scope['sourceScope'].strip():
+        raise AnnotationError('annotationPolicy.scope: sourceScope must be non-blank')
+    if not isinstance(scope['includedTracks'], list) or not scope['includedTracks']:
+        raise AnnotationError('annotationPolicy.scope: includedTracks must be a non-empty array')
+    for track in scope['includedTracks']:
+        if track not in TRACKS:
+            raise AnnotationError('annotationPolicy.scope: invalid includedTracks entry')
 
     occurrences = doc['occurrences']
     if not isinstance(occurrences, list):
@@ -85,6 +111,13 @@ def validate_dataset(doc):
         where = f'occurrences[{index}]'
         _validate_occurrence(occurrence, where, doc['datasetStatus'], source, ontology)
         occurrence_id = occurrence['occurrenceId']
+        expected_id = compute_occurrence_id(
+            occurrence['sourceDocumentId'], occurrence['sourceFormat'], source['sourceDigest'],
+            source['sourceVersion'], occurrence['canonicalIdentity']['digest'],
+            occurrence['producerTrack'], occurrence['span']['start'], occurrence['span']['end'],
+            occurrence['surface'])
+        if not is_valid_occurrence_id(occurrence_id) or occurrence_id != expected_id:
+            raise AnnotationError(f'{where}: occurrenceId must equal {expected_id}')
         if occurrence_id in seen_ids:
             raise AnnotationError(f'{where}: duplicate occurrenceId {occurrence_id}')
         seen_ids.add(occurrence_id)
@@ -107,6 +140,12 @@ def validate_dataset(doc):
         'statusCounts': dict(sorted(status_counts.items())),
         'reviewCounts': dict(sorted(review_counts.items())),
     }
+
+
+def dataset_digest(doc):
+    payload = {key: value for key, value in doc.items() if key != 'datasetDigest'}
+    canonical = json.dumps(payload, sort_keys=True, separators=(',', ':'), ensure_ascii=False)
+    return 'sha256:' + hashlib.sha256(canonical.encode('utf-8')).hexdigest()
 
 
 def _validate_canonical(identity, where):

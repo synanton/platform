@@ -8,6 +8,8 @@
     "schemaVersion",
     "datasetId",
     "datasetVersion",
+    "datasetRevision",
+    "datasetDigest",
     "datasetStatus",
     "ontology",
     "source",
@@ -15,41 +17,123 @@
     "occurrences"
   ],
   "properties": {
-    "schemaVersion": { "const": "knowledge-annotation-v1" },
-    "datasetId": { "type": "string", "minLength": 1 },
-    "datasetVersion": { "type": "string", "minLength": 1 },
-    "datasetStatus": { "enum": ["CANDIDATE", "ADJUDICATED"] },
+    "schemaVersion": {
+      "const": "knowledge-annotation-v1"
+    },
+    "datasetId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "datasetVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "datasetRevision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "datasetDigest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "previousDatasetDigest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "datasetStatus": {
+      "enum": [
+        "CANDIDATE",
+        "ADJUDICATED"
+      ]
+    },
     "ontology": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["ontologyId", "releaseId", "releaseDigest"],
+      "required": [
+        "ontologyId",
+        "releaseId",
+        "releaseDigest"
+      ],
       "properties": {
-        "ontologyId": { "type": "string", "minLength": 1 },
-        "releaseId": { "type": "string", "minLength": 1 },
-        "releaseDigest": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        "ontologyId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "releaseId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "releaseDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
       }
     },
     "source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["documentId", "sourceFormat", "mediaType", "sourceDigest", "sourceVersion"],
+      "required": [
+        "documentId",
+        "sourceFormat",
+        "mediaType",
+        "sourceDigest",
+        "sourceVersion"
+      ],
       "properties": {
-        "documentId": { "type": "string", "minLength": 1 },
-        "sourceFormat": { "type": "string", "minLength": 1 },
-        "mediaType": { "type": "string", "minLength": 1 },
-        "sourceDigest": { "type": "string", "minLength": 1 },
-        "sourceVersion": { "type": "string", "minLength": 1 },
-        "sourcePath": { "type": "string" },
+        "documentId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceFormat": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mediaType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceDigest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourcePath": {
+          "type": "string"
+        },
         "canonicalProjection": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["projectionId", "contractId", "contractVersion", "digest", "canonicalTextId"],
+          "required": [
+            "projectionId",
+            "contractId",
+            "contractVersion",
+            "digest",
+            "canonicalTextId"
+          ],
           "properties": {
-            "projectionId": { "type": "string", "minLength": 1 },
-            "contractId": { "type": "string", "minLength": 1 },
-            "contractVersion": { "type": "string", "minLength": 1 },
-            "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
-            "canonicalTextId": { "type": "string", "pattern": "^ct-v1:sha256:[0-9a-f]{64}$" }
+            "projectionId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "contractId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "contractVersion": {
+              "type": "string",
+              "minLength": 1
+            },
+            "digest": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "canonicalTextId": {
+              "type": "string",
+              "pattern": "^ct-v1:sha256:[0-9a-f]{64}$"
+            }
           }
         }
       }
@@ -57,44 +141,132 @@
     "annotationPolicy": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["spanUnit", "boundary", "normalization", "lineEndings"],
+      "required": [
+        "spanUnit",
+        "boundary",
+        "normalization",
+        "lineEndings",
+        "scope"
+      ],
       "properties": {
-        "spanUnit": { "const": "UTF16_CODE_UNIT" },
-        "boundary": { "const": "HALF_OPEN" },
-        "normalization": { "const": "NFC" },
-        "lineEndings": { "const": "LF" },
-        "guidelinesVersion": { "type": "string" },
-        "notes": { "type": "string" }
+        "spanUnit": {
+          "const": "UTF16_CODE_UNIT"
+        },
+        "boundary": {
+          "const": "HALF_OPEN"
+        },
+        "normalization": {
+          "const": "NFC"
+        },
+        "lineEndings": {
+          "const": "LF"
+        },
+        "guidelinesVersion": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sourceScope",
+            "includedTracks"
+          ],
+          "properties": {
+            "sourceScope": {
+              "type": "string",
+              "minLength": 1
+            },
+            "includedTracks": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/producerTrack"
+              }
+            },
+            "includedRegions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "excludedRegions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        }
       }
     },
     "occurrences": {
       "type": "array",
-      "items": { "$ref": "#/$defs/occurrence" }
+      "items": {
+        "$ref": "#/$defs/occurrence"
+      }
     },
     "exclusions": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["exclusionId", "reason", "producerTrack"],
+        "required": [
+          "exclusionId",
+          "reason",
+          "producerTrack"
+        ],
         "properties": {
-          "exclusionId": { "type": "string", "minLength": 1 },
-          "reason": { "type": "string", "minLength": 1 },
-          "producerTrack": { "$ref": "#/$defs/producerTrack" },
-          "note": { "type": "string" }
+          "exclusionId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "producerTrack": {
+            "$ref": "#/$defs/producerTrack"
+          },
+          "note": {
+            "type": "string"
+          }
         }
       }
     }
   },
   "$defs": {
     "producerTrack": {
-      "enum": ["STRUCTURAL", "METADATA", "LEXICAL", "RELATION", "ONTOLOGY"]
+      "enum": [
+        "STRUCTURAL",
+        "METADATA",
+        "LEXICAL",
+        "RELATION",
+        "ONTOLOGY"
+      ]
     },
     "annotationStatus": {
-      "enum": ["POSITIVE", "NEGATIVE", "AMBIGUOUS", "OUT_OF_SCOPE", "UNREVIEWED"]
+      "enum": [
+        "POSITIVE",
+        "NEGATIVE",
+        "AMBIGUOUS",
+        "OUT_OF_SCOPE",
+        "UNREVIEWED"
+      ]
     },
     "reviewStatus": {
-      "enum": ["PROPOSED", "HUMAN_ADJUDICATED", "REJECTED"]
+      "enum": [
+        "PROPOSED",
+        "HUMAN_ADJUDICATED",
+        "REJECTED"
+      ]
     },
     "occurrence": {
       "type": "object",
@@ -114,84 +286,208 @@
         "provenance"
       ],
       "properties": {
-        "occurrenceId": { "type": "string", "minLength": 1 },
-        "sourceDocumentId": { "type": "string", "minLength": 1 },
-        "sourceFormat": { "type": "string", "minLength": 1 },
+        "occurrenceId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^gold2:occ:[0-9a-f]{64}$"
+        },
+        "sourceDocumentId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceFormat": {
+          "type": "string",
+          "minLength": 1
+        },
         "canonicalIdentity": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["projectionId", "contractId", "contractVersion", "digest", "canonicalTextId"],
+          "required": [
+            "projectionId",
+            "contractId",
+            "contractVersion",
+            "digest",
+            "canonicalTextId"
+          ],
           "properties": {
-            "projectionId": { "type": "string", "minLength": 1 },
-            "contractId": { "type": "string", "minLength": 1 },
-            "contractVersion": { "type": "string", "minLength": 1 },
-            "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
-            "canonicalTextId": { "type": "string", "pattern": "^ct-v1:sha256:[0-9a-f]{64}$" }
+            "projectionId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "contractId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "contractVersion": {
+              "type": "string",
+              "minLength": 1
+            },
+            "digest": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "canonicalTextId": {
+              "type": "string",
+              "pattern": "^ct-v1:sha256:[0-9a-f]{64}$"
+            }
           }
         },
         "span": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["start", "end", "unit", "boundary"],
+          "required": [
+            "start",
+            "end",
+            "unit",
+            "boundary"
+          ],
           "properties": {
-            "start": { "type": "integer", "minimum": 0 },
-            "end": { "type": "integer", "minimum": 1 },
-            "unit": { "const": "UTF16_CODE_UNIT" },
-            "boundary": { "const": "HALF_OPEN" }
+            "start": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "unit": {
+              "const": "UTF16_CODE_UNIT"
+            },
+            "boundary": {
+              "const": "HALF_OPEN"
+            }
           }
         },
-        "surface": { "type": "string", "minLength": 1 },
-        "semanticType": { "type": "string", "minLength": 1 },
-        "producerTrack": { "$ref": "#/$defs/producerTrack" },
-        "annotationStatus": { "$ref": "#/$defs/annotationStatus" },
-        "reviewStatus": { "$ref": "#/$defs/reviewStatus" },
+        "surface": {
+          "type": "string",
+          "minLength": 1
+        },
+        "semanticType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "producerTrack": {
+          "$ref": "#/$defs/producerTrack"
+        },
+        "annotationStatus": {
+          "$ref": "#/$defs/annotationStatus"
+        },
+        "reviewStatus": {
+          "$ref": "#/$defs/reviewStatus"
+        },
         "aliases": {
           "type": "array",
-          "items": { "type": "string", "minLength": 1 }
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
         "context": {
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "sectionPath": { "type": "string" },
-            "chunkId": { "type": "string" },
-            "text": { "type": "string" },
-            "language": { "type": "string" }
+            "sectionPath": {
+              "type": "string"
+            },
+            "chunkId": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            },
+            "language": {
+              "type": "string"
+            }
           }
         },
         "evidence": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["kind", "canonicalSlice"],
+          "required": [
+            "kind",
+            "canonicalSlice"
+          ],
           "properties": {
-            "kind": { "enum": ["EXACT", "PARTIAL", "UNAVAILABLE"] },
-            "canonicalSlice": { "type": "string" },
-            "sourceLocator": { "type": "string" },
-            "sourceElementId": { "type": "string" }
+            "kind": {
+              "enum": [
+                "EXACT",
+                "PARTIAL",
+                "UNAVAILABLE"
+              ]
+            },
+            "canonicalSlice": {
+              "type": "string"
+            },
+            "sourceLocator": {
+              "type": "string"
+            },
+            "sourceElementId": {
+              "type": "string"
+            }
           }
         },
         "provenance": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["annotator", "recordedAt"],
+          "required": [
+            "annotator",
+            "recordedAt"
+          ],
           "properties": {
-            "annotator": { "enum": ["HUMAN", "MODEL", "RULE", "ADJUDICATION"] },
-            "modelId": { "type": "string" },
-            "modelRevision": { "type": "string" },
-            "promptVersion": { "type": "string" },
-            "promptDigest": { "type": "string" },
-            "schemaVersion": { "type": "string" },
-            "schemaDigest": { "type": "string" },
-            "configurationDigest": { "type": "string" },
-            "ontologyReleaseId": { "type": "string" },
-            "ontologyReleaseDigest": { "type": "string" },
-            "recordedAt": { "type": "string", "format": "date-time" },
-            "reviewer": { "type": "string" },
-            "reviewedAt": { "type": "string", "format": "date-time" },
-            "rationale": { "type": "string" }
+            "annotator": {
+              "enum": [
+                "HUMAN",
+                "MODEL",
+                "RULE",
+                "ADJUDICATION"
+              ]
+            },
+            "modelId": {
+              "type": "string"
+            },
+            "modelRevision": {
+              "type": "string"
+            },
+            "promptVersion": {
+              "type": "string"
+            },
+            "promptDigest": {
+              "type": "string"
+            },
+            "schemaVersion": {
+              "type": "string"
+            },
+            "schemaDigest": {
+              "type": "string"
+            },
+            "configurationDigest": {
+              "type": "string"
+            },
+            "ontologyReleaseId": {
+              "type": "string"
+            },
+            "ontologyReleaseDigest": {
+              "type": "string"
+            },
+            "recordedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "reviewer": {
+              "type": "string"
+            },
+            "reviewedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "rationale": {
+              "type": "string"
+            }
           }
         },
-        "notes": { "type": "string" }
+        "notes": {
+          "type": "string"
+        }
       }
     }
   }
