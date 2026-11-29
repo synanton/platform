@@ -70,6 +70,19 @@ def apply_decisions(dataset: dict, decisions_doc: dict) -> dict:
     if isinstance(document_type, str) and any(marker in document_type.upper() for marker in (
             'AI_PROPOSED', 'NOT_HUMAN', 'REVIEW_REQUIRED', 'NOT_ADJUDICATED')):
         raise ReviewError('document is not a human adjudication document')
+    current_revision = dataset['datasetRevision']
+    target_revision = decisions_doc.get('targetDatasetRevision')
+    if target_revision is None:
+        next_revision = current_revision + 1
+    else:
+        if not isinstance(target_revision, int) or target_revision < current_revision:
+            raise ReviewError('targetDatasetRevision must be >= current datasetRevision')
+        if target_revision > current_revision + 1:
+            raise ReviewError('targetDatasetRevision may advance by at most one revision')
+        if target_revision == current_revision:
+            if dataset['datasetStatus'] != 'CANDIDATE' or not dataset.get('previousDatasetDigest'):
+                raise ReviewError('finalizing the current revision requires a CANDIDATE draft with lineage')
+        next_revision = target_revision
     decisions = decisions_doc.get('decisions')
     if not isinstance(decisions, list) or not decisions:
         raise ReviewError('decisions must be a non-empty array')
@@ -78,6 +91,10 @@ def apply_decisions(dataset: dict, decisions_doc: dict) -> dict:
         raise ReviewError('resolutions must be an object')
 
     occurrence_ids = {o['occurrenceId'] for o in dataset['occurrences']}
+    adjudicated_existing = {
+        o['occurrenceId'] for o in dataset['occurrences']
+        if o['reviewStatus'] == 'HUMAN_ADJUDICATED' and o['annotationStatus'] in STATUSES
+    }
     grouped = {}
     normalized = []
     for index, decision in enumerate(decisions):
@@ -127,38 +144,63 @@ def apply_decisions(dataset: dict, decisions_doc: dict) -> dict:
     if unresolved:
         raise ReviewError('unresolved disagreements: ' + ', '.join(sorted(unresolved)))
 
-    missing = sorted(occurrence_ids - set(chosen))
+    missing = sorted((occurrence_ids - set(chosen)) - adjudicated_existing)
     if missing:
         raise ReviewError('unreviewed occurrences: ' + ', '.join(missing))
+    carried_forward = sorted(adjudicated_existing - set(chosen))
 
     result = json.loads(json.dumps(dataset))
     result['datasetStatus'] = 'ADJUDICATED'
-    result['datasetRevision'] = dataset['datasetRevision'] + 1
+    result['datasetRevision'] = next_revision
     result['previousDatasetDigest'] = dataset['datasetDigest']
     result['reviewSession'] = {
         'sessionId': session['sessionId'],
         'reviewer': session['reviewer'],
         'reviewedAt': session['reviewedAt'],
         'policyVersion': session['policyVersion'],
+        'targetDatasetRevision': next_revision,
+        'carriedForwardFromDigest': dataset['datasetDigest'],
+        'carriedForwardCount': len(carried_forward),
+        'carriedForwardOccurrenceIds': carried_forward,
         'decisionLog': [
             {**entry, 'selected': chosen[entry['occurrenceId']]['decisionId'] == entry['decisionId']}
             for entry in normalized
         ],
     }
     for occurrence in result['occurrences']:
-        decision = chosen[occurrence['occurrenceId']]
+        decision = chosen.get(occurrence['occurrenceId'])
+        if decision is None:
+            continue
         occurrence['annotationStatus'] = decision['annotationStatus']
         occurrence['reviewStatus'] = 'HUMAN_ADJUDICATED'
         occurrence['provenance']['reviewer'] = decision['reviewer']
         occurrence['provenance']['reviewedAt'] = decision['reviewedAt']
         if decision['notes']:
             occurrence['notes'] = decision['notes']
+    _assert_no_overlapping_positive_lexical(result)
     result['datasetDigest'] = dataset_digest(result)
     try:
         validate_dataset(result)
     except AnnotationError as error:
         raise ReviewError(str(error)) from error
     return result
+
+
+def _assert_no_overlapping_positive_lexical(dataset: dict) -> None:
+    positives = sorted(
+        (o for o in dataset['occurrences']
+         if o['producerTrack'] == 'LEXICAL' and o['annotationStatus'] == 'POSITIVE'),
+        key=lambda o: (o['span']['start'], o['span']['end'], o['occurrenceId']))
+    for index, first in enumerate(positives):
+        for second in positives[index + 1:]:
+            if second['span']['start'] >= first['span']['end']:
+                break
+            raise ReviewError(
+                'overlapping positive lexical occurrences: '
+                f"{first['occurrenceId']} ({first['surface']!r}, "
+                f"{first['span']['start']}-{first['span']['end']}) overlaps "
+                f"{second['occurrenceId']} ({second['surface']!r}, "
+                f"{second['span']['start']}-{second['span']['end']})")
 
 
 def main(argv=None):

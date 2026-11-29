@@ -1,0 +1,406 @@
+{
+  "datasetDigest": "sha256:bf79beb50b65897be876e386f778199826de882be45c8e8cde737524dca563f9",
+  "datasetId": "it-books-gold-v2-candidate",
+  "datasetRevision": 3,
+  "datasetStatus": "CANDIDATE",
+  "queue": [
+    {
+      "annotationStatus": "UNREVIEWED",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Preface",
+        "kind": "EXACT"
+      },
+      "notes": "Uncovered heading from the frozen source; structural expansion candidate.",
+      "occurrenceId": "gold2:occ:6d2df5d458cbecebc90d6c37a55a86080905a101c10bd9b4910b44e90c037026",
+      "producerTrack": "STRUCTURAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:a5d44e7c73b213ca22809be911ae6686b891284f46233ecf1370eae17460ed28",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z"
+      },
+      "reviewStatus": "PROPOSED",
+      "semanticType": "Section",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 316,
+        "start": 309,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Preface"
+    },
+    {
+      "annotationStatus": "UNREVIEWED",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "1",
+        "kind": "EXACT"
+      },
+      "notes": "Missing metadata value; occurrence-level metadata candidate.",
+      "occurrenceId": "gold2:occ:3013348f7c5fc5826061290f01816b259d7ec7256b792c69733d341750c0ba48",
+      "producerTrack": "METADATA",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:a5d44e7c73b213ca22809be911ae6686b891284f46233ecf1370eae17460ed28",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z"
+      },
+      "reviewStatus": "PROPOSED",
+      "semanticType": "Edition",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 84,
+        "start": 83,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "1"
+    },
+    {
+      "annotationStatus": "UNREVIEWED",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "synthetic-distributed-systems-primer-v1",
+        "kind": "EXACT"
+      },
+      "notes": "Missing metadata value; occurrence-level metadata candidate.",
+      "occurrenceId": "gold2:occ:8ac2617f0507cc6d5f77e496b69b6d8bf3f56066efa2f1d7eeb9b7a0c2479e76",
+      "producerTrack": "METADATA",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:a5d44e7c73b213ca22809be911ae6686b891284f46233ecf1370eae17460ed28",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z"
+      },
+      "reviewStatus": "PROPOSED",
+      "semanticType": "Document ID",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 141,
+        "start": 102,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "synthetic-distributed-systems-primer-v1"
+    },
+    {
+      "annotationStatus": "UNREVIEWED",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "CC0-1.0",
+        "kind": "EXACT"
+      },
+      "notes": "Missing metadata value; occurrence-level metadata candidate.",
+      "occurrenceId": "gold2:occ:b859a6fa20a64c247147910db6d720e86c950043544bfcd9cf9766c397dd484f",
+      "producerTrack": "METADATA",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:a5d44e7c73b213ca22809be911ae6686b891284f46233ecf1370eae17460ed28",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z"
+      },
+      "reviewStatus": "PROPOSED",
+      "semanticType": "SPDX-License-Identifier",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 179,
+        "start": 172,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "CC0-1.0"
+    },
+    {
+      "annotationStatus": "UNREVIEWED",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "synthetic fixture; generated for ingestion testing",
+        "kind": "EXACT"
+      },
+      "notes": "Missing metadata value; occurrence-level metadata candidate.",
+      "occurrenceId": "gold2:occ:885cda9347c4c4b6ce69f2847148ca5ed4da2b91cd82644aa95994ca4c4012ec",
+      "producerTrack": "METADATA",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:a5d44e7c73b213ca22809be911ae6686b891284f46233ecf1370eae17460ed28",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z"
+      },
+      "reviewStatus": "PROPOSED",
+      "semanticType": "Source",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 247,
+        "start": 197,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "synthetic fixture; generated for ingestion testing"
+    },
+    {
+      "annotationStatus": "UNREVIEWED",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "fixture metadata; not domain knowledge",
+        "kind": "EXACT"
+      },
+      "notes": "Missing metadata value; occurrence-level metadata candidate.",
+      "occurrenceId": "gold2:occ:f02594239358be7160f55fda06202f405dab2f366b354d6fcee7fe99fa0a9f8b",
+      "producerTrack": "METADATA",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:a5d44e7c73b213ca22809be911ae6686b891284f46233ecf1370eae17460ed28",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z"
+      },
+      "reviewStatus": "PROPOSED",
+      "semanticType": "Version",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 304,
+        "start": 266,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "fixture metadata; not domain knowledge"
+    },
+    {
+      "annotationStatus": "UNREVIEWED",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Remote Procedure Call (RPC)",
+        "kind": "EXACT"
+      },
+      "notes": "Combined expression candidate; policy says this is one occurrence. It overlaps the legacy RPC occurrence at 1222-1225, which requires explicit policy resolution.",
+      "occurrenceId": "gold2:occ:967f94248aedd84bf92d29ccbae35150ec2699d8b5e4ad825e85fbf569a441a1",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:a5d44e7c73b213ca22809be911ae6686b891284f46233ecf1370eae17460ed28",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z"
+      },
+      "reviewStatus": "PROPOSED",
+      "semanticType": "Concept",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1226,
+        "start": 1199,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Remote Procedure Call (RPC)"
+    },
+    {
+      "annotationStatus": "UNREVIEWED",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Fault tolerance",
+        "kind": "EXACT"
+      },
+      "notes": "Capitalized bold definition occurrence; policy preserves exact surface and span.",
+      "occurrenceId": "gold2:occ:04c62c22bce668cae77311b5a80a9d61d3dc132efd1c1c1b8aba8577a09989d1",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:a5d44e7c73b213ca22809be911ae6686b891284f46233ecf1370eae17460ed28",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z"
+      },
+      "reviewStatus": "PROPOSED",
+      "semanticType": "Concept",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 2033,
+        "start": 2018,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Fault tolerance"
+    },
+    {
+      "annotationStatus": "UNREVIEWED",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Node",
+        "kind": "EXACT"
+      },
+      "notes": "Glossary/table occurrence; eligible under the occurrence-level policy.",
+      "occurrenceId": "gold2:occ:950c7b387d6e70a48569b5cc1a5c086cd2c4e0f19dd4f691ea6cb79dd0befa33",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:a5d44e7c73b213ca22809be911ae6686b891284f46233ecf1370eae17460ed28",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z"
+      },
+      "reviewStatus": "PROPOSED",
+      "semanticType": "Concept",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 2310,
+        "start": 2306,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Node"
+    },
+    {
+      "annotationStatus": "UNREVIEWED",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Message",
+        "kind": "EXACT"
+      },
+      "notes": "Glossary/table occurrence; eligible under the occurrence-level policy.",
+      "occurrenceId": "gold2:occ:a2e8ce37f60787f247fbce1d794deb245a62d4d4f45e2fbbf769d42f050b5b7e",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:a5d44e7c73b213ca22809be911ae6686b891284f46233ecf1370eae17460ed28",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z"
+      },
+      "reviewStatus": "PROPOSED",
+      "semanticType": "Concept",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 2351,
+        "start": 2344,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Message"
+    },
+    {
+      "annotationStatus": "UNREVIEWED",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Replicated log",
+        "kind": "EXACT"
+      },
+      "notes": "Glossary/table occurrence; eligible under the occurrence-level policy.",
+      "occurrenceId": "gold2:occ:37225cedb49ae671fc217275982d6665ce0e3fce482ad878cfa8071466b2bfde",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:a5d44e7c73b213ca22809be911ae6686b891284f46233ecf1370eae17460ed28",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z"
+      },
+      "reviewStatus": "PROPOSED",
+      "semanticType": "Concept",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 2522,
+        "start": 2508,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Replicated log"
+    },
+    {
+      "annotationStatus": "UNREVIEWED",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Fault tolerance",
+        "kind": "EXACT"
+      },
+      "notes": "Glossary/table occurrence; eligible under the occurrence-level policy.",
+      "occurrenceId": "gold2:occ:2dd3ffccfa15581fff5a6e32c8ed7dc42bfc3277eb1b0c42d2649873b87b3cfc",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:a5d44e7c73b213ca22809be911ae6686b891284f46233ecf1370eae17460ed28",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z"
+      },
+      "reviewStatus": "PROPOSED",
+      "semanticType": "Concept",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 2586,
+        "start": 2571,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Fault tolerance"
+    }
+  ],
+  "queueCount": 12,
+  "schemaVersion": "knowledge-annotation-review-queue-v1"
+}

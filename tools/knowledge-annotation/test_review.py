@@ -206,3 +206,113 @@ class ReviewProposalFieldTest(unittest.TestCase):
         decisions['reviewSession'] = {**SESSION, 'reviewer': 'REPLACE_WITH_HUMAN_REVIEWER'}
         with self.assertRaisesRegex(ReviewError, 'replace reviewer'):
             apply_decisions(original, decisions)
+
+
+class ReviewCarryForwardTest(unittest.TestCase):
+    def _mixed(self):
+        doc = dataset()
+        first = doc['occurrences'][0]
+        first['annotationStatus'] = 'POSITIVE'
+        first['reviewStatus'] = 'HUMAN_ADJUDICATED'
+        first['provenance']['reviewer'] = 'prior-reviewer'
+        first['provenance']['reviewedAt'] = '2026-11-28T00:00:00Z'
+        doc['datasetDigest'] = dataset_digest(doc)
+        return doc
+
+    def _decisions(self, doc, only_second=True):
+        items = doc['occurrences'][1:] if only_second else doc['occurrences']
+        return {
+            'reviewSession': SESSION,
+            'decisions': [
+                {'occurrenceId': occurrence['occurrenceId'], 'annotationStatus': 'NEGATIVE'}
+                for occurrence in items
+            ],
+        }
+
+    def test_existing_human_adjudication_is_carried_forward(self):
+        mixed = self._mixed()
+        result = apply_decisions(mixed, self._decisions(mixed))
+        self.assertEqual(result['datasetStatus'], 'ADJUDICATED')
+        self.assertEqual(result['datasetRevision'], mixed['datasetRevision'] + 1)
+        self.assertEqual(result['reviewSession']['carriedForwardCount'], 1)
+        self.assertEqual(result['reviewSession']['carriedForwardOccurrenceIds'],
+                         [mixed['occurrences'][0]['occurrenceId']])
+        self.assertEqual(len(result['reviewSession']['decisionLog']), 1)
+        self.assertEqual(result['occurrences'][0]['provenance']['reviewer'], 'prior-reviewer')
+        self.assertEqual(result['occurrences'][1]['annotationStatus'], 'NEGATIVE')
+        self.assertEqual(result['occurrences'][1]['provenance']['reviewer'], 'reviewer-1')
+
+    def test_missing_decision_for_unreviewed_occurrence_fails(self):
+        mixed = self._mixed()
+        decisions = {'reviewSession': SESSION, 'decisions': [
+            {'occurrenceId': mixed['occurrences'][0]['occurrenceId'],
+             'annotationStatus': 'POSITIVE'}]}
+        with self.assertRaisesRegex(ReviewError, 'unreviewed occurrences'):
+            apply_decisions(mixed, decisions)
+
+    def test_existing_occurrence_can_be_explicitly_overridden(self):
+        mixed = self._mixed()
+        decisions = self._decisions(mixed, only_second=False)
+        decisions['decisions'][0]['annotationStatus'] = 'AMBIGUOUS'
+        result = apply_decisions(mixed, decisions)
+        self.assertEqual(result['reviewSession']['carriedForwardCount'], 0)
+        self.assertEqual(len(result['reviewSession']['decisionLog']), 2)
+        self.assertEqual(result['occurrences'][0]['annotationStatus'], 'AMBIGUOUS')
+        self.assertEqual(result['occurrences'][0]['provenance']['reviewer'], 'reviewer-1')
+
+
+class ReviewTargetRevisionTest(unittest.TestCase):
+    def test_candidate_draft_can_be_finalized_at_current_revision(self):
+        mixed = ReviewCarryForwardTest()._mixed()
+        mixed['datasetRevision'] = 3
+        mixed['previousDatasetDigest'] = 'sha256:' + '9' * 64
+        mixed['datasetDigest'] = dataset_digest(mixed)
+        decisions = ReviewCarryForwardTest()._decisions(mixed)
+        decisions['targetDatasetRevision'] = 3
+        result = apply_decisions(mixed, decisions)
+        self.assertEqual(result['datasetRevision'], 3)
+        self.assertEqual(result['reviewSession']['targetDatasetRevision'], 3)
+        self.assertEqual(result['previousDatasetDigest'], mixed['datasetDigest'])
+
+    def test_target_revision_requires_candidate_lineage(self):
+        original = dataset()
+        decisions = ReviewCarryForwardTest()._decisions(original)
+        decisions['targetDatasetRevision'] = 1
+        with self.assertRaisesRegex(ReviewError, 'requires a CANDIDATE draft'):
+            apply_decisions(original, decisions)
+
+
+class ReviewOverlapPolicyTest(unittest.TestCase):
+    def test_overlapping_positive_lexical_occurrences_are_rejected(self):
+        doc = dataset()
+        overlapping = occurrence('PC', 1, 3)
+        doc['occurrences'].append(overlapping)
+        doc['datasetDigest'] = dataset_digest(doc)
+        decisions = {
+            'reviewSession': SESSION,
+            'decisions': [
+                {'occurrenceId': item['occurrenceId'], 'annotationStatus': 'POSITIVE'}
+                for item in doc['occurrences']
+            ],
+        }
+        with self.assertRaisesRegex(ReviewError, 'overlapping positive lexical'):
+            apply_decisions(doc, decisions)
+
+    def test_overlap_with_non_positive_occurrence_is_allowed(self):
+        doc = dataset()
+        overlapping = occurrence('PC', 1, 3)
+        doc['occurrences'].append(overlapping)
+        doc['datasetDigest'] = dataset_digest(doc)
+        decisions = {
+            'reviewSession': SESSION,
+            'decisions': [
+                {'occurrenceId': doc['occurrences'][0]['occurrenceId'],
+                 'annotationStatus': 'POSITIVE'},
+                {'occurrenceId': doc['occurrences'][1]['occurrenceId'],
+                 'annotationStatus': 'NEGATIVE'},
+                {'occurrenceId': overlapping['occurrenceId'],
+                 'annotationStatus': 'OUT_OF_SCOPE'},
+            ],
+        }
+        result = apply_decisions(doc, decisions)
+        self.assertEqual(result['datasetStatus'], 'ADJUDICATED')

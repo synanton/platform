@@ -1,0 +1,389 @@
+{
+  "datasetId": "it-books-gold-v2-candidate",
+  "datasetRevision": 3,
+  "datasetStatus": "CANDIDATE",
+  "repeatedSurfaces": {
+    "Consensus": 4,
+    "Fault tolerance": 2,
+    "RPC": 4,
+    "Raft": 4,
+    "distributed system": 2,
+    "log replication": 2,
+    "message": 5,
+    "node": 18,
+    "replicated log": 2
+  },
+  "reviewCounts": {
+    "HUMAN_ADJUDICATED": 58,
+    "PROPOSED": 12
+  },
+  "semanticTypeCounts": {
+    "Algorithm": 4,
+    "Author": 1,
+    "Book": 1,
+    "Chapter": 2,
+    "Concept": 46,
+    "Document ID": 1,
+    "Edition": 1,
+    "SPDX-License-Identifier": 1,
+    "Section": 11,
+    "Source": 1,
+    "Version": 1
+  },
+  "sourceLength": 2833,
+  "statusCounts": {
+    "OUT_OF_SCOPE": 5,
+    "POSITIVE": 53,
+    "UNREVIEWED": 12
+  },
+  "surfaceCounts": {
+    "1": 1,
+    "1.1 Distributed Systems": 1,
+    "1.2 Definition: Node": 1,
+    "1.3 Definition: Message": 1,
+    "1.4 Acronym: RPC": 1,
+    "2.1 Consensus": 1,
+    "2.2 Raft": 1,
+    "2.3 Replicated Log": 1,
+    "2.4 Fault Tolerance": 1,
+    "Alex Morgan": 1,
+    "Appendix A: Compact Reference": 1,
+    "Appendix B: Code Example": 1,
+    "CC0-1.0": 1,
+    "Chapter 1: Nodes and Communication": 1,
+    "Chapter 2: Coordination and Reliability": 1,
+    "Consensus": 4,
+    "Distributed Systems: A Short Technical Primer": 1,
+    "Fault tolerance": 2,
+    "Message": 1,
+    "Message passing": 1,
+    "Node": 1,
+    "Preface": 1,
+    "RPC": 4,
+    "Raft": 4,
+    "Remote Procedure Call (RPC)": 1,
+    "Replicated log": 1,
+    "distributed system": 2,
+    "fault tolerance": 1,
+    "fixture metadata; not domain knowledge": 1,
+    "leader election": 1,
+    "log replication": 2,
+    "message": 5,
+    "node": 18,
+    "replicated log": 2,
+    "synthetic fixture; generated for ingestion testing": 1,
+    "synthetic-distributed-systems-primer-v1": 1
+  },
+  "trackCounts": {
+    "LEXICAL": 50,
+    "METADATA": 6,
+    "STRUCTURAL": 14
+  },
+  "tracks": {
+    "LEXICAL": {
+      "coverageRatio": 0.13731027179668195,
+      "coveredChars": 389,
+      "gapRanges": [
+        [
+          0,
+          597
+        ],
+        [
+          615,
+          659
+        ],
+        [
+          663,
+          706
+        ],
+        [
+          710,
+          777
+        ],
+        [
+          781,
+          829
+        ],
+        [
+          847,
+          851
+        ],
+        [
+          855,
+          933
+        ],
+        [
+          940,
+          986
+        ],
+        [
+          990,
+          993
+        ],
+        [
+          1008,
+          1052
+        ],
+        [
+          1056,
+          1076
+        ],
+        [
+          1080,
+          1089
+        ],
+        [
+          1096,
+          1108
+        ],
+        [
+          1112,
+          1128
+        ],
+        [
+          1132,
+          1147
+        ],
+        [
+          1154,
+          1193
+        ],
+        [
+          1196,
+          1199
+        ],
+        [
+          1226,
+          1331
+        ],
+        [
+          1334,
+          1477
+        ],
+        [
+          1486,
+          1489
+        ],
+        [
+          1498,
+          1537
+        ],
+        [
+          1541,
+          1573
+        ],
+        [
+          1582,
+          1631
+        ],
+        [
+          1635,
+          1638
+        ],
+        [
+          1642,
+          1679
+        ],
+        [
+          1694,
+          1699
+        ],
+        [
+          1714,
+          1731
+        ],
+        [
+          1745,
+          1766
+        ],
+        [
+          1770,
+          1796
+        ],
+        [
+          1810,
+          1874
+        ],
+        [
+          1878,
+          1888
+        ],
+        [
+          1892,
+          1902
+        ],
+        [
+          1917,
+          1938
+        ],
+        [
+          1942,
+          2018
+        ],
+        [
+          2033,
+          2173
+        ],
+        [
+          2188,
+          2306
+        ],
+        [
+          2310,
+          2344
+        ],
+        [
+          2351,
+          2384
+        ],
+        [
+          2388,
+          2394
+        ],
+        [
+          2397,
+          2426
+        ],
+        [
+          2435,
+          2475
+        ],
+        [
+          2479,
+          2508
+        ],
+        [
+          2522,
+          2571
+        ],
+        [
+          2586,
+          2661
+        ],
+        [
+          2665,
+          2671
+        ],
+        [
+          2678,
+          2682
+        ],
+        [
+          2686,
+          2689
+        ],
+        [
+          2693,
+          2711
+        ],
+        [
+          2715,
+          2756
+        ],
+        [
+          2763,
+          2833
+        ]
+      ],
+      "occurrences": 50
+    },
+    "METADATA": {
+      "coverageRatio": 0.05153547476173667,
+      "coveredChars": 146,
+      "gapRanges": [
+        [
+          0,
+          58
+        ],
+        [
+          69,
+          83
+        ],
+        [
+          84,
+          102
+        ],
+        [
+          141,
+          172
+        ],
+        [
+          179,
+          197
+        ],
+        [
+          247,
+          266
+        ],
+        [
+          304,
+          2833
+        ]
+      ],
+      "occurrences": 6
+    },
+    "STRUCTURAL": {
+      "coverageRatio": 0.11224849982350865,
+      "coveredChars": 318,
+      "gapRanges": [
+        [
+          45,
+          309
+        ],
+        [
+          316,
+          534
+        ],
+        [
+          568,
+          569
+        ],
+        [
+          592,
+          752
+        ],
+        [
+          772,
+          905
+        ],
+        [
+          928,
+          1180
+        ],
+        [
+          1196,
+          1433
+        ],
+        [
+          1472,
+          1473
+        ],
+        [
+          1486,
+          1627
+        ],
+        [
+          1635,
+          1773
+        ],
+        [
+          1791,
+          1996
+        ],
+        [
+          2015,
+          2235
+        ],
+        [
+          2264,
+          2636
+        ],
+        [
+          2660,
+          2833
+        ]
+      ],
+      "occurrences": 14
+    }
+  }
+}
