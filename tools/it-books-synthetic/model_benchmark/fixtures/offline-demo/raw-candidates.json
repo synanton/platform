@@ -1,0 +1,128 @@
+[
+  {
+    "candidateId": "cand:rpc-exact",
+    "surface": "RPC",
+    "proposedType": "Concept",
+    "span": [
+      2,
+      5
+    ],
+    "evidence": {
+      "sourceVersionId": "offline-demo-v1",
+      "extractionGeneration": "offline-demo-gen-1",
+      "projectionDigest": "sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09"
+    }
+  },
+  {
+    "candidateId": "cand:rpc-wrong-type",
+    "surface": "RPC",
+    "proposedType": "Algorithm",
+    "span": [
+      2,
+      5
+    ],
+    "evidence": {
+      "sourceVersionId": "offline-demo-v1",
+      "extractionGeneration": "offline-demo-gen-1",
+      "projectionDigest": "sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09"
+    }
+  },
+  {
+    "candidateId": "cand:node-exact",
+    "surface": "Node",
+    "proposedType": "Concept",
+    "span": [
+      28,
+      32
+    ],
+    "evidence": {
+      "sourceVersionId": "offline-demo-v1",
+      "extractionGeneration": "offline-demo-gen-1",
+      "projectionDigest": "sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09"
+    }
+  },
+  {
+    "candidateId": "cand:node-duplicate",
+    "surface": "Node",
+    "proposedType": "Concept",
+    "span": [
+      28,
+      32
+    ],
+    "evidence": {
+      "sourceVersionId": "offline-demo-v1",
+      "extractionGeneration": "offline-demo-gen-1",
+      "projectionDigest": "sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09"
+    }
+  },
+  {
+    "candidateId": "cand:raft-negative",
+    "surface": "Raft",
+    "proposedType": "Concept",
+    "span": [
+      38,
+      42
+    ],
+    "evidence": {
+      "sourceVersionId": "offline-demo-v1",
+      "extractionGeneration": "offline-demo-gen-1",
+      "projectionDigest": "sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09"
+    }
+  },
+  {
+    "candidateId": "cand:fault-ambiguous",
+    "surface": "Fault tolerance",
+    "proposedType": "Concept",
+    "span": [
+      49,
+      64
+    ],
+    "evidence": {
+      "sourceVersionId": "offline-demo-v1",
+      "extractionGeneration": "offline-demo-gen-1",
+      "projectionDigest": "sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09"
+    }
+  },
+  {
+    "candidateId": "cand:message-out-of-scope",
+    "surface": "Message passing",
+    "proposedType": "Concept",
+    "span": [
+      71,
+      86
+    ],
+    "evidence": {
+      "sourceVersionId": "offline-demo-v1",
+      "extractionGeneration": "offline-demo-gen-1",
+      "projectionDigest": "sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09"
+    }
+  },
+  {
+    "candidateId": "cand:invalid-range",
+    "surface": "Out of range",
+    "proposedType": "Concept",
+    "span": [
+      200,
+      210
+    ],
+    "evidence": {
+      "sourceVersionId": "offline-demo-v1",
+      "extractionGeneration": "offline-demo-gen-1",
+      "projectionDigest": "sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09"
+    }
+  },
+  {
+    "candidateId": "cand:missing-provenance",
+    "surface": "Node",
+    "proposedType": "Concept",
+    "span": [
+      28,
+      32
+    ],
+    "evidence": {
+      "sourceVersionId": "",
+      "extractionGeneration": "offline-demo-gen-1",
+      "projectionDigest": "sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09"
+    }
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "categoryCounts": {
+    "AMBIGUOUS": 1,
+    "DUPLICATE": 1,
+    "EVIDENCE_INVALID": 2,
+    "EXACT_MATCH": 2,
+    "EXACT_SPAN_WRONG_TYPE": 1,
+    "INVALID_CANDIDATE": 1,
+    "OUT_OF_SCOPE": 1
+  },
+  "checksumsVerified": true,
+  "evaluatedOutcome": "FAIL",
+  "expectedLexicalOccurrences": 2,
+  "goldDatasetDigest": "sha256:e29e7f0a1eb29166387ce31f4daa9db786c72565c704d08d9423e38c512e8a88",
+  "goldDatasetId": "offline-demo-gold-v2",
+  "goldDatasetStatus": "ADJUDICATED",
+  "goldOccurrences": 7,
+  "identical": {
+    "evaluatedResults": true,
+    "manifest": true,
+    "rawCandidates": true
+  },
+  "status": "PASS"
+}

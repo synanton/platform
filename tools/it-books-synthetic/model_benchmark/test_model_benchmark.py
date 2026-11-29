@@ -152,3 +152,20 @@ class GoldV2AdapterTest(unittest.TestCase):
             path.write_text(json.dumps(self._dataset(status='CANDIDATE')))
             with self.assertRaises(GoldV2Error):
                 load_gold_v2(path)
+
+
+class OfflineDemoTest(unittest.TestCase):
+    def test_adjudicated_fixture_replays_end_to_end(self):
+        from offline_demo import run_offline_demo
+        with tempfile.TemporaryDirectory() as td:
+            check = run_offline_demo(Path(td))
+        self.assertEqual(check['status'], 'PASS')
+        self.assertEqual(check['goldDatasetStatus'], 'ADJUDICATED')
+        self.assertGreater(check['goldOccurrences'], check['expectedLexicalOccurrences'])
+        self.assertEqual(check['categoryCounts']['EXACT_MATCH'], 2)
+        self.assertEqual(check['categoryCounts']['EXACT_SPAN_WRONG_TYPE'], 1)
+        self.assertEqual(check['categoryCounts']['INVALID_CANDIDATE'], 1)
+        self.assertEqual(check['categoryCounts']['AMBIGUOUS'], 1)
+        self.assertEqual(check['categoryCounts']['OUT_OF_SCOPE'], 1)
+        self.assertTrue(check['checksumsVerified'])
+        self.assertTrue(all(check['identical'].values()))

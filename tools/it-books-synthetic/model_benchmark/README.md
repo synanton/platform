@@ -48,6 +48,10 @@ python3 tools/it-books-synthetic/model_benchmark/dry_run.py \
 
 Secrets (`api_key`, tokens, passwords, authorization headers) are rejected by the validator.
 
+## End-to-end offline demo
+
+`offline_demo.py` runs an `ADJUDICATED` Gold v2 fixture twice, writes two immutable run directories, verifies byte-identical raw/evaluated/manifest artifacts, and checks both `SHA256SUMS`. A committed demonstration is under `evaluation/it-books/synthetic-ingestion-v1/investigations/model-benchmark-offline/`.
+
 ## Boundaries
 
 No inference, model load, provider spend, K8S operation, V6-A rerun, or V6-B execution is authorized by this harness. Gold v1, historical runs, ontology content, and scoring remain unchanged. The annotation pipeline (#1006) must implement the pinned `knowledge-annotation-v1` contract and must not redefine identity, lifecycle, dataset digest, or adjudication semantics.
