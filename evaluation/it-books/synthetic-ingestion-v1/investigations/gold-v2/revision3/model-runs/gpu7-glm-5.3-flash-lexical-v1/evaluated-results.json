@@ -1,0 +1,15 @@
+{
+  "callsUsed": 2,
+  "extraction": {
+    "contentAvailable": false,
+    "outputTokens": 4096,
+    "reasoningTokens": 4096
+  },
+  "outcome": "BLOCKED",
+  "probe": {
+    "lineCount": 1,
+    "schemaValid": true
+  },
+  "reason": "structured-output probe passed, but the extraction response contained no text content: all 4096 completion tokens were reasoning tokens. No lexical candidates were available for evaluation; no retry is permitted.",
+  "scope": "LEXICAL_ONLY"
+}

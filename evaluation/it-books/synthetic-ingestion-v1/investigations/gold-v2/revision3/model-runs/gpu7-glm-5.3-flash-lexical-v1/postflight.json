@@ -1,0 +1,67 @@
+{
+  "callCap": 2,
+  "calls": [
+    {
+      "callId": "probe-01",
+      "contentDigest": "sha256:7deb96933b47b766e4016086356097fdf8a59662fec90a65f1f6436e2931e67c",
+      "costUsd": 0.00015345,
+      "fenced": false,
+      "httpStatus": 200,
+      "inputTokens": 253,
+      "latencyNote": "not persisted before finalization",
+      "latencyS": null,
+      "lineCount": 1,
+      "model": "glm-5.3-flash",
+      "outputTokens": 231,
+      "rawResponse": "provider-call-01-probe.json",
+      "rawResponseDigest": "sha256:914525743abc6c44acae2359e5555b02dc7b426391e5db787ba140aed08b1b5d",
+      "reasoningTokens": 204,
+      "requestId": "chatcmpl-d140a689",
+      "schemaValid": true,
+      "timestamp": "2026-11-29T21:28:10Z"
+    },
+    {
+      "callId": "extraction-02",
+      "contentDigest": null,
+      "costUsd": 0.00217055,
+      "error": "content is not text",
+      "httpStatus": 200,
+      "inputTokens": 817,
+      "latencyNote": "not persisted before finalization",
+      "latencyS": null,
+      "model": "glm-5.3-flash",
+      "outputTokens": 4096,
+      "rawResponse": "provider-call-02-extraction.json",
+      "rawResponseDigest": "sha256:556035738e1e8592a0fbcbbab193d604c2cd18118509c44b4627e2d5f9899201",
+      "reasoningTokens": 4096,
+      "requestId": "chatcmpl-906cc9ce",
+      "schemaValid": false,
+      "timestamp": "2026-11-29T21:28:32Z"
+    }
+  ],
+  "callsUsed": 2,
+  "estimatedSpendUsd": 0.0023239999999999997,
+  "evaluation": {
+    "callsUsed": 2,
+    "extraction": {
+      "contentAvailable": false,
+      "outputTokens": 4096,
+      "reasoningTokens": 4096
+    },
+    "outcome": "BLOCKED",
+    "probe": {
+      "lineCount": 1,
+      "schemaValid": true
+    },
+    "reason": "structured-output probe passed, but the extraction response contained no text content: all 4096 completion tokens were reasoning tokens. No lexical candidates were available for evaluation; no retry is permitted.",
+    "scope": "LEXICAL_ONLY"
+  },
+  "finalizedFromRaw": true,
+  "model": "glm-5.3-flash",
+  "provider": "opencode",
+  "reason": "structured-output probe passed, but the extraction response contained no text content: all 4096 completion tokens were reasoning tokens. No lexical candidates were available for evaluation; no retry is permitted.",
+  "spendCapUsd": 1.0,
+  "status": "BLOCKED",
+  "timestamp": "2026-11-29T21:29:23Z",
+  "transport": "direct-https"
+}

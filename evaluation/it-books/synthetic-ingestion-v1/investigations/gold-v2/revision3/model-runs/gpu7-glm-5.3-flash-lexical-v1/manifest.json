@@ -1,0 +1,66 @@
+{
+  "budget": {
+    "callsUsed": 2,
+    "estimatedSpendUsd": 0.0023239999999999997,
+    "inputCap": 4000,
+    "maxCalls": 2,
+    "maxSpendUsd": 1.0,
+    "outputCap": 4096
+  },
+  "configurationDigest": "sha256:a033496f6b6a00328deb6b71767ce3f0341dcd5a36fc49bf086c1960feca04eb",
+  "corpusDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+  "createdAt": "2026-11-29T21:28:10Z",
+  "evaluationScope": "LEXICAL_ONLY",
+  "evaluatorVersion": "layered-occurrence-v1",
+  "external": {
+    "baseUrl": "https://opencode.ai/zen/v1",
+    "modelId": "glm-5.3-flash",
+    "pricingPolicy": "catalog-2026-11-29 $0.15/$0.50 per M; hard cap $1.00",
+    "providerId": "opencode"
+  },
+  "goldDatasetDigest": "sha256:125d84bbbd8b42216d40aa93cfa2ce6b37c6fad3d92ff8b2bfd9a1515ee02916",
+  "goldDatasetId": "it-books-gold-v2-candidate",
+  "goldDatasetRevision": 3,
+  "goldDatasetStatus": "ADJUDICATED",
+  "harnessVersion": "gold-v2-replay-v2",
+  "modelId": "glm-5.3-flash",
+  "modelRevision": "catalog-2026-11-29",
+  "outcome": "BLOCKED",
+  "producer": {
+    "kind": "EXTERNAL_MODEL",
+    "modelId": "glm-5.3-flash",
+    "modelRevision": "catalog-2026-11-29",
+    "provider": "opencode",
+    "transport": "direct-https"
+  },
+  "profile": "GPU7",
+  "promptDigest": "sha256:8070c007c3e885e250353422393f3783e74ce718932121750980fc3a2e3fd515",
+  "promptProvenance": {
+    "digest": "sha256:8070c007c3e885e250353422393f3783e74ce718932121750980fc3a2e3fd515",
+    "kind": "FILE",
+    "path": "docs/research/external-models/preflight/lexical-extraction-prompt-v1.txt"
+  },
+  "provider": "opencode",
+  "providerCallCount": 2,
+  "quantization": "provider-managed",
+  "requestIds": [
+    "chatcmpl-d140a689",
+    "chatcmpl-906cc9ce"
+  ],
+  "runId": "gpu7-glm-5.3-flash-rev3-lexical-v1",
+  "runtime": "https-direct",
+  "schemaDigest": "sha256:a7c027544f0991a794b07601d33c9e5f6ae87e40ced9c743bf1fb8d534d37e74",
+  "schemaProvenance": {
+    "digest": "sha256:a7c027544f0991a794b07601d33c9e5f6ae87e40ced9c743bf1fb8d534d37e74",
+    "kind": "FILE",
+    "path": "docs/research/external-models/preflight/lexical-candidate.schema.json"
+  },
+  "schemaVersion": "model-experiment-manifest-v1",
+  "tracksDeferred": [
+    "STRUCTURAL",
+    "METADATA"
+  ],
+  "tracksEvaluated": [
+    "LEXICAL"
+  ]
+}
