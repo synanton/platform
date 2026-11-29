@@ -34,3 +34,22 @@ class ReviewPacketTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ReviewProposalPacketTest(unittest.TestCase):
+    def test_proposal_fields_are_merged_into_packet(self):
+        dataset = json.loads(DATASET.read_text())
+        canonical = CANONICAL.read_text()
+        first = dataset['occurrences'][0]
+        proposal = {'decisions': [{
+            'occurrenceId': first['occurrenceId'],
+            'annotationStatus': 'POSITIVE',
+            'confidence': 'HIGH',
+            'rationale': 'explicit heading',
+            'sourceContext': '[' + first['surface'] + ']',
+        }]}
+        rows = build_packet(dataset, canonical, proposal=proposal)
+        self.assertEqual(rows[0]['proposedStatus'], 'POSITIVE')
+        self.assertEqual(rows[0]['confidence'], 'HIGH')
+        self.assertEqual(rows[0]['rationale'], 'explicit heading')
+        self.assertEqual(rows[0]['sourceContext'], '[' + first['surface'] + ']')

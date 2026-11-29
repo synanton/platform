@@ -18,22 +18,37 @@ def context_window(canonical: str, start: int, end: int, radius: int = 40) -> st
     return canonical[left:start] + '[' + canonical[start:end] + ']' + canonical[end:right]
 
 
-def build_packet(dataset: dict, canonical: str, radius: int = 40) -> list[dict]:
+def build_packet(dataset: dict, canonical: str, radius: int = 40,
+                 proposal: dict | None = None) -> list[dict]:
     validate_dataset(dataset)
+    proposal_index = {}
+    if proposal:
+        proposal_index = {decision.get('occurrenceId'): decision
+                          for decision in proposal.get('decisions', [])
+                          if decision.get('occurrenceId')}
     rows = []
     for item in build_queue(dataset)['queue']:
         span = item['span']
-        rows.append({
+        row = {
             'occurrenceId': item['occurrenceId'],
             'producerTrack': item['producerTrack'],
             'semanticType': item['semanticType'],
             'surface': item['surface'],
             'start': span['start'],
             'end': span['end'],
-            'context': context_window(canonical, span['start'], span['end'], radius),
+            'context': context_window(canonical, span['start'], span['end'], radius).rstrip(),
             'seedStatus': item['annotationStatus'],
             'notes': item['notes'],
-        })
+        }
+        proposed = proposal_index.get(item['occurrenceId'], {})
+        if proposal:
+            row.update({
+                'proposedStatus': proposed.get('annotationStatus', ''),
+                'confidence': proposed.get('confidence', ''),
+                'rationale': proposed.get('rationale', '').rstrip(),
+                'sourceContext': proposed.get('sourceContext', '').rstrip(),
+            })
+        rows.append(row)
     return rows
 
 
@@ -105,6 +120,7 @@ def main(argv=None):
     packet = sub.add_parser('packet')
     packet.add_argument('dataset', type=Path)
     packet.add_argument('--canonical', type=Path, required=True)
+    packet.add_argument('--proposal', type=Path)
     packet.add_argument('--out', type=Path, required=True)
     coverage = sub.add_parser('coverage')
     coverage.add_argument('dataset', type=Path)
@@ -114,7 +130,8 @@ def main(argv=None):
     dataset = json.loads(args.dataset.read_text())
     canonical = args.canonical.read_text()
     if args.command == 'packet':
-        rows = build_packet(dataset, canonical)
+        proposal = json.loads(args.proposal.read_text()) if args.proposal else None
+        rows = build_packet(dataset, canonical, proposal=proposal)
         args.out.parent.mkdir(parents=True, exist_ok=True)
         with args.out.open('w', newline='') as handle:
             writer = csv.DictWriter(handle, fieldnames=list(rows[0]) if rows else [])

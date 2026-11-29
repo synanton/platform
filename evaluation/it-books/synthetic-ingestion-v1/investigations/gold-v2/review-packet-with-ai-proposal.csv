@@ -1,0 +1,223 @@
+occurrenceId,producerTrack,semanticType,surface,start,end,context,seedStatus,notes,proposedStatus,confidence,rationale,sourceContext
+gold2:occ:119cdfe8cd8aed256b88f951ac30110a8d7fdd1e6b4dc321460c14d5026a54ed,STRUCTURAL,Book,Distributed Systems: A Short Technical Primer,0,45,"[Distributed Systems: A Short Technical Primer]
+**Author:** Alex Morgan **Edition:** 1",UNREVIEWED,seed occurrence from Gold v1 surface gold:book:primer; requires adjudication,POSITIVE,HIGH,"The marked text is presented as a document-level title, chapter heading, or numbered/appendix section heading in the supplied context, matching the STRUCTURAL producer track and semantic type.","[Distributed Systems: A Short Technical Primer]
+**Author:** Alex Morgan **Edition:** 1"
+gold2:occ:292e5e073015bad7baf1518acdc66350a6e834a21367847404912f604596eb1f,METADATA,Author,Alex Morgan,58,69,"s: A Short Technical Primer
+**Author:** [Alex Morgan] **Edition:** 1 **Document ID:** synthet",UNREVIEWED,seed occurrence from Gold v1 surface gold:author:alex-morgan; requires adjudication,POSITIVE,HIGH,"The marked value is explicitly supplied by the document's Author metadata field, matching the METADATA track and Author semantic type.","s: A Short Technical Primer
+**Author:** [Alex Morgan] **Edition:** 1 **Document ID:** synthet"
+gold2:occ:0d11acf0d9dc2ab52a2f797dd832091206762bfc39b3eb39837cbe503165de21,STRUCTURAL,Chapter,Chapter 1: Nodes and Communication,534,568,"tion, and relationship can be reviewed.
+[Chapter 1: Nodes and Communication]
+1.1 Distributed Systems
+A **distributed",UNREVIEWED,seed occurrence from Gold v1 surface gold:chapter:1; requires adjudication,POSITIVE,HIGH,"The marked text is presented as a document-level title, chapter heading, or numbered/appendix section heading in the supplied context, matching the STRUCTURAL producer track and semantic type.","tion, and relationship can be reviewed.
+[Chapter 1: Nodes and Communication]
+1.1 Distributed Systems
+A **distributed"
+gold2:occ:abcd9f10a45f445825071dbbd94379a7f14215b6537c51b1fe66e44a4042a955,STRUCTURAL,Chapter,Chapter 2: Coordination and Reliability,1433,1472,"acted from the metadata comments above.
+[Chapter 2: Coordination and Reliability]
+2.1 Consensus
+**Consensus** is a proces",UNREVIEWED,seed occurrence from Gold v1 surface gold:chapter:2; requires adjudication,POSITIVE,HIGH,"The marked text is presented as a document-level title, chapter heading, or numbered/appendix section heading in the supplied context, matching the STRUCTURAL producer track and semantic type.","acted from the metadata comments above.
+[Chapter 2: Coordination and Reliability]
+2.1 Consensus
+**Consensus** is a proces"
+gold2:occ:90ad0ab9dbe03ca20284dc5c3d96dbd9c119768671c1ecf3014615118393ae64,STRUCTURAL,Section,1.1 Distributed Systems,569,592,"wed.
+Chapter 1: Nodes and Communication
+[1.1 Distributed Systems]
+A **distributed system** is a collectio",UNREVIEWED,seed occurrence from Gold v1 surface gold:section:1-1; requires adjudication,POSITIVE,HIGH,"The marked text is presented as a document-level title, chapter heading, or numbered/appendix section heading in the supplied context, matching the STRUCTURAL producer track and semantic type.","wed.
+Chapter 1: Nodes and Communication
+[1.1 Distributed Systems]
+A **distributed system** is a collectio"
+gold2:occ:51977357dfbe24ef085e2f25644a1e4f19fd32c3a6908c31676234b8172aefae,STRUCTURAL,Section,1.2 Definition: Node,752,772,"do not share one physical memory space.
+[1.2 Definition: Node]
+A **node** is an independent computing",UNREVIEWED,seed occurrence from Gold v1 surface gold:section:1-2; requires adjudication,POSITIVE,HIGH,"The marked text is presented as a document-level title, chapter heading, or numbered/appendix section heading in the supplied context, matching the STRUCTURAL producer track and semantic type.","do not share one physical memory space.
+[1.2 Definition: Node]
+A **node** is an independent computing"
+gold2:occ:8c4047fd9c050aef84a06479f4220df3f11bc325c3dfeb020e2cdc3f918ec2fa,STRUCTURAL,Section,1.3 Definition: Message,905,928,"physical machine or a software process.
+[1.3 Definition: Message]
+A **message** is a unit of information",UNREVIEWED,seed occurrence from Gold v1 surface gold:section:1-3; requires adjudication,POSITIVE,HIGH,"The marked text is presented as a document-level title, chapter heading, or numbered/appendix section heading in the supplied context, matching the STRUCTURAL producer track and semantic type.","physical machine or a software process.
+[1.3 Definition: Message]
+A **message** is a unit of information"
+gold2:occ:d0399cb6e65f39e2cbe8add36b0cdc7d3fd016c6b19a6f444245129bfae7d210,STRUCTURAL,Section,1.4 Acronym: RPC,1180,1196,"es the message and may send a response.
+[1.4 Acronym: RPC]
+**Remote Procedure Call (RPC)** is a me",UNREVIEWED,seed occurrence from Gold v1 surface gold:section:1-4; requires adjudication,POSITIVE,HIGH,"The marked text is presented as a document-level title, chapter heading, or numbered/appendix section heading in the supplied context, matching the STRUCTURAL producer track and semantic type.","es the message and may send a response.
+[1.4 Acronym: RPC]
+**Remote Procedure Call (RPC)** is a me"
+gold2:occ:a06a825bcd9556f054fd1bd7c1c98b8c24dfc75509725db6eefca2171db7be7a,STRUCTURAL,Section,2.1 Consensus,1473,1486,"Chapter 2: Coordination and Reliability
+[2.1 Consensus]
+**Consensus** is a process through whic",UNREVIEWED,seed occurrence from Gold v1 surface gold:section:2-1; requires adjudication,POSITIVE,HIGH,"The marked text is presented as a document-level title, chapter heading, or numbered/appendix section heading in the supplied context, matching the STRUCTURAL producer track and semantic type.","Chapter 2: Coordination and Reliability
+[2.1 Consensus]
+**Consensus** is a process through whic"
+gold2:occ:9e051af7fc8e5b4c2c24ea0908b940ca801b5d6d4a01e61d45a518516defce56,STRUCTURAL,Section,2.2 Raft,1627,1635,"ocols help coordinate replicated state.
+[2.2 Raft]
+**Raft** is a consensus algorithm. It u",UNREVIEWED,seed occurrence from Gold v1 surface gold:section:2-2; requires adjudication,POSITIVE,HIGH,"The marked text is presented as a document-level title, chapter heading, or numbered/appendix section heading in the supplied context, matching the STRUCTURAL producer track and semantic type.","ocols help coordinate replicated state.
+[2.2 Raft]
+**Raft** is a consensus algorithm. It u"
+gold2:occ:6f64eca9f0d05d569c71af995b2fc2992cdd3e78f04c086ac54b0e64a2dd809b,STRUCTURAL,Section,2.3 Replicated Log,1773,1791,"plicated log among participating nodes.
+[2.3 Replicated Log]
+A **replicated log** is an ordered sequ",UNREVIEWED,seed occurrence from Gold v1 surface gold:section:2-3; requires adjudication,POSITIVE,HIGH,"The marked text is presented as a document-level title, chapter heading, or numbered/appendix section heading in the supplied context, matching the STRUCTURAL producer track and semantic type.","plicated log among participating nodes.
+[2.3 Replicated Log]
+A **replicated log** is an ordered sequ"
+gold2:occ:970b2289f6f6340ecc7ac34afcdcf180d98b490a6c215885ef2da85aa17ce54c,STRUCTURAL,Section,2.4 Fault Tolerance,1996,2015,"the same sequence of committed entries.
+[2.4 Fault Tolerance]
+**Fault tolerance** is the ability of a",UNREVIEWED,seed occurrence from Gold v1 surface gold:section:2-4; requires adjudication,POSITIVE,HIGH,"The marked text is presented as a document-level title, chapter heading, or numbered/appendix section heading in the supplied context, matching the STRUCTURAL producer track and semantic type.","the same sequence of committed entries.
+[2.4 Fault Tolerance]
+**Fault tolerance** is the ability of a"
+gold2:occ:3e96ecc929965122fbb1c63dcc7bbd923e8819cd95a7a67f701183808d1cb1a4,STRUCTURAL,Section,Appendix A: Compact Reference,2235,2264,"eplication alone does not guarantee it.
+[Appendix A: Compact Reference]
+| Term | Short description |
+|---|---|",UNREVIEWED,seed occurrence from Gold v1 surface gold:appendix:a; requires adjudication,POSITIVE,HIGH,"The marked text is presented as a document-level title, chapter heading, or numbered/appendix section heading in the supplied context, matching the STRUCTURAL producer track and semantic type.","eplication alone does not guarantee it.
+[Appendix A: Compact Reference]
+| Term | Short description |
+|---|---|"
+gold2:occ:501df64fc49026b31d7ce18836959eee9d02a19835db6e53c25703849fdb4f9d,STRUCTURAL,Section,Appendix B: Code Example,2636,2660,"ed service despite component failures |
+[Appendix B: Code Example]
+node-a -> message -> node-b
+node-b -> r",UNREVIEWED,seed occurrence from Gold v1 surface gold:appendix:b; requires adjudication,POSITIVE,HIGH,"The marked text is presented as a document-level title, chapter heading, or numbered/appendix section heading in the supplied context, matching the STRUCTURAL producer track and semantic type.","ed service despite component failures |
+[Appendix B: Code Example]
+node-a -> message -> node-b
+node-b -> r"
+gold2:occ:4377992c6e3a78290bb0c55af2457f71b9e6c6957efe8a64d398f01bb14ec431,LEXICAL,Concept,distributed system,597,615,"mmunication
+1.1 Distributed Systems
+A **[distributed system]** is a collection of independent comput",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:distributed-system; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.","mmunication
+1.1 Distributed Systems
+A **[distributed system]** is a collection of independent comput"
+gold2:occ:dac874882fd01f2c8e4e80d49531e9be589c4b0a1b1ac0d2569d9762cd7f714c,LEXICAL,Concept,distributed system,829,847, independent computing participant in a [distributed system]. A node may be a physical machine or a,UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:distributed-system; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.", independent computing participant in a [distributed system]. A node may be a physical machine or a
+gold2:occ:b4c0c7b69a4aaa76596846a9fbf2412440f4f906326a31dd1391a5ccb37861d4,LEXICAL,Concept,node,659,663,s a collection of independent computing [node]s that communicate to coordinate work. T,UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:node; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.",s a collection of independent computing [node]s that communicate to coordinate work. T
+gold2:occ:c968eeabab945874844306384cf7bee6f0238c954b8f1b24722bbb0b8defc9e0,LEXICAL,Concept,node,706,710,hat communicate to coordinate work. The [node]s do not share one physical memory space,UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:node; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.",hat communicate to coordinate work. The [node]s do not share one physical memory space
+gold2:occ:108acda26910ddb7c547436ef35ec6b0c42b7037f908c3a5fcb413cffb94efde,LEXICAL,Concept,node,777,781," memory space.
+1.2 Definition: Node
+A **[node]** is an independent computing participa",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:node; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type."," memory space.
+1.2 Definition: Node
+A **[node]** is an independent computing participa"
+gold2:occ:026f59736f229b82e65ddc82b7cc2c40aec6fac0672542e73dfbb111e7c515e3,LEXICAL,Concept,node,851,855, participant in a distributed system. A [node] may be a physical machine or a software,UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:node; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.", participant in a distributed system. A [node] may be a physical machine or a software
+gold2:occ:3dca6bca8bd5a0ce22ac2237d126fae7819562ed8ea8ae1138e608b4359ddaad,LEXICAL,Concept,node,986,990,a unit of information exchanged between [node]s. Message passing is the communication,UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:node; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.",a unit of information exchanged between [node]s. Message passing is the communication
+gold2:occ:3c2fd426228a0e434e85a37d7342844da8f9e16936b850c66bd9767e3f563992,LEXICAL,Concept,node,1052,1056,"the communication mechanism used by the [node]s in this primer.
+A node sends a message",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:node; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.","the communication mechanism used by the [node]s in this primer.
+A node sends a message"
+gold2:occ:d9755af93f16ee1a83a60b55b72438b8d3bc3df5c516bc24b53d3b2677ddea4c,LEXICAL,Concept,node,1076,1080,"ism used by the nodes in this primer.
+A [node] sends a message to another node. The re",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:node; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.","ism used by the nodes in this primer.
+A [node] sends a message to another node. The re"
+gold2:occ:201e38aaef05e1f5747aec86e186ec23d70a94c6c308d4fddd12f579db8cb526,LEXICAL,Concept,node,1108,1112,"imer.
+A node sends a message to another [node]. The receiving node processes the messa",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:node; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.","imer.
+A node sends a message to another [node]. The receiving node processes the messa"
+gold2:occ:8629e9895a8950e148e45c715a8dcac051fcd2a7ca00a37ce037840f1a907b06,LEXICAL,Concept,node,1128,1132, message to another node. The receiving [node] processes the message and may send a re,UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:node; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.", message to another node. The receiving [node] processes the message and may send a re
+gold2:occ:58ab9924c0af65ccce828a24a465d55eeb1610e8bb90be5459192d95d967ddcf,LEXICAL,Concept,node,1537,1541,s** is a process through which multiple [node]s agree on a value or decision. Consensu,UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:node; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.",s** is a process through which multiple [node]s agree on a value or decision. Consensu
+gold2:occ:d755470d80bafb7bde97fec45b239d9992622b0176fbf7cb0c756cfec97e8dc3,LEXICAL,Concept,node,1766,1770,"te a replicated log among participating [node]s.
+2.3 Replicated Log
+A **replicated log",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:node; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.","te a replicated log among participating [node]s.
+2.3 Replicated Log
+A **replicated log"
+gold2:occ:f944464dd4c6cf317719371656d225271380487106d1472947043f5340d2b0d5,LEXICAL,Concept,node,1874,1878,"e of entries maintained across multiple [node]s. In the Raft example, log replication",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:node; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.","e of entries maintained across multiple [node]s. In the Raft example, log replication"
+gold2:occ:a97066541744d67ccefa54028853140b472a2300a12e80b202c1cbcd6d8ca972,LEXICAL,Concept,node,1938,1942,"le, log replication helps participating [node]s converge on the same sequence of commi",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:node; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.","le, log replication helps participating [node]s converge on the same sequence of commi"
+gold2:occ:f59d7a422e27664e0c2e35472770e893b9460ceefc7e5fda602ccba8dd2a6a30,LEXICAL,Concept,node,2384,2388,"Message | Information exchanged between [node]s |
+| RPC | Remote Procedure Call |
+| Co",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:node; requires adjudication,POSITIVE,MEDIUM,"The marked surface appears as a glossary/table entry. It appears to denote the declared domain concept or algorithm, but confirm that the annotation policy includes lexical mentions inside tables.","Message | Information exchanged between [node]s |
+| RPC | Remote Procedure Call |
+| Co"
+gold2:occ:e2c38c1eda6509c6a87eb43851c61ee1f91ef8a3ce472fb1792d56462db5d534,LEXICAL,Concept,node,2661,2665,"ent failures |
+Appendix B: Code Example
+[node]-a -> message -> node-b
+node-b -> respon",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:node; requires adjudication,OUT_OF_SCOPE,HIGH,"The marked token occurs inside the Appendix B schematic code/ message-flow example (e.g. node-a or the message token in the trace), rather than as an independent explanatory-prose mention. Recommend excluding it from lexical evaluation under the current review scope; confirm the policy explicitly.","ent failures |
+Appendix B: Code Example
+[node]-a -> message -> node-b
+node-b -> respon"
+gold2:occ:a35f7793ca65bd2b030e7f8051c4e4ee4e2aaff430a38d5b77d69d3d814b0a38,LEXICAL,Concept,node,2682,2686,"ix B: Code Example
+node-a -> message -> [node]-b
+node-b -> response -> node-a
+The arro",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:node; requires adjudication,OUT_OF_SCOPE,HIGH,"The marked token occurs inside the Appendix B schematic code/ message-flow example (e.g. node-a or the message token in the trace), rather than as an independent explanatory-prose mention. Recommend excluding it from lexical evaluation under the current review scope; confirm the policy explicitly.","ix B: Code Example
+node-a -> message -> [node]-b
+node-b -> response -> node-a
+The arro"
+gold2:occ:e7f187aff7ebbcccd3a3e8c11b11d7329195b88339eda17ed5456d8a6a450129,LEXICAL,Concept,node,2689,2693,"ode Example
+node-a -> message -> node-b
+[node]-b -> response -> node-a
+The arrows in t",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:node; requires adjudication,OUT_OF_SCOPE,HIGH,"The marked token occurs inside the Appendix B schematic code/ message-flow example (e.g. node-a or the message token in the trace), rather than as an independent explanatory-prose mention. Recommend excluding it from lexical evaluation under the current review scope; confirm the policy explicitly.","ode Example
+node-a -> message -> node-b
+[node]-b -> response -> node-a
+The arrows in t"
+gold2:occ:6061a9d4f6231f7d68b9f43dd03100eab37eff98222c445044d1c0fb2705a034,LEXICAL,Concept,node,2711,2715,"message -> node-b
+node-b -> response -> [node]-a
+The arrows in this example illustrate",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:node; requires adjudication,OUT_OF_SCOPE,HIGH,"The marked token occurs inside the Appendix B schematic code/ message-flow example (e.g. node-a or the message token in the trace), rather than as an independent explanatory-prose mention. Recommend excluding it from lexical evaluation under the current review scope; confirm the policy explicitly.","message -> node-b
+node-b -> response -> [node]-a
+The arrows in this example illustrate"
+gold2:occ:896fab959efdba3023c5c757d1445a0a7008e3cf0daec5f49b962b975dd03c82,LEXICAL,Concept,message,933,940,"re process.
+1.3 Definition: Message
+A **[message]** is a unit of information exchanged be",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:message; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.","re process.
+1.3 Definition: Message
+A **[message]** is a unit of information exchanged be"
+gold2:occ:a1ce32be9ccefb892c756615737a6a141bf7081228585ed56aba315ec737512d,LEXICAL,Concept,message,1089,1096,"he nodes in this primer.
+A node sends a [message] to another node. The receiving node pro",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:message; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.","he nodes in this primer.
+A node sends a [message] to another node. The receiving node pro"
+gold2:occ:8f35d8ab90e153a26f9fc484ec37a6f7bf47dcb4a9c61a1d80ab379692a1dc47,LEXICAL,Concept,message,1147,1154," node. The receiving node processes the [message] and may send a response.
+1.4 Acronym: R",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:message; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type."," node. The receiving node processes the [message] and may send a response.
+1.4 Acronym: R"
+gold2:occ:0ca316304b399ec5acf20362cc01db1b9668f026ef6281728ca5d8199a261a46,LEXICAL,Concept,message,2671,2678,"es |
+Appendix B: Code Example
+node-a -> [message] -> node-b
+node-b -> response -> node-a",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:message; requires adjudication,OUT_OF_SCOPE,HIGH,"The marked token occurs inside the Appendix B schematic code/ message-flow example (e.g. node-a or the message token in the trace), rather than as an independent explanatory-prose mention. Recommend excluding it from lexical evaluation under the current review scope; confirm the policy explicitly.","es |
+Appendix B: Code Example
+node-a -> [message] -> node-b
+node-b -> response -> node-a"
+gold2:occ:2699e6b95eae39fcfa56161a05032e1a2a370dab16f2d375a655634508059ab5,LEXICAL,Concept,message,2756,2763,"a
+The arrows in this example illustrate [message] flow; they are not additional domain en",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:message; requires adjudication,POSITIVE,MEDIUM,"The marked surface occurs in explanatory prose describing message flow. It appears to refer to the domain concept, but confirm whether this short phrase is an eligible lexical mention under the annotation policy.","a
+The arrows in this example illustrate [message] flow; they are not additional domain en"
+gold2:occ:6b75e526fb367850075ad0540981b99d446e2387699173e6dbbab290c3171003,LEXICAL,Concept,Message passing,993,1008,of information exchanged between nodes. [Message passing] is the communication mechanism used by,UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:message-passing; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.",of information exchanged between nodes. [Message passing] is the communication mechanism used by
+gold2:occ:6c893bc6c8d4baec5b1bc2babf9c7e302d5ed180c22082fc8c17805ad9546c4c,LEXICAL,Concept,RPC,1193,1196,"e and may send a response.
+1.4 Acronym: [RPC]
+**Remote Procedure Call (RPC)** is a me",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:rpc; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.","e and may send a response.
+1.4 Acronym: [RPC]
+**Remote Procedure Call (RPC)** is a me"
+gold2:occ:0d08094fe41afaa7a2c4bfd2b8e395cc8144e2074e793e6672de9195911a48e3,LEXICAL,Concept,RPC,1222,1225,"4 Acronym: RPC
+**Remote Procedure Call ([RPC])** is a mechanism that lets one process",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:rpc; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.","4 Acronym: RPC
+**Remote Procedure Call ([RPC])** is a mechanism that lets one process"
+gold2:occ:37b4886b97e6bc6ab424eebb61c9d7b0658d3a83d098c5f6f5e10e52751c361e,LEXICAL,Concept,RPC,1331,1334,"ed by another process. In this fixture, [RPC] is a communication mechanism; the acron",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:rpc; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.","ed by another process. In this fixture, [RPC] is a communication mechanism; the acron"
+gold2:occ:d894d40ba78652d1331f5f34934c240244c73189f6b948f1c55f18ac98491a55,LEXICAL,Concept,RPC,2394,2397,"Information exchanged between nodes |
+| [RPC] | Remote Procedure Call |
+| Consensus |",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:rpc; requires adjudication,POSITIVE,MEDIUM,"The marked surface appears as a glossary/table entry. It appears to denote the declared domain concept or algorithm, but confirm that the annotation policy includes lexical mentions inside tables.","Information exchanged between nodes |
+| [RPC] | Remote Procedure Call |
+| Consensus |"
+gold2:occ:5cfc5b3c10510885484d2b615908e825006b734b29a0cce81a54d4d1cf97562a,LEXICAL,Concept,Consensus,1477,1486,"ter 2: Coordination and Reliability
+2.1 [Consensus]
+**Consensus** is a process through whic",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:consensus; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.","ter 2: Coordination and Reliability
+2.1 [Consensus]
+**Consensus** is a process through whic"
+gold2:occ:4b2178d45dee169bd1d361dce2d6287c339c754d3ecfe61d1abf1a40cdf1bdf7,LEXICAL,Concept,Consensus,1489,1498,"ination and Reliability
+2.1 Consensus
+**[Consensus]** is a process through which multiple n",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:consensus; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.","ination and Reliability
+2.1 Consensus
+**[Consensus]** is a process through which multiple n"
+gold2:occ:f4ff8a4d9bbf21450232e9704c7393438db0197d93d78c7108e7e64a489dfc44,LEXICAL,Concept,Consensus,1573,1582,ple nodes agree on a value or decision. [Consensus] protocols help coordinate replicated st,UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:consensus; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.",ple nodes agree on a value or decision. [Consensus] protocols help coordinate replicated st
+gold2:occ:3c45331da5fa0064b3ddded6295c39c206fdeb747a27b26a2e755df006e025f9,LEXICAL,Concept,Consensus,2426,2435,"des |
+| RPC | Remote Procedure Call |
+| [Consensus] | Agreement on a value or decision |
+|",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:consensus; requires adjudication,POSITIVE,MEDIUM,"The marked surface appears as a glossary/table entry. It appears to denote the declared domain concept or algorithm, but confirm that the annotation policy includes lexical mentions inside tables.","des |
+| RPC | Remote Procedure Call |
+| [Consensus] | Agreement on a value or decision |
+|"
+gold2:occ:3284257bdc177d5d08e5920a0c858491844a979b4274d737af011afdd83da3af,LEXICAL,Algorithm,Raft,1631,1635,"s help coordinate replicated state.
+2.2 [Raft]
+**Raft** is a consensus algorithm. It u",UNREVIEWED,seed occurrence from Gold v1 surface gold:algorithm:raft; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.","s help coordinate replicated state.
+2.2 [Raft]
+**Raft** is a consensus algorithm. It u"
+gold2:occ:985bcb60fe9f9bbe8d6ee9259fe07cf4e4649d02f346f3af33ef281df9ca6148,LEXICAL,Algorithm,Raft,1638,1642,"coordinate replicated state.
+2.2 Raft
+**[Raft]** is a consensus algorithm. It uses lea",UNREVIEWED,seed occurrence from Gold v1 surface gold:algorithm:raft; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.","coordinate replicated state.
+2.2 Raft
+**[Raft]** is a consensus algorithm. It uses lea"
+gold2:occ:7d4cac4c2776203a7b5aba122f1510409c43a2b7e36024244ca93e3363f5ba22,LEXICAL,Algorithm,Raft,1888,1892,"aintained across multiple nodes. In the [Raft] example, log replication helps particip",UNREVIEWED,seed occurrence from Gold v1 surface gold:algorithm:raft; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.","aintained across multiple nodes. In the [Raft] example, log replication helps particip"
+gold2:occ:df91a3824c9aa05588883c1a038c8abfe3e512c3d6b278a5dc9173c7c02a7618,LEXICAL,Algorithm,Raft,2475,2479," | Agreement on a value or decision |
+| [Raft] | A consensus algorithm |
+| Replicated",UNREVIEWED,seed occurrence from Gold v1 surface gold:algorithm:raft; requires adjudication,POSITIVE,MEDIUM,"The marked surface appears as a glossary/table entry. It appears to denote the declared domain concept or algorithm, but confirm that the annotation policy includes lexical mentions inside tables."," | Agreement on a value or decision |
+| [Raft] | A consensus algorithm |
+| Replicated"
+gold2:occ:94aae3339ba39f0a0db3f55411919328521018eb70eb66421b5e4780ed13bb49,LEXICAL,Concept,leader election,1679,1694,aft** is a consensus algorithm. It uses [leader election] and log replication to coordinate a rep,UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:leader-election; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.",aft** is a consensus algorithm. It uses [leader election] and log replication to coordinate a rep
+gold2:occ:fd55fe25cf50950fdfef9c4d5c61e6da5528549e5d78d95225e593fe2e88f54c,LEXICAL,Concept,log replication,1699,1714, algorithm. It uses leader election and [log replication] to coordinate a replicated log among pa,UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:log-replication; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.", algorithm. It uses leader election and [log replication] to coordinate a replicated log among pa
+gold2:occ:952cf6abbb9e35cef4954f7f1b81e63f6bdb53d64ed32a1100aaa5650640f49d,LEXICAL,Concept,log replication,1902,1917,"ss multiple nodes. In the Raft example, [log replication] helps participating nodes converge on t",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:log-replication; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.","ss multiple nodes. In the Raft example, [log replication] helps participating nodes converge on t"
+gold2:occ:831d38fb086f17e30db0c34c677e0131de04c0e744a05e866f88f7f45e047162,LEXICAL,Concept,replicated log,1731,1745,"ion and log replication to coordinate a [replicated log] among participating nodes.
+2.3 Replicat",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:replicated-log; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.","ion and log replication to coordinate a [replicated log] among participating nodes.
+2.3 Replicat"
+gold2:occ:1dfbffbc8f8d925117240e4565daace2c172b27c2b644ebea005a18f834f4128,LEXICAL,Concept,replicated log,1796,1810,"icipating nodes.
+2.3 Replicated Log
+A **[replicated log]** is an ordered sequence of entries mai",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:replicated-log; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.","icipating nodes.
+2.3 Replicated Log
+A **[replicated log]** is an ordered sequence of entries mai"
+gold2:occ:f91c8c52acc7222f4e92ff2da2fb0dc1d970e7caf745ccec2c8395dcbfb19582,LEXICAL,Concept,fault tolerance,2173,2188,"mponents. Replication can contribute to [fault tolerance], but replication alone does not guarant",UNREVIEWED,seed occurrence from Gold v1 surface gold:concept:fault-tolerance; requires adjudication,POSITIVE,HIGH,"The marked surface is used as a domain term or named algorithm in explanatory prose or a glossary entry, and its context supports the declared lexical semantic type.","mponents. Replication can contribute to [fault tolerance], but replication alone does not guarant"
