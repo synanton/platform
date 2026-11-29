@@ -1,0 +1,53 @@
+# Provider-Neutral Model Benchmark Harness
+
+**Issues:** #1013 (evaluation harness), #1014 (experiment manifests)
+**Status:** Offline harness + mandatory synthetic dry-run gate. No model inference.
+
+## Reproducibility boundary
+
+The harness and manifest are one unit:
+
+1. **Inputs** — canonical source, prompt, output schema, provider output, evaluator version, and an adjudicated Gold v2 revision.
+2. **Manifest** — pins profile, provider, model revision, runtime, quantization, hardware/provider identity, prompt/schema/evaluator/corpus/configuration digests, and output checksums.
+3. **Artifacts** — immutable raw candidates, evaluated results, manifest, and `SHA256SUMS`. Existing run directories are never overwritten.
+4. **Gold gate** — `gold_v2.py` accepts only `datasetStatus=ADJUDICATED`; only `POSITIVE` + `HUMAN_ADJUDICATED` lexical occurrences become expected matches. Ambiguous, negative, and out-of-scope occurrences remain in the inventory for independent reporting.
+5. **Evaluation** — reports exact span, exact span + type, overlap, evidence invalidity, duplicates, ambiguity, and unclassified cases independently through the layered evaluator.
+
+## Mandatory dry-run gate
+
+Paid inference is blocked until the offline gate passes. The gate covers:
+
+| Case | Expected category |
+|---|---|
+| Exact span + type | `EXACT_MATCH` |
+| Exact span + wrong type | `EXACT_SPAN_WRONG_TYPE` |
+| Overlapping non-exact span | `OVERLAP_ONLY` |
+| Invalid canonical range | `EVIDENCE_INVALID` |
+| Duplicate occurrence | `DUPLICATE` |
+| Ambiguous candidate | `AMBIGUOUS` |
+| Missing provenance | `EVIDENCE_INVALID` |
+| Deterministic replay + checksums | identical bytes/digests; overwrite refused |
+
+The gate contacts no model provider and changes no historical benchmark status.
+
+## Run
+
+```bash
+python3 -m unittest discover -s tools/it-books-synthetic/model_benchmark -p 'test_*.py' -v
+
+python3 tools/it-books-synthetic/model_benchmark/dry_run.py \
+  --out /tmp/synanton-model-dry-run
+```
+
+## Manifest profiles
+
+- `SYNTHETIC` — offline dry run; requires harness version.
+- `GPU5` — local GPU; requires node, device UUID, driver, and CUDA versions.
+- `GPU7` — hosted provider; requires provider ID, model ID, and pricing policy.
+- `EXTERNAL_VM` — rented GPU VM; requires provider, region, GPU model, and GPU UUID.
+
+Secrets (`api_key`, tokens, passwords, authorization headers) are rejected by the validator.
+
+## Boundaries
+
+No inference, model load, provider spend, K8S operation, V6-A rerun, or V6-B execution is authorized by this harness. Gold v1, historical runs, ontology content, and scoring remain unchanged. The annotation pipeline (#1006) must implement the pinned `knowledge-annotation-v1` contract and must not redefine identity, lifecycle, dataset digest, or adjudication semantics.
