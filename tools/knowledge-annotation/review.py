@@ -20,6 +20,11 @@ class ReviewError(ValueError):
     pass
 
 
+def _placeholder(value: str) -> bool:
+    upper = value.upper()
+    return upper.startswith('REPLACE_') or 'PLACEHOLDER' in upper
+
+
 def build_queue(dataset: dict) -> dict:
     validate_dataset(dataset)
     queue = []
@@ -58,10 +63,13 @@ def apply_decisions(dataset: dict, decisions_doc: dict) -> dict:
     for field in ['sessionId', 'reviewer', 'reviewedAt', 'policyVersion']:
         if not isinstance(session.get(field), str) or not session[field].strip():
             raise ReviewError(f'reviewSession: missing {field}')
+    for field in ['reviewer', 'reviewedAt']:
+        if _placeholder(session[field]):
+            raise ReviewError(f'reviewSession: replace {field} placeholder before adjudication')
     document_type = decisions_doc.get('documentType', '')
-    if isinstance(document_type, str) and (
-            'AI_PROPOSED' in document_type.upper() or 'NOT_HUMAN' in document_type.upper()):
-        raise ReviewError('AI-proposed review documents cannot be applied as human decisions')
+    if isinstance(document_type, str) and any(marker in document_type.upper() for marker in (
+            'AI_PROPOSED', 'NOT_HUMAN', 'REVIEW_REQUIRED', 'NOT_ADJUDICATED')):
+        raise ReviewError('document is not a human adjudication document')
     decisions = decisions_doc.get('decisions')
     if not isinstance(decisions, list) or not decisions:
         raise ReviewError('decisions must be a non-empty array')
@@ -91,6 +99,9 @@ def apply_decisions(dataset: dict, decisions_doc: dict) -> dict:
             'reviewedAt': decision.get('reviewedAt', session['reviewedAt']),
             'notes': decision.get('notes', ''),
         }
+        for field in ['reviewer', 'reviewedAt']:
+            if _placeholder(entry[field]):
+                raise ReviewError(f'decisions[{index}]: replace {field} placeholder')
         for field in ['rationale', 'sourceContext']:
             if field in decision:
                 if not isinstance(decision[field], str):
