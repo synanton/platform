@@ -193,5 +193,16 @@ class ReviewProposalFieldTest(unittest.TestCase):
         original = dataset()
         decisions = self._decisions(original, ['POSITIVE', 'NEGATIVE'])
         decisions['documentType'] = 'AI_PROPOSED_REVIEW_NOT_HUMAN_DECISIONS'
-        with self.assertRaisesRegex(ReviewError, 'AI-proposed'):
+        with self.assertRaisesRegex(ReviewError, 'human adjudication'):
+            apply_decisions(original, decisions)
+
+    def test_template_and_placeholders_are_rejected(self):
+        original = dataset()
+        decisions = self._decisions(original, ['POSITIVE', 'NEGATIVE'])
+        decisions['documentType'] = 'HUMAN_REVIEW_REQUIRED_NOT_ADJUDICATED'
+        with self.assertRaisesRegex(ReviewError, 'human adjudication'):
+            apply_decisions(original, decisions)
+        decisions.pop('documentType')
+        decisions['reviewSession'] = {**SESSION, 'reviewer': 'REPLACE_WITH_HUMAN_REVIEWER'}
+        with self.assertRaisesRegex(ReviewError, 'replace reviewer'):
             apply_decisions(original, decisions)

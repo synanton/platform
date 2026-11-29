@@ -81,6 +81,20 @@ python3 tools/knowledge-annotation/review_packet.py packet \
 
 `review-decisions.json` is marked `AI_PROPOSED_REVIEW_NOT_HUMAN_DECISIONS`. `review.py apply` rejects it; a human must inspect every occurrence and produce explicit human decisions. The `rationale` and `sourceContext` fields are preserved in `reviewSession.decisionLog` once human decisions are applied.
 
+## Human decisions template
+
+`review-decisions-human-template.json` contains all 58 occurrences with AI-assisted `rationale`/`sourceContext`, but every status is `UNREVIEWED` and reviewer/timestamp fields are placeholders. It fails closed.
+
+To create real decisions:
+
+1. Copy the template to a new file.
+2. Replace every `UNREVIEWED` with `POSITIVE`, `NEGATIVE`, `AMBIGUOUS`, or `OUT_OF_SCOPE`.
+3. Replace `REPLACE_WITH_HUMAN_REVIEWER` and `REPLACE_WITH_ISO8601`.
+4. Remove the template `documentType` or set it to `HUMAN_DECISIONS`.
+5. Run `review.py apply` and validate the result.
+
+The pipeline also rejects placeholder reviewer/timestamp values and template document types.
+
 ## Boundaries
 
 Gold v1, historical runs, ontology content, scoring, and V6-A3 artifacts remain unchanged. No model output is accepted as gold without human adjudication. No benchmark run or V6-B execution is authorized.
