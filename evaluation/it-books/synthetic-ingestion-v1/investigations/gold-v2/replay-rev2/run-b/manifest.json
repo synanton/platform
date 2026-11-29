@@ -1,0 +1,27 @@
+{
+  "artifacts": {
+    "evaluatedResults": "sha256:bf0b625ee6b49aaca80b9f15b51fb2231b28452ddb006d2931835a362f0bfad2",
+    "rawCandidates": "sha256:94316cb87e9cf06d8502a1f1c973d66eeedfc0440a167abc9f46b3b058a90796"
+  },
+  "candidateDatasetDigest": "sha256:f540937d6406181c1e544ebfe9ccaf6d828362e860902ce1aad5dd9521497d7f",
+  "candidateDatasetId": "it-books-gold-v2-candidate",
+  "configurationDigest": "sha256:02b6241bb173f38494ef76451fcd13e03579db0cde0a4906693861799ad4d6ac",
+  "corpusDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+  "createdAt": "2026-11-29T00:00:00Z",
+  "evaluatorVersion": "v6a-layered-v1",
+  "goldDatasetDigest": "sha256:97737d97385e7e337fd40ed5bce2319883134f684eabe043a773603bf0ced70b",
+  "goldDatasetId": "it-books-gold-v2-candidate",
+  "goldDatasetRevision": 2,
+  "goldDatasetStatus": "ADJUDICATED",
+  "harnessVersion": "gold-v2-replay-v1",
+  "modelId": "seed-inventory",
+  "modelRevision": "v1",
+  "profile": "SYNTHETIC",
+  "promptDigest": "sha256:c9982de53969cf06c86d38629177dca4e6ed7f50ab177ad5f5d4ccf833bbfeff",
+  "provider": "seed-inventory",
+  "quantization": "none",
+  "runId": "gold-v2-rev2-seed-replay",
+  "runtime": "python",
+  "schemaDigest": "sha256:5c7088dc8af58a4d24e259b1edef72814a5a7c6b90594fae51a0f0cce5e1f061",
+  "schemaVersion": "model-experiment-manifest-v1"
+}

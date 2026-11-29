@@ -1,0 +1,159 @@
+{
+  "adjudication": {
+    "decisionCount": 58,
+    "excluded": [
+      {
+        "occurrenceId": "gold2:occ:e2c38c1eda6509c6a87eb43851c61ee1f91ef8a3ce472fb1792d56462db5d534",
+        "semanticType": "Concept",
+        "span": [
+          2661,
+          2665
+        ],
+        "surface": "node",
+        "track": "LEXICAL"
+      },
+      {
+        "occurrenceId": "gold2:occ:a35f7793ca65bd2b030e7f8051c4e4ee4e2aaff430a38d5b77d69d3d814b0a38",
+        "semanticType": "Concept",
+        "span": [
+          2682,
+          2686
+        ],
+        "surface": "node",
+        "track": "LEXICAL"
+      },
+      {
+        "occurrenceId": "gold2:occ:e7f187aff7ebbcccd3a3e8c11b11d7329195b88339eda17ed5456d8a6a450129",
+        "semanticType": "Concept",
+        "span": [
+          2689,
+          2693
+        ],
+        "surface": "node",
+        "track": "LEXICAL"
+      },
+      {
+        "occurrenceId": "gold2:occ:6061a9d4f6231f7d68b9f43dd03100eab37eff98222c445044d1c0fb2705a034",
+        "semanticType": "Concept",
+        "span": [
+          2711,
+          2715
+        ],
+        "surface": "node",
+        "track": "LEXICAL"
+      },
+      {
+        "occurrenceId": "gold2:occ:0ca316304b399ec5acf20362cc01db1b9668f026ef6281728ca5d8199a261a46",
+        "semanticType": "Concept",
+        "span": [
+          2671,
+          2678
+        ],
+        "surface": "message",
+        "track": "LEXICAL"
+      }
+    ],
+    "rationalePresent": 58,
+    "selectedDecisionCount": 58,
+    "sourceContextPresent": 58,
+    "unresolvedDecisions": 0,
+    "unresolvedDisagreements": 0
+  },
+  "coverage": {
+    "repeatedSurfaces": {
+      "Consensus": 4,
+      "RPC": 4,
+      "Raft": 4,
+      "distributed system": 2,
+      "log replication": 2,
+      "message": 5,
+      "node": 18,
+      "replicated log": 2
+    },
+    "semanticTypeCounts": {
+      "Algorithm": 4,
+      "Author": 1,
+      "Book": 1,
+      "Chapter": 2,
+      "Concept": 40,
+      "Section": 10
+    },
+    "sourceLength": 2833,
+    "tracks": {
+      "LEXICAL": {
+        "coverageRatio": 0.109425,
+        "coveredChars": 310,
+        "gapCount": 45,
+        "occurrences": 44,
+        "statusCounts": {
+          "OUT_OF_SCOPE": 5,
+          "POSITIVE": 39
+        }
+      },
+      "METADATA": {
+        "coverageRatio": 0.003883,
+        "coveredChars": 11,
+        "gapCount": 2,
+        "occurrences": 1,
+        "statusCounts": {
+          "POSITIVE": 1
+        }
+      },
+      "STRUCTURAL": {
+        "coverageRatio": 0.109778,
+        "coveredChars": 311,
+        "gapCount": 13,
+        "occurrences": 13,
+        "statusCounts": {
+          "POSITIVE": 13
+        }
+      }
+    }
+  },
+  "generatedAt": "2026-11-29T00:00:00Z",
+  "gold": {
+    "datasetDigest": "sha256:97737d97385e7e337fd40ed5bce2319883134f684eabe043a773603bf0ced70b",
+    "datasetId": "it-books-gold-v2-candidate",
+    "datasetRevision": 2,
+    "datasetStatus": "ADJUDICATED",
+    "occurrenceCount": 58,
+    "previousDatasetDigest": "sha256:f540937d6406181c1e544ebfe9ccaf6d828362e860902ce1aad5dd9521497d7f",
+    "reviewCounts": {
+      "HUMAN_ADJUDICATED": 58
+    },
+    "statusCounts": {
+      "OUT_OF_SCOPE": 5,
+      "POSITIVE": 53
+    },
+    "trackCounts": {
+      "LEXICAL": 44,
+      "METADATA": 1,
+      "STRUCTURAL": 13
+    }
+  },
+  "limitations": [
+    "Coverage is limited to occurrences of the original Gold v1 surfaces.",
+    "The replay uses the deterministic seed inventory, not model output.",
+    "Lexical coverage is not exhaustive; 45 lexical gap ranges remain.",
+    "Structural and metadata tracks need independent expansion and evaluation adapters.",
+    "No inference, spend, GPU allocation, K8S operation, or authoritative run occurred."
+  ],
+  "replay": {
+    "categoryCounts": {
+      "EXACT_MATCH": 39,
+      "OUT_OF_SCOPE": 5
+    },
+    "checksumsVerified": true,
+    "evaluatedOutcome": "PASS",
+    "goldDatasetDigest": "sha256:97737d97385e7e337fd40ed5bce2319883134f684eabe043a773603bf0ced70b",
+    "goldDatasetRevision": 2,
+    "identical": {
+      "evaluatedResults": true,
+      "manifest": true,
+      "rawCandidates": true
+    },
+    "producer": "seed-inventory (deterministic, not a model)",
+    "status": "PASS"
+  },
+  "reportVersion": "gold-v2-adjudication-report-v1"
+}

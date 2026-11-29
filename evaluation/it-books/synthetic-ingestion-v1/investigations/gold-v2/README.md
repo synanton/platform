@@ -5,6 +5,19 @@
 **Schema:** `knowledge-annotation-v1` at `104e6db4`
 **Artifact:** `candidate-inventory.json`
 
+## Adjudicated revision 2
+
+`gold-v2-adjudicated.json` is the first human-adjudicated revision:
+
+- 58 occurrences: 53 `POSITIVE`, 5 `OUT_OF_SCOPE`
+- all 58 `HUMAN_ADJUDICATED`
+- revision 2, previous digest `sha256:f540937d6406...`
+- digest `sha256:97737d97385e...`
+- 58 decision-log entries with rationale and source context
+- no unresolved decisions or disagreements
+
+This is an initial reviewed regression set, not exhaustive Gold v2 coverage.
+
 ## What this is
 
 A reproducible seed inventory generated from the frozen P1 structural canonical text and the 25 selected Gold v1 surfaces. Every occurrence of each Gold v1 surface is enumerated, including repeated body/table/appendix occurrences.
@@ -94,6 +107,26 @@ To create real decisions:
 5. Run `review.py apply` and validate the result.
 
 The pipeline also rejects placeholder reviewer/timestamp values and template document types.
+
+## Offline replay and reports
+
+The revision-2 replay is under `replay-rev2/` and records the exact Gold v2 digest in its manifest:
+
+```bash
+python3 tools/it-books-synthetic/model_benchmark/replay_gold_v2.py \
+  --gold evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/gold-v2-adjudicated.json \
+  --inventory evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/candidate-inventory.json \
+  --canonical evaluation/it-books/synthetic-ingestion-v1/investigations/v6a3/data/canonical-text.txt \
+  --out evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/replay-rev2
+```
+
+Result: replay `PASS`, evaluation `PASS`, 39 exact lexical matches, 5 out-of-scope candidates, checksums verified, two runs byte-identical.
+
+- `adjudication-report.json` — machine-readable adjudication/coverage/replay report.
+- `adjudication-report.md` — human-readable report.
+- `coverage-adjudicated.json` — per-track coverage and gap ranges.
+
+The replay producer is the deterministic seed inventory, not a model.
 
 ## Boundaries
 
