@@ -134,3 +134,36 @@ class ReviewTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ReviewRevisionTest(unittest.TestCase):
+    def _decisions(self, doc, statuses):
+        return {
+            'reviewSession': SESSION,
+            'decisions': [
+                {'occurrenceId': occurrence['occurrenceId'], 'annotationStatus': status}
+                for occurrence, status in zip(doc['occurrences'], statuses)
+            ],
+        }
+
+    def test_same_decisions_are_deterministic(self):
+        original = dataset()
+        decisions = self._decisions(original, ['POSITIVE', 'NEGATIVE'])
+        first = apply_decisions(original, decisions)
+        second = apply_decisions(original, decisions)
+        self.assertEqual(first, second)
+        self.assertEqual(first['datasetDigest'], second['datasetDigest'])
+        self.assertEqual(original, dataset())
+
+    def test_revised_decision_creates_new_revision_without_mutating_prior(self):
+        original = dataset()
+        first = apply_decisions(original, self._decisions(original, ['POSITIVE', 'NEGATIVE']))
+        first_snapshot = copy.deepcopy(first)
+        second = apply_decisions(first, self._decisions(first, ['POSITIVE', 'POSITIVE']))
+        self.assertEqual(first, first_snapshot)
+        self.assertEqual(second['datasetRevision'], first['datasetRevision'] + 1)
+        self.assertEqual(second['previousDatasetDigest'], first['datasetDigest'])
+        self.assertNotEqual(second['datasetDigest'], first['datasetDigest'])
+        self.assertEqual(second['occurrences'][1]['annotationStatus'], 'POSITIVE')
+        self.assertEqual(first['occurrences'][1]['annotationStatus'], 'NEGATIVE')
+        self.assertEqual(validate_dataset(second)['statusCounts'], {'POSITIVE': 2})
