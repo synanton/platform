@@ -1,0 +1,17 @@
+# External Model Research
+
+**Status:** K8S-independent research preparation. No inference, GPU allocation, provider spend, or benchmark execution.
+
+| Document | Issue | Contents |
+|---|---|---|
+| [historical-evidence.md](historical-evidence.md) | #1010 | Source-linked audit of GPU-5/GPU-7 evidence, dates, limitations, reuse recommendations |
+| [gpu5-candidate-matrix.md](gpu5-candidate-matrix.md) | #1011 | 16-GB GPU-5 candidate matrix, configuration pins, smoke fixture, execution prerequisites |
+| [gpu7-catalog/](gpu7-catalog/) | #1012 | Dated OpenCode catalog snapshot, capability matrix, shortlist, guard-only runbook |
+
+## Boundaries
+
+- Historical metrics are not current Gold v2 results.
+- Candidate matrices are planning only; no model is reported as tested without an actual run record.
+- GPU-7 catalog/model-list discovery is not inference capability proof.
+- No production provider change, provider spend, K8S operation, or authoritative V6-A/V6-B run is authorized.
+- Raw model candidates and evaluated outputs remain separate.
