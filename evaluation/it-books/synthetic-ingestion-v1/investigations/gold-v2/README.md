@@ -32,6 +32,27 @@ python3 tools/knowledge-annotation/validate_gold_v2.py \
   evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/candidate-inventory.json
 ```
 
+## Review workflow
+
+Generate the review queue:
+
+```bash
+python3 tools/knowledge-annotation/review.py queue \
+  evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/candidate-inventory.json \
+  --out evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/review-queue.json
+```
+
+Apply explicit human decisions to produce an `ADJUDICATED` revision with lineage:
+
+```bash
+python3 tools/knowledge-annotation/review.py apply \
+  evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/candidate-inventory.json \
+  path/to/review-decisions.json \
+  --out path/to/gold-v2-adjudicated.json
+```
+
+Multiple decisions for one occurrence are preserved but require an explicit `resolutions` entry; unresolved disagreements and missing decisions fail closed. The current queue is **58 unreviewed candidates**, not an adjudicated revision.
+
 ## Boundaries
 
 Gold v1, historical runs, ontology content, scoring, and V6-A3 artifacts remain unchanged. No model output is accepted as gold without human adjudication. No benchmark run or V6-B execution is authorized.
