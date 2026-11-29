@@ -1,0 +1,104 @@
+{
+  "coverage": {
+    "sourceLength": 2833,
+    "tracks": {
+      "LEXICAL": {
+        "coverageRatio": 0.13731,
+        "coveredChars": 389,
+        "gapCount": 50,
+        "occurrences": 50,
+        "statusCounts": {
+          "OUT_OF_SCOPE": 6,
+          "POSITIVE": 44
+        }
+      },
+      "METADATA": {
+        "coverageRatio": 0.051535,
+        "coveredChars": 146,
+        "gapCount": 7,
+        "occurrences": 6,
+        "statusCounts": {
+          "POSITIVE": 6
+        }
+      },
+      "STRUCTURAL": {
+        "coverageRatio": 0.112248,
+        "coveredChars": 318,
+        "gapCount": 14,
+        "occurrences": 14,
+        "statusCounts": {
+          "POSITIVE": 14
+        }
+      }
+    }
+  },
+  "decisionReconciliation": {
+    "carriedForwardOccurrences": 57,
+    "decisionLogEntries": 13,
+    "existingOccurrenceOverrides": 1,
+    "newOccurrences": 12,
+    "note": "13 decisions = 12 new candidates + 1 explicit override of an existing RPC occurrence; 57 occurrences were carried forward and are not new annotations.",
+    "totalOccurrences": 70
+  },
+  "generatedAt": "2026-11-29T00:00:00Z",
+  "gold": {
+    "candidateDatasetDigest": "sha256:bf79beb50b65897be876e386f778199826de882be45c8e8cde737524dca563f9",
+    "datasetDigest": "sha256:125d84bbbd8b42216d40aa93cfa2ce6b37c6fad3d92ff8b2bfd9a1515ee02916",
+    "datasetId": "it-books-gold-v2-candidate",
+    "datasetRevision": 3,
+    "datasetStatus": "ADJUDICATED",
+    "occurrenceCount": 70,
+    "previousDatasetDigest": "sha256:bf79beb50b65897be876e386f778199826de882be45c8e8cde737524dca563f9",
+    "reviewCounts": {
+      "HUMAN_ADJUDICATED": 70
+    },
+    "revision2DatasetDigest": "sha256:97737d97385e7e337fd40ed5bce2319883134f684eabe043a773603bf0ced70b",
+    "statusCounts": {
+      "OUT_OF_SCOPE": 6,
+      "POSITIVE": 64
+    },
+    "trackCounts": {
+      "LEXICAL": 50,
+      "METADATA": 6,
+      "STRUCTURAL": 14
+    }
+  },
+  "limitations": [
+    "Coverage remains limited to the frozen synthetic source and its headings/metadata/term set.",
+    "The replay producer is the deterministic seed inventory, not a model.",
+    "This is a regression baseline, not an exhaustive Gold v2 corpus.",
+    "No inference, spend, GPU allocation, K8S operation, or authoritative run occurred."
+  ],
+  "policyResolution": {
+    "combinedExpression": "Remote Procedure Call (RPC)",
+    "combinedExpressionSpan": [
+      1199,
+      1226
+    ],
+    "innerRpcOccurrenceId": "gold2:occ:0d08094fe41afaa7a2c4bfd2b8e395cc8144e2074e793e6672de9195911a48e3",
+    "innerRpcSpan": [
+      1222,
+      1225
+    ],
+    "innerRpcStatus": "OUT_OF_SCOPE",
+    "overlappingPositiveLexicalOccurrences": 0
+  },
+  "replay": {
+    "categoryCounts": {
+      "EXACT_MATCH": 44,
+      "OUT_OF_SCOPE": 6
+    },
+    "checksumsVerified": true,
+    "evaluatedOutcome": "PASS",
+    "goldDatasetDigest": "sha256:125d84bbbd8b42216d40aa93cfa2ce6b37c6fad3d92ff8b2bfd9a1515ee02916",
+    "goldDatasetRevision": 3,
+    "identical": {
+      "evaluatedResults": true,
+      "manifest": true,
+      "rawCandidates": true
+    },
+    "producer": "seed-inventory (deterministic, not a model)",
+    "status": "PASS"
+  },
+  "reportVersion": "gold-v2-revision3-adjudication-report-v1"
+}

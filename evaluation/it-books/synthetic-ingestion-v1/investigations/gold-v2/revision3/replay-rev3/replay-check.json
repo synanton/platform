@@ -1,0 +1,21 @@
+{
+  "candidateDatasetDigest": "sha256:bf79beb50b65897be876e386f778199826de882be45c8e8cde737524dca563f9",
+  "candidateDatasetId": "it-books-gold-v2-candidate",
+  "categoryCounts": {
+    "EXACT_MATCH": 44,
+    "OUT_OF_SCOPE": 6
+  },
+  "checksumsVerified": true,
+  "evaluatedOutcome": "PASS",
+  "expectedLexicalOccurrences": 44,
+  "goldDatasetDigest": "sha256:125d84bbbd8b42216d40aa93cfa2ce6b37c6fad3d92ff8b2bfd9a1515ee02916",
+  "goldDatasetId": "it-books-gold-v2-candidate",
+  "goldDatasetRevision": 3,
+  "goldDatasetStatus": "ADJUDICATED",
+  "identical": {
+    "evaluatedResults": true,
+    "manifest": true,
+    "rawCandidates": true
+  },
+  "status": "PASS"
+}

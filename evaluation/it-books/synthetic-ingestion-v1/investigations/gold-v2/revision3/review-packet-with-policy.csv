@@ -1,0 +1,33 @@
+occurrenceId,producerTrack,semanticType,surface,start,end,context,seedStatus,notes
+gold2:occ:6d2df5d458cbecebc90d6c37a55a86080905a101c10bd9b4910b44e90c037026,STRUCTURAL,Section,Preface,309,316,"ture metadata; not domain knowledge -->
+[Preface]
+This short primer introduces a small se",UNREVIEWED,Uncovered heading from the frozen source; structural expansion candidate.
+gold2:occ:3013348f7c5fc5826061290f01816b259d7ec7256b792c69733d341750c0ba48,METADATA,Edition,1,83,84,"er
+**Author:** Alex Morgan **Edition:** [1] **Document ID:** synthetic-distributed-",UNREVIEWED,Missing metadata value; occurrence-level metadata candidate.
+gold2:occ:8ac2617f0507cc6d5f77e496b69b6d8bf3f56066efa2f1d7eeb9b7a0c2479e76,METADATA,Document ID,synthetic-distributed-systems-primer-v1,102,141," Morgan **Edition:** 1 **Document ID:** [synthetic-distributed-systems-primer-v1]
+<!-- SPDX-License-Identifier: CC0-1.0 -",UNREVIEWED,Missing metadata value; occurrence-level metadata candidate.
+gold2:occ:b859a6fa20a64c247147910db6d720e86c950043544bfcd9cf9766c397dd484f,METADATA,SPDX-License-Identifier,CC0-1.0,172,179,"primer-v1
+<!-- SPDX-License-Identifier: [CC0-1.0] --> <!-- Source: synthetic fixture; gen",UNREVIEWED,Missing metadata value; occurrence-level metadata candidate.
+gold2:occ:885cda9347c4c4b6ce69f2847148ca5ed4da2b91cd82644aa95994ca4c4012ec,METADATA,Source,synthetic fixture; generated for ingestion testing,197,247,se-Identifier: CC0-1.0 --> <!-- Source: [synthetic fixture; generated for ingestion testing] --> <!-- Version: fixture metadata; not,UNREVIEWED,Missing metadata value; occurrence-level metadata candidate.
+gold2:occ:f02594239358be7160f55fda06202f405dab2f366b354d6fcee7fe99fa0a9f8b,METADATA,Version,fixture metadata; not domain knowledge,266,304,"for ingestion testing --> <!-- Version: [fixture metadata; not domain knowledge] -->
+Preface
+This short primer introduce",UNREVIEWED,Missing metadata value; occurrence-level metadata candidate.
+gold2:occ:967f94248aedd84bf92d29ccbae35150ec2699d8b5e4ad825e85fbf569a441a1,LEXICAL,Concept,Remote Procedure Call (RPC),1199,1226,"may send a response.
+1.4 Acronym: RPC
+**[Remote Procedure Call (RPC)]** is a mechanism that lets one process",UNREVIEWED,"Combined expression candidate; policy says this is one occurrence. It overlaps the legacy RPC occurrence at 1222-1225, which requires explicit policy resolution."
+gold2:occ:04c62c22bce668cae77311b5a80a9d61d3dc132efd1c1c1b8aba8577a09989d1,LEXICAL,Concept,Fault tolerance,2018,2033,"ommitted entries.
+2.4 Fault Tolerance
+**[Fault tolerance]** is the ability of a system to continu",UNREVIEWED,Capitalized bold definition occurrence; policy preserves exact surface and span.
+gold2:occ:950c7b387d6e70a48569b5cc1a5c086cd2c4e0f19dd4f691ea6cb79dd0befa33,LEXICAL,Concept,Node,2306,2310," Term | Short description |
+|---|---|
+| [Node] | An independent participant |
+| Messag",UNREVIEWED,Glossary/table occurrence; eligible under the occurrence-level policy.
+gold2:occ:a2e8ce37f60787f247fbce1d794deb245a62d4d4f45e2fbbf769d42f050b5b7e,LEXICAL,Concept,Message,2344,2351,"| Node | An independent participant |
+| [Message] | Information exchanged between nodes |",UNREVIEWED,Glossary/table occurrence; eligible under the occurrence-level policy.
+gold2:occ:37225cedb49ae671fc217275982d6665ce0e3fce482ad878cfa8071466b2bfde,LEXICAL,Concept,Replicated log,2508,2522,"on |
+| Raft | A consensus algorithm |
+| [Replicated log] | An ordered sequence of replicated ent",UNREVIEWED,Glossary/table occurrence; eligible under the occurrence-level policy.
+gold2:occ:2dd3ffccfa15581fff5a6e32c8ed7dc42bfc3277eb1b0c42d2649873b87b3cfc,LEXICAL,Concept,Fault tolerance,2571,2586,"ered sequence of replicated entries |
+| [Fault tolerance] | Continued service despite component f",UNREVIEWED,Glossary/table occurrence; eligible under the occurrence-level policy.
+gold2:occ:0d08094fe41afaa7a2c4bfd2b8e395cc8144e2074e793e6672de9195911a48e3,LEXICAL,Concept,RPC,1222,1225,"4 Acronym: RPC
+**Remote Procedure Call ([RPC])** is a mechanism that lets one process",POSITIVE,POLICY OVERRIDE: overlaps proposed Remote Procedure Call (RPC); explicit decision required.

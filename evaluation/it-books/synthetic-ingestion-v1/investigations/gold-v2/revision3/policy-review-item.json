@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "gold-v2-policy-review-v1",
+  "datasetId": "it-books-gold-v2-candidate",
+  "datasetRevision": 3,
+  "previousDatasetDigest": "sha256:97737d97385e7e337fd40ed5bce2319883134f684eabe043a773603bf0ced70b",
+  "conflict": {
+    "occurrenceId": "gold2:occ:0d08094fe41afaa7a2c4bfd2b8e395cc8144e2074e793e6672de9195911a48e3",
+    "surface": "RPC",
+    "span": [
+      1222,
+      1225
+    ],
+    "newCandidateSurface": "Remote Procedure Call (RPC)",
+    "newCandidateSpan": [
+      1199,
+      1226
+    ],
+    "requiredAction": "Explicit human adjudication must resolve the overlap; do not retain overlapping positive occurrences."
+  },
+  "existingOccurrence": {
+    "annotationStatus": "POSITIVE",
+    "canonicalIdentity": {
+      "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "contractId": "synanton.p1-structural-text",
+      "contractVersion": "1",
+      "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "projectionId": "p1-structural-text"
+    },
+    "evidence": {
+      "canonicalSlice": "RPC",
+      "kind": "EXACT"
+    },
+    "notes": "seed occurrence from Gold v1 surface gold:concept:rpc; requires adjudication",
+    "occurrenceId": "gold2:occ:0d08094fe41afaa7a2c4bfd2b8e395cc8144e2074e793e6672de9195911a48e3",
+    "producerTrack": "LEXICAL",
+    "provenance": {
+      "annotator": "RULE",
+      "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+      "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+      "recordedAt": "2026-11-29T00:00:00Z",
+      "reviewedAt": "2026-11-29T18:08:00Z",
+      "reviewer": "andreminin"
+    },
+    "reviewStatus": "HUMAN_ADJUDICATED",
+    "semanticType": "Concept",
+    "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+    "sourceFormat": "markdown",
+    "span": {
+      "boundary": "HALF_OPEN",
+      "end": 1225,
+      "start": 1222,
+      "unit": "UTF16_CODE_UNIT"
+    },
+    "surface": "RPC"
+  },
+  "newCandidate": {
+    "occurrenceId": "gold2:occ:967f94248aedd84bf92d29ccbae35150ec2699d8b5e4ad825e85fbf569a441a1",
+    "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+    "sourceFormat": "markdown",
+    "canonicalIdentity": {
+      "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "contractId": "synanton.p1-structural-text",
+      "contractVersion": "1",
+      "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "projectionId": "p1-structural-text"
+    },
+    "span": {
+      "start": 1199,
+      "end": 1226,
+      "unit": "UTF16_CODE_UNIT",
+      "boundary": "HALF_OPEN"
+    },
+    "surface": "Remote Procedure Call (RPC)",
+    "semanticType": "Concept",
+    "producerTrack": "LEXICAL",
+    "annotationStatus": "UNREVIEWED",
+    "reviewStatus": "PROPOSED",
+    "evidence": {
+      "kind": "EXACT",
+      "canonicalSlice": "Remote Procedure Call (RPC)"
+    },
+    "provenance": {
+      "annotator": "RULE",
+      "configurationDigest": "sha256:a5d44e7c73b213ca22809be911ae6686b891284f46233ecf1370eae17460ed28",
+      "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+      "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+      "recordedAt": "2026-11-29T00:00:00Z"
+    },
+    "notes": "Combined expression candidate; policy says this is one occurrence. It overlaps the legacy RPC occurrence at 1222-1225, which requires explicit policy resolution."
+  },
+  "sourceContext": "4 Acronym: RPC\n**Remote Procedure Call ([RPC])** is a mechanism that lets one process",
+  "note": "The existing RPC occurrence overlaps the proposed combined expression. If the full expression is accepted, explicitly revise the inner RPC occurrence (for example OUT_OF_SCOPE) so overlapping positives are not retained."
+}

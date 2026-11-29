@@ -1,0 +1,50 @@
+# Gold v2 Revision 3
+
+**Status:** ADJUDICATED.
+**Policy:** [Gold v2 Annotation Policy](../../../../../../docs/implementation/it-books/gold-v2-annotation-policy.md)
+**Baseline:** Revision 2 digest `sha256:97737d97385e...`
+**Candidate digest:** `sha256:bf79beb50b65...`
+**Adjudicated digest:** `sha256:125d84bbbd8b...`
+
+## Result
+
+- 70 occurrences: 64 `POSITIVE`, 6 `OUT_OF_SCOPE`.
+- Tracks: 14 structural, 6 metadata, 50 lexical.
+- All 70 occurrences are `HUMAN_ADJUDICATED`.
+- 57 revision-2 occurrences were carried forward.
+- 13 new human decisions were logged.
+- Revision 3 records `previousDatasetDigest` from the revision-3 candidate draft.
+
+## Policy conflict resolution
+
+`Remote Procedure Call (RPC)` is one full-span positive occurrence. The
+overlapping inner `RPC` occurrence at `[1222,1225]` was explicitly adjudicated
+`OUT_OF_SCOPE`, so no overlapping positive lexical occurrences remain.
+
+## Replay and coverage
+
+- Replay status: `PASS`.
+- Evaluation outcome: `PASS`.
+- `EXACT_MATCH`: 44.
+- `OUT_OF_SCOPE`: 6.
+- Two runs byte-identical; both `SHA256SUMS` verified.
+- Gold digest recorded in replay manifests: `sha256:125d84bbbd8b...`.
+- Producer: deterministic seed inventory, not a model.
+- Coverage: 14 structural, 6 metadata, 50 lexical occurrences.
+
+## Artifacts
+
+- `candidate-inventory.json` — 70-occurrence candidate draft.
+- `review-decisions-rev3-human.json` — 13 human decisions.
+- `gold-v2-adjudicated.json` — adjudicated revision 3.
+- `review-queue.json`, `review-packet*.csv` — review artifacts.
+- `policy-review-item.json` — overlap conflict history.
+- `coverage-report.json`, `coverage-adjudicated.json` — coverage.
+- `replay-rev3/` — two verified replay runs.
+
+## Boundaries
+
+This is still limited to the frozen synthetic source and the original Gold v1
+surfaces plus 12 targeted expansions. It is not exhaustive Gold v2 coverage.
+No inference, spend, GPU allocation, K8S operation, V6-A rerun, or V6-B
+execution occurred. V6-A remains failed; V6-B remains unauthorized.

@@ -1,0 +1,2881 @@
+{
+  "annotationPolicy": {
+    "boundary": "HALF_OPEN",
+    "guidelinesVersion": "gold-v2-occurrence-policy-v1",
+    "lineEndings": "LF",
+    "normalization": "NFC",
+    "occurrencePolicy": {
+      "aliasEquivalenceSeparateFromOccurrenceIdentity": true,
+      "capitalizationPreserved": true,
+      "combinedExpressionIsOneOccurrence": true,
+      "glossaryMentionsInScope": true,
+      "mode": "OCCURRENCE_LEVEL",
+      "overlappingPositiveOccurrencesForbidden": true,
+      "tableMentionsInScope": true
+    },
+    "scope": {
+      "excludedRegions": [],
+      "includedRegions": [
+        "full canonical text"
+      ],
+      "includedTracks": [
+        "STRUCTURAL",
+        "METADATA",
+        "LEXICAL"
+      ],
+      "sourceScope": "full frozen Markdown source as P1 structural canonical text; occurrence-level annotation policy; revision 3 expansion candidates; not exhaustive"
+    },
+    "spanUnit": "UTF16_CODE_UNIT"
+  },
+  "datasetDigest": "sha256:125d84bbbd8b42216d40aa93cfa2ce6b37c6fad3d92ff8b2bfd9a1515ee02916",
+  "datasetId": "it-books-gold-v2-candidate",
+  "datasetRevision": 3,
+  "datasetStatus": "ADJUDICATED",
+  "datasetVersion": "0.1.0",
+  "occurrences": [
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Distributed Systems: A Short Technical Primer",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:book:primer; requires adjudication",
+      "occurrenceId": "gold2:occ:119cdfe8cd8aed256b88f951ac30110a8d7fdd1e6b4dc321460c14d5026a54ed",
+      "producerTrack": "STRUCTURAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Book",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 45,
+        "start": 0,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Distributed Systems: A Short Technical Primer"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Alex Morgan",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:author:alex-morgan; requires adjudication",
+      "occurrenceId": "gold2:occ:292e5e073015bad7baf1518acdc66350a6e834a21367847404912f604596eb1f",
+      "producerTrack": "METADATA",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Author",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 69,
+        "start": 58,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Alex Morgan"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Chapter 1: Nodes and Communication",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:chapter:1; requires adjudication",
+      "occurrenceId": "gold2:occ:0d11acf0d9dc2ab52a2f797dd832091206762bfc39b3eb39837cbe503165de21",
+      "producerTrack": "STRUCTURAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Chapter",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 568,
+        "start": 534,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Chapter 1: Nodes and Communication"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Chapter 2: Coordination and Reliability",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:chapter:2; requires adjudication",
+      "occurrenceId": "gold2:occ:abcd9f10a45f445825071dbbd94379a7f14215b6537c51b1fe66e44a4042a955",
+      "producerTrack": "STRUCTURAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Chapter",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1472,
+        "start": 1433,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Chapter 2: Coordination and Reliability"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "1.1 Distributed Systems",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:section:1-1; requires adjudication",
+      "occurrenceId": "gold2:occ:90ad0ab9dbe03ca20284dc5c3d96dbd9c119768671c1ecf3014615118393ae64",
+      "producerTrack": "STRUCTURAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Section",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 592,
+        "start": 569,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "1.1 Distributed Systems"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "1.2 Definition: Node",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:section:1-2; requires adjudication",
+      "occurrenceId": "gold2:occ:51977357dfbe24ef085e2f25644a1e4f19fd32c3a6908c31676234b8172aefae",
+      "producerTrack": "STRUCTURAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Section",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 772,
+        "start": 752,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "1.2 Definition: Node"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "1.3 Definition: Message",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:section:1-3; requires adjudication",
+      "occurrenceId": "gold2:occ:8c4047fd9c050aef84a06479f4220df3f11bc325c3dfeb020e2cdc3f918ec2fa",
+      "producerTrack": "STRUCTURAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Section",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 928,
+        "start": 905,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "1.3 Definition: Message"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "1.4 Acronym: RPC",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:section:1-4; requires adjudication",
+      "occurrenceId": "gold2:occ:d0399cb6e65f39e2cbe8add36b0cdc7d3fd016c6b19a6f444245129bfae7d210",
+      "producerTrack": "STRUCTURAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Section",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1196,
+        "start": 1180,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "1.4 Acronym: RPC"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "2.1 Consensus",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:section:2-1; requires adjudication",
+      "occurrenceId": "gold2:occ:a06a825bcd9556f054fd1bd7c1c98b8c24dfc75509725db6eefca2171db7be7a",
+      "producerTrack": "STRUCTURAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Section",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1486,
+        "start": 1473,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "2.1 Consensus"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "2.2 Raft",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:section:2-2; requires adjudication",
+      "occurrenceId": "gold2:occ:9e051af7fc8e5b4c2c24ea0908b940ca801b5d6d4a01e61d45a518516defce56",
+      "producerTrack": "STRUCTURAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Section",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1635,
+        "start": 1627,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "2.2 Raft"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "2.3 Replicated Log",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:section:2-3; requires adjudication",
+      "occurrenceId": "gold2:occ:6f64eca9f0d05d569c71af995b2fc2992cdd3e78f04c086ac54b0e64a2dd809b",
+      "producerTrack": "STRUCTURAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Section",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1791,
+        "start": 1773,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "2.3 Replicated Log"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "2.4 Fault Tolerance",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:section:2-4; requires adjudication",
+      "occurrenceId": "gold2:occ:970b2289f6f6340ecc7ac34afcdcf180d98b490a6c215885ef2da85aa17ce54c",
+      "producerTrack": "STRUCTURAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Section",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 2015,
+        "start": 1996,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "2.4 Fault Tolerance"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Appendix A: Compact Reference",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:appendix:a; requires adjudication",
+      "occurrenceId": "gold2:occ:3e96ecc929965122fbb1c63dcc7bbd923e8819cd95a7a67f701183808d1cb1a4",
+      "producerTrack": "STRUCTURAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Section",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 2264,
+        "start": 2235,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Appendix A: Compact Reference"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Appendix B: Code Example",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:appendix:b; requires adjudication",
+      "occurrenceId": "gold2:occ:501df64fc49026b31d7ce18836959eee9d02a19835db6e53c25703849fdb4f9d",
+      "producerTrack": "STRUCTURAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Section",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 2660,
+        "start": 2636,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Appendix B: Code Example"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "distributed system",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:distributed-system; requires adjudication",
+      "occurrenceId": "gold2:occ:4377992c6e3a78290bb0c55af2457f71b9e6c6957efe8a64d398f01bb14ec431",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 615,
+        "start": 597,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "distributed system"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "distributed system",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:distributed-system; requires adjudication",
+      "occurrenceId": "gold2:occ:dac874882fd01f2c8e4e80d49531e9be589c4b0a1b1ac0d2569d9762cd7f714c",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 847,
+        "start": 829,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "distributed system"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "node",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:node; requires adjudication",
+      "occurrenceId": "gold2:occ:b4c0c7b69a4aaa76596846a9fbf2412440f4f906326a31dd1391a5ccb37861d4",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 663,
+        "start": 659,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "node"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "node",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:node; requires adjudication",
+      "occurrenceId": "gold2:occ:c968eeabab945874844306384cf7bee6f0238c954b8f1b24722bbb0b8defc9e0",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 710,
+        "start": 706,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "node"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "node",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:node; requires adjudication",
+      "occurrenceId": "gold2:occ:108acda26910ddb7c547436ef35ec6b0c42b7037f908c3a5fcb413cffb94efde",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 781,
+        "start": 777,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "node"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "node",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:node; requires adjudication",
+      "occurrenceId": "gold2:occ:026f59736f229b82e65ddc82b7cc2c40aec6fac0672542e73dfbb111e7c515e3",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 855,
+        "start": 851,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "node"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "node",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:node; requires adjudication",
+      "occurrenceId": "gold2:occ:3dca6bca8bd5a0ce22ac2237d126fae7819562ed8ea8ae1138e608b4359ddaad",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 990,
+        "start": 986,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "node"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "node",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:node; requires adjudication",
+      "occurrenceId": "gold2:occ:3c2fd426228a0e434e85a37d7342844da8f9e16936b850c66bd9767e3f563992",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1056,
+        "start": 1052,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "node"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "node",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:node; requires adjudication",
+      "occurrenceId": "gold2:occ:d9755af93f16ee1a83a60b55b72438b8d3bc3df5c516bc24b53d3b2677ddea4c",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1080,
+        "start": 1076,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "node"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "node",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:node; requires adjudication",
+      "occurrenceId": "gold2:occ:201e38aaef05e1f5747aec86e186ec23d70a94c6c308d4fddd12f579db8cb526",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1112,
+        "start": 1108,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "node"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "node",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:node; requires adjudication",
+      "occurrenceId": "gold2:occ:8629e9895a8950e148e45c715a8dcac051fcd2a7ca00a37ce037840f1a907b06",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1132,
+        "start": 1128,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "node"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "node",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:node; requires adjudication",
+      "occurrenceId": "gold2:occ:58ab9924c0af65ccce828a24a465d55eeb1610e8bb90be5459192d95d967ddcf",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1541,
+        "start": 1537,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "node"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "node",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:node; requires adjudication",
+      "occurrenceId": "gold2:occ:d755470d80bafb7bde97fec45b239d9992622b0176fbf7cb0c756cfec97e8dc3",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1770,
+        "start": 1766,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "node"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "node",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:node; requires adjudication",
+      "occurrenceId": "gold2:occ:f944464dd4c6cf317719371656d225271380487106d1472947043f5340d2b0d5",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1878,
+        "start": 1874,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "node"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "node",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:node; requires adjudication",
+      "occurrenceId": "gold2:occ:a97066541744d67ccefa54028853140b472a2300a12e80b202c1cbcd6d8ca972",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1942,
+        "start": 1938,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "node"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "node",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:node; requires adjudication",
+      "occurrenceId": "gold2:occ:f59d7a422e27664e0c2e35472770e893b9460ceefc7e5fda602ccba8dd2a6a30",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 2388,
+        "start": 2384,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "node"
+    },
+    {
+      "annotationStatus": "OUT_OF_SCOPE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "node",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:node; requires adjudication",
+      "occurrenceId": "gold2:occ:e2c38c1eda6509c6a87eb43851c61ee1f91ef8a3ce472fb1792d56462db5d534",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 2665,
+        "start": 2661,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "node"
+    },
+    {
+      "annotationStatus": "OUT_OF_SCOPE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "node",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:node; requires adjudication",
+      "occurrenceId": "gold2:occ:a35f7793ca65bd2b030e7f8051c4e4ee4e2aaff430a38d5b77d69d3d814b0a38",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 2686,
+        "start": 2682,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "node"
+    },
+    {
+      "annotationStatus": "OUT_OF_SCOPE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "node",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:node; requires adjudication",
+      "occurrenceId": "gold2:occ:e7f187aff7ebbcccd3a3e8c11b11d7329195b88339eda17ed5456d8a6a450129",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 2693,
+        "start": 2689,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "node"
+    },
+    {
+      "annotationStatus": "OUT_OF_SCOPE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "node",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:node; requires adjudication",
+      "occurrenceId": "gold2:occ:6061a9d4f6231f7d68b9f43dd03100eab37eff98222c445044d1c0fb2705a034",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 2715,
+        "start": 2711,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "node"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "message",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:message; requires adjudication",
+      "occurrenceId": "gold2:occ:896fab959efdba3023c5c757d1445a0a7008e3cf0daec5f49b962b975dd03c82",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 940,
+        "start": 933,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "message"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "message",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:message; requires adjudication",
+      "occurrenceId": "gold2:occ:a1ce32be9ccefb892c756615737a6a141bf7081228585ed56aba315ec737512d",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1096,
+        "start": 1089,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "message"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "message",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:message; requires adjudication",
+      "occurrenceId": "gold2:occ:8f35d8ab90e153a26f9fc484ec37a6f7bf47dcb4a9c61a1d80ab379692a1dc47",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1154,
+        "start": 1147,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "message"
+    },
+    {
+      "annotationStatus": "OUT_OF_SCOPE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "message",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:message; requires adjudication",
+      "occurrenceId": "gold2:occ:0ca316304b399ec5acf20362cc01db1b9668f026ef6281728ca5d8199a261a46",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 2678,
+        "start": 2671,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "message"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "message",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:message; requires adjudication",
+      "occurrenceId": "gold2:occ:2699e6b95eae39fcfa56161a05032e1a2a370dab16f2d375a655634508059ab5",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 2763,
+        "start": 2756,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "message"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Message passing",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:message-passing; requires adjudication",
+      "occurrenceId": "gold2:occ:6b75e526fb367850075ad0540981b99d446e2387699173e6dbbab290c3171003",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1008,
+        "start": 993,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Message passing"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "RPC",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:rpc; requires adjudication",
+      "occurrenceId": "gold2:occ:6c893bc6c8d4baec5b1bc2babf9c7e302d5ed180c22082fc8c17805ad9546c4c",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1196,
+        "start": 1193,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "RPC"
+    },
+    {
+      "annotationStatus": "OUT_OF_SCOPE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "RPC",
+        "kind": "EXACT"
+      },
+      "notes": "Policy override: resolve overlap with Remote Procedure Call (RPC).",
+      "occurrenceId": "gold2:occ:0d08094fe41afaa7a2c4bfd2b8e395cc8144e2074e793e6672de9195911a48e3",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T19:35:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1225,
+        "start": 1222,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "RPC"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "RPC",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:rpc; requires adjudication",
+      "occurrenceId": "gold2:occ:37b4886b97e6bc6ab424eebb61c9d7b0658d3a83d098c5f6f5e10e52751c361e",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1334,
+        "start": 1331,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "RPC"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "RPC",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:rpc; requires adjudication",
+      "occurrenceId": "gold2:occ:d894d40ba78652d1331f5f34934c240244c73189f6b948f1c55f18ac98491a55",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 2397,
+        "start": 2394,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "RPC"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Consensus",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:consensus; requires adjudication",
+      "occurrenceId": "gold2:occ:5cfc5b3c10510885484d2b615908e825006b734b29a0cce81a54d4d1cf97562a",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1486,
+        "start": 1477,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Consensus"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Consensus",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:consensus; requires adjudication",
+      "occurrenceId": "gold2:occ:4b2178d45dee169bd1d361dce2d6287c339c754d3ecfe61d1abf1a40cdf1bdf7",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1498,
+        "start": 1489,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Consensus"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Consensus",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:consensus; requires adjudication",
+      "occurrenceId": "gold2:occ:f4ff8a4d9bbf21450232e9704c7393438db0197d93d78c7108e7e64a489dfc44",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1582,
+        "start": 1573,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Consensus"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Consensus",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:consensus; requires adjudication",
+      "occurrenceId": "gold2:occ:3c45331da5fa0064b3ddded6295c39c206fdeb747a27b26a2e755df006e025f9",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 2435,
+        "start": 2426,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Consensus"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Raft",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:algorithm:raft; requires adjudication",
+      "occurrenceId": "gold2:occ:3284257bdc177d5d08e5920a0c858491844a979b4274d737af011afdd83da3af",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Algorithm",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1635,
+        "start": 1631,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Raft"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Raft",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:algorithm:raft; requires adjudication",
+      "occurrenceId": "gold2:occ:985bcb60fe9f9bbe8d6ee9259fe07cf4e4649d02f346f3af33ef281df9ca6148",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Algorithm",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1642,
+        "start": 1638,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Raft"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Raft",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:algorithm:raft; requires adjudication",
+      "occurrenceId": "gold2:occ:7d4cac4c2776203a7b5aba122f1510409c43a2b7e36024244ca93e3363f5ba22",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Algorithm",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1892,
+        "start": 1888,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Raft"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Raft",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:algorithm:raft; requires adjudication",
+      "occurrenceId": "gold2:occ:df91a3824c9aa05588883c1a038c8abfe3e512c3d6b278a5dc9173c7c02a7618",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Algorithm",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 2479,
+        "start": 2475,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Raft"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "leader election",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:leader-election; requires adjudication",
+      "occurrenceId": "gold2:occ:94aae3339ba39f0a0db3f55411919328521018eb70eb66421b5e4780ed13bb49",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1694,
+        "start": 1679,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "leader election"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "log replication",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:log-replication; requires adjudication",
+      "occurrenceId": "gold2:occ:fd55fe25cf50950fdfef9c4d5c61e6da5528549e5d78d95225e593fe2e88f54c",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1714,
+        "start": 1699,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "log replication"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "log replication",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:log-replication; requires adjudication",
+      "occurrenceId": "gold2:occ:952cf6abbb9e35cef4954f7f1b81e63f6bdb53d64ed32a1100aaa5650640f49d",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1917,
+        "start": 1902,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "log replication"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "replicated log",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:replicated-log; requires adjudication",
+      "occurrenceId": "gold2:occ:831d38fb086f17e30db0c34c677e0131de04c0e744a05e866f88f7f45e047162",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1745,
+        "start": 1731,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "replicated log"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "replicated log",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:replicated-log; requires adjudication",
+      "occurrenceId": "gold2:occ:1dfbffbc8f8d925117240e4565daace2c172b27c2b644ebea005a18f834f4128",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1810,
+        "start": 1796,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "replicated log"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "fault tolerance",
+        "kind": "EXACT"
+      },
+      "notes": "seed occurrence from Gold v1 surface gold:concept:fault-tolerance; requires adjudication",
+      "occurrenceId": "gold2:occ:f91c8c52acc7222f4e92ff2da2fb0dc1d970e7caf745ccec2c8395dcbfb19582",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T18:08:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 2188,
+        "start": 2173,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "fault tolerance"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Preface",
+        "kind": "EXACT"
+      },
+      "notes": "Uncovered heading from the frozen source; structural expansion candidate.",
+      "occurrenceId": "gold2:occ:6d2df5d458cbecebc90d6c37a55a86080905a101c10bd9b4910b44e90c037026",
+      "producerTrack": "STRUCTURAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:a5d44e7c73b213ca22809be911ae6686b891284f46233ecf1370eae17460ed28",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T19:35:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Section",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 316,
+        "start": 309,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Preface"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "1",
+        "kind": "EXACT"
+      },
+      "notes": "Missing metadata value; occurrence-level metadata candidate.",
+      "occurrenceId": "gold2:occ:3013348f7c5fc5826061290f01816b259d7ec7256b792c69733d341750c0ba48",
+      "producerTrack": "METADATA",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:a5d44e7c73b213ca22809be911ae6686b891284f46233ecf1370eae17460ed28",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T19:35:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Edition",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 84,
+        "start": 83,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "1"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "synthetic-distributed-systems-primer-v1",
+        "kind": "EXACT"
+      },
+      "notes": "Missing metadata value; occurrence-level metadata candidate.",
+      "occurrenceId": "gold2:occ:8ac2617f0507cc6d5f77e496b69b6d8bf3f56066efa2f1d7eeb9b7a0c2479e76",
+      "producerTrack": "METADATA",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:a5d44e7c73b213ca22809be911ae6686b891284f46233ecf1370eae17460ed28",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T19:35:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Document ID",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 141,
+        "start": 102,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "synthetic-distributed-systems-primer-v1"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "CC0-1.0",
+        "kind": "EXACT"
+      },
+      "notes": "Missing metadata value; occurrence-level metadata candidate.",
+      "occurrenceId": "gold2:occ:b859a6fa20a64c247147910db6d720e86c950043544bfcd9cf9766c397dd484f",
+      "producerTrack": "METADATA",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:a5d44e7c73b213ca22809be911ae6686b891284f46233ecf1370eae17460ed28",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T19:35:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "SPDX-License-Identifier",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 179,
+        "start": 172,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "CC0-1.0"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "synthetic fixture; generated for ingestion testing",
+        "kind": "EXACT"
+      },
+      "notes": "Missing metadata value; occurrence-level metadata candidate.",
+      "occurrenceId": "gold2:occ:885cda9347c4c4b6ce69f2847148ca5ed4da2b91cd82644aa95994ca4c4012ec",
+      "producerTrack": "METADATA",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:a5d44e7c73b213ca22809be911ae6686b891284f46233ecf1370eae17460ed28",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T19:35:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Source",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 247,
+        "start": 197,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "synthetic fixture; generated for ingestion testing"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "fixture metadata; not domain knowledge",
+        "kind": "EXACT"
+      },
+      "notes": "Missing metadata value; occurrence-level metadata candidate.",
+      "occurrenceId": "gold2:occ:f02594239358be7160f55fda06202f405dab2f366b354d6fcee7fe99fa0a9f8b",
+      "producerTrack": "METADATA",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:a5d44e7c73b213ca22809be911ae6686b891284f46233ecf1370eae17460ed28",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T19:35:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Version",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 304,
+        "start": 266,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "fixture metadata; not domain knowledge"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Remote Procedure Call (RPC)",
+        "kind": "EXACT"
+      },
+      "notes": "Combined expression candidate; policy says this is one occurrence. It overlaps the legacy RPC occurrence at 1222-1225, which requires explicit policy resolution.",
+      "occurrenceId": "gold2:occ:967f94248aedd84bf92d29ccbae35150ec2699d8b5e4ad825e85fbf569a441a1",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:a5d44e7c73b213ca22809be911ae6686b891284f46233ecf1370eae17460ed28",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T19:35:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 1226,
+        "start": 1199,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Remote Procedure Call (RPC)"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Fault tolerance",
+        "kind": "EXACT"
+      },
+      "notes": "Capitalized bold definition occurrence; policy preserves exact surface and span.",
+      "occurrenceId": "gold2:occ:04c62c22bce668cae77311b5a80a9d61d3dc132efd1c1c1b8aba8577a09989d1",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:a5d44e7c73b213ca22809be911ae6686b891284f46233ecf1370eae17460ed28",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T19:35:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 2033,
+        "start": 2018,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Fault tolerance"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Node",
+        "kind": "EXACT"
+      },
+      "notes": "Glossary/table occurrence; eligible under the occurrence-level policy.",
+      "occurrenceId": "gold2:occ:950c7b387d6e70a48569b5cc1a5c086cd2c4e0f19dd4f691ea6cb79dd0befa33",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:a5d44e7c73b213ca22809be911ae6686b891284f46233ecf1370eae17460ed28",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T19:35:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 2310,
+        "start": 2306,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Node"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Message",
+        "kind": "EXACT"
+      },
+      "notes": "Glossary/table occurrence; eligible under the occurrence-level policy.",
+      "occurrenceId": "gold2:occ:a2e8ce37f60787f247fbce1d794deb245a62d4d4f45e2fbbf769d42f050b5b7e",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:a5d44e7c73b213ca22809be911ae6686b891284f46233ecf1370eae17460ed28",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T19:35:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 2351,
+        "start": 2344,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Message"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Replicated log",
+        "kind": "EXACT"
+      },
+      "notes": "Glossary/table occurrence; eligible under the occurrence-level policy.",
+      "occurrenceId": "gold2:occ:37225cedb49ae671fc217275982d6665ce0e3fce482ad878cfa8071466b2bfde",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:a5d44e7c73b213ca22809be911ae6686b891284f46233ecf1370eae17460ed28",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T19:35:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 2522,
+        "start": 2508,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Replicated log"
+    },
+    {
+      "annotationStatus": "POSITIVE",
+      "canonicalIdentity": {
+        "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "contractId": "synanton.p1-structural-text",
+        "contractVersion": "1",
+        "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+        "projectionId": "p1-structural-text"
+      },
+      "evidence": {
+        "canonicalSlice": "Fault tolerance",
+        "kind": "EXACT"
+      },
+      "notes": "Glossary/table occurrence; eligible under the occurrence-level policy.",
+      "occurrenceId": "gold2:occ:2dd3ffccfa15581fff5a6e32c8ed7dc42bfc3277eb1b0c42d2649873b87b3cfc",
+      "producerTrack": "LEXICAL",
+      "provenance": {
+        "annotator": "RULE",
+        "configurationDigest": "sha256:a5d44e7c73b213ca22809be911ae6686b891284f46233ecf1370eae17460ed28",
+        "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+        "ontologyReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewedAt": "2026-11-29T19:35:00Z",
+        "reviewer": "andreminin"
+      },
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "semanticType": "Concept",
+      "sourceDocumentId": "synthetic-distributed-systems-primer-v1",
+      "sourceFormat": "markdown",
+      "span": {
+        "boundary": "HALF_OPEN",
+        "end": 2586,
+        "start": 2571,
+        "unit": "UTF16_CODE_UNIT"
+      },
+      "surface": "Fault tolerance"
+    }
+  ],
+  "ontology": {
+    "ontologyId": "it-books",
+    "releaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+    "releaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a"
+  },
+  "policyReview": {
+    "note": "Revision 2 is immutable. Conflicts must be resolved by explicit human decisions in revision 3.",
+    "overlapConflicts": [
+      {
+        "newCandidateSpan": [
+          1199,
+          1226
+        ],
+        "newCandidateSurface": "Remote Procedure Call (RPC)",
+        "occurrenceId": "gold2:occ:0d08094fe41afaa7a2c4bfd2b8e395cc8144e2074e793e6672de9195911a48e3",
+        "requiredAction": "Explicit human adjudication must resolve the overlap; do not retain overlapping positive occurrences.",
+        "span": [
+          1222,
+          1225
+        ],
+        "surface": "RPC"
+      }
+    ]
+  },
+  "previousDatasetDigest": "sha256:bf79beb50b65897be876e386f778199826de882be45c8e8cde737524dca563f9",
+  "reviewSession": {
+    "carriedForwardCount": 57,
+    "carriedForwardFromDigest": "sha256:bf79beb50b65897be876e386f778199826de882be45c8e8cde737524dca563f9",
+    "carriedForwardOccurrenceIds": [
+      "gold2:occ:026f59736f229b82e65ddc82b7cc2c40aec6fac0672542e73dfbb111e7c515e3",
+      "gold2:occ:0ca316304b399ec5acf20362cc01db1b9668f026ef6281728ca5d8199a261a46",
+      "gold2:occ:0d11acf0d9dc2ab52a2f797dd832091206762bfc39b3eb39837cbe503165de21",
+      "gold2:occ:108acda26910ddb7c547436ef35ec6b0c42b7037f908c3a5fcb413cffb94efde",
+      "gold2:occ:119cdfe8cd8aed256b88f951ac30110a8d7fdd1e6b4dc321460c14d5026a54ed",
+      "gold2:occ:1dfbffbc8f8d925117240e4565daace2c172b27c2b644ebea005a18f834f4128",
+      "gold2:occ:201e38aaef05e1f5747aec86e186ec23d70a94c6c308d4fddd12f579db8cb526",
+      "gold2:occ:2699e6b95eae39fcfa56161a05032e1a2a370dab16f2d375a655634508059ab5",
+      "gold2:occ:292e5e073015bad7baf1518acdc66350a6e834a21367847404912f604596eb1f",
+      "gold2:occ:3284257bdc177d5d08e5920a0c858491844a979b4274d737af011afdd83da3af",
+      "gold2:occ:37b4886b97e6bc6ab424eebb61c9d7b0658d3a83d098c5f6f5e10e52751c361e",
+      "gold2:occ:3c2fd426228a0e434e85a37d7342844da8f9e16936b850c66bd9767e3f563992",
+      "gold2:occ:3c45331da5fa0064b3ddded6295c39c206fdeb747a27b26a2e755df006e025f9",
+      "gold2:occ:3dca6bca8bd5a0ce22ac2237d126fae7819562ed8ea8ae1138e608b4359ddaad",
+      "gold2:occ:3e96ecc929965122fbb1c63dcc7bbd923e8819cd95a7a67f701183808d1cb1a4",
+      "gold2:occ:4377992c6e3a78290bb0c55af2457f71b9e6c6957efe8a64d398f01bb14ec431",
+      "gold2:occ:4b2178d45dee169bd1d361dce2d6287c339c754d3ecfe61d1abf1a40cdf1bdf7",
+      "gold2:occ:501df64fc49026b31d7ce18836959eee9d02a19835db6e53c25703849fdb4f9d",
+      "gold2:occ:51977357dfbe24ef085e2f25644a1e4f19fd32c3a6908c31676234b8172aefae",
+      "gold2:occ:58ab9924c0af65ccce828a24a465d55eeb1610e8bb90be5459192d95d967ddcf",
+      "gold2:occ:5cfc5b3c10510885484d2b615908e825006b734b29a0cce81a54d4d1cf97562a",
+      "gold2:occ:6061a9d4f6231f7d68b9f43dd03100eab37eff98222c445044d1c0fb2705a034",
+      "gold2:occ:6b75e526fb367850075ad0540981b99d446e2387699173e6dbbab290c3171003",
+      "gold2:occ:6c893bc6c8d4baec5b1bc2babf9c7e302d5ed180c22082fc8c17805ad9546c4c",
+      "gold2:occ:6f64eca9f0d05d569c71af995b2fc2992cdd3e78f04c086ac54b0e64a2dd809b",
+      "gold2:occ:7d4cac4c2776203a7b5aba122f1510409c43a2b7e36024244ca93e3363f5ba22",
+      "gold2:occ:831d38fb086f17e30db0c34c677e0131de04c0e744a05e866f88f7f45e047162",
+      "gold2:occ:8629e9895a8950e148e45c715a8dcac051fcd2a7ca00a37ce037840f1a907b06",
+      "gold2:occ:896fab959efdba3023c5c757d1445a0a7008e3cf0daec5f49b962b975dd03c82",
+      "gold2:occ:8c4047fd9c050aef84a06479f4220df3f11bc325c3dfeb020e2cdc3f918ec2fa",
+      "gold2:occ:8f35d8ab90e153a26f9fc484ec37a6f7bf47dcb4a9c61a1d80ab379692a1dc47",
+      "gold2:occ:90ad0ab9dbe03ca20284dc5c3d96dbd9c119768671c1ecf3014615118393ae64",
+      "gold2:occ:94aae3339ba39f0a0db3f55411919328521018eb70eb66421b5e4780ed13bb49",
+      "gold2:occ:952cf6abbb9e35cef4954f7f1b81e63f6bdb53d64ed32a1100aaa5650640f49d",
+      "gold2:occ:970b2289f6f6340ecc7ac34afcdcf180d98b490a6c215885ef2da85aa17ce54c",
+      "gold2:occ:985bcb60fe9f9bbe8d6ee9259fe07cf4e4649d02f346f3af33ef281df9ca6148",
+      "gold2:occ:9e051af7fc8e5b4c2c24ea0908b940ca801b5d6d4a01e61d45a518516defce56",
+      "gold2:occ:a06a825bcd9556f054fd1bd7c1c98b8c24dfc75509725db6eefca2171db7be7a",
+      "gold2:occ:a1ce32be9ccefb892c756615737a6a141bf7081228585ed56aba315ec737512d",
+      "gold2:occ:a35f7793ca65bd2b030e7f8051c4e4ee4e2aaff430a38d5b77d69d3d814b0a38",
+      "gold2:occ:a97066541744d67ccefa54028853140b472a2300a12e80b202c1cbcd6d8ca972",
+      "gold2:occ:abcd9f10a45f445825071dbbd94379a7f14215b6537c51b1fe66e44a4042a955",
+      "gold2:occ:b4c0c7b69a4aaa76596846a9fbf2412440f4f906326a31dd1391a5ccb37861d4",
+      "gold2:occ:c968eeabab945874844306384cf7bee6f0238c954b8f1b24722bbb0b8defc9e0",
+      "gold2:occ:d0399cb6e65f39e2cbe8add36b0cdc7d3fd016c6b19a6f444245129bfae7d210",
+      "gold2:occ:d755470d80bafb7bde97fec45b239d9992622b0176fbf7cb0c756cfec97e8dc3",
+      "gold2:occ:d894d40ba78652d1331f5f34934c240244c73189f6b948f1c55f18ac98491a55",
+      "gold2:occ:d9755af93f16ee1a83a60b55b72438b8d3bc3df5c516bc24b53d3b2677ddea4c",
+      "gold2:occ:dac874882fd01f2c8e4e80d49531e9be589c4b0a1b1ac0d2569d9762cd7f714c",
+      "gold2:occ:df91a3824c9aa05588883c1a038c8abfe3e512c3d6b278a5dc9173c7c02a7618",
+      "gold2:occ:e2c38c1eda6509c6a87eb43851c61ee1f91ef8a3ce472fb1792d56462db5d534",
+      "gold2:occ:e7f187aff7ebbcccd3a3e8c11b11d7329195b88339eda17ed5456d8a6a450129",
+      "gold2:occ:f4ff8a4d9bbf21450232e9704c7393438db0197d93d78c7108e7e64a489dfc44",
+      "gold2:occ:f59d7a422e27664e0c2e35472770e893b9460ceefc7e5fda602ccba8dd2a6a30",
+      "gold2:occ:f91c8c52acc7222f4e92ff2da2fb0dc1d970e7caf745ccec2c8395dcbfb19582",
+      "gold2:occ:f944464dd4c6cf317719371656d225271380487106d1472947043f5340d2b0d5",
+      "gold2:occ:fd55fe25cf50950fdfef9c4d5c61e6da5528549e5d78d95225e593fe2e88f54c"
+    ],
+    "decisionLog": [
+      {
+        "annotationStatus": "POSITIVE",
+        "decisionId": "d-0001",
+        "notes": "",
+        "occurrenceId": "gold2:occ:6d2df5d458cbecebc90d6c37a55a86080905a101c10bd9b4910b44e90c037026",
+        "rationale": "Revision 3 expansion candidate under occurrence-level annotation policy.",
+        "reviewedAt": "2026-11-29T19:35:00Z",
+        "reviewer": "andreminin",
+        "selected": true,
+        "sourceContext": "ture metadata; not domain knowledge -->\n[Preface]\nThis short primer introduces a small se"
+      },
+      {
+        "annotationStatus": "POSITIVE",
+        "decisionId": "d-0002",
+        "notes": "",
+        "occurrenceId": "gold2:occ:3013348f7c5fc5826061290f01816b259d7ec7256b792c69733d341750c0ba48",
+        "rationale": "Revision 3 expansion candidate under occurrence-level annotation policy.",
+        "reviewedAt": "2026-11-29T19:35:00Z",
+        "reviewer": "andreminin",
+        "selected": true,
+        "sourceContext": "er\n**Author:** Alex Morgan **Edition:** [1] **Document ID:** synthetic-distributed-"
+      },
+      {
+        "annotationStatus": "POSITIVE",
+        "decisionId": "d-0003",
+        "notes": "",
+        "occurrenceId": "gold2:occ:8ac2617f0507cc6d5f77e496b69b6d8bf3f56066efa2f1d7eeb9b7a0c2479e76",
+        "rationale": "Revision 3 expansion candidate under occurrence-level annotation policy.",
+        "reviewedAt": "2026-11-29T19:35:00Z",
+        "reviewer": "andreminin",
+        "selected": true,
+        "sourceContext": " Morgan **Edition:** 1 **Document ID:** [synthetic-distributed-systems-primer-v1]\n<!-- SPDX-License-Identifier: CC0-1.0 -"
+      },
+      {
+        "annotationStatus": "POSITIVE",
+        "decisionId": "d-0004",
+        "notes": "",
+        "occurrenceId": "gold2:occ:b859a6fa20a64c247147910db6d720e86c950043544bfcd9cf9766c397dd484f",
+        "rationale": "Revision 3 expansion candidate under occurrence-level annotation policy.",
+        "reviewedAt": "2026-11-29T19:35:00Z",
+        "reviewer": "andreminin",
+        "selected": true,
+        "sourceContext": "primer-v1\n<!-- SPDX-License-Identifier: [CC0-1.0] --> <!-- Source: synthetic fixture; gen"
+      },
+      {
+        "annotationStatus": "POSITIVE",
+        "decisionId": "d-0005",
+        "notes": "",
+        "occurrenceId": "gold2:occ:885cda9347c4c4b6ce69f2847148ca5ed4da2b91cd82644aa95994ca4c4012ec",
+        "rationale": "Revision 3 expansion candidate under occurrence-level annotation policy.",
+        "reviewedAt": "2026-11-29T19:35:00Z",
+        "reviewer": "andreminin",
+        "selected": true,
+        "sourceContext": "se-Identifier: CC0-1.0 --> <!-- Source: [synthetic fixture; generated for ingestion testing] --> <!-- Version: fixture metadata; not"
+      },
+      {
+        "annotationStatus": "POSITIVE",
+        "decisionId": "d-0006",
+        "notes": "",
+        "occurrenceId": "gold2:occ:f02594239358be7160f55fda06202f405dab2f366b354d6fcee7fe99fa0a9f8b",
+        "rationale": "Revision 3 expansion candidate under occurrence-level annotation policy.",
+        "reviewedAt": "2026-11-29T19:35:00Z",
+        "reviewer": "andreminin",
+        "selected": true,
+        "sourceContext": "for ingestion testing --> <!-- Version: [fixture metadata; not domain knowledge] -->\nPreface\nThis short primer introduce"
+      },
+      {
+        "annotationStatus": "POSITIVE",
+        "decisionId": "d-0007",
+        "notes": "",
+        "occurrenceId": "gold2:occ:967f94248aedd84bf92d29ccbae35150ec2699d8b5e4ad825e85fbf569a441a1",
+        "rationale": "Revision 3 expansion candidate under occurrence-level annotation policy.",
+        "reviewedAt": "2026-11-29T19:35:00Z",
+        "reviewer": "andreminin",
+        "selected": true,
+        "sourceContext": "may send a response.\n1.4 Acronym: RPC\n**[Remote Procedure Call (RPC)]** is a mechanism that lets one process "
+      },
+      {
+        "annotationStatus": "POSITIVE",
+        "decisionId": "d-0008",
+        "notes": "",
+        "occurrenceId": "gold2:occ:04c62c22bce668cae77311b5a80a9d61d3dc132efd1c1c1b8aba8577a09989d1",
+        "rationale": "Revision 3 expansion candidate under occurrence-level annotation policy.",
+        "reviewedAt": "2026-11-29T19:35:00Z",
+        "reviewer": "andreminin",
+        "selected": true,
+        "sourceContext": "ommitted entries.\n2.4 Fault Tolerance\n**[Fault tolerance]** is the ability of a system to continu"
+      },
+      {
+        "annotationStatus": "POSITIVE",
+        "decisionId": "d-0009",
+        "notes": "",
+        "occurrenceId": "gold2:occ:950c7b387d6e70a48569b5cc1a5c086cd2c4e0f19dd4f691ea6cb79dd0befa33",
+        "rationale": "Revision 3 expansion candidate under occurrence-level annotation policy.",
+        "reviewedAt": "2026-11-29T19:35:00Z",
+        "reviewer": "andreminin",
+        "selected": true,
+        "sourceContext": " Term | Short description |\n|---|---|\n| [Node] | An independent participant |\n| Messag"
+      },
+      {
+        "annotationStatus": "POSITIVE",
+        "decisionId": "d-0010",
+        "notes": "",
+        "occurrenceId": "gold2:occ:a2e8ce37f60787f247fbce1d794deb245a62d4d4f45e2fbbf769d42f050b5b7e",
+        "rationale": "Revision 3 expansion candidate under occurrence-level annotation policy.",
+        "reviewedAt": "2026-11-29T19:35:00Z",
+        "reviewer": "andreminin",
+        "selected": true,
+        "sourceContext": "| Node | An independent participant |\n| [Message] | Information exchanged between nodes |"
+      },
+      {
+        "annotationStatus": "POSITIVE",
+        "decisionId": "d-0011",
+        "notes": "",
+        "occurrenceId": "gold2:occ:37225cedb49ae671fc217275982d6665ce0e3fce482ad878cfa8071466b2bfde",
+        "rationale": "Revision 3 expansion candidate under occurrence-level annotation policy.",
+        "reviewedAt": "2026-11-29T19:35:00Z",
+        "reviewer": "andreminin",
+        "selected": true,
+        "sourceContext": "on |\n| Raft | A consensus algorithm |\n| [Replicated log] | An ordered sequence of replicated ent"
+      },
+      {
+        "annotationStatus": "POSITIVE",
+        "decisionId": "d-0012",
+        "notes": "",
+        "occurrenceId": "gold2:occ:2dd3ffccfa15581fff5a6e32c8ed7dc42bfc3277eb1b0c42d2649873b87b3cfc",
+        "rationale": "Revision 3 expansion candidate under occurrence-level annotation policy.",
+        "reviewedAt": "2026-11-29T19:35:00Z",
+        "reviewer": "andreminin",
+        "selected": true,
+        "sourceContext": "ered sequence of replicated entries |\n| [Fault tolerance] | Continued service despite component f"
+      },
+      {
+        "annotationStatus": "OUT_OF_SCOPE",
+        "decisionId": "d-0013",
+        "notes": "Policy override: resolve overlap with Remote Procedure Call (RPC).",
+        "occurrenceId": "gold2:occ:0d08094fe41afaa7a2c4bfd2b8e395cc8144e2074e793e6672de9195911a48e3",
+        "rationale": "If the full expression is accepted as one occurrence, this inner RPC span should not remain a positive overlapping occurrence.",
+        "reviewedAt": "2026-11-29T19:35:00Z",
+        "reviewer": "andreminin",
+        "selected": true,
+        "sourceContext": "4 Acronym: RPC\n**Remote Procedure Call ([RPC])** is a mechanism that lets one process"
+      }
+    ],
+    "policyVersion": "gold-v2-occurrence-policy-v1",
+    "reviewedAt": "2026-11-29T19:35:00Z",
+    "reviewer": "andreminin",
+    "sessionId": "gold-v2-rev3-human",
+    "targetDatasetRevision": 3
+  },
+  "schemaVersion": "knowledge-annotation-v1",
+  "source": {
+    "canonicalProjection": {
+      "canonicalTextId": "ct-v1:sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "contractId": "synanton.p1-structural-text",
+      "contractVersion": "1",
+      "digest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "projectionId": "p1-structural-text"
+    },
+    "documentId": "synthetic-distributed-systems-primer-v1",
+    "mediaType": "text/markdown",
+    "sourceDigest": "db4f2e992df82deb62578b0245eed4e99c04cb6bc16c88674820fbcb73add063",
+    "sourceFormat": "markdown",
+    "sourcePath": "evaluation/it-books/synthetic-ingestion-v1/source/distributed-systems-primer.md",
+    "sourceVersion": "synthetic-ingestion-v1"
+  }
+}
