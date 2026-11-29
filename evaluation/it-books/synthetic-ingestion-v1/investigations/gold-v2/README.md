@@ -53,6 +53,22 @@ python3 tools/knowledge-annotation/review.py apply \
 
 Multiple decisions for one occurrence are preserved but require an explicit `resolutions` entry; unresolved disagreements and missing decisions fail closed. The current queue is **58 unreviewed candidates**, not an adjudicated revision.
 
+## Review packet and coverage
+
+```bash
+python3 tools/knowledge-annotation/review_packet.py packet \
+  evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/candidate-inventory.json \
+  --canonical evaluation/it-books/synthetic-ingestion-v1/investigations/v6a3/data/canonical-text.txt \
+  --out evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/review-packet.csv
+
+python3 tools/knowledge-annotation/review_packet.py coverage \
+  evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/candidate-inventory.json \
+  --canonical evaluation/it-books/synthetic-ingestion-v1/investigations/v6a3/data/canonical-text.txt \
+  --out evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/coverage-report.json
+```
+
+`review-packet.csv` provides surface context for human review. `coverage-report.json` records per-track covered chars, coverage ratio, and uncovered ranges; it is a gap-finding aid, not a completeness claim.
+
 ## Boundaries
 
 Gold v1, historical runs, ontology content, scoring, and V6-A3 artifacts remain unchanged. No model output is accepted as gold without human adjudication. No benchmark run or V6-B execution is authorized.
