@@ -30,13 +30,14 @@ baseline remains deterministic; model runs are compared only on the lexical trac
 
 | ID | Profile | Model | Purpose | Spend cap | Status |
 |---|---|---|---|---:|---|
-| `E1-GPU5-Q17` | GPU-5 local | `Qwen/Qwen3-1.7B` | First new local lexical-quality experiment | $0 external | **Blocked pending fresh device window** |
-| `E2-GPU7-GLM53F` | GPU-7 hosted | `glm-5.3-flash` | First controlled hosted lexical-quality experiment | **$0.02 hard cap** | **Conditional; needs authorization + capability probe** |
+| `E1-GPU5-Q17` | GPU-5 local | `Qwen/Qwen3-1.7B` | First new local lexical-quality experiment | $0 external | **Not authorized; blocked pending fresh device window** |
+| `E2-GPU7-GLM53F` | GPU-7 hosted | `glm-5.3-flash` | First controlled hosted lexical-quality experiment | **$1.00 hard cap including retries** | **Conditional; needs authorization + capability probe** |
 
-These are separate experiments. Approval or failure of one does not authorize or
-imply fallback to the other. No GPU-7 model may substitute for GPU-5.
+The current authorization request covers **GPU-7 only**. GPU-5 remains blocked and
+is not authorized by this request. Approval or failure of GPU-7 does not authorize
+GPU-5, and no GPU-7 model may substitute for GPU-5.
 
-## 3. GPU-5 plan — `E1-GPU5-Q17`
+## 3. GPU-5 plan — `E1-GPU5-Q17` (not currently requested)
 
 | Field | Value |
 |---|---|
@@ -82,13 +83,14 @@ Each failed precondition stops the run before model load.
 | Catalog price in/out | $0.15 / $0.50 per million tokens |
 | Context / max output | 1,000,000 / 131,072 tokens |
 | Model revision | Provider-managed; pin catalog snapshot + provider model ID + request metadata |
-| Request cap | 2 requests total: 1 structured-output compatibility probe, 1 extraction |
+| Request cap | 2 provider calls total: 1 structured-output compatibility probe + 1 extraction; any retry counts toward the two-call cap |
 | Input cap | 4,000 tokens per request |
 | Output cap | 4,096 tokens per request |
-| Hard spend cap | **$0.02**; expected below $0.01 |
+| Hard spend cap | **$1.00 total external spend, including retries**; expected below $0.01 |
 | Wall-clock cap | 15 minutes |
 | Run type | `STRUCTURED_OUTPUT_COMPATIBILITY` then `SEMANTIC_QUALITY_LEXICAL` |
 | Model fallback | **None**; stop on failure |
+| Scope cap | Lexical-only; no structural, metadata, relation, or broader extraction stage |
 
 ### Preconditions
 
@@ -97,6 +99,8 @@ Each failed precondition stops the run before model load.
 2. Provider key/tenant health check passes without printing credentials.
 3. Run directory does not exist; immutable write-once semantics apply.
 4. No fallback to `qwen3.8-flash`, free-tier models, or any other provider.
+5. No additional provider calls, retries beyond the two-call cap, or broader
+   extraction stages; the higher spend cap does not expand request scope.
 
 The compatibility probe is not a semantic-quality result. If it fails, do not send
 the extraction request and do not claim lexical quality.
@@ -121,8 +125,10 @@ Never overwrite an existing run directory.
 
 ## 6. Stop conditions
 
-Stop immediately, preserve partial evidence, and do not retry without a new
-authorization if any of the following occurs:
+Stop immediately, preserve partial evidence, and do not issue a third call or
+broaden scope if any of the following occurs. A retry may consume one of the two
+authorized calls only for a transient transport/provider failure; schema, budget,
+device, or scope failures are terminal for this authorization.
 
 - Model/revision, image digest, catalog price, allowlist, or provider identity drift.
 - Physical GPU UUID mismatch, unexpected occupancy, or insufficient free VRAM.
@@ -147,5 +153,6 @@ claims separate:
   ambiguity, and out-of-scope handling;
 - spend and cleanup.
 
-This preflight does not authorize execution. Execution requires explicit owner
-approval of [`authorization-request.md`](authorization-request.md).
+This preflight does not authorize execution. The current authorization request is
+GPU-7 only. Execution requires explicit owner approval of
+[`authorization-request.md`](authorization-request.md).
