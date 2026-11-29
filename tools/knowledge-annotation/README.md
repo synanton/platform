@@ -11,9 +11,11 @@ This directory provides a format-neutral, ontology-aware annotation schema for a
 |---|---|
 | `gold-v2.schema.json` | JSON Schema for annotation datasets |
 | `occurrence_identity.py` | Stable occurrence identity helper |
+| `build_candidate_inventory.py` | Reproducible candidate inventory builder from canonical text + seed surfaces |
 | `validate_gold_v2.py` | Structural/semantic validation without modifying the dataset |
 | `test_validate_gold_v2.py` | Regression tests for valid and invalid datasets |
 | `test_occurrence_identity.py` | Identity determinism and malformed-ID tests |
+| `test_build_candidate_inventory.py` | Inventory generation/determinism tests |
 
 ## Design
 

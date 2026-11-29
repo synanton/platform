@@ -1,0 +1,37 @@
+# Gold v2 Candidate Occurrence Inventory
+
+**Status:** CANDIDATE research dataset. Not adjudicated gold.
+**Issue:** #1005
+**Schema:** `knowledge-annotation-v1` at `104e6db4`
+**Artifact:** `candidate-inventory.json`
+
+## What this is
+
+A reproducible seed inventory generated from the frozen P1 structural canonical text and the 25 selected Gold v1 surfaces. Every occurrence of each Gold v1 surface is enumerated, including repeated body/table/appendix occurrences.
+
+- 58 occurrences total: 13 structural, 1 metadata, 44 lexical.
+- All occurrences are `annotationStatus=UNREVIEWED`, `reviewStatus=PROPOSED`.
+- Occurrence identity is `gold2:occ:<sha256>`, independent of model/provider/generation.
+- Dataset digest: `sha256:f540937d6406181c1e544ebfe9ccaf6d828362e860902ce1aad5dd9521497d7f`.
+
+## Scope limitation
+
+This is **not yet an exhaustive concept inventory**. It is limited to occurrences of the existing Gold v1 surfaces. Additional concepts, aliases, variants, context-dependent mentions, negative examples, and ontology mappings still require annotation and human adjudication.
+
+The declared annotation scope is recorded in the dataset. Precision/recall must not be claimed until the inventory is expanded and adjudicated.
+
+## Reproduce
+
+```bash
+python3 tools/knowledge-annotation/build_candidate_inventory.py \
+  --canonical-text evaluation/it-books/synthetic-ingestion-v1/investigations/v6a3/data/canonical-text.txt \
+  --gold evaluation/it-books/synthetic-ingestion-v1/gold/manifest.json \
+  --out evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/candidate-inventory.json
+
+python3 tools/knowledge-annotation/validate_gold_v2.py \
+  evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/candidate-inventory.json
+```
+
+## Boundaries
+
+Gold v1, historical runs, ontology content, scoring, and V6-A3 artifacts remain unchanged. No model output is accepted as gold without human adjudication. No benchmark run or V6-B execution is authorized.
