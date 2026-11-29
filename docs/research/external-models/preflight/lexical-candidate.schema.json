@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://synanton.example/schemas/lexical-candidate-jsonl-v1.json",
+  "title": "Lexical candidate JSONL line v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["surface", "semanticType", "start", "end"],
+  "properties": {
+    "surface": {
+      "type": "string",
+      "minLength": 1
+    },
+    "semanticType": {
+      "type": "string",
+      "enum": ["Concept", "Algorithm"]
+    },
+    "start": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "end": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

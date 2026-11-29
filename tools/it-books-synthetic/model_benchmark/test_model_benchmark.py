@@ -328,3 +328,18 @@ class BenchmarkReportTest(unittest.TestCase):
         self.assertEqual(all_tracks['trackSummaries']['LEXICAL']['metrics']['exactSpanTypeMatches'], 44)
         self.assertTrue(all_tracks['checksumsVerified'])
         self.assertTrue(lexical_only['checksumsVerified'])
+
+
+class PreflightDigestTest(unittest.TestCase):
+    def test_prompt_and_schema_digests_match_preflight(self):
+        import hashlib
+        preflight = REPO / 'docs/research/external-models/preflight'
+        expected = {
+            'lexical-extraction-prompt-v1.txt':
+                'sha256:8070c007c3e885e250353422393f3783e74ce718932121750980fc3a2e3fd515',
+            'lexical-candidate.schema.json':
+                'sha256:a7c027544f0991a794b07601d33c9e5f6ae87e40ced9c743bf1fb8d534d37e74',
+        }
+        for name, digest in expected.items():
+            actual = 'sha256:' + hashlib.sha256((preflight / name).read_bytes()).hexdigest()
+            self.assertEqual(actual, digest, name)

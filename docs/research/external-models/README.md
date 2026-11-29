@@ -7,6 +7,7 @@
 | [historical-evidence.md](historical-evidence.md) | #1010 | Source-linked audit of GPU-5/GPU-7 evidence, dates, limitations, reuse recommendations |
 | [gpu5-candidate-matrix.md](gpu5-candidate-matrix.md) | #1011 | 16-GB GPU-5 candidate matrix, configuration pins, smoke fixture, execution prerequisites |
 | [gpu7-catalog/](gpu7-catalog/) | #1012 | Dated OpenCode catalog snapshot, capability matrix, shortlist, guard-only runbook |
+| [preflight/](preflight/) | #1015 | Execution preflight, prompt/schema pins, budgets, stop conditions, separate GPU-5/GPU-7 authorization request |
 
 ## Boundaries
 
