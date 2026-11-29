@@ -1,8 +1,8 @@
 # Authorization Request — GPU-7 Only, Gold v2 Revision 3
 
-**Status:** `AWAITING_OWNER_DECISION`
+**Status:** `OWNER_AUTHORIZATION_RECORDED — NOT EXECUTED`
 **Preflight:** [`execution-preflight.md`](execution-preflight.md)
-**No execution is authorized by this document.**
+**Execution gate:** PR #1027 review/merge plus the preconditions below
 
 ## Decision requested
 
@@ -27,7 +27,12 @@ physical-device/occupancy window. No GPU-5 model load or inference is approved.
 - No additional request, retry beyond two calls, or broader extraction stage
 - Precondition: live catalog/price guard and capability probe pass
 
-**Owner decision:** `APPROVE` / `DENY` / `DEFER`
+**Owner decision (2026-11-29):** `APPROVED — GPU-7 ONLY`
+
+Approved: `glm-5.3-flash`; one structured-output probe + one lexical extraction;
+$1.00 maximum total external spend including retries; 4K/4K caps; no fallback.
+This approval does not authorize GPU-5, a third provider call, retries beyond the
+two-call cap, or broader extraction stages.
 
 ## Approval conditions
 
