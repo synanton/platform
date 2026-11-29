@@ -1,0 +1,1052 @@
+[
+  {
+    "candidateId": "gold2:occ:119cdfe8cd8aed256b88f951ac30110a8d7fdd1e6b4dc321460c14d5026a54ed",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Book",
+    "span": [
+      0,
+      45
+    ],
+    "surface": "Distributed Systems: A Short Technical Primer",
+    "track": "STRUCTURAL"
+  },
+  {
+    "candidateId": "gold2:occ:292e5e073015bad7baf1518acdc66350a6e834a21367847404912f604596eb1f",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Author",
+    "span": [
+      58,
+      69
+    ],
+    "surface": "Alex Morgan",
+    "track": "METADATA"
+  },
+  {
+    "candidateId": "gold2:occ:0d11acf0d9dc2ab52a2f797dd832091206762bfc39b3eb39837cbe503165de21",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Chapter",
+    "span": [
+      534,
+      568
+    ],
+    "surface": "Chapter 1: Nodes and Communication",
+    "track": "STRUCTURAL"
+  },
+  {
+    "candidateId": "gold2:occ:abcd9f10a45f445825071dbbd94379a7f14215b6537c51b1fe66e44a4042a955",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Chapter",
+    "span": [
+      1433,
+      1472
+    ],
+    "surface": "Chapter 2: Coordination and Reliability",
+    "track": "STRUCTURAL"
+  },
+  {
+    "candidateId": "gold2:occ:90ad0ab9dbe03ca20284dc5c3d96dbd9c119768671c1ecf3014615118393ae64",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Section",
+    "span": [
+      569,
+      592
+    ],
+    "surface": "1.1 Distributed Systems",
+    "track": "STRUCTURAL"
+  },
+  {
+    "candidateId": "gold2:occ:51977357dfbe24ef085e2f25644a1e4f19fd32c3a6908c31676234b8172aefae",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Section",
+    "span": [
+      752,
+      772
+    ],
+    "surface": "1.2 Definition: Node",
+    "track": "STRUCTURAL"
+  },
+  {
+    "candidateId": "gold2:occ:8c4047fd9c050aef84a06479f4220df3f11bc325c3dfeb020e2cdc3f918ec2fa",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Section",
+    "span": [
+      905,
+      928
+    ],
+    "surface": "1.3 Definition: Message",
+    "track": "STRUCTURAL"
+  },
+  {
+    "candidateId": "gold2:occ:d0399cb6e65f39e2cbe8add36b0cdc7d3fd016c6b19a6f444245129bfae7d210",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Section",
+    "span": [
+      1180,
+      1196
+    ],
+    "surface": "1.4 Acronym: RPC",
+    "track": "STRUCTURAL"
+  },
+  {
+    "candidateId": "gold2:occ:a06a825bcd9556f054fd1bd7c1c98b8c24dfc75509725db6eefca2171db7be7a",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Section",
+    "span": [
+      1473,
+      1486
+    ],
+    "surface": "2.1 Consensus",
+    "track": "STRUCTURAL"
+  },
+  {
+    "candidateId": "gold2:occ:9e051af7fc8e5b4c2c24ea0908b940ca801b5d6d4a01e61d45a518516defce56",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Section",
+    "span": [
+      1627,
+      1635
+    ],
+    "surface": "2.2 Raft",
+    "track": "STRUCTURAL"
+  },
+  {
+    "candidateId": "gold2:occ:6f64eca9f0d05d569c71af995b2fc2992cdd3e78f04c086ac54b0e64a2dd809b",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Section",
+    "span": [
+      1773,
+      1791
+    ],
+    "surface": "2.3 Replicated Log",
+    "track": "STRUCTURAL"
+  },
+  {
+    "candidateId": "gold2:occ:970b2289f6f6340ecc7ac34afcdcf180d98b490a6c215885ef2da85aa17ce54c",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Section",
+    "span": [
+      1996,
+      2015
+    ],
+    "surface": "2.4 Fault Tolerance",
+    "track": "STRUCTURAL"
+  },
+  {
+    "candidateId": "gold2:occ:3e96ecc929965122fbb1c63dcc7bbd923e8819cd95a7a67f701183808d1cb1a4",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Section",
+    "span": [
+      2235,
+      2264
+    ],
+    "surface": "Appendix A: Compact Reference",
+    "track": "STRUCTURAL"
+  },
+  {
+    "candidateId": "gold2:occ:501df64fc49026b31d7ce18836959eee9d02a19835db6e53c25703849fdb4f9d",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Section",
+    "span": [
+      2636,
+      2660
+    ],
+    "surface": "Appendix B: Code Example",
+    "track": "STRUCTURAL"
+  },
+  {
+    "candidateId": "gold2:occ:4377992c6e3a78290bb0c55af2457f71b9e6c6957efe8a64d398f01bb14ec431",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      597,
+      615
+    ],
+    "surface": "distributed system",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:dac874882fd01f2c8e4e80d49531e9be589c4b0a1b1ac0d2569d9762cd7f714c",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      829,
+      847
+    ],
+    "surface": "distributed system",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:b4c0c7b69a4aaa76596846a9fbf2412440f4f906326a31dd1391a5ccb37861d4",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      659,
+      663
+    ],
+    "surface": "node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:c968eeabab945874844306384cf7bee6f0238c954b8f1b24722bbb0b8defc9e0",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      706,
+      710
+    ],
+    "surface": "node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:108acda26910ddb7c547436ef35ec6b0c42b7037f908c3a5fcb413cffb94efde",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      777,
+      781
+    ],
+    "surface": "node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:026f59736f229b82e65ddc82b7cc2c40aec6fac0672542e73dfbb111e7c515e3",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      851,
+      855
+    ],
+    "surface": "node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:3dca6bca8bd5a0ce22ac2237d126fae7819562ed8ea8ae1138e608b4359ddaad",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      986,
+      990
+    ],
+    "surface": "node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:3c2fd426228a0e434e85a37d7342844da8f9e16936b850c66bd9767e3f563992",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      1052,
+      1056
+    ],
+    "surface": "node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:d9755af93f16ee1a83a60b55b72438b8d3bc3df5c516bc24b53d3b2677ddea4c",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      1076,
+      1080
+    ],
+    "surface": "node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:201e38aaef05e1f5747aec86e186ec23d70a94c6c308d4fddd12f579db8cb526",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      1108,
+      1112
+    ],
+    "surface": "node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:8629e9895a8950e148e45c715a8dcac051fcd2a7ca00a37ce037840f1a907b06",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      1128,
+      1132
+    ],
+    "surface": "node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:58ab9924c0af65ccce828a24a465d55eeb1610e8bb90be5459192d95d967ddcf",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      1537,
+      1541
+    ],
+    "surface": "node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:d755470d80bafb7bde97fec45b239d9992622b0176fbf7cb0c756cfec97e8dc3",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      1766,
+      1770
+    ],
+    "surface": "node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:f944464dd4c6cf317719371656d225271380487106d1472947043f5340d2b0d5",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      1874,
+      1878
+    ],
+    "surface": "node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:a97066541744d67ccefa54028853140b472a2300a12e80b202c1cbcd6d8ca972",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      1938,
+      1942
+    ],
+    "surface": "node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:f59d7a422e27664e0c2e35472770e893b9460ceefc7e5fda602ccba8dd2a6a30",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      2384,
+      2388
+    ],
+    "surface": "node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:e2c38c1eda6509c6a87eb43851c61ee1f91ef8a3ce472fb1792d56462db5d534",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      2661,
+      2665
+    ],
+    "surface": "node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:a35f7793ca65bd2b030e7f8051c4e4ee4e2aaff430a38d5b77d69d3d814b0a38",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      2682,
+      2686
+    ],
+    "surface": "node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:e7f187aff7ebbcccd3a3e8c11b11d7329195b88339eda17ed5456d8a6a450129",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      2689,
+      2693
+    ],
+    "surface": "node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:6061a9d4f6231f7d68b9f43dd03100eab37eff98222c445044d1c0fb2705a034",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      2711,
+      2715
+    ],
+    "surface": "node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:896fab959efdba3023c5c757d1445a0a7008e3cf0daec5f49b962b975dd03c82",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      933,
+      940
+    ],
+    "surface": "message",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:a1ce32be9ccefb892c756615737a6a141bf7081228585ed56aba315ec737512d",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      1089,
+      1096
+    ],
+    "surface": "message",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:8f35d8ab90e153a26f9fc484ec37a6f7bf47dcb4a9c61a1d80ab379692a1dc47",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      1147,
+      1154
+    ],
+    "surface": "message",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:0ca316304b399ec5acf20362cc01db1b9668f026ef6281728ca5d8199a261a46",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      2671,
+      2678
+    ],
+    "surface": "message",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:2699e6b95eae39fcfa56161a05032e1a2a370dab16f2d375a655634508059ab5",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      2756,
+      2763
+    ],
+    "surface": "message",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:6b75e526fb367850075ad0540981b99d446e2387699173e6dbbab290c3171003",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      993,
+      1008
+    ],
+    "surface": "Message passing",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:6c893bc6c8d4baec5b1bc2babf9c7e302d5ed180c22082fc8c17805ad9546c4c",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      1193,
+      1196
+    ],
+    "surface": "RPC",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:0d08094fe41afaa7a2c4bfd2b8e395cc8144e2074e793e6672de9195911a48e3",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      1222,
+      1225
+    ],
+    "surface": "RPC",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:37b4886b97e6bc6ab424eebb61c9d7b0658d3a83d098c5f6f5e10e52751c361e",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      1331,
+      1334
+    ],
+    "surface": "RPC",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:d894d40ba78652d1331f5f34934c240244c73189f6b948f1c55f18ac98491a55",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      2394,
+      2397
+    ],
+    "surface": "RPC",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:5cfc5b3c10510885484d2b615908e825006b734b29a0cce81a54d4d1cf97562a",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      1477,
+      1486
+    ],
+    "surface": "Consensus",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:4b2178d45dee169bd1d361dce2d6287c339c754d3ecfe61d1abf1a40cdf1bdf7",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      1489,
+      1498
+    ],
+    "surface": "Consensus",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:f4ff8a4d9bbf21450232e9704c7393438db0197d93d78c7108e7e64a489dfc44",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      1573,
+      1582
+    ],
+    "surface": "Consensus",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:3c45331da5fa0064b3ddded6295c39c206fdeb747a27b26a2e755df006e025f9",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      2426,
+      2435
+    ],
+    "surface": "Consensus",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:3284257bdc177d5d08e5920a0c858491844a979b4274d737af011afdd83da3af",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Algorithm",
+    "span": [
+      1631,
+      1635
+    ],
+    "surface": "Raft",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:985bcb60fe9f9bbe8d6ee9259fe07cf4e4649d02f346f3af33ef281df9ca6148",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Algorithm",
+    "span": [
+      1638,
+      1642
+    ],
+    "surface": "Raft",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:7d4cac4c2776203a7b5aba122f1510409c43a2b7e36024244ca93e3363f5ba22",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Algorithm",
+    "span": [
+      1888,
+      1892
+    ],
+    "surface": "Raft",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:df91a3824c9aa05588883c1a038c8abfe3e512c3d6b278a5dc9173c7c02a7618",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Algorithm",
+    "span": [
+      2475,
+      2479
+    ],
+    "surface": "Raft",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:94aae3339ba39f0a0db3f55411919328521018eb70eb66421b5e4780ed13bb49",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      1679,
+      1694
+    ],
+    "surface": "leader election",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:fd55fe25cf50950fdfef9c4d5c61e6da5528549e5d78d95225e593fe2e88f54c",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      1699,
+      1714
+    ],
+    "surface": "log replication",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:952cf6abbb9e35cef4954f7f1b81e63f6bdb53d64ed32a1100aaa5650640f49d",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      1902,
+      1917
+    ],
+    "surface": "log replication",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:831d38fb086f17e30db0c34c677e0131de04c0e744a05e866f88f7f45e047162",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      1731,
+      1745
+    ],
+    "surface": "replicated log",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:1dfbffbc8f8d925117240e4565daace2c172b27c2b644ebea005a18f834f4128",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      1796,
+      1810
+    ],
+    "surface": "replicated log",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:f91c8c52acc7222f4e92ff2da2fb0dc1d970e7caf745ccec2c8395dcbfb19582",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      2173,
+      2188
+    ],
+    "surface": "fault tolerance",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:6d2df5d458cbecebc90d6c37a55a86080905a101c10bd9b4910b44e90c037026",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Section",
+    "span": [
+      309,
+      316
+    ],
+    "surface": "Preface",
+    "track": "STRUCTURAL"
+  },
+  {
+    "candidateId": "gold2:occ:3013348f7c5fc5826061290f01816b259d7ec7256b792c69733d341750c0ba48",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Edition",
+    "span": [
+      83,
+      84
+    ],
+    "surface": "1",
+    "track": "METADATA"
+  },
+  {
+    "candidateId": "gold2:occ:8ac2617f0507cc6d5f77e496b69b6d8bf3f56066efa2f1d7eeb9b7a0c2479e76",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Document ID",
+    "span": [
+      102,
+      141
+    ],
+    "surface": "synthetic-distributed-systems-primer-v1",
+    "track": "METADATA"
+  },
+  {
+    "candidateId": "gold2:occ:b859a6fa20a64c247147910db6d720e86c950043544bfcd9cf9766c397dd484f",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "SPDX-License-Identifier",
+    "span": [
+      172,
+      179
+    ],
+    "surface": "CC0-1.0",
+    "track": "METADATA"
+  },
+  {
+    "candidateId": "gold2:occ:885cda9347c4c4b6ce69f2847148ca5ed4da2b91cd82644aa95994ca4c4012ec",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Source",
+    "span": [
+      197,
+      247
+    ],
+    "surface": "synthetic fixture; generated for ingestion testing",
+    "track": "METADATA"
+  },
+  {
+    "candidateId": "gold2:occ:f02594239358be7160f55fda06202f405dab2f366b354d6fcee7fe99fa0a9f8b",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Version",
+    "span": [
+      266,
+      304
+    ],
+    "surface": "fixture metadata; not domain knowledge",
+    "track": "METADATA"
+  },
+  {
+    "candidateId": "gold2:occ:967f94248aedd84bf92d29ccbae35150ec2699d8b5e4ad825e85fbf569a441a1",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      1199,
+      1226
+    ],
+    "surface": "Remote Procedure Call (RPC)",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:04c62c22bce668cae77311b5a80a9d61d3dc132efd1c1c1b8aba8577a09989d1",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      2018,
+      2033
+    ],
+    "surface": "Fault tolerance",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:950c7b387d6e70a48569b5cc1a5c086cd2c4e0f19dd4f691ea6cb79dd0befa33",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      2306,
+      2310
+    ],
+    "surface": "Node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:a2e8ce37f60787f247fbce1d794deb245a62d4d4f45e2fbbf769d42f050b5b7e",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      2344,
+      2351
+    ],
+    "surface": "Message",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:37225cedb49ae671fc217275982d6665ce0e3fce482ad878cfa8071466b2bfde",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      2508,
+      2522
+    ],
+    "surface": "Replicated log",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "gold2:occ:2dd3ffccfa15581fff5a6e32c8ed7dc42bfc3277eb1b0c42d2649873b87b3cfc",
+    "evidence": {
+      "extractionGeneration": "seed-inventory-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      2571,
+      2586
+    ],
+    "surface": "Fault tolerance",
+    "track": "LEXICAL"
+  }
+]

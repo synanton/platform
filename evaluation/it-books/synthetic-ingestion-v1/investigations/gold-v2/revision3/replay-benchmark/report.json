@@ -1,0 +1,183 @@
+{
+  "generatedAt": "2026-11-29T00:00:00Z",
+  "gold": {
+    "candidateDatasetDigest": "sha256:bf79beb50b65897be876e386f778199826de882be45c8e8cde737524dca563f9",
+    "datasetDigest": "sha256:125d84bbbd8b42216d40aa93cfa2ce6b37c6fad3d92ff8b2bfd9a1515ee02916",
+    "datasetId": "it-books-gold-v2-candidate",
+    "datasetRevision": 3,
+    "datasetStatus": "ADJUDICATED"
+  },
+  "limitations": [
+    "The producer is a deterministic seed inventory, not a model.",
+    "No prompt or model inference is involved.",
+    "This verifies evaluation infrastructure and rev3 compatibility, not external-model quality.",
+    "No inference, spend, GPU allocation, K8S operation, or authoritative run occurred."
+  ],
+  "provenance": {
+    "evaluatorVersion": "layered-occurrence-v1",
+    "harnessVersion": "gold-v2-replay-v2",
+    "producer": {
+      "id": "gold-v2-seed-inventory-replay",
+      "implementation": "inventory_candidates() from a validated Gold v2 candidate dataset",
+      "kind": "DETERMINISTIC_RULE",
+      "model": null,
+      "sampling": null
+    },
+    "promptProvenance": {
+      "digest": "sha256:6666f9ef2c66b63f6d3647d596b3af2fad5c7b0b281f4a8ba7d6d93d04da2943",
+      "kind": "NONE",
+      "reason": "deterministic seed inventory uses no prompt"
+    }
+  },
+  "reportVersion": "gold-v2-replay-benchmark-report-v1",
+  "scopeDistinction": "LEXICAL_ONLY evaluates lexical only and defers structural/metadata. ALL_TRACKS evaluates structural, metadata, and lexical independently. Results are not interchangeable.",
+  "scopes": {
+    "ALL_TRACKS": {
+      "checksumsVerified": true,
+      "evaluatedOutcome": "PASS",
+      "identical": {
+        "evaluatedResults": true,
+        "manifest": true,
+        "rawCandidates": true
+      },
+      "status": "PASS",
+      "trackSummaries": {
+        "LEXICAL": {
+          "categoryCounts": {
+            "EXACT_MATCH": 44,
+            "OUT_OF_SCOPE": 6
+          },
+          "metrics": {
+            "ambiguous": 0,
+            "candidatesAfterScope": 50,
+            "duplicates": 0,
+            "evidenceInvalid": 0,
+            "exactSpanMatches": 44,
+            "exactSpanRecall": 1.0,
+            "exactSpanTypeMatches": 44,
+            "exactSpanTypeRecall": 1.0,
+            "exactSpanWrongType": 0,
+            "goldLexicalOccurrences": 44,
+            "invalidCandidates": 0,
+            "mode": "SELECTED_OCCURRENCE",
+            "outOfScope": 6,
+            "overlapOnly": 0,
+            "precision": null,
+            "recall": 1.0,
+            "typeAccuracyOnExactSpan": 1.0,
+            "unclassified": 0,
+            "validUnannotated": 0
+          },
+          "outcome": "PASS"
+        },
+        "METADATA": {
+          "categoryCounts": {
+            "EXACT_MATCH": 6
+          },
+          "metrics": {
+            "ambiguous": 0,
+            "candidatesAfterScope": 6,
+            "duplicates": 0,
+            "evidenceInvalid": 0,
+            "exactSpanMatches": 6,
+            "exactSpanRecall": 1.0,
+            "exactSpanTypeMatches": 6,
+            "exactSpanTypeRecall": 1.0,
+            "exactSpanWrongType": 0,
+            "goldOccurrences": 6,
+            "invalidCandidates": 0,
+            "mode": "SELECTED_OCCURRENCE",
+            "outOfScope": 0,
+            "overlapOnly": 0,
+            "precision": null,
+            "recall": 1.0,
+            "typeAccuracyOnExactSpan": 1.0,
+            "unclassified": 0,
+            "validUnannotated": 0
+          },
+          "outcome": "PASS"
+        },
+        "STRUCTURAL": {
+          "categoryCounts": {
+            "EXACT_MATCH": 14
+          },
+          "metrics": {
+            "ambiguous": 0,
+            "candidatesAfterScope": 14,
+            "duplicates": 0,
+            "evidenceInvalid": 0,
+            "exactSpanMatches": 14,
+            "exactSpanRecall": 1.0,
+            "exactSpanTypeMatches": 14,
+            "exactSpanTypeRecall": 1.0,
+            "exactSpanWrongType": 0,
+            "goldOccurrences": 14,
+            "invalidCandidates": 0,
+            "mode": "SELECTED_OCCURRENCE",
+            "outOfScope": 0,
+            "overlapOnly": 0,
+            "precision": null,
+            "recall": 1.0,
+            "typeAccuracyOnExactSpan": 1.0,
+            "unclassified": 0,
+            "validUnannotated": 0
+          },
+          "outcome": "PASS"
+        }
+      },
+      "tracksDeferred": [],
+      "tracksEvaluated": [
+        "STRUCTURAL",
+        "METADATA",
+        "LEXICAL"
+      ]
+    },
+    "LEXICAL_ONLY": {
+      "checksumsVerified": true,
+      "evaluatedOutcome": "PASS",
+      "identical": {
+        "evaluatedResults": true,
+        "manifest": true,
+        "rawCandidates": true
+      },
+      "status": "PASS",
+      "trackSummaries": {
+        "LEXICAL": {
+          "categoryCounts": {
+            "EXACT_MATCH": 44,
+            "OUT_OF_SCOPE": 6
+          },
+          "metrics": {
+            "ambiguous": 0,
+            "candidatesAfterScope": 50,
+            "duplicates": 0,
+            "evidenceInvalid": 0,
+            "exactSpanMatches": 44,
+            "exactSpanRecall": 1.0,
+            "exactSpanTypeMatches": 44,
+            "exactSpanTypeRecall": 1.0,
+            "exactSpanWrongType": 0,
+            "goldLexicalOccurrences": 44,
+            "invalidCandidates": 0,
+            "mode": "SELECTED_OCCURRENCE",
+            "outOfScope": 6,
+            "overlapOnly": 0,
+            "precision": null,
+            "recall": 1.0,
+            "typeAccuracyOnExactSpan": 1.0,
+            "unclassified": 0,
+            "validUnannotated": 0
+          },
+          "outcome": "PASS"
+        }
+      },
+      "tracksDeferred": [
+        "STRUCTURAL",
+        "METADATA"
+      ],
+      "tracksEvaluated": [
+        "LEXICAL"
+      ]
+    }
+  }
+}

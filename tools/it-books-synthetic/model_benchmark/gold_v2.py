@@ -6,8 +6,11 @@ import json
 import sys
 from pathlib import Path
 
+TOOLS = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(TOOLS / 'knowledge-annotation'))
 from v6a_eval import AnnotationStatus, Occurrence, Span  # noqa: E402
+from validate_gold_v2 import AnnotationError, validate_dataset  # noqa: E402
 
 LEXICAL_STATUS = {
     'POSITIVE': AnnotationStatus.POSITIVE,
@@ -23,6 +26,10 @@ class GoldV2Error(ValueError):
 
 def load_gold_v2(path: Path) -> dict:
     dataset = json.loads(Path(path).read_text())
+    try:
+        validate_dataset(dataset)
+    except AnnotationError as error:
+        raise GoldV2Error(str(error)) from error
     if dataset.get('schemaVersion') != 'knowledge-annotation-v1':
         raise GoldV2Error('unsupported or missing schemaVersion')
     if dataset.get('datasetStatus') != 'ADJUDICATED':
@@ -50,9 +57,29 @@ def lexical_gold(dataset: dict) -> dict:
 
 
 def lexical_inventory(dataset: dict) -> list[Occurrence]:
+    return track_inventory(dataset, 'LEXICAL')
+
+
+def track_gold(dataset: dict, track: str) -> list[Occurrence]:
+    gold = []
+    for occurrence in dataset.get('occurrences', []):
+        if occurrence.get('producerTrack') != track:
+            continue
+        if occurrence.get('annotationStatus') != 'POSITIVE':
+            continue
+        if occurrence.get('reviewStatus') != 'HUMAN_ADJUDICATED':
+            continue
+        span = occurrence['span']
+        gold.append(Occurrence(
+            occurrence['occurrenceId'], occurrence['surface'], occurrence['semanticType'],
+            Span(span['start'], span['end']), AnnotationStatus.POSITIVE, track.lower()))
+    return gold
+
+
+def track_inventory(dataset: dict, track: str) -> list[Occurrence]:
     inventory = []
     for occurrence in dataset.get('occurrences', []):
-        if occurrence.get('producerTrack') != 'LEXICAL':
+        if occurrence.get('producerTrack') != track:
             continue
         status = LEXICAL_STATUS.get(occurrence.get('annotationStatus'))
         if status is None:
@@ -60,5 +87,5 @@ def lexical_inventory(dataset: dict) -> list[Occurrence]:
         span = occurrence['span']
         inventory.append(Occurrence(
             occurrence['occurrenceId'], occurrence['surface'], occurrence['semanticType'],
-            Span(span['start'], span['end']), status, 'lexical'))
+            Span(span['start'], span['end']), status, track.lower()))
     return inventory

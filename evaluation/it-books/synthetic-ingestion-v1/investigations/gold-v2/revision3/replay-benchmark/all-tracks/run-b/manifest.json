@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "evaluatedResults": "sha256:771fc3e4941a75db6b919858e508aa174316139470e097880856c1d61764b24d",
+    "rawCandidates": "sha256:98dfecc8d43e641cd835d4bcf7b8a69163c986f6d09440219ec2f77885098891"
+  },
+  "candidateDatasetDigest": "sha256:bf79beb50b65897be876e386f778199826de882be45c8e8cde737524dca563f9",
+  "candidateDatasetId": "it-books-gold-v2-candidate",
+  "configurationDigest": "sha256:bdadef8fad800107a7cb1a08f889ccd11236cbbad6d5246a314b4efd7b401bb4",
+  "corpusDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+  "createdAt": "2026-11-29T00:00:00Z",
+  "evaluationMode": "SELECTED_OCCURRENCE",
+  "evaluationScope": "ALL_TRACKS",
+  "evaluatorVersion": "layered-occurrence-v1",
+  "goldAdjudicationPolicy": "gold-v2-occurrence-policy-v1",
+  "goldDatasetDigest": "sha256:125d84bbbd8b42216d40aa93cfa2ce6b37c6fad3d92ff8b2bfd9a1515ee02916",
+  "goldDatasetId": "it-books-gold-v2-candidate",
+  "goldDatasetRevision": 3,
+  "goldDatasetStatus": "ADJUDICATED",
+  "harnessVersion": "gold-v2-replay-v2",
+  "modelId": "NONE",
+  "modelRevision": "NONE",
+  "producer": {
+    "id": "gold-v2-seed-inventory-replay",
+    "implementation": "inventory_candidates() from a validated Gold v2 candidate dataset",
+    "kind": "DETERMINISTIC_RULE",
+    "model": null,
+    "sampling": null
+  },
+  "profile": "SYNTHETIC",
+  "promptDigest": "sha256:6666f9ef2c66b63f6d3647d596b3af2fad5c7b0b281f4a8ba7d6d93d04da2943",
+  "promptProvenance": {
+    "digest": "sha256:6666f9ef2c66b63f6d3647d596b3af2fad5c7b0b281f4a8ba7d6d93d04da2943",
+    "kind": "NONE",
+    "reason": "deterministic seed inventory uses no prompt"
+  },
+  "provider": "deterministic-seed-inventory",
+  "quantization": "none",
+  "runId": "gold-v2-rev3-seed-replay-all-tracks",
+  "runtime": "python",
+  "schemaDigest": "sha256:5c7088dc8af58a4d24e259b1edef72814a5a7c6b90594fae51a0f0cce5e1f061",
+  "schemaVersion": "model-experiment-manifest-v1",
+  "sourceCanonicalDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+  "tracksDeferred": [],
+  "tracksEvaluated": [
+    "STRUCTURAL",
+    "METADATA",
+    "LEXICAL"
+  ]
+}

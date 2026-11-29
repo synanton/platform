@@ -32,6 +32,15 @@ overlapping inner `RPC` occurrence at `[1222,1225]` was explicitly adjudicated
 - Producer: deterministic seed inventory, not a model.
 - Coverage: 14 structural, 6 metadata, 50 lexical occurrences.
 
+## Track-aware benchmark replay (#1025)
+
+`replay-benchmark/` contains explicit `ALL_TRACKS` and `LEXICAL_ONLY` replays against the exact revision-3 digest.
+
+- `ALL_TRACKS`: structural 14, metadata 6, lexical 44 exact matches; lexical has 6 out-of-scope candidates; all tracks PASS.
+- `LEXICAL_ONLY`: lexical only; structural and metadata are recorded as deferred.
+- Producer: deterministic seed inventory. Prompt provenance: `NONE`. No model or inference.
+- See `replay-benchmark/report.json` and `report.md`.
+
 ## Artifacts
 
 - `candidate-inventory.json` — 70-occurrence candidate draft.
@@ -40,7 +49,8 @@ overlapping inner `RPC` occurrence at `[1222,1225]` was explicitly adjudicated
 - `review-queue.json`, `review-packet*.csv` — review artifacts.
 - `policy-review-item.json` — overlap conflict history.
 - `coverage-report.json`, `coverage-adjudicated.json` — coverage.
-- `replay-rev3/` — two verified replay runs.
+- `replay-rev3/` — earlier lexical replay evidence.
+- `replay-benchmark/` — track-aware all-track and lexical-only replays with report and checksums.
 
 ## Boundaries
 

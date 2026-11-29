@@ -1,0 +1,107 @@
+{
+  "candidateDatasetDigest": "sha256:bf79beb50b65897be876e386f778199826de882be45c8e8cde737524dca563f9",
+  "candidateDatasetId": "it-books-gold-v2-candidate",
+  "checksumsVerified": true,
+  "evaluatedOutcome": "PASS",
+  "evaluationScope": "ALL_TRACKS",
+  "goldDatasetDigest": "sha256:125d84bbbd8b42216d40aa93cfa2ce6b37c6fad3d92ff8b2bfd9a1515ee02916",
+  "goldDatasetId": "it-books-gold-v2-candidate",
+  "goldDatasetRevision": 3,
+  "goldDatasetStatus": "ADJUDICATED",
+  "identical": {
+    "evaluatedResults": true,
+    "manifest": true,
+    "rawCandidates": true
+  },
+  "status": "PASS",
+  "trackSummaries": {
+    "LEXICAL": {
+      "categoryCounts": {
+        "EXACT_MATCH": 44,
+        "OUT_OF_SCOPE": 6
+      },
+      "metrics": {
+        "ambiguous": 0,
+        "candidatesAfterScope": 50,
+        "duplicates": 0,
+        "evidenceInvalid": 0,
+        "exactSpanMatches": 44,
+        "exactSpanRecall": 1.0,
+        "exactSpanTypeMatches": 44,
+        "exactSpanTypeRecall": 1.0,
+        "exactSpanWrongType": 0,
+        "goldLexicalOccurrences": 44,
+        "invalidCandidates": 0,
+        "mode": "SELECTED_OCCURRENCE",
+        "outOfScope": 6,
+        "overlapOnly": 0,
+        "precision": null,
+        "recall": 1.0,
+        "typeAccuracyOnExactSpan": 1.0,
+        "unclassified": 0,
+        "validUnannotated": 0
+      },
+      "outcome": "PASS"
+    },
+    "METADATA": {
+      "categoryCounts": {
+        "EXACT_MATCH": 6
+      },
+      "metrics": {
+        "ambiguous": 0,
+        "candidatesAfterScope": 6,
+        "duplicates": 0,
+        "evidenceInvalid": 0,
+        "exactSpanMatches": 6,
+        "exactSpanRecall": 1.0,
+        "exactSpanTypeMatches": 6,
+        "exactSpanTypeRecall": 1.0,
+        "exactSpanWrongType": 0,
+        "goldOccurrences": 6,
+        "invalidCandidates": 0,
+        "mode": "SELECTED_OCCURRENCE",
+        "outOfScope": 0,
+        "overlapOnly": 0,
+        "precision": null,
+        "recall": 1.0,
+        "typeAccuracyOnExactSpan": 1.0,
+        "unclassified": 0,
+        "validUnannotated": 0
+      },
+      "outcome": "PASS"
+    },
+    "STRUCTURAL": {
+      "categoryCounts": {
+        "EXACT_MATCH": 14
+      },
+      "metrics": {
+        "ambiguous": 0,
+        "candidatesAfterScope": 14,
+        "duplicates": 0,
+        "evidenceInvalid": 0,
+        "exactSpanMatches": 14,
+        "exactSpanRecall": 1.0,
+        "exactSpanTypeMatches": 14,
+        "exactSpanTypeRecall": 1.0,
+        "exactSpanWrongType": 0,
+        "goldOccurrences": 14,
+        "invalidCandidates": 0,
+        "mode": "SELECTED_OCCURRENCE",
+        "outOfScope": 0,
+        "overlapOnly": 0,
+        "precision": null,
+        "recall": 1.0,
+        "typeAccuracyOnExactSpan": 1.0,
+        "unclassified": 0,
+        "validUnannotated": 0
+      },
+      "outcome": "PASS"
+    }
+  },
+  "tracksDeferred": [],
+  "tracksEvaluated": [
+    "STRUCTURAL",
+    "METADATA",
+    "LEXICAL"
+  ]
+}

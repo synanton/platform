@@ -48,6 +48,29 @@ python3 tools/it-books-synthetic/model_benchmark/dry_run.py \
 
 Secrets (`api_key`, tokens, passwords, authorization headers) are rejected by the validator.
 
+## Gold v2 track-aware replay
+
+`replay_gold_v2.py` evaluates an adjudicated Gold v2 revision against a deterministic candidate inventory and records the exact dataset digest.
+
+```bash
+python3 tools/it-books-synthetic/model_benchmark/replay_gold_v2.py \
+  --gold path/to/gold-v2-adjudicated.json \
+  --inventory path/to/candidate-inventory.json \
+  --canonical path/to/canonical-text.txt \
+  --scope ALL_TRACKS \
+  --expected-digest sha256:... \
+  --out path/to/replay
+```
+
+Scopes are explicit:
+
+- `LEXICAL_ONLY` evaluates lexical occurrences only and records structural/metadata as deferred.
+- `ALL_TRACKS` evaluates structural, metadata, and lexical independently.
+
+Structural and metadata use `track_eval.py` occurrence-level evidence/duplicate/exact-span rules. Lexical uses the existing layered `LexicalEvaluator`.
+
+Manifests record `evaluationScope`, `tracksEvaluated`, `tracksDeferred`, the deterministic producer identity, and `promptProvenance` with kind `NONE`; no prompt or model is implied.
+
 ## End-to-end offline demo
 
 `offline_demo.py` runs an `ADJUDICATED` Gold v2 fixture twice, writes two immutable run directories, verifies byte-identical raw/evaluated/manifest artifacts, and checks both `SHA256SUMS`. A committed demonstration is under `evaluation/it-books/synthetic-ingestion-v1/investigations/model-benchmark-offline/`.
