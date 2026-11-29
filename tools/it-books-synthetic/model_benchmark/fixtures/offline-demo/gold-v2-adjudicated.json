@@ -1,0 +1,280 @@
+{
+  "schemaVersion": "knowledge-annotation-v1",
+  "datasetId": "offline-demo-gold-v2",
+  "datasetVersion": "1.0.0",
+  "datasetRevision": 1,
+  "datasetStatus": "ADJUDICATED",
+  "ontology": {
+    "ontologyId": "it-books",
+    "releaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+    "releaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c"
+  },
+  "source": {
+    "documentId": "offline-demo-doc",
+    "sourceFormat": "markdown",
+    "mediaType": "text/markdown",
+    "sourceDigest": "sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09",
+    "sourceVersion": "offline-demo-v1",
+    "sourcePath": "tools/it-books-synthetic/model_benchmark/fixtures/offline-demo/canonical-text.txt",
+    "canonicalProjection": {
+      "projectionId": "offline-demo-canonical-text",
+      "contractId": "synanton.offline-demo-text",
+      "contractVersion": "1",
+      "digest": "sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09",
+      "canonicalTextId": "ct-v1:sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09"
+    }
+  },
+  "annotationPolicy": {
+    "spanUnit": "UTF16_CODE_UNIT",
+    "boundary": "HALF_OPEN",
+    "normalization": "NFC",
+    "lineEndings": "LF",
+    "guidelinesVersion": "offline-demo-v1",
+    "scope": {
+      "sourceScope": "offline demonstration fixture only; not the corpus",
+      "includedTracks": [
+        "STRUCTURAL",
+        "METADATA",
+        "LEXICAL"
+      ],
+      "includedRegions": [
+        "full demo text"
+      ],
+      "excludedRegions": []
+    }
+  },
+  "occurrences": [
+    {
+      "occurrenceId": "gold2:occ:1bb04e6f0269ca2c814ac0ea3ccab7ae7527da1d3e9629cf65b24d52f58c4a33",
+      "sourceDocumentId": "offline-demo-doc",
+      "sourceFormat": "markdown",
+      "canonicalIdentity": {
+        "projectionId": "offline-demo-canonical-text",
+        "contractId": "synanton.offline-demo-text",
+        "contractVersion": "1",
+        "digest": "sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09",
+        "canonicalTextId": "ct-v1:sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09"
+      },
+      "span": {
+        "start": 0,
+        "end": 5,
+        "unit": "UTF16_CODE_UNIT",
+        "boundary": "HALF_OPEN"
+      },
+      "surface": "# RPC",
+      "semanticType": "Section",
+      "producerTrack": "STRUCTURAL",
+      "annotationStatus": "POSITIVE",
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "evidence": {
+        "kind": "EXACT",
+        "canonicalSlice": "# RPC"
+      },
+      "provenance": {
+        "annotator": "HUMAN",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewer": "offline-fixture-reviewer",
+        "reviewedAt": "2026-11-29T00:00:00Z"
+      }
+    },
+    {
+      "occurrenceId": "gold2:occ:f42567dbc07a904104ff02f44da8dc5091e535e6d4ba822ef00e3c2aefae9328",
+      "sourceDocumentId": "offline-demo-doc",
+      "sourceFormat": "markdown",
+      "canonicalIdentity": {
+        "projectionId": "offline-demo-canonical-text",
+        "contractId": "synanton.offline-demo-text",
+        "contractVersion": "1",
+        "digest": "sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09",
+        "canonicalTextId": "ct-v1:sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09"
+      },
+      "span": {
+        "start": 6,
+        "end": 12,
+        "unit": "UTF16_CODE_UNIT",
+        "boundary": "HALF_OPEN"
+      },
+      "surface": "Author",
+      "semanticType": "Author",
+      "producerTrack": "METADATA",
+      "annotationStatus": "POSITIVE",
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "evidence": {
+        "kind": "EXACT",
+        "canonicalSlice": "Author"
+      },
+      "provenance": {
+        "annotator": "HUMAN",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewer": "offline-fixture-reviewer",
+        "reviewedAt": "2026-11-29T00:00:00Z"
+      }
+    },
+    {
+      "occurrenceId": "gold2:occ:90cef61656eb6e624212b20ff2733115b0b676e5eff1c2a7296280ac9a2c23a4",
+      "sourceDocumentId": "offline-demo-doc",
+      "sourceFormat": "markdown",
+      "canonicalIdentity": {
+        "projectionId": "offline-demo-canonical-text",
+        "contractId": "synanton.offline-demo-text",
+        "contractVersion": "1",
+        "digest": "sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09",
+        "canonicalTextId": "ct-v1:sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09"
+      },
+      "span": {
+        "start": 2,
+        "end": 5,
+        "unit": "UTF16_CODE_UNIT",
+        "boundary": "HALF_OPEN"
+      },
+      "surface": "RPC",
+      "semanticType": "Concept",
+      "producerTrack": "LEXICAL",
+      "annotationStatus": "POSITIVE",
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "evidence": {
+        "kind": "EXACT",
+        "canonicalSlice": "RPC"
+      },
+      "provenance": {
+        "annotator": "HUMAN",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewer": "offline-fixture-reviewer",
+        "reviewedAt": "2026-11-29T00:00:00Z"
+      }
+    },
+    {
+      "occurrenceId": "gold2:occ:0709c08efe394b5f9c6f2a42208dfebd13526113707bac7ad2d57910581bb7c0",
+      "sourceDocumentId": "offline-demo-doc",
+      "sourceFormat": "markdown",
+      "canonicalIdentity": {
+        "projectionId": "offline-demo-canonical-text",
+        "contractId": "synanton.offline-demo-text",
+        "contractVersion": "1",
+        "digest": "sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09",
+        "canonicalTextId": "ct-v1:sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09"
+      },
+      "span": {
+        "start": 28,
+        "end": 32,
+        "unit": "UTF16_CODE_UNIT",
+        "boundary": "HALF_OPEN"
+      },
+      "surface": "Node",
+      "semanticType": "Concept",
+      "producerTrack": "LEXICAL",
+      "annotationStatus": "POSITIVE",
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "evidence": {
+        "kind": "EXACT",
+        "canonicalSlice": "Node"
+      },
+      "provenance": {
+        "annotator": "HUMAN",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewer": "offline-fixture-reviewer",
+        "reviewedAt": "2026-11-29T00:00:00Z"
+      }
+    },
+    {
+      "occurrenceId": "gold2:occ:629076782cd9d53b7623b45a2622d751736cbda1ddc51d49e478cf516c91f1ec",
+      "sourceDocumentId": "offline-demo-doc",
+      "sourceFormat": "markdown",
+      "canonicalIdentity": {
+        "projectionId": "offline-demo-canonical-text",
+        "contractId": "synanton.offline-demo-text",
+        "contractVersion": "1",
+        "digest": "sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09",
+        "canonicalTextId": "ct-v1:sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09"
+      },
+      "span": {
+        "start": 38,
+        "end": 42,
+        "unit": "UTF16_CODE_UNIT",
+        "boundary": "HALF_OPEN"
+      },
+      "surface": "Raft",
+      "semanticType": "Concept",
+      "producerTrack": "LEXICAL",
+      "annotationStatus": "NEGATIVE",
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "evidence": {
+        "kind": "EXACT",
+        "canonicalSlice": "Raft"
+      },
+      "provenance": {
+        "annotator": "HUMAN",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewer": "offline-fixture-reviewer",
+        "reviewedAt": "2026-11-29T00:00:00Z"
+      }
+    },
+    {
+      "occurrenceId": "gold2:occ:816bfcd96a86cbfd278eeca9127ce652d12450a98030c2394fdb889ddb908f31",
+      "sourceDocumentId": "offline-demo-doc",
+      "sourceFormat": "markdown",
+      "canonicalIdentity": {
+        "projectionId": "offline-demo-canonical-text",
+        "contractId": "synanton.offline-demo-text",
+        "contractVersion": "1",
+        "digest": "sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09",
+        "canonicalTextId": "ct-v1:sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09"
+      },
+      "span": {
+        "start": 49,
+        "end": 64,
+        "unit": "UTF16_CODE_UNIT",
+        "boundary": "HALF_OPEN"
+      },
+      "surface": "Fault tolerance",
+      "semanticType": "Concept",
+      "producerTrack": "LEXICAL",
+      "annotationStatus": "AMBIGUOUS",
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "evidence": {
+        "kind": "EXACT",
+        "canonicalSlice": "Fault tolerance"
+      },
+      "provenance": {
+        "annotator": "HUMAN",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewer": "offline-fixture-reviewer",
+        "reviewedAt": "2026-11-29T00:00:00Z"
+      }
+    },
+    {
+      "occurrenceId": "gold2:occ:4e37e3c6426af59eb46d0230fff2241745d13c9950b6f37b8ad0bf78082cf03e",
+      "sourceDocumentId": "offline-demo-doc",
+      "sourceFormat": "markdown",
+      "canonicalIdentity": {
+        "projectionId": "offline-demo-canonical-text",
+        "contractId": "synanton.offline-demo-text",
+        "contractVersion": "1",
+        "digest": "sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09",
+        "canonicalTextId": "ct-v1:sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09"
+      },
+      "span": {
+        "start": 71,
+        "end": 86,
+        "unit": "UTF16_CODE_UNIT",
+        "boundary": "HALF_OPEN"
+      },
+      "surface": "Message passing",
+      "semanticType": "Concept",
+      "producerTrack": "LEXICAL",
+      "annotationStatus": "OUT_OF_SCOPE",
+      "reviewStatus": "HUMAN_ADJUDICATED",
+      "evidence": {
+        "kind": "EXACT",
+        "canonicalSlice": "Message passing"
+      },
+      "provenance": {
+        "annotator": "HUMAN",
+        "recordedAt": "2026-11-29T00:00:00Z",
+        "reviewer": "offline-fixture-reviewer",
+        "reviewedAt": "2026-11-29T00:00:00Z"
+      }
+    }
+  ],
+  "datasetDigest": "sha256:e29e7f0a1eb29166387ce31f4daa9db786c72565c704d08d9423e38c512e8a88"
+}

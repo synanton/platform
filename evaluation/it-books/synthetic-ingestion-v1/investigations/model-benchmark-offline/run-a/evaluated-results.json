@@ -1,0 +1,136 @@
+{
+  "findings": [
+    {
+      "candidate_id": "cand:invalid-range",
+      "category": "EVIDENCE_INVALID",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "canonical range out of bounds",
+      "span": [
+        200,
+        210
+      ],
+      "surface": "Out of range"
+    },
+    {
+      "candidate_id": "cand:missing-provenance",
+      "category": "EVIDENCE_INVALID",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "source version missing",
+      "span": [
+        28,
+        32
+      ],
+      "surface": "Node"
+    },
+    {
+      "candidate_id": "cand:node-duplicate",
+      "category": "DUPLICATE",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "same surface/type/span emitted more than once",
+      "span": [
+        28,
+        32
+      ],
+      "surface": "Node"
+    },
+    {
+      "candidate_id": "cand:rpc-exact",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:90cef61656eb6e624212b20ff2733115b0b676e5eff1c2a7296280ac9a2c23a4",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2,
+        5
+      ],
+      "surface": "RPC"
+    },
+    {
+      "candidate_id": "cand:node-exact",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:0709c08efe394b5f9c6f2a42208dfebd13526113707bac7ad2d57910581bb7c0",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        28,
+        32
+      ],
+      "surface": "Node"
+    },
+    {
+      "candidate_id": "cand:rpc-wrong-type",
+      "category": "EXACT_SPAN_WRONG_TYPE",
+      "matched_occurrence_id": "gold2:occ:90cef61656eb6e624212b20ff2733115b0b676e5eff1c2a7296280ac9a2c23a4",
+      "proposed_type": "Algorithm",
+      "reason": "",
+      "span": [
+        2,
+        5
+      ],
+      "surface": "RPC"
+    },
+    {
+      "candidate_id": "cand:raft-negative",
+      "category": "INVALID_CANDIDATE",
+      "matched_occurrence_id": "gold2:occ:629076782cd9d53b7623b45a2622d751736cbda1ddc51d49e478cf516c91f1ec",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        38,
+        42
+      ],
+      "surface": "Raft"
+    },
+    {
+      "candidate_id": "cand:fault-ambiguous",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": "gold2:occ:816bfcd96a86cbfd278eeca9127ce652d12450a98030c2394fdb889ddb908f31",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        49,
+        64
+      ],
+      "surface": "Fault tolerance"
+    },
+    {
+      "candidate_id": "cand:message-out-of-scope",
+      "category": "OUT_OF_SCOPE",
+      "matched_occurrence_id": "gold2:occ:4e37e3c6426af59eb46d0230fff2241745d13c9950b6f37b8ad0bf78082cf03e",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        71,
+        86
+      ],
+      "surface": "Message passing"
+    }
+  ],
+  "metrics": {
+    "ambiguous": 1,
+    "candidatesAfterScope": 6,
+    "duplicates": 1,
+    "evidenceInvalid": 2,
+    "exactSpanMatches": 3,
+    "exactSpanRecall": 1.5,
+    "exactSpanTypeMatches": 2,
+    "exactSpanTypeRecall": 1.0,
+    "exactSpanWrongType": 1,
+    "goldLexicalOccurrences": 2,
+    "invalidCandidates": 1,
+    "mode": "SELECTED_OCCURRENCE",
+    "outOfScope": 1,
+    "overlapOnly": 0,
+    "precision": null,
+    "recall": 1.0,
+    "typeAccuracyOnExactSpan": 0.6666666666666666,
+    "unclassified": 0,
+    "validUnannotated": 0
+  },
+  "notes": [],
+  "outcome": "FAIL",
+  "track": "lexical"
+}

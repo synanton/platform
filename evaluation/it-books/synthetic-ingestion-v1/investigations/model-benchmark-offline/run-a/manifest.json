@@ -1,0 +1,23 @@
+{
+  "artifacts": {
+    "evaluatedResults": "sha256:c90d403c485747863a78b85c3c3628dad45ac024ca72618299e9a0a0d67fb7c4",
+    "rawCandidates": "sha256:8d9f02664a7048ce962b7a27af93f85008e96b47bfe57439aba000e7f5695a37"
+  },
+  "configurationDigest": "sha256:0a88caeac20231d7b7e041e68551f7592d6879cd8353299776c4ce874caf5a0f",
+  "corpusDigest": "sha256:334100dfd794ccb9ce58186e585f6b99ff4dfc4000fb5f24a5e53efd2ff99d09",
+  "createdAt": "2026-11-29T00:00:00Z",
+  "evaluatorVersion": "v6a-layered-v1",
+  "goldDatasetDigest": "sha256:e29e7f0a1eb29166387ce31f4daa9db786c72565c704d08d9423e38c512e8a88",
+  "goldDatasetId": "offline-demo-gold-v2",
+  "harnessVersion": "model-benchmark-offline-demo-v1",
+  "modelId": "offline-demo-fixture",
+  "modelRevision": "v1",
+  "profile": "SYNTHETIC",
+  "promptDigest": "sha256:406314062d64002ecd0dbae5d9d7b3edc84b2ac60151b4e9446a76681f5e880c",
+  "provider": "fixture",
+  "quantization": "none",
+  "runId": "offline-demo-replay",
+  "runtime": "python",
+  "schemaDigest": "sha256:5c7088dc8af58a4d24e259b1edef72814a5a7c6b90594fae51a0f0cce5e1f061",
+  "schemaVersion": "model-experiment-manifest-v1"
+}
