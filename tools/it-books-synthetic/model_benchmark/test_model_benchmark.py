@@ -271,6 +271,11 @@ class ScopeReplayTest(unittest.TestCase):
             self.assertEqual(check['evaluatedOutcome'], 'PASS')
             self.assertTrue(check['checksumsVerified'])
             self.assertTrue(all(check['identical'].values()))
+            self.assertEqual(check['trackSummaries']['LEXICAL']['metrics']['goldLexicalOccurrences'], 44)
+            self.assertEqual(check['trackSummaries']['LEXICAL']['metrics']['exactSpanTypeMatches'], 44)
+            self.assertEqual(check['trackSummaries']['LEXICAL']['metrics']['outOfScope'], 6)
+            self.assertEqual(check['trackSummaries']['STRUCTURAL']['metrics']['goldOccurrences'], 14)
+            self.assertEqual(check['trackSummaries']['METADATA']['metrics']['goldOccurrences'], 6)
             manifest = json.loads((all_dir / 'run-a' / 'manifest.json').read_text())
             self.assertEqual(manifest['goldDatasetDigest'], REV3_DIGEST)
             self.assertEqual(manifest['producer']['kind'], 'DETERMINISTIC_RULE')
@@ -283,9 +288,43 @@ class ScopeReplayTest(unittest.TestCase):
             self.assertEqual(lexical['tracksEvaluated'], ['LEXICAL'])
             self.assertEqual(lexical['tracksDeferred'], ['STRUCTURAL', 'METADATA'])
             self.assertEqual(lexical['evaluatedOutcome'], 'PASS')
+            self.assertEqual(set(lexical['trackSummaries']), {'LEXICAL'})
+            self.assertEqual(lexical['trackSummaries']['LEXICAL']['metrics']['goldLexicalOccurrences'], 44)
+            self.assertEqual(lexical['trackSummaries']['LEXICAL']['metrics']['outOfScope'], 6)
 
     def test_expected_digest_mismatch_is_rejected(self):
         with tempfile.TemporaryDirectory() as td:
             with self.assertRaisesRegex(ValueError, 'gold digest mismatch'):
                 run_replay(GOLD_REV3, CAND_REV3, CANONICAL_REV3, Path(td),
                            scope='ALL_TRACKS', expected_digest='sha256:' + '0' * 64)
+
+
+
+class CanonicalDigestTest(unittest.TestCase):
+    def test_canonical_bytes_are_checked(self):
+        with tempfile.TemporaryDirectory() as td:
+            bad = Path(td) / 'canonical.txt'
+            bad.write_text('wrong canonical text')
+            with self.assertRaisesRegex(ValueError, 'canonical digest mismatch'):
+                run_replay(GOLD_REV3, CAND_REV3, bad, Path(td) / 'out',
+                           scope='ALL_TRACKS')
+
+
+class BenchmarkReportTest(unittest.TestCase):
+    def test_report_matches_scope_and_digest_evidence(self):
+        path = REPO / 'evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/revision3/replay-benchmark/report.json'
+        report = json.loads(path.read_text())
+        self.assertEqual(report['gold']['datasetDigest'], REV3_DIGEST)
+        self.assertEqual(report['provenance']['producer']['kind'], 'DETERMINISTIC_RULE')
+        self.assertEqual(report['provenance']['promptProvenance']['kind'], 'NONE')
+        all_tracks = report['scopes']['ALL_TRACKS']
+        lexical_only = report['scopes']['LEXICAL_ONLY']
+        self.assertEqual(all_tracks['tracksDeferred'], [])
+        self.assertEqual(lexical_only['tracksDeferred'], ['STRUCTURAL', 'METADATA'])
+        self.assertEqual(lexical_only['tracksEvaluated'], ['LEXICAL'])
+        self.assertEqual(set(lexical_only['trackSummaries']), {'LEXICAL'})
+        self.assertEqual(all_tracks['trackSummaries']['LEXICAL']['metrics']['goldLexicalOccurrences'], 44)
+        self.assertEqual(all_tracks['trackSummaries']['LEXICAL']['metrics']['outOfScope'], 6)
+        self.assertEqual(all_tracks['trackSummaries']['LEXICAL']['metrics']['exactSpanTypeMatches'], 44)
+        self.assertTrue(all_tracks['checksumsVerified'])
+        self.assertTrue(lexical_only['checksumsVerified'])
