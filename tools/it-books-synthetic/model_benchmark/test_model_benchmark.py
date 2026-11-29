@@ -50,10 +50,16 @@ class ManifestTest(unittest.TestCase):
                 validate_manifest(manifest)
 
     def test_secret_material_rejected(self):
-        manifest = synthetic_manifest()
-        manifest['api_key'] = 'x'
-        with self.assertRaises(ManifestError):
-            validate_manifest(manifest)
+        for mutate in (
+            lambda m: m.__setitem__('api_key', 'x'),
+            lambda m: m.__setitem__('nested', {'client_secret': 'x'}),
+            lambda m: m.__setitem__('note', 'Bearer abc123'),
+            lambda m: m.__setitem__('note', 'sk-abcdefghijklmnopqrstuvwx'),
+        ):
+            manifest = synthetic_manifest()
+            mutate(manifest)
+            with self.assertRaises(ManifestError):
+                validate_manifest(manifest)
 
 
 class DryRunGateTest(unittest.TestCase):
@@ -89,6 +95,8 @@ class DryRunGateTest(unittest.TestCase):
             first, second = Path(td) / 'a', Path(td) / 'b'
             run_dry_run(first)
             run_dry_run(second)
+            self.assertEqual((first / 'raw-candidates.json').read_bytes(),
+                             (second / 'raw-candidates.json').read_bytes())
             self.assertEqual((first / 'evaluated-results.json').read_bytes(),
                              (second / 'evaluated-results.json').read_bytes())
             first_manifest = json.loads((first / 'manifest.json').read_text())

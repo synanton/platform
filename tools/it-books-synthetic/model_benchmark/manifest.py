@@ -7,7 +7,12 @@ from typing import Any
 
 PROFILES = {'GPU5', 'GPU7', 'EXTERNAL_VM', 'SYNTHETIC'}
 DIGEST = re.compile(r'^sha256:[0-9a-f]{64}$')
-SECRET_KEYS = ('api_key', 'apikey', 'secret', 'password', 'authorization', 'bearer', 'token')
+SECRET_KEYS = ('api_key', 'apikey', 'secret', 'password', 'passwd', 'authorization',
+               'bearer', 'token', 'credential', 'private_key', 'access_key', 'client_secret')
+CREDENTIAL_VALUE = re.compile(
+    r'(?i)(?:\b(?:sk-[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|'
+    r'github_pat_[A-Za-z0-9_]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16})\b|'
+    r'Bearer\s+\S+|-----BEGIN (?:RSA |OPENSSH |EC |PGP )?PRIVATE KEY-----)')
 
 
 class ManifestError(ValueError):
@@ -30,8 +35,8 @@ def _scan_secrets(value: Any, path='root'):
     elif isinstance(value, list):
         for index, child in enumerate(value):
             _scan_secrets(child, f'{path}[{index}]')
-    elif isinstance(value, str) and value.startswith('Bearer '):
-        raise ManifestError(f'{path}: bearer tokens are not allowed')
+    elif isinstance(value, str) and CREDENTIAL_VALUE.search(value):
+        raise ManifestError(f'{path}: credential-like value is not allowed')
 
 
 def validate_manifest(manifest: dict) -> dict:
