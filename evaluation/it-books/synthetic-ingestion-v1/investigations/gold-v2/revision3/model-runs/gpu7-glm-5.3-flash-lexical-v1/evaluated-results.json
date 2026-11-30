@@ -1,0 +1,17 @@
+{
+  "callsUsed": 2,
+  "extraction": {
+    "contentAvailable": false,
+    "outputTokens": 4096,
+    "reasoningTokens": 4096
+  },
+  "outcome": "BLOCKED",
+  "probe": {
+    "lineCount": 1,
+    "promptJsonlValid": true
+  },
+  "reason": "prompt-based JSONL conformance check passed, but the extraction response contained no text content: all 4096 completion tokens were reasoning tokens. No provider-enforced structured-output constraint was used. No lexical candidates were available for evaluation; no retry is permitted.",
+  "scope": "LEXICAL_ONLY",
+  "structuredOutputEnforced": false,
+  "structuredOutputMode": "PROMPT_JSONL"
+}
