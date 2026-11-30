@@ -56,6 +56,12 @@
     "path": "docs/research/external-models/preflight/lexical-candidate.schema.json"
   },
   "schemaVersion": "model-experiment-manifest-v1",
+  "structuredOutput": {
+    "enforced": false,
+    "mode": "PROMPT_JSONL",
+    "note": "Prompt requests JSONL; no provider schema/grammar constraint was sent in this historical run.",
+    "schemaDigest": "sha256:a7c027544f0991a794b07601d33c9e5f6ae87e40ced9c743bf1fb8d534d37e74"
+  },
   "tracksDeferred": [
     "STRUCTURAL",
     "METADATA"

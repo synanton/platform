@@ -169,7 +169,9 @@ def _usage_and_cost(data: dict) -> tuple[int, int, float]:
     usage = data.get('usage') or {}
     input_tokens = int(usage.get('prompt_tokens') or usage.get('input_tokens') or 0)
     output_tokens = int(usage.get('completion_tokens') or usage.get('output_tokens') or 0)
-    cost = (input_tokens * PRICE_IN_PER_M + output_tokens * PRICE_OUT_PER_M) / 1_000_000
+    reported = usage.get('cost')
+    cost = float(reported) if reported is not None else (
+        input_tokens * PRICE_IN_PER_M + output_tokens * PRICE_OUT_PER_M) / 1_000_000
     return input_tokens, output_tokens, cost
 
 
@@ -197,6 +199,14 @@ def _candidates(lines: list[dict], canonical: str, source_version: str,
             },
         ))
     return candidates
+
+
+def _usage_fields(data: dict | None) -> tuple[int, int, float, int]:
+    if not data:
+        return 0, 0, 0.0, 0
+    input_tokens, output_tokens, cost = _usage_and_cost(data)
+    details = (data.get('usage') or {}).get('completion_tokens_details') or {}
+    return input_tokens, output_tokens, cost, int(details.get('reasoning_tokens') or 0)
 
 
 def _write_artifacts(out_dir: Path, manifest: dict, raw: list[dict], evaluated: dict) -> None:
@@ -302,14 +312,16 @@ def run(out_dir: Path) -> dict:
         if error.raw:
             raw = error.raw
             probe_path.write_bytes(raw)
+        input_tokens, output_tokens, cost, reasoning_tokens = _usage_fields(data)
         record = {
             'callId': 'probe-01',
             'httpStatus': error.status or status,
             'error': str(error),
             'latencyS': error.latency or latency,
-            'inputTokens': 0,
-            'outputTokens': 0,
-            'costUsd': 0.0,
+            'inputTokens': input_tokens,
+            'outputTokens': output_tokens,
+            'reasoningTokens': reasoning_tokens,
+            'costUsd': cost,
             'rawResponse': probe_path.name if probe_path.exists() else '',
             'rawResponseDigest': ('sha256:' + hashlib.sha256(raw).hexdigest()) if raw else '',
             'timestamp': _utc_now(),
@@ -343,7 +355,7 @@ def run(out_dir: Path) -> dict:
                                   schema_digest, call_records, cost, started, 'BLOCKED')
         return _blocked(out_dir, manifest, probe_record, f'probe failed: {error}',
                             calls=call_records)
-    probe_record['schemaValid'] = True
+    probe_record['promptJsonlValid'] = True
     probe_record['fenced'] = fenced
     probe_record['lineCount'] = len(parsed_probe)
 
@@ -377,14 +389,16 @@ def run(out_dir: Path) -> dict:
         if error.raw:
             raw = error.raw
             extraction_path.write_bytes(raw)
+        input_tokens, output_tokens, cost, reasoning_tokens = _usage_fields(data)
         record = {
             'callId': 'extraction-02',
             'httpStatus': error.status or status,
             'error': str(error),
             'latencyS': error.latency or latency,
-            'inputTokens': 0,
-            'outputTokens': 0,
-            'costUsd': 0.0,
+            'inputTokens': input_tokens,
+            'outputTokens': output_tokens,
+            'reasoningTokens': reasoning_tokens,
+            'costUsd': cost,
             'rawResponse': extraction_path.name if extraction_path.exists() else '',
             'rawResponseDigest': ('sha256:' + hashlib.sha256(raw).hexdigest()) if raw else '',
             'timestamp': _utc_now(),
@@ -403,6 +417,8 @@ def run(out_dir: Path) -> dict:
         'latencyS': latency,
         'inputTokens': input_tokens,
         'outputTokens': output_tokens,
+        'reasoningTokens': int((data.get('usage') or {}).get(
+            'completion_tokens_details', {}).get('reasoning_tokens') or 0),
         'costUsd': cost,
         'rawResponse': extraction_path.name,
         'rawResponseDigest': 'sha256:' + hashlib.sha256(raw).hexdigest(),
@@ -522,6 +538,12 @@ def _base_manifest(validation, gold, canonical_digest, prompt_digest, schema_dig
         'evaluationScope': 'LEXICAL_ONLY',
         'tracksEvaluated': ['LEXICAL'],
         'tracksDeferred': ['STRUCTURAL', 'METADATA'],
+        'structuredOutput': {
+            'mode': 'PROMPT_JSONL',
+            'enforced': False,
+            'schemaDigest': schema_digest,
+            'note': 'Prompt requests JSONL; no provider schema/grammar constraint was sent in this historical run.',
+        },
         'producer': {
             'kind': 'EXTERNAL_MODEL',
             'provider': PROVIDER,
@@ -627,14 +649,15 @@ def finalize_existing(out_dir: Path) -> dict:
     total_cost = sum(record['costUsd'] for record in call_records)
     try:
         parsed_probe, fenced = parse_jsonl(_content(probe_data))
-        probe_record.update({'schemaValid': True, 'fenced': fenced,
+        probe_record.update({'promptJsonlValid': True, 'fenced': fenced,
                              'lineCount': len(parsed_probe)})
     except (ProviderError, ProtocolError) as error:
-        probe_record.update({'schemaValid': False, 'error': str(error)})
-    reason = ('structured-output probe passed, but the extraction response contained no text '
-              'content: all 4096 completion tokens were reasoning tokens. No lexical '
+        probe_record.update({'promptJsonlValid': False, 'error': str(error)})
+    reason = ('prompt-based JSONL conformance check passed, but the extraction response '
+              'contained no text content: all 4096 completion tokens were reasoning tokens. '
+              'No provider-enforced structured-output constraint was used. No lexical '
               'candidates were available for evaluation; no retry is permitted.')
-    extraction_record['schemaValid'] = False
+    extraction_record['promptJsonlValid'] = False
     extraction_record['error'] = extraction_record.get(
         'error', 'content is not text; output cap exhausted by reasoning')
     started = min(record['timestamp'] for record in call_records)
@@ -645,8 +668,10 @@ def finalize_existing(out_dir: Path) -> dict:
         'outcome': 'BLOCKED',
         'reason': reason,
         'callsUsed': len(call_records),
-        'probe': {'schemaValid': probe_record.get('schemaValid', False),
+        'probe': {'promptJsonlValid': probe_record.get('promptJsonlValid', False),
                   'lineCount': probe_record.get('lineCount', 0)},
+        'structuredOutputMode': 'PROMPT_JSONL',
+        'structuredOutputEnforced': False,
         'extraction': {'contentAvailable': False,
                        'outputTokens': extraction_record['outputTokens'],
                        'reasoningTokens': extraction_record['reasoningTokens']},
@@ -682,9 +707,10 @@ def finalize_existing(out_dir: Path) -> dict:
         '',
         '## What happened',
         '',
-        '1. The structured-output probe passed: one valid JSONL line was returned.',
-        '2. The lexical extraction call returned no `message.content`.',
-        '3. All 4,096 completion tokens were reasoning tokens, so the authorized output cap was exhausted before any JSONL candidates were emitted.',
+        '1. The prompt-based JSONL conformance check passed: one valid JSONL line was returned.',
+        '2. The request did not include a provider-enforced schema/grammar constraint.',
+        '3. The lexical extraction call returned no `message.content`.',
+        '4. All 4,096 completion tokens were reasoning tokens, so the authorized output cap was exhausted before any JSONL candidates were emitted.',
         '',
         '## Answer',
         '',

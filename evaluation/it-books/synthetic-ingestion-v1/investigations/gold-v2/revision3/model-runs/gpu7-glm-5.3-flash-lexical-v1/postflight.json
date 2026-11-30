@@ -13,11 +13,11 @@
       "lineCount": 1,
       "model": "glm-5.3-flash",
       "outputTokens": 231,
+      "promptJsonlValid": true,
       "rawResponse": "provider-call-01-probe.json",
       "rawResponseDigest": "sha256:914525743abc6c44acae2359e5555b02dc7b426391e5db787ba140aed08b1b5d",
       "reasoningTokens": 204,
       "requestId": "chatcmpl-d140a689",
-      "schemaValid": true,
       "timestamp": "2026-11-29T21:28:10Z"
     },
     {
@@ -31,11 +31,11 @@
       "latencyS": null,
       "model": "glm-5.3-flash",
       "outputTokens": 4096,
+      "promptJsonlValid": false,
       "rawResponse": "provider-call-02-extraction.json",
       "rawResponseDigest": "sha256:556035738e1e8592a0fbcbbab193d604c2cd18118509c44b4627e2d5f9899201",
       "reasoningTokens": 4096,
       "requestId": "chatcmpl-906cc9ce",
-      "schemaValid": false,
       "timestamp": "2026-11-29T21:28:32Z"
     }
   ],
@@ -51,17 +51,19 @@
     "outcome": "BLOCKED",
     "probe": {
       "lineCount": 1,
-      "schemaValid": true
+      "promptJsonlValid": true
     },
-    "reason": "structured-output probe passed, but the extraction response contained no text content: all 4096 completion tokens were reasoning tokens. No lexical candidates were available for evaluation; no retry is permitted.",
-    "scope": "LEXICAL_ONLY"
+    "reason": "prompt-based JSONL conformance check passed, but the extraction response contained no text content: all 4096 completion tokens were reasoning tokens. No provider-enforced structured-output constraint was used. No lexical candidates were available for evaluation; no retry is permitted.",
+    "scope": "LEXICAL_ONLY",
+    "structuredOutputEnforced": false,
+    "structuredOutputMode": "PROMPT_JSONL"
   },
   "finalizedFromRaw": true,
   "model": "glm-5.3-flash",
   "provider": "opencode",
-  "reason": "structured-output probe passed, but the extraction response contained no text content: all 4096 completion tokens were reasoning tokens. No lexical candidates were available for evaluation; no retry is permitted.",
+  "reason": "prompt-based JSONL conformance check passed, but the extraction response contained no text content: all 4096 completion tokens were reasoning tokens. No provider-enforced structured-output constraint was used. No lexical candidates were available for evaluation; no retry is permitted.",
   "spendCapUsd": 1.0,
   "status": "BLOCKED",
-  "timestamp": "2026-11-29T21:29:23Z",
+  "timestamp": "2026-11-30T06:18:04Z",
   "transport": "direct-https"
 }

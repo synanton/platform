@@ -10,9 +10,10 @@
 
 ## What happened
 
-1. The structured-output probe passed: one valid JSONL line was returned.
-2. The lexical extraction call returned no `message.content`.
-3. All 4,096 completion tokens were reasoning tokens, so the authorized output cap was exhausted before any JSONL candidates were emitted.
+1. The prompt-based JSONL conformance check passed: one valid JSONL line was returned.
+2. The request did not include a provider-enforced schema/grammar constraint.
+3. The lexical extraction call returned no `message.content`.
+4. All 4,096 completion tokens were reasoning tokens, so the authorized output cap was exhausted before any JSONL candidates were emitted.
 
 ## Answer
 
