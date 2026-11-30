@@ -1,0 +1,277 @@
+{
+  "binder": {
+    "ambiguous": 7,
+    "details": [
+      {
+        "candidateSpans": [
+          [
+            597,
+            615
+          ],
+          [
+            829,
+            847
+          ]
+        ],
+        "canonicalEnd": null,
+        "canonicalStart": null,
+        "evidenceStatus": "AMBIGUOUS",
+        "reason": "text occurs more than once in the referenced chunk",
+        "text": "distributed system",
+        "type": "Concept"
+      },
+      {
+        "candidateSpans": [
+          [
+            659,
+            663
+          ],
+          [
+            706,
+            710
+          ],
+          [
+            777,
+            781
+          ],
+          [
+            851,
+            855
+          ],
+          [
+            986,
+            990
+          ],
+          [
+            1052,
+            1056
+          ],
+          [
+            1076,
+            1080
+          ],
+          [
+            1108,
+            1112
+          ],
+          [
+            1128,
+            1132
+          ],
+          [
+            1537,
+            1541
+          ],
+          [
+            1766,
+            1770
+          ],
+          [
+            1874,
+            1878
+          ],
+          [
+            1938,
+            1942
+          ],
+          [
+            2384,
+            2388
+          ],
+          [
+            2661,
+            2665
+          ],
+          [
+            2682,
+            2686
+          ],
+          [
+            2689,
+            2693
+          ],
+          [
+            2711,
+            2715
+          ]
+        ],
+        "canonicalEnd": null,
+        "canonicalStart": null,
+        "evidenceStatus": "AMBIGUOUS",
+        "reason": "text occurs more than once in the referenced chunk",
+        "text": "node",
+        "type": "Concept"
+      },
+      {
+        "candidateSpans": [
+          [
+            933,
+            940
+          ],
+          [
+            1089,
+            1096
+          ],
+          [
+            1147,
+            1154
+          ],
+          [
+            2671,
+            2678
+          ],
+          [
+            2756,
+            2763
+          ]
+        ],
+        "canonicalEnd": null,
+        "canonicalStart": null,
+        "evidenceStatus": "AMBIGUOUS",
+        "reason": "text occurs more than once in the referenced chunk",
+        "text": "message",
+        "type": "Concept"
+      },
+      {
+        "candidateSpans": [],
+        "canonicalEnd": 1226,
+        "canonicalStart": 1199,
+        "evidenceStatus": "RESOLVED",
+        "reason": "",
+        "text": "Remote Procedure Call (RPC)",
+        "type": "Algorithm"
+      },
+      {
+        "candidateSpans": [
+          [
+            1477,
+            1486
+          ],
+          [
+            1489,
+            1498
+          ],
+          [
+            1573,
+            1582
+          ],
+          [
+            2426,
+            2435
+          ]
+        ],
+        "canonicalEnd": null,
+        "canonicalStart": null,
+        "evidenceStatus": "AMBIGUOUS",
+        "reason": "text occurs more than once in the referenced chunk",
+        "text": "Consensus",
+        "type": "Concept"
+      },
+      {
+        "candidateSpans": [
+          [
+            1631,
+            1635
+          ],
+          [
+            1638,
+            1642
+          ],
+          [
+            1888,
+            1892
+          ],
+          [
+            2475,
+            2479
+          ]
+        ],
+        "canonicalEnd": null,
+        "canonicalStart": null,
+        "evidenceStatus": "AMBIGUOUS",
+        "reason": "text occurs more than once in the referenced chunk",
+        "text": "Raft",
+        "type": "Algorithm"
+      },
+      {
+        "candidateSpans": [
+          [
+            1731,
+            1745
+          ],
+          [
+            1796,
+            1810
+          ]
+        ],
+        "canonicalEnd": null,
+        "canonicalStart": null,
+        "evidenceStatus": "AMBIGUOUS",
+        "reason": "text occurs more than once in the referenced chunk",
+        "text": "replicated log",
+        "type": "Concept"
+      },
+      {
+        "candidateSpans": [
+          [
+            2018,
+            2033
+          ],
+          [
+            2571,
+            2586
+          ]
+        ],
+        "canonicalEnd": null,
+        "canonicalStart": null,
+        "evidenceStatus": "AMBIGUOUS",
+        "reason": "text occurs more than once in the referenced chunk",
+        "text": "Fault tolerance",
+        "type": "Concept"
+      }
+    ],
+    "evidenceResolutionRate": 0.125,
+    "invalidChunk": 0,
+    "mentions": 8,
+    "notFound": 0,
+    "resolved": 1
+  },
+  "findings": [
+    {
+      "candidate_id": "glm53f-sem-0004",
+      "category": "EXACT_SPAN_WRONG_TYPE",
+      "matched_occurrence_id": "gold2:occ:967f94248aedd84bf92d29ccbae35150ec2699d8b5e4ad825e85fbf569a441a1",
+      "proposed_type": "Algorithm",
+      "reason": "exact span but incorrect surface/type",
+      "span": [
+        1199,
+        1226
+      ],
+      "surface": "Remote Procedure Call (RPC)"
+    }
+  ],
+  "metrics": {
+    "ambiguous": 0,
+    "candidatesAfterScope": 1,
+    "duplicates": 0,
+    "evidenceInvalid": 0,
+    "exactSpanMatches": 1,
+    "exactSpanRecall": 0.022727272727272728,
+    "exactSpanTypeMatches": 0,
+    "exactSpanTypeRecall": 0.0,
+    "exactSpanWrongType": 1,
+    "goldLexicalOccurrences": 44,
+    "invalidCandidates": 0,
+    "mode": "SELECTED_OCCURRENCE",
+    "outOfScope": 0,
+    "overlapOnly": 0,
+    "precision": null,
+    "recall": 0.0,
+    "typeAccuracyOnExactSpan": 0.0,
+    "unclassified": 0,
+    "validUnannotated": 0
+  },
+  "notes": [],
+  "outcome": "FAIL",
+  "track": "lexical"
+}

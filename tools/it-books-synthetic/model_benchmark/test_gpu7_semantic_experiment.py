@@ -1,5 +1,7 @@
 import json
+import shutil
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -7,8 +9,8 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 from gpu7_semantic_experiment import (
     CANONICAL, GOLD, ProtocolError, _usage_and_cost, assert_input_cap,
-    bind_and_evaluate, build_payload, input_upper_bound, parse_result,
-    precall_estimate, validate_response,
+    bind_and_evaluate, build_payload, finalize_existing, input_upper_bound,
+    parse_result, precall_estimate, validate_response,
 )
 from gold_v2 import load_gold_v2
 
@@ -122,3 +124,30 @@ class ContractDigestTest(unittest.TestCase):
                          EXPECTED_PROMPT_DIGEST)
         self.assertEqual('sha256:' + hashlib.sha256(SCHEMA.read_bytes()).hexdigest(),
                          EXPECTED_SCHEMA_DIGEST)
+
+
+
+class FinalizeDeterminismTest(unittest.TestCase):
+    def test_finalize_from_raw_is_deterministic_and_does_not_touch_raw(self):
+        auth = 'AUTH-GPU7-E2-GPU7-GLM53F-SEM-20261130T113624Z'
+        source = (HERE.parents[2] / 'evaluation/it-books/synthetic-ingestion-v1/'
+                  'investigations/gold-v2/revision3/model-runs/'
+                  'gpu7-glm-5.3-flash-semantic-v1')
+        raws = ['provider-call-01-probe.json', 'provider-call-02-extraction.json']
+        before = {name: (source / name).read_bytes() for name in raws}
+        with tempfile.TemporaryDirectory() as td:
+            first = Path(td) / 'first'
+            second = Path(td) / 'second'
+            first.mkdir()
+            second.mkdir()
+            for name in raws:
+                shutil.copy2(source / name, first / name)
+                shutil.copy2(source / name, second / name)
+            finalize_existing(first, auth)
+            finalize_existing(second, auth)
+            names = sorted(p.name for p in first.iterdir())
+            self.assertEqual(names, sorted(p.name for p in second.iterdir()))
+            for name in names:
+                self.assertEqual((first / name).read_bytes(), (second / name).read_bytes(), name)
+        for name in raws:
+            self.assertEqual((source / name).read_bytes(), before[name], name)

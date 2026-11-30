@@ -1,0 +1,70 @@
+{
+  "approvalId": "AUTH-GPU7-E2-GPU7-GLM53F-SEM-20261130T113624Z",
+  "approvalRecord": "docs/research/external-models/preflight/authorization-approval-v2.yaml",
+  "binder": {
+    "implementation": "evidence_binder.py",
+    "ownsCanonicalOffsets": true,
+    "version": "v1"
+  },
+  "budget": {
+    "callsUsed": 2,
+    "estimatedSpendUsd": 0.00025485,
+    "inputCap": 4000,
+    "maxCalls": 2,
+    "maxSpendUsd": 1.0,
+    "outputCap": 16384,
+    "preCallEstimateUsd": 0.008792
+  },
+  "configurationDigest": "sha256:31e3610917974a5e37b5ae5c51079a09f5ee9abb4017d49aa8e23d6a4e7c7538",
+  "corpusDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+  "createdAt": "2026-11-30T11:51:13Z",
+  "evaluationScope": "LEXICAL_ONLY",
+  "evaluatorVersion": "layered-occurrence-v1",
+  "external": {
+    "baseUrl": "https://opencode.ai/zen/v1",
+    "modelId": "glm-5.3-flash",
+    "pricingPolicy": "catalog-2026-11-29 $0.15/$0.50 per M; hard cap $1.00",
+    "providerId": "opencode"
+  },
+  "goldDatasetDigest": "sha256:125d84bbbd8b42216d40aa93cfa2ce6b37c6fad3d92ff8b2bfd9a1515ee02916",
+  "goldDatasetId": "it-books-gold-v2-candidate",
+  "goldDatasetRevision": 3,
+  "goldDatasetStatus": "ADJUDICATED",
+  "harnessVersion": "gold-v2-semantic-runner-v1",
+  "modelId": "glm-5.3-flash",
+  "modelRevision": "catalog-2026-11-29",
+  "outcome": "FAIL",
+  "profile": "GPU7",
+  "promptDigest": "sha256:0eed53ddec1f1ce50ee44f777539ba0a1bcffd7f967d959f1830de540f1db9b5",
+  "provider": "opencode",
+  "providerCallCount": 2,
+  "quantization": "provider-managed",
+  "reasoning": {
+    "exposedOutput": "DISABLED_REQUESTED",
+    "reasoningEffort": "low"
+  },
+  "requestIds": [
+    "chatcmpl-a04c927bd3100f721e89022da4edf32f",
+    "chatcmpl-6724d82dceb80fddbaee5fe00f55154b"
+  ],
+  "runId": "gpu7-glm-5.3-flash-semantic-v1",
+  "runtime": "https-direct",
+  "schemaDigest": "sha256:d3560af4e025cfbeaf5141383e4c773f71e67baa0f2737f67ce84a6076015acb",
+  "schemaVersion": "model-experiment-manifest-v1",
+  "structuredOutput": {
+    "claim": "SCHEMA_REQUESTED_RESPONSE_VALIDATED",
+    "mode": "JSON_SCHEMA_RESPONSE_FORMAT",
+    "providerEnforcementProven": false,
+    "requested": true,
+    "responseValidated": true,
+    "schemaDigest": "sha256:d3560af4e025cfbeaf5141383e4c773f71e67baa0f2737f67ce84a6076015acb",
+    "strict": true
+  },
+  "tracksDeferred": [
+    "STRUCTURAL",
+    "METADATA"
+  ],
+  "tracksEvaluated": [
+    "LEXICAL"
+  ]
+}
