@@ -1,6 +1,6 @@
 # Authorization Request — GPT-6 Luna Occurrence-Complete Experiment
 
-**Status:** `AWAITING_OWNER_DECISION`
+**Status:** `AWAITING_8K_OWNER_DECISION`
 **Preflight:** [`execution-preflight-luna-occurrence.md`](execution-preflight-luna-occurrence.md)
 **No execution is authorized by this document.**
 
@@ -12,7 +12,7 @@ Approve or deny one occurrence-complete GPT-6 Luna experiment against Gold v2 re
 - Provider/model: `opencode` / `gpt-6-luna` (`openai/gpt-6-luna`)
 - API: Responses
 - Calls: 2 total — one structured-output probe + one lexical extraction
-- Input/output: 4K / 16K per call
+- Input/output: 8K / 16K per call
 - Reasoning: effort `none`; exposed reasoning rejected
 - Contract: occurrence-complete prompt + verbatim evidence quotes + deterministic binder
 - Evaluation: lexical-only against Gold rev3; occurrence recall/type/evidence separate
