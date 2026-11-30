@@ -41,6 +41,14 @@ overlapping inner `RPC` occurrence at `[1222,1225]` was explicitly adjudicated
 - Producer: deterministic seed inventory. Prompt provenance: `NONE`. No model or inference.
 - See `replay-benchmark/report.json` and `report.md`.
 
+## Offline model-run attribution
+
+`analysis/gpu7-glm-5.3-flash-attribution.md` attributes the eight raw semantic mentions
+against all 50 lexical Gold occurrences: 32 binder-ambiguous correct-type occurrences,
+7 model omissions, 4 surface-variant non-bindings, 1 resolved wrong-type occurrence, and
+6 out-of-scope occurrences. The frozen run package was not modified and no provider
+calls were made for this analysis.
+
 ## Artifacts
 
 - `candidate-inventory.json` — 70-occurrence candidate draft.
