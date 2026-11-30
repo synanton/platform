@@ -48,6 +48,16 @@ python3 tools/it-books-synthetic/model_benchmark/dry_run.py \
 
 Secrets (`api_key`, tokens, passwords, authorization headers) are rejected by the validator.
 
+## Model-facing semantic contract
+
+The model returns only `chunk_id` plus `{text, type, confidence}` mentions. The
+deterministic [evidence binder](evidence_binder.py) resolves occurrences and
+canonical UTF-16 offsets, preserving ambiguous repeated mentions without guessing.
+
+- [Contract design](../../../docs/implementation/it-books/model-evidence-contract.md)
+- [Model-facing schema](contracts/lexical-mentions-v1.schema.json)
+- [Binder tests](test_evidence_binder.py)
+
 ## Gold v2 track-aware replay
 
 `replay_gold_v2.py` evaluates an adjudicated Gold v2 revision against a deterministic candidate inventory and records the exact dataset digest.
