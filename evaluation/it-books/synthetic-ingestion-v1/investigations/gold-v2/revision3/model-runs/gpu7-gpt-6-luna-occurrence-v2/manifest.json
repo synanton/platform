@@ -1,0 +1,69 @@
+{
+  "approvalId": "AUTH-GPU7-GPT6LUNA-CTX-V2-20261130T160622Z",
+  "approvalRecord": "docs/research/external-models/preflight/authorization-approval-luna-occurrence.yaml",
+  "binder": {
+    "implementation": "evidence_binder.py",
+    "ownsCanonicalOffsets": true,
+    "version": "contextual-v1"
+  },
+  "budget": {
+    "callsUsed": 0,
+    "estimatedSpendUsd": 0.0,
+    "inputCap": 4000,
+    "maxCalls": 2,
+    "maxSpendUsd": 0.25,
+    "outputCap": 16384,
+    "preCallEstimateUsd": 0.008592
+  },
+  "configurationDigest": "sha256:941627b7a24efe170db24276d1f536119bffc76a8bce85edd2179d95e0c10aef",
+  "corpusDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+  "createdAt": "2026-11-30T16:21:50Z",
+  "evaluationScope": "LEXICAL_ONLY",
+  "evaluatorVersion": "layered-occurrence-v1",
+  "external": {
+    "api": "responses",
+    "baseUrl": "https://opencode.ai/inference/openai/v1",
+    "canonicalModelId": "openai/gpt-6-luna",
+    "modelId": "gpt-6-luna",
+    "pricingPolicy": "catalog $0.10/$0.50 per M; hard cap $0.25",
+    "providerId": "opencode"
+  },
+  "goldDatasetDigest": "sha256:125d84bbbd8b42216d40aa93cfa2ce6b37c6fad3d92ff8b2bfd9a1515ee02916",
+  "goldDatasetId": "it-books-gold-v2-candidate",
+  "goldDatasetRevision": 3,
+  "goldDatasetStatus": "ADJUDICATED",
+  "harnessVersion": "gold-v2-luna-runner-v1",
+  "modelId": "gpt-6-luna",
+  "modelRevision": "openai/gpt-6-luna",
+  "outcome": "BLOCKED",
+  "profile": "GPU7",
+  "promptDigest": "sha256:9532b18dde7254e45b60ce615ef84c16c2aa905a5d6be7b755d9bf863945bd72",
+  "provider": "opencode",
+  "providerCallCount": 0,
+  "quantization": "provider-managed",
+  "reasoning": {
+    "exposedOutput": "DISABLED_REQUESTED",
+    "reasoningEffort": "none"
+  },
+  "requestIds": [],
+  "runId": "gpu7-gpt-6-luna-occurrence-v2",
+  "runtime": "https-responses",
+  "schemaDigest": "sha256:c339e91ff988075754ee159139e2194d118214078cb35c95673ae9037fe85475",
+  "schemaVersion": "model-experiment-manifest-v1",
+  "structuredOutput": {
+    "claim": "SCHEMA_REQUESTED_RESPONSE_VALIDATED",
+    "mode": "RESPONSES_JSON_SCHEMA",
+    "providerEnforcementProven": false,
+    "requested": true,
+    "responseValidated": false,
+    "schemaDigest": "sha256:c339e91ff988075754ee159139e2194d118214078cb35c95673ae9037fe85475",
+    "strict": true
+  },
+  "tracksDeferred": [
+    "STRUCTURAL",
+    "METADATA"
+  ],
+  "tracksEvaluated": [
+    "LEXICAL"
+  ]
+}

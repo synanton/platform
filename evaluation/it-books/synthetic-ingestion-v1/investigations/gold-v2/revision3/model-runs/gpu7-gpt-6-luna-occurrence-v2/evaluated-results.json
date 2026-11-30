@@ -1,0 +1,7 @@
+{
+  "binder": null,
+  "callsUsed": 0,
+  "outcome": "BLOCKED",
+  "reason": "input cap failed: input upper bound 4166 exceeds cap 4000",
+  "scope": "LEXICAL_ONLY"
+}

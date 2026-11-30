@@ -1,0 +1,20 @@
+{
+  "api": "responses",
+  "callCap": 2,
+  "calls": [],
+  "callsUsed": 0,
+  "estimatedSpendUsd": 0,
+  "evaluation": {
+    "binder": null,
+    "callsUsed": 0,
+    "outcome": "BLOCKED",
+    "reason": "input cap failed: input upper bound 4166 exceeds cap 4000",
+    "scope": "LEXICAL_ONLY"
+  },
+  "model": "gpt-6-luna",
+  "provider": "opencode",
+  "reason": "input cap failed: input upper bound 4166 exceeds cap 4000",
+  "spendCapUsd": 0.25,
+  "status": "BLOCKED",
+  "timestamp": "2026-11-30T16:21:50Z"
+}
