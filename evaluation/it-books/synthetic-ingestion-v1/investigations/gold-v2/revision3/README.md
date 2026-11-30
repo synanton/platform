@@ -80,6 +80,13 @@ provider calls were made.
 - 40 resolved candidates were unmatched to the limited Gold inventory and are unscored, not automatically false positives.
 - Outcome is still FAIL: occurrence completeness is improved but not achieved.
 
+## Remaining Luna 8K omissions
+
+`analysis/gpt-6-luna-occurrence-8k-omissions-findings.md` diagnoses the 17 remaining
+diagnostic rows. The dominant pattern is plural/inflected surface mismatch (`nodes` vs
+Gold singular `node`) plus heading/definition duplicate bias, combined-expression
+splitting, and two type errors. This is offline analysis; the frozen run is unchanged.
+
 ## Artifacts
 
 - `candidate-inventory.json` — 70-occurrence candidate draft.
