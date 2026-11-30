@@ -13,6 +13,14 @@ from gpu7_luna_experiment import (
 SCHEMA = json.loads((HERE / 'contracts' / 'lexical-mentions-context-v1.schema.json').read_text())
 
 
+class LunaContractTest(unittest.TestCase):
+    def test_occurrence_prompt_digest(self):
+        import hashlib
+        from gpu7_luna_experiment import OCCURRENCE_PROMPT, EXPECTED_OCCURRENCE_PROMPT_DIGEST
+        self.assertEqual('sha256:' + hashlib.sha256(OCCURRENCE_PROMPT.read_bytes()).hexdigest(),
+                         EXPECTED_OCCURRENCE_PROMPT_DIGEST)
+
+
 class LunaPayloadTest(unittest.TestCase):
     def test_responses_payload(self):
         payload = build_payload('prompt', SCHEMA, 'canonical-full', 'RPC is used.')
