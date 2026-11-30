@@ -177,3 +177,19 @@ class ContextualBinderEdgeCaseTest(unittest.TestCase):
              ModelMention('RPC', 'Concept', 0.9, 'RPC second')])
         self.assertEqual(bound[0].evidence_status, EvidenceStatus.AMBIGUOUS)
         self.assertEqual(bound[1].evidence_status, EvidenceStatus.RESOLVED)
+
+
+class RepeatedQuoteAcrossChunksTest(unittest.TestCase):
+    def test_same_quote_resolves_locally_in_each_chunk(self):
+        text = 'RPC first. RPC second.'
+        chunks = [Chunk('c1', 0, 10), Chunk('c2', 10, len(text))]
+        first = bind_contextual_mentions(
+            text, chunks, 'c1',
+            [ModelMention('RPC', 'Concept', 0.9, 'RPC first.')])
+        second = bind_contextual_mentions(
+            text, chunks, 'c2',
+            [ModelMention('RPC', 'Concept', 0.9, 'RPC second.')])
+        self.assertEqual(first[0].evidence_status, EvidenceStatus.RESOLVED)
+        self.assertEqual((first[0].canonical_start, first[0].canonical_end), (0, 3))
+        self.assertEqual(second[0].evidence_status, EvidenceStatus.RESOLVED)
+        self.assertEqual((second[0].canonical_start, second[0].canonical_end), (11, 14))

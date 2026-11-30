@@ -30,3 +30,25 @@ class OccurrenceEnumerationTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class AliasDeduplicationTest(unittest.TestCase):
+    def test_concept_level_alias_dedup_loses_occurrence(self):
+        from evidence_binder import Chunk, EvidenceStatus, ModelMention, bind_contextual_mentions
+        text = 'RPC is used. Remote Procedure Call is used.'
+        chunk = Chunk('c1', 0, len(text))
+        gold = [(0, 3, 'RPC', 'Concept'), (13, 34, 'Remote Procedure Call', 'Concept')]
+        complete = bind_contextual_mentions(
+            text, [chunk], 'c1',
+            [ModelMention('RPC', 'Concept', 0.9, 'RPC is used.'),
+             ModelMention('Remote Procedure Call', 'Concept', 0.9,
+                          'Remote Procedure Call is used.')])
+        dedup = bind_contextual_mentions(
+            text, [chunk], 'c1',
+            [ModelMention('RPC', 'Concept', 0.9, 'RPC is used.')])
+        self.assertEqual([m.evidence_status for m in complete],
+                         [EvidenceStatus.RESOLVED, EvidenceStatus.RESOLVED])
+        self.assertEqual(len(dedup), 1)
+        matched = {(m.canonical_start, m.canonical_end) for m in complete
+                   if m.evidence_status is EvidenceStatus.RESOLVED}
+        self.assertEqual(matched, {(0, 3), (13, 34)})
