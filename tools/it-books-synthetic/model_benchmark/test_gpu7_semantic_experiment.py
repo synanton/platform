@@ -6,7 +6,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 from gpu7_semantic_experiment import (
-    CANONICAL, GOLD, INPUT_CAP, PROMPT, ProtocolError, _usage_and_cost,
+    CANONICAL, GOLD, ProtocolError, _usage_and_cost, assert_input_cap,
     bind_and_evaluate, build_payload, input_upper_bound, parse_result,
     precall_estimate, validate_response,
 )
@@ -28,10 +28,17 @@ class PayloadTest(unittest.TestCase):
     def test_precall_estimate(self):
         self.assertAlmostEqual(precall_estimate(), 0.008792, places=6)
 
-    def test_pinned_input_fits_local_upper_bound(self):
-        bound = input_upper_bound(PROMPT.read_text(), CANONICAL.read_text())
-        self.assertLessEqual(bound, INPUT_CAP)
-        self.assertGreater(bound, 0)
+    def test_input_cap_is_checked_before_request(self):
+        bound = input_upper_bound('abc', 'def')
+        self.assertEqual(bound, 135)
+        assert_input_cap('abc', 'def', cap=bound)
+        with self.assertRaises(ProtocolError):
+            assert_input_cap('abc', 'def', cap=bound - 1)
+
+    def test_pinned_corpus_fits_input_cap(self):
+        prompt = (HERE.parents[2] / 'docs/research/external-models/preflight/lexical-semantic-prompt-v1.txt').read_text()
+        canonical = CANONICAL.read_text()
+        assert_input_cap(prompt, canonical)
 
 
 class ParseResultTest(unittest.TestCase):

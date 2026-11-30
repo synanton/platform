@@ -87,6 +87,12 @@ def input_upper_bound(prompt: str, text: str) -> int:
     return len((prompt + '\n' + text).encode('utf-8')) + 128
 
 
+def assert_input_cap(prompt: str, text: str, cap: int = INPUT_CAP) -> None:
+    bound = input_upper_bound(prompt, text)
+    if bound > cap:
+        raise ProtocolError(f'input upper bound {bound} exceeds cap {cap}')
+
+
 def build_payload(prompt: str, schema: dict, chunk_id: str, text: str) -> dict:
     return {
         'model': MODEL,
@@ -355,6 +361,16 @@ def run(out_dir: Path, authorization_id: str) -> dict:
     canonical_digest = _digest(canonical)
     if canonical_digest != gold['source']['canonicalProjection']['digest']:
         raise ValueError('canonical digest mismatch')
+    try:
+        assert_input_cap(prompt, PROBE_TEXT)
+        assert_input_cap(prompt, canonical)
+    except ProtocolError as error:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        manifest = _manifest(gold, validation, prompt_digest, schema_digest, authorization_id,
+                             [], 0.0, 'BLOCKED', canonical_digest)
+        return _blocked(out_dir, manifest, [], f'input cap failed: {error}',
+                        {'callId': 'preflight', 'error': str(error), 'timestamp': _utc_now(),
+                         'inputTokens': 0, 'outputTokens': 0, 'reasoningTokens': 0, 'costUsd': 0.0})
     estimate = precall_estimate()
     if estimate * MAX_CALLS > MAX_SPEND_USD:
         raise ValueError('pre-call estimate exceeds spend cap')
@@ -500,6 +516,7 @@ def run(out_dir: Path, authorization_id: str) -> dict:
         f"- Exact span+type matches: {evaluated['metrics']['exactSpanTypeMatches']}",
         f"- Gold lexical positives: {evaluated['metrics']['goldLexicalOccurrences']}",
         f"- Evidence invalid: {evaluated['metrics']['evidenceInvalid']}",
+        '', 'Structured output was schema-requested via response_format and response-validated; provider-constrained generation is not independently proven.',
         '', 'No fallback, retry, additional provider call, GPU allocation, V6-A/V6-B execution, or Gold mutation occurred.',
     ]
     (out_dir / 'report.md').write_text('\n'.join(report) + '\n')
