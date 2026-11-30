@@ -57,6 +57,16 @@ including all 32 previously binder-ambiguous correct-type occurrences and all 44
 positive occurrences. This proves binder capability, not model behavior; no
 provider calls were made.
 
+## GPT-6 Luna contextual run
+
+`model-runs/gpu7-gpt-6-luna-context-v1/` is the authorized Responses-API run.
+
+- 2/2 calls; spend $0.0002708 / $0.25; 0 reasoning tokens.
+- 8 mentions; 8 resolved by the contextual binder; 0 ambiguous/quote-not-found/text-not-in-quote.
+- 8/44 exact span+type matches; type accuracy on returned mentions 1.000; candidate recall 18.2%.
+- 36 positive occurrences unmatched: 7 whole-surface omissions, 25 additional-occurrence omissions, 4 surface variants.
+- Frozen GLM run is unchanged.
+
 ## Artifacts
 
 - `candidate-inventory.json` — 70-occurrence candidate draft.

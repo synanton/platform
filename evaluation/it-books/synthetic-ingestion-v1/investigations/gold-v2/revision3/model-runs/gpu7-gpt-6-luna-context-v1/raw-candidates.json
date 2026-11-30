@@ -1,0 +1,122 @@
+[
+  {
+    "candidateId": "luna-ctx-0001",
+    "evidence": {
+      "extractionGeneration": "gpu7-gpt-6-luna-context-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      597,
+      615
+    ],
+    "surface": "distributed system",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0002",
+    "evidence": {
+      "extractionGeneration": "gpu7-gpt-6-luna-context-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      777,
+      781
+    ],
+    "surface": "node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0003",
+    "evidence": {
+      "extractionGeneration": "gpu7-gpt-6-luna-context-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      933,
+      940
+    ],
+    "surface": "message",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0004",
+    "evidence": {
+      "extractionGeneration": "gpu7-gpt-6-luna-context-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      1199,
+      1226
+    ],
+    "surface": "Remote Procedure Call (RPC)",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0005",
+    "evidence": {
+      "extractionGeneration": "gpu7-gpt-6-luna-context-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      1489,
+      1498
+    ],
+    "surface": "Consensus",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0006",
+    "evidence": {
+      "extractionGeneration": "gpu7-gpt-6-luna-context-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Algorithm",
+    "span": [
+      1638,
+      1642
+    ],
+    "surface": "Raft",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0007",
+    "evidence": {
+      "extractionGeneration": "gpu7-gpt-6-luna-context-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      1796,
+      1810
+    ],
+    "surface": "replicated log",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0008",
+    "evidence": {
+      "extractionGeneration": "gpu7-gpt-6-luna-context-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Concept",
+    "span": [
+      2018,
+      2033
+    ],
+    "surface": "Fault tolerance",
+    "track": "LEXICAL"
+  }
+]

@@ -1,0 +1,210 @@
+{
+  "binder": {
+    "ambiguous": 0,
+    "details": [
+      {
+        "canonicalEnd": 615,
+        "canonicalStart": 597,
+        "evidenceStatus": "RESOLVED",
+        "quote": "A **distributed system** is a collection of independent computing nodes",
+        "reason": "",
+        "text": "distributed system",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 781,
+        "canonicalStart": 777,
+        "evidenceStatus": "RESOLVED",
+        "quote": "A **node** is an independent computing participant",
+        "reason": "",
+        "text": "node",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 940,
+        "canonicalStart": 933,
+        "evidenceStatus": "RESOLVED",
+        "quote": "A **message** is a unit of information exchanged",
+        "reason": "",
+        "text": "message",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1226,
+        "canonicalStart": 1199,
+        "evidenceStatus": "RESOLVED",
+        "quote": "**Remote Procedure Call (RPC)** is a mechanism",
+        "reason": "",
+        "text": "Remote Procedure Call (RPC)",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1498,
+        "canonicalStart": 1489,
+        "evidenceStatus": "RESOLVED",
+        "quote": "**Consensus** is a process through which multiple nodes agree",
+        "reason": "",
+        "text": "Consensus",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1642,
+        "canonicalStart": 1638,
+        "evidenceStatus": "RESOLVED",
+        "quote": "**Raft** is a consensus algorithm.",
+        "reason": "",
+        "text": "Raft",
+        "type": "Algorithm"
+      },
+      {
+        "canonicalEnd": 1810,
+        "canonicalStart": 1796,
+        "evidenceStatus": "RESOLVED",
+        "quote": "A **replicated log** is an ordered sequence of entries",
+        "reason": "",
+        "text": "replicated log",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2033,
+        "canonicalStart": 2018,
+        "evidenceStatus": "RESOLVED",
+        "quote": "**Fault tolerance** is the ability of a system",
+        "reason": "",
+        "text": "Fault tolerance",
+        "type": "Concept"
+      }
+    ],
+    "evidenceResolutionRate": 1.0,
+    "invalidChunk": 0,
+    "mentions": 8,
+    "quoteNotFound": 0,
+    "resolved": 8,
+    "statuses": {
+      "RESOLVED": 8
+    },
+    "textNotInQuote": 0
+  },
+  "findings": [
+    {
+      "candidate_id": "luna-ctx-0001",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:4377992c6e3a78290bb0c55af2457f71b9e6c6957efe8a64d398f01bb14ec431",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        597,
+        615
+      ],
+      "surface": "distributed system"
+    },
+    {
+      "candidate_id": "luna-ctx-0002",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:108acda26910ddb7c547436ef35ec6b0c42b7037f908c3a5fcb413cffb94efde",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        777,
+        781
+      ],
+      "surface": "node"
+    },
+    {
+      "candidate_id": "luna-ctx-0003",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:896fab959efdba3023c5c757d1445a0a7008e3cf0daec5f49b962b975dd03c82",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        933,
+        940
+      ],
+      "surface": "message"
+    },
+    {
+      "candidate_id": "luna-ctx-0005",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:4b2178d45dee169bd1d361dce2d6287c339c754d3ecfe61d1abf1a40cdf1bdf7",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1489,
+        1498
+      ],
+      "surface": "Consensus"
+    },
+    {
+      "candidate_id": "luna-ctx-0006",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:985bcb60fe9f9bbe8d6ee9259fe07cf4e4649d02f346f3af33ef281df9ca6148",
+      "proposed_type": "Algorithm",
+      "reason": "",
+      "span": [
+        1638,
+        1642
+      ],
+      "surface": "Raft"
+    },
+    {
+      "candidate_id": "luna-ctx-0007",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:1dfbffbc8f8d925117240e4565daace2c172b27c2b644ebea005a18f834f4128",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1796,
+        1810
+      ],
+      "surface": "replicated log"
+    },
+    {
+      "candidate_id": "luna-ctx-0004",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:967f94248aedd84bf92d29ccbae35150ec2699d8b5e4ad825e85fbf569a441a1",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1199,
+        1226
+      ],
+      "surface": "Remote Procedure Call (RPC)"
+    },
+    {
+      "candidate_id": "luna-ctx-0008",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:04c62c22bce668cae77311b5a80a9d61d3dc132efd1c1c1b8aba8577a09989d1",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2018,
+        2033
+      ],
+      "surface": "Fault tolerance"
+    }
+  ],
+  "metrics": {
+    "ambiguous": 0,
+    "candidatesAfterScope": 8,
+    "duplicates": 0,
+    "evidenceInvalid": 0,
+    "exactSpanMatches": 8,
+    "exactSpanRecall": 0.18181818181818182,
+    "exactSpanTypeMatches": 8,
+    "exactSpanTypeRecall": 0.18181818181818182,
+    "exactSpanWrongType": 0,
+    "goldLexicalOccurrences": 44,
+    "invalidCandidates": 0,
+    "mode": "SELECTED_OCCURRENCE",
+    "outOfScope": 0,
+    "overlapOnly": 0,
+    "precision": null,
+    "recall": 0.18181818181818182,
+    "typeAccuracyOnExactSpan": 1.0,
+    "unclassified": 0,
+    "validUnannotated": 0
+  },
+  "notes": [],
+  "outcome": "FAIL",
+  "track": "lexical"
+}
