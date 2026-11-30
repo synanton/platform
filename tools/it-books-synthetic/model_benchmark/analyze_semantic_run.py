@@ -13,6 +13,7 @@ ATTRIBUTIONS = (
     'BINDER_AMBIGUOUS_CORRECT_TYPE',
     'BINDER_AMBIGUOUS_WRONG_TYPE',
     'MODEL_OMISSION',
+    'MODEL_OCCURRENCE_OMISSION',
     'SURFACE_NOT_FOUND',
     'SURFACE_VARIANT_NOT_BOUND',
     'OUT_OF_SCOPE_GOLD',
@@ -24,6 +25,7 @@ FAMILY = {
     'BINDER_AMBIGUOUS_CORRECT_TYPE': 'BINDER_AMBIGUITY',
     'BINDER_AMBIGUOUS_WRONG_TYPE': 'TYPE_ERROR',
     'MODEL_OMISSION': 'MODEL_OMISSION',
+    'MODEL_OCCURRENCE_OMISSION': 'MODEL_OMISSION',
     'SURFACE_NOT_FOUND': 'SURFACE_VARIANT',
     'SURFACE_VARIANT_NOT_BOUND': 'SURFACE_VARIANT',
     'OUT_OF_SCOPE_GOLD': 'OUT_OF_SCOPE',
@@ -70,6 +72,9 @@ def attribute(gold_occurrences: list[dict], binder_details: list[dict]) -> dict:
                     attribution = ('RESOLVED_WRONG_TYPE'
                                    if any(d['evidenceStatus'] == 'RESOLVED' for d in covers)
                                    else 'BINDER_AMBIGUOUS_WRONG_TYPE')
+            elif any(detail['text'] == surface and detail['evidenceStatus'] == 'RESOLVED'
+                     for detail in matches):
+                attribution = 'MODEL_OCCURRENCE_OMISSION'
             elif all(detail['evidenceStatus'] == 'NOT_FOUND' for detail in matches):
                 attribution = 'SURFACE_NOT_FOUND'
             else:
@@ -94,6 +99,14 @@ def attribute(gold_occurrences: list[dict], binder_details: list[dict]) -> dict:
     correct_covered = [row for row in covered
                        if row['attribution'] in ('RESOLVED_CORRECT',
                                                  'BINDER_AMBIGUOUS_CORRECT_TYPE')]
+    gold_by_span = {_span(occ): occ for occ in gold_occurrences}
+    resolved_details = [d for d in binder_details
+                        if d.get('evidenceStatus') == 'RESOLVED'
+                        and d.get('canonicalStart') is not None]
+    type_correct_details = sum(
+        1 for d in resolved_details
+        if (d['canonicalStart'], d['canonicalEnd']) in gold_by_span
+        and d['type'] == gold_by_span[(d['canonicalStart'], d['canonicalEnd'])]['semanticType'])
     summary = {
         'lexicalOccurrences': len(rows),
         'positiveOccurrences': len(positives),
@@ -101,6 +114,10 @@ def attribute(gold_occurrences: list[dict], binder_details: list[dict]) -> dict:
         'surfaceCoverage': len(covered) / len(positives) if positives else 0.0,
         'typeAccuracyOnCoveredSurfaces': len(correct_covered) / len(covered) if covered else 0.0,
         'resolvedCorrectRate': counts['RESOLVED_CORRECT'] / len(positives) if positives else 0.0,
+        'returnedMentions': len(binder_details),
+        'resolvedMentions': len(resolved_details),
+        'typeAccuracyOnReturnedMentions': (type_correct_details / len(resolved_details)
+                                            if resolved_details else 0.0),
         'attributionCounts': {key: counts[key] for key in ATTRIBUTIONS},
         'attributionFamilies': dict(sorted(families.items())),
         'rows': rows,
@@ -140,6 +157,9 @@ def main(argv=None):
         f"| Surface coverage | {result['surfaceCoverage']:.3f} |",
         f"| Type accuracy on covered surfaces | {result['typeAccuracyOnCoveredSurfaces']:.3f} |",
         f"| Resolved-correct rate | {result['resolvedCorrectRate']:.3f} |",
+        f"| Returned mentions | {result['returnedMentions']} |",
+        f"| Resolved mentions | {result['resolvedMentions']} |",
+        f"| Type accuracy on returned mentions | {result['typeAccuracyOnReturnedMentions']:.3f} |",
         '',
         '## Attribution',
         '',
@@ -173,9 +193,11 @@ def main(argv=None):
         '',
         '`BINDER_AMBIGUOUS_*` means the model supplied a matching surface/type but the '
         'binder correctly refused to guess among repeated occurrences. It is not '
-        'automatically a semantic omission. `SURFACE_VARIANT_NOT_BOUND` means the model '
-        'returned a case variant (for example `Node` vs `node`) that did not match the '
-        'exact Gold source surface, so the exact-text binder found different spans.',
+        'automatically a semantic omission. `MODEL_OCCURRENCE_OMISSION` means the model '
+        'returned one exact-surface mention that resolved elsewhere but did not return '
+        'this occurrence. `SURFACE_VARIANT_NOT_BOUND` means the model returned a case '
+        'variant (for example `Node` vs `node`) that did not match the exact Gold source '
+        'surface, so the exact-text binder found different spans.',
         '',
         'This analysis reads the frozen run package and Gold dataset only. It does not '
         'modify the run package and makes no provider calls.',

@@ -1,0 +1,155 @@
+{
+  "api": "responses",
+  "binder": {
+    "ambiguous": 0,
+    "details": [
+      {
+        "canonicalEnd": 615,
+        "canonicalStart": 597,
+        "evidenceStatus": "RESOLVED",
+        "quote": "A **distributed system** is a collection of independent computing nodes",
+        "reason": "",
+        "text": "distributed system",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 781,
+        "canonicalStart": 777,
+        "evidenceStatus": "RESOLVED",
+        "quote": "A **node** is an independent computing participant",
+        "reason": "",
+        "text": "node",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 940,
+        "canonicalStart": 933,
+        "evidenceStatus": "RESOLVED",
+        "quote": "A **message** is a unit of information exchanged",
+        "reason": "",
+        "text": "message",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1226,
+        "canonicalStart": 1199,
+        "evidenceStatus": "RESOLVED",
+        "quote": "**Remote Procedure Call (RPC)** is a mechanism",
+        "reason": "",
+        "text": "Remote Procedure Call (RPC)",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1498,
+        "canonicalStart": 1489,
+        "evidenceStatus": "RESOLVED",
+        "quote": "**Consensus** is a process through which multiple nodes agree",
+        "reason": "",
+        "text": "Consensus",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1642,
+        "canonicalStart": 1638,
+        "evidenceStatus": "RESOLVED",
+        "quote": "**Raft** is a consensus algorithm.",
+        "reason": "",
+        "text": "Raft",
+        "type": "Algorithm"
+      },
+      {
+        "canonicalEnd": 1810,
+        "canonicalStart": 1796,
+        "evidenceStatus": "RESOLVED",
+        "quote": "A **replicated log** is an ordered sequence of entries",
+        "reason": "",
+        "text": "replicated log",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2033,
+        "canonicalStart": 2018,
+        "evidenceStatus": "RESOLVED",
+        "quote": "**Fault tolerance** is the ability of a system",
+        "reason": "",
+        "text": "Fault tolerance",
+        "type": "Concept"
+      }
+    ],
+    "evidenceResolutionRate": 1.0,
+    "invalidChunk": 0,
+    "mentions": 8,
+    "quoteNotFound": 0,
+    "resolved": 8,
+    "statuses": {
+      "RESOLVED": 8
+    },
+    "textNotInQuote": 0
+  },
+  "callCap": 2,
+  "calls": [
+    {
+      "callId": "probe-01",
+      "costUsd": 5.56e-05,
+      "finishStatus": "completed",
+      "httpStatus": 200,
+      "inputTokens": 336,
+      "latencyS": 1.9989736110001104,
+      "model": "gpt-6-luna",
+      "outputTokens": 44,
+      "rawResponse": "provider-call-01-probe.json",
+      "reasoningItems": 0,
+      "reasoningTokens": 0,
+      "requestId": "resp_0e9ee745de275c2b016b0d866d825087d191f2361b1cd429ea",
+      "structuredOutputValid": true,
+      "timestamp": "2026-11-30T14:21:34Z"
+    },
+    {
+      "callId": "extraction-02",
+      "costUsd": 0.0002152,
+      "finishStatus": "completed",
+      "httpStatus": 200,
+      "inputTokens": 892,
+      "latencyS": 3.1826325809997797,
+      "model": "gpt-6-luna",
+      "outputTokens": 252,
+      "rawResponse": "provider-call-02-extraction.json",
+      "reasoningItems": 0,
+      "reasoningTokens": 0,
+      "requestId": "resp_0ee3572ec2ce45c8016b0d866f847487d1847fd6572ddaa16c",
+      "structuredOutputValid": true,
+      "timestamp": "2026-11-30T14:21:37Z"
+    }
+  ],
+  "callsUsed": 2,
+  "estimatedSpendUsd": 0.0002708,
+  "evaluation": {
+    "metrics": {
+      "ambiguous": 0,
+      "candidatesAfterScope": 8,
+      "duplicates": 0,
+      "evidenceInvalid": 0,
+      "exactSpanMatches": 8,
+      "exactSpanRecall": 0.18181818181818182,
+      "exactSpanTypeMatches": 8,
+      "exactSpanTypeRecall": 0.18181818181818182,
+      "exactSpanWrongType": 0,
+      "goldLexicalOccurrences": 44,
+      "invalidCandidates": 0,
+      "mode": "SELECTED_OCCURRENCE",
+      "outOfScope": 0,
+      "overlapOnly": 0,
+      "precision": null,
+      "recall": 0.18181818181818182,
+      "typeAccuracyOnExactSpan": 1.0,
+      "unclassified": 0,
+      "validUnannotated": 0
+    },
+    "outcome": "FAIL"
+  },
+  "model": "gpt-6-luna",
+  "provider": "opencode",
+  "spendCapUsd": 0.25,
+  "status": "COMPLETE",
+  "timestamp": "2026-11-30T14:21:37Z"
+}

@@ -1,0 +1,150 @@
+{
+  "background": false,
+  "completed_at": 1796048497,
+  "created_at": 1796048495,
+  "error": null,
+  "id": "resp_0ee3572ec2ce45c8016b0d866f847487d1847fd6572ddaa16c",
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": 16384,
+  "max_tool_calls": null,
+  "model": "gpt-6-luna",
+  "moderation": null,
+  "object": "response",
+  "output": [
+    {
+      "content": [
+        {
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"chunk_id\":\"canonical-full\",\"mentions\":[{\"text\":\"distributed system\",\"type\":\"Concept\",\"confidence\":1,\"evidence_quote\":\"A **distributed system** is a collection of independent computing nodes\"},{\"text\":\"node\",\"type\":\"Concept\",\"confidence\":1,\"evidence_quote\":\"A **node** is an independent computing participant\"},{\"text\":\"message\",\"type\":\"Concept\",\"confidence\":1,\"evidence_quote\":\"A **message** is a unit of information exchanged\"},{\"text\":\"Remote Procedure Call (RPC)\",\"type\":\"Concept\",\"confidence\":1,\"evidence_quote\":\"**Remote Procedure Call (RPC)** is a mechanism\"},{\"text\":\"Consensus\",\"type\":\"Concept\",\"confidence\":1,\"evidence_quote\":\"**Consensus** is a process through which multiple nodes agree\"},{\"text\":\"Raft\",\"type\":\"Algorithm\",\"confidence\":1,\"evidence_quote\":\"**Raft** is a consensus algorithm.\"},{\"text\":\"replicated log\",\"type\":\"Concept\",\"confidence\":1,\"evidence_quote\":\"A **replicated log** is an ordered sequence of entries\"},{\"text\":\"Fault tolerance\",\"type\":\"Concept\",\"confidence\":1,\"evidence_quote\":\"**Fault tolerance** is the ability of a system\"}]}",
+          "type": "output_text"
+        }
+      ],
+      "id": "msg_0ee3572ec2ce45c8016b0d86700ca487d18fd3536e587358e4",
+      "phase": "final_answer",
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "previous_response_id": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+    "context": "all_turns",
+    "effort": "none",
+    "mode": "standard",
+    "summary": null
+  },
+  "status": "completed",
+  "temperature": 1,
+  "text": {
+    "format": {
+      "description": null,
+      "name": "lexical_mentions_context_v1",
+      "schema": {
+        "$id": "https://synanton.example/schemas/lexical-mentions-context-v1.json",
+        "additionalProperties": false,
+        "properties": {
+          "chunk_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "mentions": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "confidence": {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "evidence_quote": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "text": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": {
+                  "enum": [
+                    "Concept",
+                    "Algorithm"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text",
+                "type",
+                "confidence",
+                "evidence_quote"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "chunk_id",
+          "mentions"
+        ],
+        "title": "Model-facing lexical mention result with verbatim evidence context",
+        "type": "object"
+      },
+      "strict": true,
+      "type": "json_schema"
+    },
+    "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 0,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "total_tokens": 0
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  },
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+    "cost": 0.0002152,
+    "input_tokens": 892,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+    },
+    "opencode": {
+      "billing_source": "balance",
+      "list_cost": 0.0002152,
+      "tokens": {
+        "cache_read": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "input": 892,
+        "output": 252,
+        "reasoning": 0
+      }
+    },
+    "output_tokens": 252,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1144
+  }
+}

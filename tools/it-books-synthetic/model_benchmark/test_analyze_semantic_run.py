@@ -21,6 +21,7 @@ class AttributionTest(unittest.TestCase):
             occ('g3', 'node', 'Concept', 9, 13),
             occ('g4', 'Raft', 'Algorithm', 14, 18),
             occ('g5', 'message', 'Concept', 19, 26, 'OUT_OF_SCOPE'),
+            occ('g6', 'RPC', 'Concept', 27, 30),
         ]
         details = [
             {'text': 'RPC', 'type': 'Algorithm', 'evidenceStatus': 'RESOLVED',
@@ -32,9 +33,12 @@ class AttributionTest(unittest.TestCase):
         result = attribute(gold, details)
         self.assertEqual(result['attributionCounts']['RESOLVED_WRONG_TYPE'], 1)
         self.assertEqual(result['attributionCounts']['BINDER_AMBIGUOUS_CORRECT_TYPE'], 2)
-        self.assertEqual(result['attributionCounts']['MODEL_OMISSION'], 1)
+        self.assertEqual(result['attributionCounts']['MODEL_OCCURRENCE_OMISSION'], 1)
         self.assertEqual(result['attributionCounts']['OUT_OF_SCOPE_GOLD'], 1)
-        self.assertEqual(result['positiveOccurrences'], 4)
+        self.assertEqual(result['positiveOccurrences'], 5)
+        self.assertEqual(result['returnedMentions'], 2)
+        self.assertEqual(result['resolvedMentions'], 1)
+        self.assertEqual(result['typeAccuracyOnReturnedMentions'], 0.0)
 
 
 if __name__ == '__main__':
