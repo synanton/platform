@@ -87,6 +87,13 @@ diagnostic rows. The dominant pattern is plural/inflected surface mismatch (`nod
 Gold singular `node`) plus heading/definition duplicate bias, combined-expression
 splitting, and two type errors. This is offline analysis; the frozen run is unchanged.
 
+## Surface-policy note
+
+Revision 3 predates the exact-surface Gold policy. Some legacy `node` annotations
+cover the singular substring inside plural `nodes` tokens. They remain frozen and are
+not reinterpreted; future revisions must annotate exact source surfaces. Overlap-only
+matches against these spans are not exact matches.
+
 ## Artifacts
 
 - `candidate-inventory.json` — 70-occurrence candidate draft.

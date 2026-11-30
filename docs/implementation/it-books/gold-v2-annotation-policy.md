@@ -43,6 +43,36 @@ normalization and alias equivalence do not collapse occurrence identities.
    Their inclusion and labels remain subject to human adjudication. Table or
    glossary context does not automatically make a candidate positive.
 
+## Exact surface identity (owner decision 2026-11-30)
+
+Gold surface identity is exact and occurrence-oriented.
+
+- `node` and `nodes` are distinct surface occurrences.
+- Do not silently normalize plural or inflected forms to a singular Gold surface.
+- If both forms are in scope, annotate each independently with its own exact span.
+- A candidate span is valid only when the canonical slice exactly equals the annotated
+  surface and the span is a full source token.
+- Lexical normalization, concept identity, and alias linking remain separate from
+  occurrence-level scoring.
+- Evidence quotes must contain the exact annotated surface. A quote that merely
+  contains it as a substring does not establish a different surface boundary.
+
+For combined expressions, `Remote Procedure Call (RPC)` is one occurrence when the
+source presents it as one expression. Do not create a separate overlapping positive
+occurrence for the embedded abbreviation. An independent `RPC` elsewhere is a separate
+occurrence.
+
+The deterministic helper is
+[`surface_policy.py`](../../../tools/knowledge-annotation/surface_policy.py).
+
+## Revision 3 legacy limitation
+
+Revision 3 predates the exact-surface decision and includes singular `node`
+annotations inside plural `nodes` tokens. Revision 3 remains immutable. Do not
+silently reinterpret those spans as `nodes`, and do not treat overlap-only matches as
+exact matches. Future Gold revisions must apply the exact-surface rule and re-annotate
+such spans explicitly.
+
 ## Revision 3 application
 
 The initial revision-3 candidate set is:
