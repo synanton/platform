@@ -29,6 +29,7 @@ from validate_gold_v2 import validate_dataset  # noqa: E402
 GOLD = REPO / 'evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/revision3/gold-v2-adjudicated.json'
 CANONICAL = REPO / 'evaluation/it-books/synthetic-ingestion-v1/investigations/v6a3/data/canonical-text.txt'
 PROMPT = REPO / 'docs/research/external-models/preflight/lexical-context-prompt-v1.txt'
+OCCURRENCE_PROMPT = REPO / 'docs/research/external-models/occurrence-enumeration/occurrence-prompt-v1.txt'
 SCHEMA = REPO / 'tools/it-books-synthetic/model_benchmark/contracts/lexical-mentions-context-v1.schema.json'
 DEFAULT_OUT = REPO / 'evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/revision3/model-runs/gpu7-gpt-6-luna-context-v1'
 MODEL = 'gpt-6-luna'
@@ -45,7 +46,14 @@ OUTPUT_CAP = 16384
 PRICE_IN_PER_M = 0.10
 PRICE_OUT_PER_M = 0.50
 EXPECTED_PROMPT_DIGEST = 'sha256:561f885ef1212317d586f1823180061c4dc9a04c884be147008cfaa8b5cec002'
+EXPECTED_OCCURRENCE_PROMPT_DIGEST = 'sha256:9532b18dde7254e45b60ce615ef84c16c2aa905a5d6be7b755d9bf863945bd72'
 EXPECTED_SCHEMA_DIGEST = 'sha256:c339e91ff988075754ee159139e2194d118214078cb35c95673ae9037fe85475'
+CONTEXT_RUN_ID = 'gpu7-gpt-6-luna-context-v1'
+OCCURRENCE_RUN_ID = 'gpu7-gpt-6-luna-occurrence-v2'
+CONTEXT_APPROVAL_RECORD = 'docs/research/external-models/preflight/authorization-approval-luna.yaml'
+OCCURRENCE_APPROVAL_RECORD = 'docs/research/external-models/preflight/authorization-approval-luna-occurrence.yaml'
+RUN_ID = CONTEXT_RUN_ID
+APPROVAL_RECORD = CONTEXT_APPROVAL_RECORD
 
 
 class ProviderError(RuntimeError):
@@ -207,7 +215,7 @@ def _manifest(gold, validation, prompt_digest, schema_digest, approval_id,
               calls, cost, outcome, canonical_digest, created_at=None) -> dict:
     return {
         'schemaVersion': 'model-experiment-manifest-v1',
-        'runId': 'gpu7-gpt-6-luna-context-v1',
+        'runId': RUN_ID,
         'profile': 'GPU7',
         'provider': PROVIDER,
         'modelId': MODEL,
@@ -227,7 +235,7 @@ def _manifest(gold, validation, prompt_digest, schema_digest, approval_id,
         'harnessVersion': 'gold-v2-luna-runner-v1',
         'createdAt': created_at or _utc_now(),
         'approvalId': approval_id,
-        'approvalRecord': 'docs/research/external-models/preflight/authorization-approval-luna.yaml',
+        'approvalRecord': APPROVAL_RECORD,
         'external': {
             'providerId': PROVIDER,
             'modelId': MODEL,
@@ -332,17 +340,23 @@ def _blocked(out_dir, manifest, calls, reason):
     return postflight
 
 
-def run(out_dir: Path, approval_id: str) -> dict:
+def run(out_dir: Path, approval_id: str, occurrence: bool = False) -> dict:
+    global RUN_ID, APPROVAL_RECORD
+    RUN_ID = OCCURRENCE_RUN_ID if occurrence else CONTEXT_RUN_ID
+    APPROVAL_RECORD = OCCURRENCE_APPROVAL_RECORD if occurrence else CONTEXT_APPROVAL_RECORD
     if not approval_id:
         raise ValueError('approval-id is required for execution')
     out_dir = Path(out_dir)
     if out_dir.exists() and any(out_dir.iterdir()):
         raise FileExistsError(f'refusing to overwrite {out_dir}')
-    prompt = PROMPT.read_text()
+    prompt_path = OCCURRENCE_PROMPT if occurrence else PROMPT
+    expected_prompt_digest = (EXPECTED_OCCURRENCE_PROMPT_DIGEST if occurrence
+                              else EXPECTED_PROMPT_DIGEST)
+    prompt = prompt_path.read_text()
     schema = json.loads(SCHEMA.read_text())
     prompt_digest = _digest(prompt)
     schema_digest = _digest(SCHEMA.read_text())
-    if prompt_digest != EXPECTED_PROMPT_DIGEST:
+    if prompt_digest != expected_prompt_digest:
         raise ValueError(f'prompt digest mismatch: {prompt_digest}')
     if schema_digest != EXPECTED_SCHEMA_DIGEST:
         raise ValueError(f'schema digest mismatch: {schema_digest}')
@@ -509,6 +523,7 @@ def main(argv=None):
     parser.add_argument('--out', type=Path, default=DEFAULT_OUT)
     parser.add_argument('--approval-id')
     parser.add_argument('--execute', action='store_true')
+    parser.add_argument('--occurrence', action='store_true')
     parser.add_argument('--finalize-raw', action='store_true')
     args = parser.parse_args(argv)
     if args.finalize_raw:
@@ -519,7 +534,8 @@ def main(argv=None):
                           'preCallEstimateUsd': precall_estimate(), 'maxCalls': MAX_CALLS,
                           'message': 'No provider call made.'}, indent=2))
         return 0
-    print(json.dumps(run(args.out, args.approval_id or ''), indent=2, sort_keys=True))
+    print(json.dumps(run(args.out, args.approval_id or '', occurrence=args.occurrence),
+                     indent=2, sort_keys=True))
     return 0
 
 
