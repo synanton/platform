@@ -34,13 +34,19 @@ The model must never calculate UTF-16 offsets, hashes, source IDs, or provenance
 
 ## 3. Model-facing contract
 
-The model returns a chunk reference and semantic mentions only:
+The contextual contract returns a chunk reference, semantic mentions, and one
+verbatim evidence quote per mention:
 
 ```json
 {
-  "chunk_id": "chunk-123",
+  "chunk_id": "canonical-full",
   "mentions": [
-    {"text": "Remote Procedure Call", "type": "Concept", "confidence": 0.96}
+    {
+      "text": "RPC",
+      "type": "Concept",
+      "confidence": 0.96,
+      "evidence_quote": "Remote Procedure Call (RPC) is used to"
+    }
   ]
 }
 ```
@@ -50,20 +56,25 @@ Rules:
 - `chunk_id` must reference a known chunk.
 - `text` is an exact source substring, without Markdown markup.
 - `type` is the semantic class.
-- `confidence` is optional, bounded `[0, 1]`.
+- `confidence` is bounded `[0, 1]`.
+- `evidence_quote` is an exact source substring containing `text`.
 - No offsets, hashes, source IDs, evidence records, or free-form reasoning.
-- The model output schema is [`lexical-mentions-v1.schema.json`](../../../tools/it-books-synthetic/model_benchmark/contracts/lexical-mentions-v1.schema.json).
+- Schemas: [`lexical-mentions-v1.schema.json`](../../../tools/it-books-synthetic/model_benchmark/contracts/lexical-mentions-v1.schema.json)
+  and [`lexical-mentions-context-v1.schema.json`](../../../tools/it-books-synthetic/model_benchmark/contracts/lexical-mentions-context-v1.schema.json).
 
 ## 4. Deterministic evidence binder
 
 [`evidence_binder.py`](../../../tools/it-books-synthetic/model_benchmark/evidence_binder.py)
-resolves model mentions within the referenced chunk.
+resolves model mentions within the referenced chunk. The contextual binder first
+locates the verbatim quote, then locates the target text inside that quote.
 
 | Status | Meaning |
 |---|---|
-| `RESOLVED` | Exactly one occurrence; canonical UTF-16 span assigned. |
-| `AMBIGUOUS` | More than one occurrence; candidate spans recorded, no guess. |
+| `RESOLVED` | Exactly one target occurrence inside a unique quote; canonical UTF-16 span assigned. |
+| `AMBIGUOUS` | Quote or target occurs more than once; candidate spans recorded, no guess. |
 | `NOT_FOUND` | Text is absent from the referenced chunk. |
+| `QUOTE_NOT_FOUND` | Evidence quote is missing or absent from the referenced chunk. |
+| `TEXT_NOT_IN_QUOTE` | Target text is not inside the supplied quote. |
 | `INVALID_CHUNK` | Unknown or invalid chunk reference. |
 
 The binder owns canonical UTF-16 offsets and never performs best-effort guessing.
@@ -88,11 +99,24 @@ The simpler model-facing contract does not weaken Gold or change revision 3.
 
 ## 6. Implementation and tests
 
-- `contracts/lexical-mentions-v1.schema.json` — model-facing JSON schema.
-- `evidence_binder.py` — deterministic binder.
+- `contracts/lexical-mentions-v1.schema.json` — model-facing schema.
+- `contracts/lexical-mentions-context-v1.schema.json` — contextual schema.
+- `evidence_binder.py` — deterministic binder plus contextual quote binding.
 - `test_evidence_binder.py` — Unicode surrogate pairs, Markdown markup, tables,
-  repeated terms, missing text, invalid chunks, chunk-window enforcement, and
-  confidence preservation.
+  repeated terms, quotes, missing text, invalid chunks, and chunk-window enforcement.
+- `simulate_contextual_binding.py` — offline Gold-derived quote simulation.
+
+## 6.1 Contextual binding simulation
+
+Using verbatim quotes derived from Gold spans for binder testing only:
+
+- 50/50 lexical occurrences resolved.
+- 32/32 previously binder-ambiguous correct-type occurrences resolved.
+- 44/44 positive occurrences resolved.
+- 0 ambiguous, 0 quote-not-found, 0 text-not-in-quote.
+
+This proves the binder can disambiguate repeated surfaces when given a unique
+verbatim quote. It does not prove a model will produce such quotes.
 
 ## 7. Next steps
 

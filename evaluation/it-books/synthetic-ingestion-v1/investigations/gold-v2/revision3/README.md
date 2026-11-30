@@ -49,6 +49,14 @@ against all 50 lexical Gold occurrences: 32 binder-ambiguous correct-type occurr
 6 out-of-scope occurrences. The frozen run package was not modified and no provider
 calls were made for this analysis.
 
+## Contextual evidence-binding simulation
+
+`analysis/contextual-binder-simulation.md` tests verbatim evidence quotes derived
+from Gold spans for binder testing only. It resolves 50/50 lexical occurrences,
+including all 32 previously binder-ambiguous correct-type occurrences and all 44
+positive occurrences. This proves binder capability, not model behavior; no
+provider calls were made.
+
 ## Artifacts
 
 - `candidate-inventory.json` — 70-occurrence candidate draft.

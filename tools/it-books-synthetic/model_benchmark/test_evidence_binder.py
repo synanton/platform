@@ -4,7 +4,9 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
-from evidence_binder import Chunk, EvidenceStatus, ModelMention, bind_mentions
+from evidence_binder import (
+    Chunk, EvidenceStatus, ModelMention, bind_contextual_mentions, bind_mentions,
+)
 
 
 class EvidenceBinderTest(unittest.TestCase):
@@ -74,3 +76,104 @@ class EvidenceBinderTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+
+class ContextualEvidenceBinderTest(unittest.TestCase):
+    def test_unique_quote_disambiguates_repeated_surface(self):
+        text = 'RPC first; RPC second.'
+        chunk = Chunk('c1', 0, len(text))
+        bound = bind_contextual_mentions(
+            text, [chunk], 'c1',
+            [ModelMention('RPC', 'Concept', 0.9, 'RPC second')])
+        self.assertEqual(bound[0].evidence_status, EvidenceStatus.RESOLVED)
+        self.assertEqual((bound[0].canonical_start, bound[0].canonical_end), (11, 14))
+        self.assertEqual(bound[0].quote_span, (11, 21))
+
+    def test_repeated_quote_is_ambiguous(self):
+        text = 'node x; node x'
+        chunk = Chunk('c1', 0, len(text))
+        bound = bind_contextual_mentions(
+            text, [chunk], 'c1',
+            [ModelMention('node', 'Concept', 0.9, 'node x')])
+        self.assertEqual(bound[0].evidence_status, EvidenceStatus.AMBIGUOUS)
+        self.assertEqual(len(bound[0].quote_candidate_spans), 2)
+
+    def test_missing_quote_is_rejected(self):
+        bound = bind_contextual_mentions(
+            'RPC is used.', [Chunk('c1', 0, 11)], 'c1',
+            [ModelMention('RPC', 'Concept', 0.9, None)])
+        self.assertEqual(bound[0].evidence_status, EvidenceStatus.QUOTE_NOT_FOUND)
+
+    def test_quote_not_in_source_is_rejected(self):
+        bound = bind_contextual_mentions(
+            'RPC is used.', [Chunk('c1', 0, 11)], 'c1',
+            [ModelMention('RPC', 'Concept', 0.9, 'not in source')])
+        self.assertEqual(bound[0].evidence_status, EvidenceStatus.QUOTE_NOT_FOUND)
+
+    def test_text_must_be_inside_quote(self):
+        bound = bind_contextual_mentions(
+            'RPC is used.', [Chunk('c1', 0, 11)], 'c1',
+            [ModelMention('Raft', 'Algorithm', 0.9, 'RPC is used')])
+        self.assertEqual(bound[0].evidence_status, EvidenceStatus.TEXT_NOT_IN_QUOTE)
+
+    def test_target_repeated_inside_quote_is_ambiguous(self):
+        text = 'a node node b'
+        bound = bind_contextual_mentions(
+            text, [Chunk('c1', 0, len(text))], 'c1',
+            [ModelMention('node', 'Concept', 0.9, 'node node')])
+        self.assertEqual(bound[0].evidence_status, EvidenceStatus.AMBIGUOUS)
+        self.assertEqual(len(bound[0].candidate_spans), 2)
+
+    def test_markdown_and_unicode_quote(self):
+        text = 'A 😀 **RPC** is used.'
+        chunk = Chunk('c1', 0, len(text.encode('utf-16-le')) // 2)
+        bound = bind_contextual_mentions(
+            text, [chunk], 'c1',
+            [ModelMention('RPC', 'Concept', 0.9, 'A 😀 **RPC** is used')])
+        self.assertEqual(bound[0].evidence_status, EvidenceStatus.RESOLVED)
+        self.assertEqual((bound[0].canonical_start, bound[0].canonical_end), (7, 10))
+
+
+class ContextualBinderEdgeCaseTest(unittest.TestCase):
+    def test_unicode_normalization_is_not_applied(self):
+        text = 'caf\u00e9 RPC is used.'
+        chunk = Chunk('c1', 0, len(text.encode('utf-16-le')) // 2)
+        bound = bind_contextual_mentions(
+            text, [chunk], 'c1',
+            [ModelMention('RPC', 'Concept', 0.9, 'cafe\u0301 RPC is used')])
+        self.assertEqual(bound[0].evidence_status, EvidenceStatus.QUOTE_NOT_FOUND)
+
+    def test_quote_spanning_chunk_boundary_is_rejected(self):
+        text = 'RPC is used.'
+        chunk = Chunk('c1', 0, 3)
+        bound = bind_contextual_mentions(
+            text, [chunk], 'c1',
+            [ModelMention('RPC', 'Concept', 0.9, 'RPC is used')])
+        self.assertEqual(bound[0].evidence_status, EvidenceStatus.QUOTE_NOT_FOUND)
+
+    def test_quote_outside_supplied_chunk_is_rejected(self):
+        text = 'RPC first; RPC second.'
+        chunk = Chunk('c1', 11, len(text))
+        bound = bind_contextual_mentions(
+            text, [chunk], 'c1',
+            [ModelMention('RPC', 'Concept', 0.9, 'RPC first')])
+        self.assertEqual(bound[0].evidence_status, EvidenceStatus.QUOTE_NOT_FOUND)
+
+    def test_very_short_quote_matching_many_places_is_ambiguous(self):
+        text = 'a a a'
+        bound = bind_contextual_mentions(
+            text, [Chunk('c1', 0, len(text))], 'c1',
+            [ModelMention('a', 'Concept', 0.9, 'a')])
+        self.assertEqual(bound[0].evidence_status, EvidenceStatus.AMBIGUOUS)
+        self.assertEqual(len(bound[0].quote_candidate_spans), 3)
+
+    def test_overlapping_quotes_are_evaluated_independently(self):
+        text = 'RPC first; RPC second.'
+        chunk = Chunk('c1', 0, len(text))
+        bound = bind_contextual_mentions(
+            text, [chunk], 'c1',
+            [ModelMention('RPC', 'Concept', 0.9, 'RPC first; RPC'),
+             ModelMention('RPC', 'Concept', 0.9, 'RPC second')])
+        self.assertEqual(bound[0].evidence_status, EvidenceStatus.AMBIGUOUS)
+        self.assertEqual(bound[1].evidence_status, EvidenceStatus.RESOLVED)
