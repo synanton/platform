@@ -1,0 +1,10 @@
+# RPC primer
+
+RPC appears in prose. Remote Procedure Call (RPC) is a combined expression. A later RPC is independent.
+
+A node sends a message to another node. The receiving node processes the message.
+
+| Node | Meaning |
+| Fault tolerance | Continued service |
+
+Café RPC.
