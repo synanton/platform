@@ -77,7 +77,9 @@ canonical UTF-16 offsets, preserving ambiguous repeated mentions without guessin
 
 - [Contract design](../../../docs/implementation/it-books/model-evidence-contract.md)
 - [Model-facing schema](contracts/lexical-mentions-v1.schema.json)
+- [Contextual schema](contracts/lexical-mentions-context-v1.schema.json)
 - [Binder tests](test_evidence_binder.py)
+- [Contextual binder simulation](simulate_contextual_binding.py)
 
 ## Gold v2 track-aware replay
 
