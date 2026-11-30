@@ -1,0 +1,17 @@
+[
+  {
+    "candidateId": "glm53f-sem-0004",
+    "evidence": {
+      "extractionGeneration": "gpu7-glm-5.3-flash-semantic-v1",
+      "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+      "sourceVersionId": "synthetic-ingestion-v1"
+    },
+    "proposedType": "Algorithm",
+    "span": [
+      1199,
+      1226
+    ],
+    "surface": "Remote Procedure Call (RPC)",
+    "track": "LEXICAL"
+  }
+]

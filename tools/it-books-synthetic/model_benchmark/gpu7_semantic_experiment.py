@@ -272,7 +272,8 @@ def _manifest(gold, validation, prompt_digest, schema_digest, authorization_id,
         }),
         'harnessVersion': 'gold-v2-semantic-runner-v1',
         'createdAt': _utc_now(),
-        'authorizationId': authorization_id,
+        'approvalId': authorization_id,
+        'approvalRecord': 'docs/research/external-models/preflight/authorization-approval-v2.yaml',
         'external': {
             'providerId': PROVIDER,
             'modelId': MODEL,
@@ -524,12 +525,155 @@ def run(out_dir: Path, authorization_id: str) -> dict:
     return postflight
 
 
+def finalize_existing(out_dir: Path, authorization_id: str) -> dict:
+    """Build the immutable package from raw responses without provider calls."""
+    out_dir = Path(out_dir)
+    if not out_dir.is_dir():
+        raise FileNotFoundError(out_dir)
+    if (out_dir / 'manifest.json').exists():
+        raise FileExistsError(f'run already has a manifest: {out_dir}')
+    prompt = PROMPT.read_text()
+    schema_digest = _digest(SCHEMA.read_text())
+    prompt_digest = _digest(prompt)
+    if prompt_digest != EXPECTED_PROMPT_DIGEST:
+        raise ValueError(f'prompt digest mismatch: {prompt_digest}')
+    if schema_digest != EXPECTED_SCHEMA_DIGEST:
+        raise ValueError(f'schema digest mismatch: {schema_digest}')
+    gold = load_gold_v2(GOLD)
+    validation = validate_dataset(gold)
+    canonical = CANONICAL.read_text()
+    canonical_digest = _digest(canonical)
+    if canonical_digest != gold['source']['canonicalProjection']['digest']:
+        raise ValueError('canonical digest mismatch')
+    probe_path = out_dir / 'provider-call-01-probe.json'
+    extraction_path = out_dir / 'provider-call-02-extraction.json'
+    probe_data = json.loads(probe_path.read_text())
+    extraction_data = json.loads(extraction_path.read_text())
+    calls = []
+    for call_id, path, data, expected_chunk in (
+            ('probe-01', probe_path, probe_data, PROBE_CHUNK_ID),
+            ('extraction-02', extraction_path, extraction_data, CHUNK_ID)):
+        input_tokens, output_tokens, cost, reasoning_tokens = _usage_and_cost(data)
+        record = {
+            'callId': call_id,
+            'requestId': data.get('id', ''),
+            'httpStatus': 200,
+            'model': data.get('model', MODEL),
+            'latencyS': None,
+            'latencyNote': 'not persisted before finalization',
+            'inputTokens': input_tokens,
+            'outputTokens': output_tokens,
+            'reasoningTokens': reasoning_tokens,
+            'costUsd': cost,
+            'rawResponse': path.name,
+            'rawResponseDigest': 'sha256:' + hashlib.sha256(path.read_bytes()).hexdigest(),
+            'timestamp': datetime.fromtimestamp(path.stat().st_mtime, timezone.utc)
+                .replace(microsecond=0).isoformat().replace('+00:00', 'Z'),
+        }
+        try:
+            result, finish_reason = validate_response(data, expected_chunk)
+            record['structuredOutputValid'] = True
+            record['finishReason'] = finish_reason
+            record['contentDigest'] = _digest((data.get('choices') or [{}])[0]
+                                              .get('message', {}).get('content') or '')
+        except ProtocolError as error:
+            record['structuredOutputValid'] = False
+            record['error'] = str(error)
+        calls.append(record)
+    total_cost = sum(call['costUsd'] for call in calls)
+    if total_cost > MAX_SPEND_USD:
+        raise ProtocolError(f'actual spend exceeds cap: {total_cost}')
+    try:
+        result, _ = validate_response(extraction_data, CHUNK_ID)
+    except ProtocolError as error:
+        manifest = _manifest(gold, validation, prompt_digest, schema_digest,
+                             authorization_id, calls, total_cost, 'BLOCKED', canonical_digest)
+        return _blocked(out_dir, manifest, calls, f'extraction invalid: {error}', calls[-1])
+    candidates, evaluated, binder_summary = bind_and_evaluate(gold, canonical, result)
+    evaluated['binder'] = binder_summary
+    manifest = _manifest(gold, validation, prompt_digest, schema_digest,
+                         authorization_id, calls, total_cost, evaluated['outcome'],
+                         canonical_digest)
+    _write_artifacts(out_dir, manifest,
+                     [{'candidateId': c.candidate_id, 'track': 'LEXICAL',
+                       'surface': c.surface, 'proposedType': c.proposed_type,
+                       'span': [c.document_span.start, c.document_span.end],
+                       'evidence': c.evidence} for c in candidates], evaluated)
+    postflight = {
+        'status': 'COMPLETE',
+        'provider': PROVIDER,
+        'model': MODEL,
+        'transport': 'direct-https',
+        'callsUsed': len(calls),
+        'callCap': MAX_CALLS,
+        'spendCapUsd': MAX_SPEND_USD,
+        'estimatedSpendUsd': total_cost,
+        'calls': calls,
+        'binder': binder_summary,
+        'evaluation': {'outcome': evaluated['outcome'], 'metrics': evaluated['metrics']},
+        'finalizedFromRaw': True,
+        'timestamp': _utc_now(),
+    }
+    (out_dir / 'postflight.json').write_text(json.dumps(postflight, indent=2, sort_keys=True) + '\n')
+    report = [
+        '# GPU-7 Semantic-Only Experiment',
+        '',
+        f"**Status:** {evaluated['outcome']}",
+        f"**Gold digest:** `{gold['datasetDigest']}`",
+        f'**Provider/model:** `{PROVIDER}` / `{MODEL}`',
+        f'**Calls:** {len(calls)} / {MAX_CALLS}',
+        f'**Estimated spend:** ${total_cost:.6f} / ${MAX_SPEND_USD:.2f}',
+        '',
+        '## Binder',
+        '',
+        f"- Mentions: {binder_summary['mentions']}",
+        f"- Resolved: {binder_summary['resolved']}",
+        f"- Ambiguous: {binder_summary['ambiguous']}",
+        f"- Not found: {binder_summary['notFound']}",
+        f"- Invalid chunk: {binder_summary['invalidChunk']}",
+        f"- Evidence resolution rate: {binder_summary['evidenceResolutionRate']:.3f}",
+        '',
+        '## Semantic evaluation',
+        '',
+        f"- Outcome: `{evaluated['outcome']}`",
+        f"- Exact span matches: {evaluated['metrics']['exactSpanMatches']}",
+        f"- Exact span+type matches: {evaluated['metrics']['exactSpanTypeMatches']}",
+        f"- Exact span wrong type: {evaluated['metrics']['exactSpanWrongType']}",
+        f"- Gold lexical positives: {evaluated['metrics']['goldLexicalOccurrences']}",
+        f"- Unmatched gold positives (false negatives): {max(0, evaluated['metrics']['goldLexicalOccurrences'] - evaluated['metrics']['exactSpanTypeMatches'])}",
+        f"- False positives (invalid/unannotated candidates): {evaluated['metrics']['invalidCandidates'] + evaluated['metrics']['validUnannotated']}",
+        f"- Exact span recall: {evaluated['metrics']['exactSpanTypeRecall']:.3f}",
+        f"- Type accuracy on exact span: {evaluated['metrics']['typeAccuracyOnExactSpan']:.3f}",
+        f"- Evidence invalid: {evaluated['metrics']['evidenceInvalid']}",
+        f"- Duplicates: {evaluated['metrics']['duplicates']}",
+        f"- Candidate-level ambiguous: {evaluated['metrics']['ambiguous']}",
+        f"- Out of scope: {evaluated['metrics']['outOfScope']}",
+        f"- Binder-unscored ambiguous mentions: {binder_summary['ambiguous']}",
+        f"- Binder not found: {binder_summary['notFound']}",
+        f"- Binder invalid chunk: {binder_summary['invalidChunk']}",
+        '',
+        'Structured output was schema-requested via `response_format` and response-validated; provider-constrained generation is not independently proven.',
+        '',
+        'Per-call latency was not persisted before finalization; `postflight.json` records it as unavailable rather than zero.',
+        '',
+        'The package was finalized from the original raw responses. No additional provider call, retry, fallback, GPU allocation, V6-A/V6-B execution, or Gold mutation occurred.',
+    ]
+    (out_dir / 'report.md').write_text('\n'.join(report) + '\n')
+    _write_checksums(out_dir)
+    return postflight
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description='GPU-7 semantic-only experiment (offline by default)')
     parser.add_argument('--out', type=Path, default=DEFAULT_OUT)
     parser.add_argument('--authorization-id')
     parser.add_argument('--execute', action='store_true')
+    parser.add_argument('--finalize-raw', action='store_true')
     args = parser.parse_args(argv)
+    if args.finalize_raw:
+        print(json.dumps(finalize_existing(args.out, args.authorization_id or ''),
+                         indent=2, sort_keys=True))
+        return 0
     if not args.execute:
         print(json.dumps({'mode': 'offline', 'providerCalls': 0,
                           'preCallEstimateUsd': precall_estimate(),

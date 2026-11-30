@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"chunk_id\": \"probe-chunk\", \"mentions\": [{\"text\": \"RPC\", \"type\": \"Concept\", \"confidence\": 0.9}]}",
+        "reasoning_content": null,
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796039472,
+  "id": "chatcmpl-a04c927bd3100f721e89022da4edf32f",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 35,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "cost": 4.795e-05,
+    "opencode": {
+      "billing_source": "balance",
+      "list_cost": 4.795e-05,
+      "tokens": {
+        "cache_read": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "input": 203,
+        "output": 35,
+        "reasoning": 0
+      }
+    },
+    "prompt_tokens": 203,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 238
+  }
+}

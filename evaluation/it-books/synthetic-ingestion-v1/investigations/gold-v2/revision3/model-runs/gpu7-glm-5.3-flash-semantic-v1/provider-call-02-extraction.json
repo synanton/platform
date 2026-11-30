@@ -1,0 +1,42 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"chunk_id\": \"canonical-full\", \"mentions\": [{\"text\": \"distributed system\", \"type\": \"Concept\", \"confidence\": 0.95}, {\"text\": \"node\", \"type\": \"Concept\", \"confidence\": 0.95}, {\"text\": \"message\", \"type\": \"Concept\", \"confidence\": 0.95}, {\"text\": \"Remote Procedure Call (RPC)\", \"type\": \"Algorithm\", \"confidence\": 0.9}, {\"text\": \"Consensus\", \"type\": \"Concept\", \"confidence\": 0.95}, {\"text\": \"Raft\", \"type\": \"Algorithm\", \"confidence\": 0.95}, {\"text\": \"replicated log\", \"type\": \"Concept\", \"confidence\": 0.9}, {\"text\": \"Fault tolerance\", \"type\": \"Concept\", \"confidence\": 0.9}]}",
+        "reasoning_content": null,
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796039476,
+  "id": "chatcmpl-6724d82dceb80fddbaee5fe00f55154b",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 184,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "cost": 0.0002069,
+    "opencode": {
+      "billing_source": "balance",
+      "list_cost": 0.0002069,
+      "tokens": {
+        "cache_read": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "input": 766,
+        "output": 184,
+        "reasoning": 0
+      }
+    },
+    "prompt_tokens": 766,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 950
+  }
+}
