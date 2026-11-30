@@ -67,6 +67,19 @@ provider calls were made.
 - 36 positive occurrences unmatched: 7 whole-surface omissions, 25 additional-occurrence omissions, 4 surface variants.
 - Frozen GLM run is unchanged.
 
+## Occurrence-complete GPT-6 Luna 8K run
+
+`model-runs/gpu7-gpt-6-luna-occurrence-v2-8k/` is the authorized occurrence-prompt run.
+
+- 2/2 calls; spend $0.0010638 / $0.25; 0 reasoning tokens; no truncation.
+- 77 mentions; 71 resolved (92.2%), 5 ambiguous, 1 text-not-in-quote.
+- 27/44 exact span+type matches (61.4% recall), up from 18.2%.
+- 2 exact-span wrong-type; 31 Gold-matched resolved mentions with 93.5% type accuracy.
+- 14 additional-occurrence omissions and 1 whole-surface omission remain.
+- Additional-occurrence recall: 57.1%.
+- 40 resolved candidates were unmatched to the limited Gold inventory and are unscored, not automatically false positives.
+- Outcome is still FAIL: occurrence completeness is improved but not achieved.
+
 ## Artifacts
 
 - `candidate-inventory.json` — 70-occurrence candidate draft.

@@ -38,7 +38,7 @@ class AttributionTest(unittest.TestCase):
         self.assertEqual(result['positiveOccurrences'], 5)
         self.assertEqual(result['returnedMentions'], 2)
         self.assertEqual(result['resolvedMentions'], 1)
-        self.assertEqual(result['typeAccuracyOnReturnedMentions'], 0.0)
+        self.assertEqual(result['typeAccuracyOnGoldMatchedMentions'], 0.0)
 
 
 if __name__ == '__main__':

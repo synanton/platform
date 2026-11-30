@@ -103,10 +103,19 @@ def attribute(gold_occurrences: list[dict], binder_details: list[dict]) -> dict:
     resolved_details = [d for d in binder_details
                         if d.get('evidenceStatus') == 'RESOLVED'
                         and d.get('canonicalStart') is not None]
+    gold_matched_details = [d for d in resolved_details
+                            if (d['canonicalStart'], d['canonicalEnd']) in gold_by_span]
+    unmatched_resolved = len(resolved_details) - len(gold_matched_details)
     type_correct_details = sum(
-        1 for d in resolved_details
-        if (d['canonicalStart'], d['canonicalEnd']) in gold_by_span
-        and d['type'] == gold_by_span[(d['canonicalStart'], d['canonicalEnd'])]['semanticType'])
+        1 for d in gold_matched_details
+        if d['type'] == gold_by_span[(d['canonicalStart'], d['canonicalEnd'])]['semanticType'])
+    positive_by_surface = {}
+    for row in positives:
+        positive_by_surface.setdefault(row['surface'], []).append(row)
+    additional = [row for group in positive_by_surface.values() if len(group) > 1
+                  for row in group[1:]]
+    additional_correct = sum(1 for row in additional
+                             if row['attribution'] == 'RESOLVED_CORRECT')
     summary = {
         'lexicalOccurrences': len(rows),
         'positiveOccurrences': len(positives),
@@ -116,8 +125,13 @@ def attribute(gold_occurrences: list[dict], binder_details: list[dict]) -> dict:
         'resolvedCorrectRate': counts['RESOLVED_CORRECT'] / len(positives) if positives else 0.0,
         'returnedMentions': len(binder_details),
         'resolvedMentions': len(resolved_details),
-        'typeAccuracyOnReturnedMentions': (type_correct_details / len(resolved_details)
-                                            if resolved_details else 0.0),
+        'goldMatchedResolvedMentions': len(gold_matched_details),
+        'unmatchedResolvedCandidates': unmatched_resolved,
+        'typeAccuracyOnGoldMatchedMentions': (type_correct_details / len(gold_matched_details)
+                                              if gold_matched_details else 0.0),
+        'additionalOccurrences': len(additional),
+        'additionalOccurrenceRecall': (additional_correct / len(additional)
+                                       if additional else 0.0),
         'attributionCounts': {key: counts[key] for key in ATTRIBUTIONS},
         'attributionFamilies': dict(sorted(families.items())),
         'rows': rows,
@@ -159,7 +173,10 @@ def main(argv=None):
         f"| Resolved-correct rate | {result['resolvedCorrectRate']:.3f} |",
         f"| Returned mentions | {result['returnedMentions']} |",
         f"| Resolved mentions | {result['resolvedMentions']} |",
-        f"| Type accuracy on returned mentions | {result['typeAccuracyOnReturnedMentions']:.3f} |",
+        f"| Gold-matched resolved mentions | {result['goldMatchedResolvedMentions']} |",
+        f"| Unmatched resolved candidates (unscored) | {result['unmatchedResolvedCandidates']} |",
+        f"| Type accuracy on Gold-matched mentions | {result['typeAccuracyOnGoldMatchedMentions']:.3f} |",
+        f"| Additional-occurrence recall | {result['additionalOccurrenceRecall']:.3f} |",
         '',
         '## Attribution',
         '',

@@ -1,0 +1,150 @@
+{
+  "background": false,
+  "completed_at": 1796058446,
+  "created_at": 1796058445,
+  "error": null,
+  "id": "resp_088bc382de7ebb0c016b0dad4d8e8c87d1a3dfe1a6941de6a8",
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": 16384,
+  "max_tool_calls": null,
+  "model": "gpt-6-luna",
+  "moderation": null,
+  "object": "response",
+  "output": [
+    {
+      "content": [
+        {
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"chunk_id\":\"probe-chunk\",\"mentions\":[{\"text\":\"RPC\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"RPC\"}]}",
+          "type": "output_text"
+        }
+      ],
+      "id": "msg_088bc382de7ebb0c016b0dad4e151087d19f856d2783c5c6e9",
+      "phase": "final_answer",
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "previous_response_id": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+    "context": "all_turns",
+    "effort": "none",
+    "mode": "standard",
+    "summary": null
+  },
+  "status": "completed",
+  "temperature": 1,
+  "text": {
+    "format": {
+      "description": null,
+      "name": "lexical_mentions_context_v1",
+      "schema": {
+        "$id": "https://synanton.example/schemas/lexical-mentions-context-v1.json",
+        "additionalProperties": false,
+        "properties": {
+          "chunk_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "mentions": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "confidence": {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "evidence_quote": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "text": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": {
+                  "enum": [
+                    "Concept",
+                    "Algorithm"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text",
+                "type",
+                "confidence",
+                "evidence_quote"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "chunk_id",
+          "mentions"
+        ],
+        "title": "Model-facing lexical mention result with verbatim evidence context",
+        "type": "object"
+      },
+      "strict": true,
+      "type": "json_schema"
+    },
+    "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 0,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "total_tokens": 0
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  },
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+    "cost": 6.01e-05,
+    "input_tokens": 381,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+    },
+    "opencode": {
+      "billing_source": "balance",
+      "list_cost": 6.01e-05,
+      "tokens": {
+        "cache_read": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "input": 381,
+        "output": 44,
+        "reasoning": 0
+      }
+    },
+    "output_tokens": 44,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 425
+  }
+}
