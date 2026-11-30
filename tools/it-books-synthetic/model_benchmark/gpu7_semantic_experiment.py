@@ -250,7 +250,7 @@ def _write_artifacts(out_dir: Path, manifest: dict, raw: list, evaluated: dict) 
 
 
 def _manifest(gold, validation, prompt_digest, schema_digest, authorization_id,
-              calls, estimated_cost, outcome, canonical_digest) -> dict:
+              calls, estimated_cost, outcome, canonical_digest, created_at=None) -> dict:
     return {
         'schemaVersion': 'model-experiment-manifest-v1',
         'runId': 'gpu7-glm-5.3-flash-semantic-v1',
@@ -271,7 +271,7 @@ def _manifest(gold, validation, prompt_digest, schema_digest, authorization_id,
             'binder': 'evidence_binder-v1',
         }),
         'harnessVersion': 'gold-v2-semantic-runner-v1',
-        'createdAt': _utc_now(),
+        'createdAt': created_at or _utc_now(),
         'approvalId': authorization_id,
         'approvalRecord': 'docs/research/external-models/preflight/authorization-approval-v2.yaml',
         'external': {
@@ -581,19 +581,22 @@ def finalize_existing(out_dir: Path, authorization_id: str) -> dict:
             record['error'] = str(error)
         calls.append(record)
     total_cost = sum(call['costUsd'] for call in calls)
+    started_at = min(call['timestamp'] for call in calls)
+    finished_at = max(call['timestamp'] for call in calls)
     if total_cost > MAX_SPEND_USD:
         raise ProtocolError(f'actual spend exceeds cap: {total_cost}')
     try:
         result, _ = validate_response(extraction_data, CHUNK_ID)
     except ProtocolError as error:
         manifest = _manifest(gold, validation, prompt_digest, schema_digest,
-                             authorization_id, calls, total_cost, 'BLOCKED', canonical_digest)
+                             authorization_id, calls, total_cost, 'BLOCKED', canonical_digest,
+                             created_at=started_at)
         return _blocked(out_dir, manifest, calls, f'extraction invalid: {error}', calls[-1])
     candidates, evaluated, binder_summary = bind_and_evaluate(gold, canonical, result)
     evaluated['binder'] = binder_summary
     manifest = _manifest(gold, validation, prompt_digest, schema_digest,
                          authorization_id, calls, total_cost, evaluated['outcome'],
-                         canonical_digest)
+                         canonical_digest, created_at=started_at)
     _write_artifacts(out_dir, manifest,
                      [{'candidateId': c.candidate_id, 'track': 'LEXICAL',
                        'surface': c.surface, 'proposedType': c.proposed_type,
@@ -612,7 +615,7 @@ def finalize_existing(out_dir: Path, authorization_id: str) -> dict:
         'binder': binder_summary,
         'evaluation': {'outcome': evaluated['outcome'], 'metrics': evaluated['metrics']},
         'finalizedFromRaw': True,
-        'timestamp': _utc_now(),
+        'timestamp': finished_at,
     }
     (out_dir / 'postflight.json').write_text(json.dumps(postflight, indent=2, sort_keys=True) + '\n')
     report = [

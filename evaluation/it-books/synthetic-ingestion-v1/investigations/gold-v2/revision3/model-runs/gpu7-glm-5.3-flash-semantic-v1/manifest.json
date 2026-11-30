@@ -17,7 +17,7 @@
   },
   "configurationDigest": "sha256:31e3610917974a5e37b5ae5c51079a09f5ee9abb4017d49aa8e23d6a4e7c7538",
   "corpusDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
-  "createdAt": "2026-11-30T11:54:31Z",
+  "createdAt": "2026-11-30T11:51:13Z",
   "evaluationScope": "LEXICAL_ONLY",
   "evaluatorVersion": "layered-occurrence-v1",
   "external": {
