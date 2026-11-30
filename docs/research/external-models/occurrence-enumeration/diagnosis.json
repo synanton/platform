@@ -1,0 +1,50 @@
+{
+  "fixtureOccurrences": 11,
+  "variants": {
+    "invalid_quote": {
+      "additionalOccurrenceRecall": 0.0,
+      "additionalOccurrences": 5,
+      "candidateRecall": 0.0,
+      "evidenceResolutionRate": 0.0,
+      "falsePositives": 0,
+      "goldOccurrences": 11,
+      "resolved": 0,
+      "returned": 1,
+      "statuses": {
+        "QUOTE_NOT_FOUND": 1
+      },
+      "typeAccuracyOnResolved": 0.0,
+      "variant": "invalid_quote"
+    },
+    "occurrence_complete": {
+      "additionalOccurrenceRecall": 1.0,
+      "additionalOccurrences": 5,
+      "candidateRecall": 1.0,
+      "evidenceResolutionRate": 1.0,
+      "falsePositives": 0,
+      "goldOccurrences": 11,
+      "resolved": 11,
+      "returned": 11,
+      "statuses": {
+        "RESOLVED": 11
+      },
+      "typeAccuracyOnResolved": 1.0,
+      "variant": "occurrence_complete"
+    },
+    "representative_only": {
+      "additionalOccurrenceRecall": 0.0,
+      "additionalOccurrences": 5,
+      "candidateRecall": 0.5454545454545454,
+      "evidenceResolutionRate": 1.0,
+      "falsePositives": 0,
+      "goldOccurrences": 11,
+      "resolved": 6,
+      "returned": 6,
+      "statuses": {
+        "RESOLVED": 6
+      },
+      "typeAccuracyOnResolved": 1.0,
+      "variant": "representative_only"
+    }
+  }
+}
