@@ -15,7 +15,7 @@ GPU-5 is not requested.
 - Calls: 2 total — one structured-output probe + one lexical extraction
 - Input/output: 4K / 16K per call
 - Exposed reasoning: disabled request; non-empty reasoning output rejected
-- Structured output: strict JSON schema via `response_format`
+- Structured output: schema requested via `response_format`; response validated; provider enforcement not proven
 - Evidence: deterministic binder owns canonical UTF-16 spans
 - Evaluation: lexical-only against Gold rev3; semantic and evidence metrics separate
 - Hard spend cap: **$1.00 total, including retries**

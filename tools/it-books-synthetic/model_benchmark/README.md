@@ -53,7 +53,7 @@ Secrets (`api_key`, tokens, passwords, authorization headers) are rejected by th
 `gpu7_semantic_experiment.py` is offline by default. It makes no provider call
 unless both `--execute` and `--authorization-id` are supplied.
 
-- Strict `response_format` JSON schema; exposed reasoning output rejected.
+- Schema-requested `response_format` JSON with response validation; provider enforcement is not proven by a valid response. Exposed reasoning output is rejected.
 - 16K output ceiling; 4K input cap; two calls maximum.
 - Pre-call spend estimate and post-call provider-reported cost.
 - Truncation, null content, schema failure, token caps, and spend overruns block.

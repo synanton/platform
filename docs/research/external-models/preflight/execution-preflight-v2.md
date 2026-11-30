@@ -30,7 +30,8 @@
 | Input cap | 4,000 tokens per call |
 | Output cap | 16,384 tokens per call; ceiling, not target |
 | Exposed reasoning output | Disabled in request (`thinking: disabled`, `reasoning_effort: low`); non-empty `reasoning_content` is rejected |
-| Structured output | `response_format` with strict JSON schema; schema validity is required |
+| Structured output | Schema requested via `response_format`; response must validate. Provider enforcement is **not proven** by a valid response alone. |
+| Pre-request input check | UTF-8 byte upper bound + 128-token overhead must be ≤ 4,000 before each call |
 | Pre-call estimate | `$0.008792` per call at pinned prices; two calls `$0.017584` |
 | Hard spend cap | **$1.00 total, including retries** |
 | Fallback | None |
@@ -54,7 +55,14 @@ The model returns exactly:
 No offsets, hashes, source IDs, evidence objects, provenance, or free-form reasoning.
 The deterministic binder resolves occurrences and canonical UTF-16 spans.
 
-## 4. Required rejection conditions
+## 4. Structured-output claim
+
+The experiment can establish **schema-requested and response-validated** output.
+It cannot prove that the provider constrained generation rather than following the
+prompt. Reports and manifests must use that narrower claim; a future capability
+study would be required to prove provider enforcement.
+
+## 5. Required rejection conditions
 
 The runner must stop and preserve evidence if any of the following occurs:
 
@@ -71,7 +79,7 @@ The runner must stop and preserve evidence if any of the following occurs:
 
 No automatic fallback, retry beyond the two-call cap, or document splitting.
 
-## 5. Evaluation dimensions
+## 6. Evaluation dimensions
 
 Semantic quality and evidence quality are reported separately:
 
@@ -84,11 +92,11 @@ Semantic quality and evidence quality are reported separately:
 
 Gold v2 revision 3 remains unchanged and authoritative.
 
-## 6. Postflight evidence
+## 7. Postflight evidence
 
 Each run must preserve raw provider responses, request IDs, model identity, input/output/reasoning token counts, provider-reported cost, latency, finish reason, structured-output validity, binder decisions, evaluated results, manifest, report, and `SHA256SUMS`.
 
-## 7. Authorization boundary
+## 8. Authorization boundary
 
 This preflight is not an authorization. A new owner decision is required at
 [`authorization-request-v2.md`](authorization-request-v2.md). The previous GPU-7

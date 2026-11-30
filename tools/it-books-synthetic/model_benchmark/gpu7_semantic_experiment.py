@@ -78,6 +78,15 @@ def precall_estimate(input_cap: int = INPUT_CAP, output_cap: int = OUTPUT_CAP) -
     return (input_cap * PRICE_IN_PER_M + output_cap * PRICE_OUT_PER_M) / 1_000_000
 
 
+def input_upper_bound(prompt: str, text: str) -> int:
+    """Conservative pre-request token upper bound.
+
+    Byte-level tokenizers cannot emit more tokens than UTF-8 bytes; add 128 for
+    chat-template and role overhead. This is deliberately conservative.
+    """
+    return len((prompt + '\n' + text).encode('utf-8')) + 128
+
+
 def build_payload(prompt: str, schema: dict, chunk_id: str, text: str) -> dict:
     return {
         'model': MODEL,
@@ -269,8 +278,11 @@ def _manifest(gold, validation, prompt_digest, schema_digest, authorization_id,
         'tracksDeferred': ['STRUCTURAL', 'METADATA'],
         'structuredOutput': {
             'mode': 'JSON_SCHEMA_RESPONSE_FORMAT',
+            'claim': 'SCHEMA_REQUESTED_RESPONSE_VALIDATED',
             'requested': True,
             'strict': True,
+            'responseValidated': True,
+            'providerEnforcementProven': False,
             'schemaDigest': schema_digest,
         },
         'reasoning': {
@@ -347,6 +359,10 @@ def run(out_dir: Path, authorization_id: str) -> dict:
     if estimate * MAX_CALLS > MAX_SPEND_USD:
         raise ValueError('pre-call estimate exceeds spend cap')
 
+    if input_upper_bound(prompt, PROBE_TEXT) > INPUT_CAP:
+        raise ValueError('probe input upper bound exceeds 4000 tokens')
+    if input_upper_bound(prompt, canonical) > INPUT_CAP:
+        raise ValueError('extraction input upper bound exceeds 4000 tokens')
     out_dir.mkdir(parents=True, exist_ok=True)
     calls = []
     total_cost = 0.0

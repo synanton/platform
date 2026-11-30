@@ -6,8 +6,9 @@ from pathlib import Path
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 from gpu7_semantic_experiment import (
-    CANONICAL, GOLD, ProtocolError, _usage_and_cost, bind_and_evaluate,
-    build_payload, parse_result, precall_estimate, validate_response,
+    CANONICAL, GOLD, INPUT_CAP, PROMPT, ProtocolError, _usage_and_cost,
+    bind_and_evaluate, build_payload, input_upper_bound, parse_result,
+    precall_estimate, validate_response,
 )
 from gold_v2 import load_gold_v2
 
@@ -26,6 +27,11 @@ class PayloadTest(unittest.TestCase):
 
     def test_precall_estimate(self):
         self.assertAlmostEqual(precall_estimate(), 0.008792, places=6)
+
+    def test_pinned_input_fits_local_upper_bound(self):
+        bound = input_upper_bound(PROMPT.read_text(), CANONICAL.read_text())
+        self.assertLessEqual(bound, INPUT_CAP)
+        self.assertGreater(bound, 0)
 
 
 class ParseResultTest(unittest.TestCase):
