@@ -21,10 +21,13 @@
   "goldDatasetDigest": "sha256:125d84bbbd8b42216d40aa93cfa2ce6b37c6fad3d92ff8b2bfd9a1515ee02916",
   "goldMatchedResolvedMentions": 31,
   "lexicalOccurrences": 50,
+  "outOfScopeGoldMatchedResolvedMentions": 2,
   "outOfScopeOccurrences": 6,
+  "positiveGoldMatchedResolvedMentions": 29,
+  "positiveOccurrenceRecall": 0.6136363636363636,
   "positiveOccurrences": 44,
   "providerCalls": 0,
-  "resolvedCorrectRate": 0.6136363636363636,
+  "resolvedCorrectRateOnSurfacesPresent": 0.627906976744186,
   "resolvedMentions": 71,
   "returnedMentions": 77,
   "rows": [
@@ -929,7 +932,7 @@
   ],
   "run": "evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/revision3/model-runs/gpu7-gpt-6-luna-occurrence-v2-8k",
   "surfaceCoverage": 0.9772727272727273,
-  "typeAccuracyOnCoveredSurfaces": 0.627906976744186,
-  "typeAccuracyOnGoldMatchedMentions": 0.9354838709677419,
+  "typeAccuracyOnAllGoldMatchedMentions": 0.9354838709677419,
+  "typeAccuracyOnPositiveGoldMatchedMentions": 0.9310344827586207,
   "unmatchedResolvedCandidates": 40
 }

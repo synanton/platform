@@ -74,7 +74,7 @@ provider calls were made.
 - 2/2 calls; spend $0.0010638 / $0.25; 0 reasoning tokens; no truncation.
 - 77 mentions; 71 resolved (92.2%), 5 ambiguous, 1 text-not-in-quote.
 - 27/44 exact span+type matches (61.4% recall), up from 18.2%.
-- 2 exact-span wrong-type; 31 Gold-matched resolved mentions with 93.5% type accuracy.
+- 2 exact-span wrong-type; 29 positive Gold-matched resolved mentions with 93.1% positive type accuracy (31 including 2 out-of-scope matches; 93.5% all Gold-matched).
 - 14 additional-occurrence omissions and 1 whole-surface omission remain.
 - Additional-occurrence recall: 57.1%.
 - 40 resolved candidates were unmatched to the limited Gold inventory and are unscored, not automatically false positives.

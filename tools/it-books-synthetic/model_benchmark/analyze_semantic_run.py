@@ -105,9 +105,18 @@ def attribute(gold_occurrences: list[dict], binder_details: list[dict]) -> dict:
                         and d.get('canonicalStart') is not None]
     gold_matched_details = [d for d in resolved_details
                             if (d['canonicalStart'], d['canonicalEnd']) in gold_by_span]
+    positive_spans = {_span(occ) for occ in gold_occurrences
+                      if occ['annotationStatus'] != 'OUT_OF_SCOPE'}
+    positive_matched_details = [d for d in gold_matched_details
+                                if (d['canonicalStart'], d['canonicalEnd']) in positive_spans]
+    out_of_scope_matched_details = [d for d in gold_matched_details
+                                    if (d['canonicalStart'], d['canonicalEnd']) not in positive_spans]
     unmatched_resolved = len(resolved_details) - len(gold_matched_details)
     type_correct_details = sum(
         1 for d in gold_matched_details
+        if d['type'] == gold_by_span[(d['canonicalStart'], d['canonicalEnd'])]['semanticType'])
+    positive_type_correct = sum(
+        1 for d in positive_matched_details
         if d['type'] == gold_by_span[(d['canonicalStart'], d['canonicalEnd'])]['semanticType'])
     positive_by_surface = {}
     for row in positives:
@@ -121,14 +130,21 @@ def attribute(gold_occurrences: list[dict], binder_details: list[dict]) -> dict:
         'positiveOccurrences': len(positives),
         'outOfScopeOccurrences': len(rows) - len(positives),
         'surfaceCoverage': len(covered) / len(positives) if positives else 0.0,
-        'typeAccuracyOnCoveredSurfaces': len(correct_covered) / len(covered) if covered else 0.0,
-        'resolvedCorrectRate': counts['RESOLVED_CORRECT'] / len(positives) if positives else 0.0,
+        'resolvedCorrectRateOnSurfacesPresent': (len(correct_covered) / len(covered)
+                                                 if covered else 0.0),
+        'positiveOccurrenceRecall': (counts['RESOLVED_CORRECT'] / len(positives)
+                                     if positives else 0.0),
         'returnedMentions': len(binder_details),
         'resolvedMentions': len(resolved_details),
         'goldMatchedResolvedMentions': len(gold_matched_details),
+        'positiveGoldMatchedResolvedMentions': len(positive_matched_details),
+        'outOfScopeGoldMatchedResolvedMentions': len(out_of_scope_matched_details),
         'unmatchedResolvedCandidates': unmatched_resolved,
-        'typeAccuracyOnGoldMatchedMentions': (type_correct_details / len(gold_matched_details)
-                                              if gold_matched_details else 0.0),
+        'typeAccuracyOnPositiveGoldMatchedMentions': (
+            positive_type_correct / len(positive_matched_details)
+            if positive_matched_details else 0.0),
+        'typeAccuracyOnAllGoldMatchedMentions': (type_correct_details / len(gold_matched_details)
+                                                 if gold_matched_details else 0.0),
         'additionalOccurrences': len(additional),
         'additionalOccurrenceRecall': (additional_correct / len(additional)
                                        if additional else 0.0),
@@ -168,15 +184,23 @@ def main(argv=None):
         f"| Lexical occurrences | {result['lexicalOccurrences']} |",
         f"| Positive occurrences | {result['positiveOccurrences']} |",
         f"| Out-of-scope occurrences | {result['outOfScopeOccurrences']} |",
-        f"| Surface coverage | {result['surfaceCoverage']:.3f} |",
-        f"| Type accuracy on covered surfaces | {result['typeAccuracyOnCoveredSurfaces']:.3f} |",
-        f"| Resolved-correct rate | {result['resolvedCorrectRate']:.3f} |",
+        f"| Positive surface coverage | {result['surfaceCoverage']:.3f} |",
+        f"| Resolved-correct rate on surfaces present | {result['resolvedCorrectRateOnSurfacesPresent']:.3f} |",
+        f"| Positive occurrence recall | {result['positiveOccurrenceRecall']:.3f} |",
         f"| Returned mentions | {result['returnedMentions']} |",
         f"| Resolved mentions | {result['resolvedMentions']} |",
         f"| Gold-matched resolved mentions | {result['goldMatchedResolvedMentions']} |",
+        f"| Positive Gold-matched resolved mentions | {result['positiveGoldMatchedResolvedMentions']} |",
+        f"| Out-of-scope Gold-matched resolved mentions | {result['outOfScopeGoldMatchedResolvedMentions']} |",
         f"| Unmatched resolved candidates (unscored) | {result['unmatchedResolvedCandidates']} |",
-        f"| Type accuracy on Gold-matched mentions | {result['typeAccuracyOnGoldMatchedMentions']:.3f} |",
+        f"| Type accuracy on positive Gold-matched mentions | {result['typeAccuracyOnPositiveGoldMatchedMentions']:.3f} |",
+        f"| Type accuracy on all Gold-matched mentions | {result['typeAccuracyOnAllGoldMatchedMentions']:.3f} |",
         f"| Additional-occurrence recall | {result['additionalOccurrenceRecall']:.3f} |",
+        '',
+        'Positive surface coverage means the surface appears somewhere in model output; it is not occurrence recall. '
+        'Resolved-correct rate on surfaces present excludes whole-surface omissions but still counts occurrence omissions. '
+        'Type accuracy on positive Gold-matched mentions excludes out-of-scope Gold. Unmatched resolved candidates are '
+        'unscored against the limited Gold inventory, not automatically false positives.',
         '',
         '## Attribution',
         '',
@@ -222,8 +246,9 @@ def main(argv=None):
     args.out_md.write_text('\n'.join(lines) + '\n')
     print(json.dumps({k: result[k] for k in (
         'lexicalOccurrences', 'positiveOccurrences', 'outOfScopeOccurrences',
-        'surfaceCoverage', 'typeAccuracyOnCoveredSurfaces', 'resolvedCorrectRate',
-        'attributionCounts')}, indent=2))
+        'surfaceCoverage', 'resolvedCorrectRateOnSurfacesPresent', 'positiveOccurrenceRecall',
+        'positiveGoldMatchedResolvedMentions', 'typeAccuracyOnPositiveGoldMatchedMentions',
+        'unmatchedResolvedCandidates', 'additionalOccurrenceRecall', 'attributionCounts')}, indent=2))
     return 0
 
 

@@ -11,15 +11,20 @@
 | Lexical occurrences | 50 |
 | Positive occurrences | 44 |
 | Out-of-scope occurrences | 6 |
-| Surface coverage | 0.977 |
-| Type accuracy on covered surfaces | 0.628 |
-| Resolved-correct rate | 0.614 |
+| Positive surface coverage | 0.977 |
+| Resolved-correct rate on surfaces present | 0.628 |
+| Positive occurrence recall | 0.614 |
 | Returned mentions | 77 |
 | Resolved mentions | 71 |
 | Gold-matched resolved mentions | 31 |
+| Positive Gold-matched resolved mentions | 29 |
+| Out-of-scope Gold-matched resolved mentions | 2 |
 | Unmatched resolved candidates (unscored) | 40 |
-| Type accuracy on Gold-matched mentions | 0.935 |
+| Type accuracy on positive Gold-matched mentions | 0.931 |
+| Type accuracy on all Gold-matched mentions | 0.935 |
 | Additional-occurrence recall | 0.571 |
+
+Positive surface coverage means the surface appears somewhere in model output; it is not occurrence recall. Resolved-correct rate on surfaces present excludes whole-surface omissions but still counts occurrence omissions. Type accuracy on positive Gold-matched mentions excludes out-of-scope Gold. Unmatched resolved candidates are unscored against the limited Gold inventory, not automatically false positives.
 
 ## Attribution
 
