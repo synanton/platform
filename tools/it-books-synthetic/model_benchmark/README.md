@@ -48,6 +48,12 @@ python3 tools/it-books-synthetic/model_benchmark/dry_run.py \
 
 Secrets (`api_key`, tokens, passwords, authorization headers) are rejected by the validator.
 
+## Offline semantic-run attribution
+
+`analyze_semantic_run.py` attributes each Gold lexical occurrence to resolved-correct,
+type error, binder ambiguity, model omission, surface variant, or out-of-scope. It reads
+the frozen run package only and makes no provider calls.
+
 ## Semantic-only GPU-7 runner
 
 `gpu7_semantic_experiment.py` is offline by default. It makes no provider call
