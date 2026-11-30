@@ -48,6 +48,14 @@ python3 tools/it-books-synthetic/model_benchmark/dry_run.py \
 
 Secrets (`api_key`, tokens, passwords, authorization headers) are rejected by the validator.
 
+## Prompt-v2 contract regression
+
+`test_prompt_v2_contract.py` checks exact-surface/full-token expectations, independent
+heading/definition/body occurrences, combined-expression boundaries, and Concept vs
+Algorithm discipline. These are prompt-contract checks, not model-quality claims.
+The binder remains exact-substring based; full-token enforcement is a prompt contract,
+not a binder change.
+
 ## Offline semantic-run attribution
 
 `analyze_semantic_run.py` attributes each Gold lexical occurrence to resolved-correct,
