@@ -1,0 +1,1252 @@
+{
+  "attributionCounts": {
+    "MODEL_OCCURRENCE_OMISSION": 14,
+    "MODEL_OMISSION": 1,
+    "RESOLVED_WRONG_TYPE": 2
+  },
+  "goldDatasetDigest": "sha256:125d84bbbd8b42216d40aa93cfa2ce6b37c6fad3d92ff8b2bfd9a1515ee02916",
+  "omissionCount": 17,
+  "overlapAvailable": 9,
+  "providerCalls": 0,
+  "rows": [
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": "unication\n1.1 Distributed Systems\nA **distributed system** is a collection of independent computing [node]s that communicate to coordinate work. The nodes do not share one physical memory space.\n1.2 Definit",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 8,
+      "modelTypes": [
+        "Concept"
+      ],
+      "occurrenceId": "gold2:occ:b4c0c7b69a4aaa76596846a9fbf2412440f4f906326a31dd1391a5ccb37861d4",
+      "overlappingResolvedModelMentions": [
+        {
+          "quote": "computing nodes",
+          "span": [
+            649,
+            664
+          ],
+          "text": "computing nodes",
+          "type": "Concept"
+        }
+      ],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "A **node**",
+          "span": [
+            777,
+            781
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node may be a physical machine",
+          "span": [
+            851,
+            855
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node sends",
+          "span": [
+            1076,
+            1080
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "another node",
+          "span": [
+            1108,
+            1112
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "receiving node",
+          "span": [
+            1128,
+            1132
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "| Node |",
+          "span": [
+            2306,
+            2310
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        659,
+        663
+      ],
+      "surface": "node"
+    },
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": "ed system** is a collection of independent computing nodes that communicate to coordinate work. The [node]s do not share one physical memory space.\n1.2 Definition: Node\nA **node** is an independent computin",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 8,
+      "modelTypes": [
+        "Concept"
+      ],
+      "occurrenceId": "gold2:occ:c968eeabab945874844306384cf7bee6f0238c954b8f1b24722bbb0b8defc9e0",
+      "overlappingResolvedModelMentions": [],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "A **node**",
+          "span": [
+            777,
+            781
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node may be a physical machine",
+          "span": [
+            851,
+            855
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node sends",
+          "span": [
+            1076,
+            1080
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "another node",
+          "span": [
+            1108,
+            1112
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "receiving node",
+          "span": [
+            1128,
+            1132
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "| Node |",
+          "span": [
+            2306,
+            2310
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        706,
+        710
+      ],
+      "surface": "node"
+    },
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": " software process.\n1.3 Definition: Message\nA **message** is a unit of information exchanged between [node]s. Message passing is the communication mechanism used by the nodes in this primer.\nA node sends a m",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 12,
+      "modelTypes": [
+        "Concept"
+      ],
+      "occurrenceId": "gold2:occ:3dca6bca8bd5a0ce22ac2237d126fae7819562ed8ea8ae1138e608b4359ddaad",
+      "overlappingResolvedModelMentions": [],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "A **node**",
+          "span": [
+            777,
+            781
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node may be a physical machine",
+          "span": [
+            851,
+            855
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node sends",
+          "span": [
+            1076,
+            1080
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "another node",
+          "span": [
+            1108,
+            1112
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "receiving node",
+          "span": [
+            1128,
+            1132
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "| Node |",
+          "span": [
+            2306,
+            2310
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        986,
+        990
+      ],
+      "surface": "node"
+    },
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": " of information exchanged between nodes. Message passing is the communication mechanism used by the [node]s in this primer.\nA node sends a message to another node. The receiving node processes the message a",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 12,
+      "modelTypes": [
+        "Concept"
+      ],
+      "occurrenceId": "gold2:occ:3c2fd426228a0e434e85a37d7342844da8f9e16936b850c66bd9767e3f563992",
+      "overlappingResolvedModelMentions": [
+        {
+          "quote": "by the nodes",
+          "span": [
+            1052,
+            1057
+          ],
+          "text": "nodes",
+          "type": "Concept"
+        }
+      ],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "A **node**",
+          "span": [
+            777,
+            781
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node may be a physical machine",
+          "span": [
+            851,
+            855
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node sends",
+          "span": [
+            1076,
+            1080
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "another node",
+          "span": [
+            1108,
+            1112
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "receiving node",
+          "span": [
+            1128,
+            1132
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "| Node |",
+          "span": [
+            2306,
+            2310
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        1052,
+        1056
+      ],
+      "surface": "node"
+    },
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": "ter 2: Coordination and Reliability\n2.1 Consensus\n**Consensus** is a process through which multiple [node]s agree on a value or decision. Consensus protocols help coordinate replicated state.\n2.2 Raft\n**Raf",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 18,
+      "modelTypes": [
+        "Concept"
+      ],
+      "occurrenceId": "gold2:occ:58ab9924c0af65ccce828a24a465d55eeb1610e8bb90be5459192d95d967ddcf",
+      "overlappingResolvedModelMentions": [],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "A **node**",
+          "span": [
+            777,
+            781
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node may be a physical machine",
+          "span": [
+            851,
+            855
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node sends",
+          "span": [
+            1076,
+            1080
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "another node",
+          "span": [
+            1108,
+            1112
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "receiving node",
+          "span": [
+            1128,
+            1132
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "| Node |",
+          "span": [
+            2306,
+            2310
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        1537,
+        1541
+      ],
+      "surface": "node"
+    },
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": "thm. It uses leader election and log replication to coordinate a replicated log among participating [node]s.\n2.3 Replicated Log\nA **replicated log** is an ordered sequence of entries maintained across multi",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 20,
+      "modelTypes": [
+        "Concept"
+      ],
+      "occurrenceId": "gold2:occ:d755470d80bafb7bde97fec45b239d9992622b0176fbf7cb0c756cfec97e8dc3",
+      "overlappingResolvedModelMentions": [],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "A **node**",
+          "span": [
+            777,
+            781
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node may be a physical machine",
+          "span": [
+            851,
+            855
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node sends",
+          "span": [
+            1076,
+            1080
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "another node",
+          "span": [
+            1108,
+            1112
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "receiving node",
+          "span": [
+            1128,
+            1132
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "| Node |",
+          "span": [
+            2306,
+            2310
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        1766,
+        1770
+      ],
+      "surface": "node"
+    },
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": ".3 Replicated Log\nA **replicated log** is an ordered sequence of entries maintained across multiple [node]s. In the Raft example, log replication helps participating nodes converge on the same sequence of c",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 22,
+      "modelTypes": [
+        "Concept"
+      ],
+      "occurrenceId": "gold2:occ:f944464dd4c6cf317719371656d225271380487106d1472947043f5340d2b0d5",
+      "overlappingResolvedModelMentions": [
+        {
+          "quote": "across multiple nodes",
+          "span": [
+            1874,
+            1879
+          ],
+          "text": "nodes",
+          "type": "Concept"
+        }
+      ],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "A **node**",
+          "span": [
+            777,
+            781
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node may be a physical machine",
+          "span": [
+            851,
+            855
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node sends",
+          "span": [
+            1076,
+            1080
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "another node",
+          "span": [
+            1108,
+            1112
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "receiving node",
+          "span": [
+            1128,
+            1132
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "| Node |",
+          "span": [
+            2306,
+            2310
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        1874,
+        1878
+      ],
+      "surface": "node"
+    },
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": " entries maintained across multiple nodes. In the Raft example, log replication helps participating [node]s converge on the same sequence of committed entries.\n2.4 Fault Tolerance\n**Fault tolerance** is the",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 22,
+      "modelTypes": [
+        "Concept"
+      ],
+      "occurrenceId": "gold2:occ:a97066541744d67ccefa54028853140b472a2300a12e80b202c1cbcd6d8ca972",
+      "overlappingResolvedModelMentions": [
+        {
+          "quote": "participating nodes converge",
+          "span": [
+            1924,
+            1943
+          ],
+          "text": "participating nodes",
+          "type": "Concept"
+        }
+      ],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "A **node**",
+          "span": [
+            777,
+            781
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node may be a physical machine",
+          "span": [
+            851,
+            855
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node sends",
+          "span": [
+            1076,
+            1080
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "another node",
+          "span": [
+            1108,
+            1112
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "receiving node",
+          "span": [
+            1128,
+            1132
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "| Node |",
+          "span": [
+            2306,
+            2310
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        1938,
+        1942
+      ],
+      "surface": "node"
+    },
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": "ription |\n|---|---|\n| Node | An independent participant |\n| Message | Information exchanged between [node]s |\n| RPC | Remote Procedure Call |\n| Consensus | Agreement on a value or decision |\n| Raft | A cons",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 29,
+      "modelTypes": [
+        "Concept"
+      ],
+      "occurrenceId": "gold2:occ:f59d7a422e27664e0c2e35472770e893b9460ceefc7e5fda602ccba8dd2a6a30",
+      "overlappingResolvedModelMentions": [
+        {
+          "quote": "between nodes |",
+          "span": [
+            2384,
+            2389
+          ],
+          "text": "nodes",
+          "type": "Concept"
+        }
+      ],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "A **node**",
+          "span": [
+            777,
+            781
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node may be a physical machine",
+          "span": [
+            851,
+            855
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node sends",
+          "span": [
+            1076,
+            1080
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "another node",
+          "span": [
+            1108,
+            1112
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "receiving node",
+          "span": [
+            1128,
+            1132
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "| Node |",
+          "span": [
+            2306,
+            2310
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        2384,
+        2388
+      ],
+      "surface": "node"
+    },
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": "mple\nnode-a -> message -> node-b\nnode-b -> response -> node-a\nThe arrows in this example illustrate [message] flow; they are not additional domain entities or ontology predicates.",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 38,
+      "modelTypes": [
+        "Concept"
+      ],
+      "occurrenceId": "gold2:occ:2699e6b95eae39fcfa56161a05032e1a2a370dab16f2d375a655634508059ab5",
+      "overlappingResolvedModelMentions": [
+        {
+          "quote": "illustrate message flow",
+          "span": [
+            2756,
+            2768
+          ],
+          "text": "message flow",
+          "type": "Concept"
+        }
+      ],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "1.3 Definition: Message",
+          "span": [
+            921,
+            928
+          ],
+          "status": "RESOLVED",
+          "text": "Message",
+          "type": "Concept"
+        },
+        {
+          "quote": "A **message**",
+          "span": [
+            933,
+            940
+          ],
+          "status": "RESOLVED",
+          "text": "message",
+          "type": "Concept"
+        },
+        {
+          "quote": "sends a message",
+          "span": [
+            1089,
+            1096
+          ],
+          "status": "RESOLVED",
+          "text": "message",
+          "type": "Concept"
+        },
+        {
+          "quote": "processes the message",
+          "span": [
+            1147,
+            1154
+          ],
+          "status": "RESOLVED",
+          "text": "message",
+          "type": "Concept"
+        },
+        {
+          "quote": "| Message |",
+          "span": [
+            2344,
+            2351
+          ],
+          "status": "RESOLVED",
+          "text": "Message",
+          "type": "Concept"
+        },
+        {
+          "quote": "-> message ->",
+          "span": [
+            2671,
+            2678
+          ],
+          "status": "RESOLVED",
+          "text": "message",
+          "type": "Concept"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        2756,
+        2763
+      ],
+      "surface": "message"
+    },
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": "age to another node. The receiving node processes the message and may send a response.\n1.4 Acronym: [RPC]\n**Remote Procedure Call (RPC)** is a mechanism that lets one process invoke an operation exposed by",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 14,
+      "modelTypes": [
+        "Concept"
+      ],
+      "occurrenceId": "gold2:occ:6c893bc6c8d4baec5b1bc2babf9c7e302d5ed180c22082fc8c17805ad9546c4c",
+      "overlappingResolvedModelMentions": [],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "**Remote Procedure Call (RPC)**",
+          "span": [
+            1222,
+            1225
+          ],
+          "status": "RESOLVED",
+          "text": "RPC",
+          "type": "Concept"
+        },
+        {
+          "quote": "RPC is a communication mechanism",
+          "span": [
+            1331,
+            1334
+          ],
+          "status": "RESOLVED",
+          "text": "RPC",
+          "type": "Concept"
+        },
+        {
+          "quote": "| RPC |",
+          "span": [
+            2394,
+            2397
+          ],
+          "status": "RESOLVED",
+          "text": "RPC",
+          "type": "Concept"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        1193,
+        1196
+      ],
+      "surface": "RPC"
+    },
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": "2.1 Consensus\n**Consensus** is a process through which multiple nodes agree on a value or decision. [Consensus] protocols help coordinate replicated state.\n2.2 Raft\n**Raft** is a consensus algorithm. It uses lea",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 18,
+      "modelTypes": [
+        "Concept"
+      ],
+      "occurrenceId": "gold2:occ:f4ff8a4d9bbf21450232e9704c7393438db0197d93d78c7108e7e64a489dfc44",
+      "overlappingResolvedModelMentions": [],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "2.1 Consensus",
+          "span": [
+            1477,
+            1486
+          ],
+          "status": "RESOLVED",
+          "text": "Consensus",
+          "type": "Concept"
+        },
+        {
+          "quote": "**Consensus**",
+          "span": [
+            1489,
+            1498
+          ],
+          "status": "RESOLVED",
+          "text": "Consensus",
+          "type": "Concept"
+        },
+        {
+          "quote": "| Consensus |",
+          "span": [
+            2426,
+            2435
+          ],
+          "status": "RESOLVED",
+          "text": "Consensus",
+          "type": "Concept"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        1573,
+        1582
+      ],
+      "surface": "Consensus"
+    },
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": "odes agree on a value or decision. Consensus protocols help coordinate replicated state.\n2.2 Raft\n**[Raft]** is a consensus algorithm. It uses leader election and log replication to coordinate a replicated ",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 20,
+      "modelTypes": [
+        "Algorithm"
+      ],
+      "occurrenceId": "gold2:occ:985bcb60fe9f9bbe8d6ee9259fe07cf4e4649d02f346f3af33ef281df9ca6148",
+      "overlappingResolvedModelMentions": [],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "2.2 Raft",
+          "span": [
+            1631,
+            1635
+          ],
+          "status": "RESOLVED",
+          "text": "Raft",
+          "type": "Algorithm"
+        },
+        {
+          "quote": "In the Raft example",
+          "span": [
+            1888,
+            1892
+          ],
+          "status": "RESOLVED",
+          "text": "Raft",
+          "type": "Algorithm"
+        },
+        {
+          "quote": "| Raft |",
+          "span": [
+            2475,
+            2479
+          ],
+          "status": "RESOLVED",
+          "text": "Raft",
+          "type": "Algorithm"
+        }
+      ],
+      "semanticType": "Algorithm",
+      "span": [
+        1638,
+        1642
+      ],
+      "surface": "Raft"
+    },
+    {
+      "attribution": "RESOLVED_WRONG_TYPE",
+      "attributionFamily": "TYPE_ERROR",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": "sus protocols help coordinate replicated state.\n2.2 Raft\n**Raft** is a consensus algorithm. It uses [leader election] and log replication to coordinate a replicated log among participating nodes.\n2.3 Replicated Log\nA ",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 20,
+      "modelTypes": [
+        "Algorithm"
+      ],
+      "occurrenceId": "gold2:occ:94aae3339ba39f0a0db3f55411919328521018eb70eb66421b5e4780ed13bb49",
+      "overlappingResolvedModelMentions": [
+        {
+          "quote": "leader election",
+          "span": [
+            1679,
+            1694
+          ],
+          "text": "leader election",
+          "type": "Algorithm"
+        }
+      ],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "leader election",
+          "span": [
+            1679,
+            1694
+          ],
+          "status": "RESOLVED",
+          "text": "leader election",
+          "type": "Algorithm"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        1679,
+        1694
+      ],
+      "surface": "leader election"
+    },
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "AMBIGUOUS",
+        "RESOLVED"
+      ],
+      "context": "oordinate replicated state.\n2.2 Raft\n**Raft** is a consensus algorithm. It uses leader election and [log replication] to coordinate a replicated log among participating nodes.\n2.3 Replicated Log\nA **replicated log** i",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 20,
+      "modelTypes": [
+        "Algorithm"
+      ],
+      "occurrenceId": "gold2:occ:fd55fe25cf50950fdfef9c4d5c61e6da5528549e5d78d95225e593fe2e88f54c",
+      "overlappingResolvedModelMentions": [],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "log replication",
+          "span": [
+            null,
+            null
+          ],
+          "status": "AMBIGUOUS",
+          "text": "log replication",
+          "type": "Algorithm"
+        },
+        {
+          "quote": "log replication helps",
+          "span": [
+            1902,
+            1917
+          ],
+          "status": "RESOLVED",
+          "text": "log replication",
+          "type": "Algorithm"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        1699,
+        1714
+      ],
+      "surface": "log replication"
+    },
+    {
+      "attribution": "RESOLVED_WRONG_TYPE",
+      "attributionFamily": "TYPE_ERROR",
+      "binderStatuses": [
+        "AMBIGUOUS",
+        "RESOLVED"
+      ],
+      "context": "ated log** is an ordered sequence of entries maintained across multiple nodes. In the Raft example, [log replication] helps participating nodes converge on the same sequence of committed entries.\n2.4 Fault Tolerance\n*",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 22,
+      "modelTypes": [
+        "Algorithm"
+      ],
+      "occurrenceId": "gold2:occ:952cf6abbb9e35cef4954f7f1b81e63f6bdb53d64ed32a1100aaa5650640f49d",
+      "overlappingResolvedModelMentions": [
+        {
+          "quote": "log replication helps",
+          "span": [
+            1902,
+            1917
+          ],
+          "text": "log replication",
+          "type": "Algorithm"
+        }
+      ],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "log replication",
+          "span": [
+            null,
+            null
+          ],
+          "status": "AMBIGUOUS",
+          "text": "log replication",
+          "type": "Algorithm"
+        },
+        {
+          "quote": "log replication helps",
+          "span": [
+            1902,
+            1917
+          ],
+          "status": "RESOLVED",
+          "text": "log replication",
+          "type": "Algorithm"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        1902,
+        1917
+      ],
+      "surface": "log replication"
+    },
+    {
+      "attribution": "MODEL_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [],
+      "context": " another node. The receiving node processes the message and may send a response.\n1.4 Acronym: RPC\n**[Remote Procedure Call (RPC)]** is a mechanism that lets one process invoke an operation exposed by another process. In this fixt",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 15,
+      "modelTypes": [],
+      "occurrenceId": "gold2:occ:967f94248aedd84bf92d29ccbae35150ec2699d8b5e4ad825e85fbf569a441a1",
+      "overlappingResolvedModelMentions": [
+        {
+          "quote": "**Remote Procedure Call (RPC)**",
+          "span": [
+            1222,
+            1225
+          ],
+          "text": "RPC",
+          "type": "Concept"
+        },
+        {
+          "quote": "Remote Procedure Call (RPC)",
+          "span": [
+            1199,
+            1220
+          ],
+          "text": "Remote Procedure Call",
+          "type": "Concept"
+        }
+      ],
+      "sameSurfaceModelMentions": [],
+      "semanticType": "Concept",
+      "span": [
+        1199,
+        1226
+      ],
+      "surface": "Remote Procedure Call (RPC)"
+    }
+  ],
+  "run": "evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/revision3/model-runs/gpu7-gpt-6-luna-occurrence-v2-8k",
+  "sameSurfaceElsewhere": 16,
+  "surfaceCounts": {
+    "Consensus": 1,
+    "RPC": 1,
+    "Raft": 1,
+    "Remote Procedure Call (RPC)": 1,
+    "leader election": 1,
+    "log replication": 2,
+    "message": 1,
+    "node": 9
+  }
+}
