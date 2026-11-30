@@ -1,7 +1,7 @@
 # GPT-6 Luna Occurrence-Complete Preflight — Gold v2 Revision 3
 
 **Issue:** #1042 follow-up
-**Status:** `AWAITING_DURABLE_AUTHORIZATION`
+**Status:** `AWAITING_8K_DURABLE_AUTHORIZATION`
 **No inference, provider spend, GPU allocation, K8S operation, or V6-A/V6-B execution is authorized by this document.**
 
 ## 1. Pinned inputs
@@ -38,16 +38,16 @@
 |---|---|
 | Experiment ID | `E2-GPU7-GPT6LUNA-CTX-V2` |
 | Provider calls | Exactly 2 maximum: 1 structured-output probe + 1 lexical extraction |
-| Input cap | 4,000 tokens per call |
+| Input cap | 8,000 tokens per call |
 | Output cap | 16,384 tokens per call; ceiling |
 | Reasoning | `reasoning.effort = none`; exposed reasoning rejected |
 | Structured output | Responses `text.format` strict JSON schema; schema-requested/response-validated only |
-| Pre-call estimate | `$0.008592` per call; two calls `$0.017184` |
+| Pre-call estimate | `$0.008992` per call; two calls `$0.017984` |
 | Hard spend cap | **$0.25 total, including retries** |
 | Fallback | None |
 | Retries | No third call |
 | Evaluation scope | Lexical only |
-| Run directory | `revision3/model-runs/gpu7-gpt-6-luna-occurrence-v2/` |
+| Run directory | `revision3/model-runs/gpu7-gpt-6-luna-occurrence-v2-8k/` |
 
 ## 4. What changes versus the frozen Luna run
 

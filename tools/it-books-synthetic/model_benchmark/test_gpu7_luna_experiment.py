@@ -33,7 +33,7 @@ class LunaPayloadTest(unittest.TestCase):
 
     def test_input_cap_and_precall(self):
         self.assertEqual(input_upper_bound('abc', 'def'), 135)
-        self.assertAlmostEqual(precall_estimate(), 0.008592, places=6)
+        self.assertAlmostEqual(precall_estimate(), 0.008992, places=6)
 
 
 class LunaParseTest(unittest.TestCase):
