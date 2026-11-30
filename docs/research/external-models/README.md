@@ -9,6 +9,7 @@
 | [gpu7-catalog/](gpu7-catalog/) | #1012 | Dated OpenCode catalog snapshot, capability matrix, shortlist, guard-only runbook |
 | [preflight/](preflight/) | #1015 | Execution preflight, prompt/schema pins, budgets, stop conditions, separate GPU-5/GPU-7 authorization request |
 | [preflight/execution-preflight-v2.md](preflight/execution-preflight-v2.md) | #1030 | Semantic-only GPU-7 preflight: 16K ceiling, reasoning controls, strict JSON schema, deterministic binder, new authorization required |
+| [preflight/execution-preflight-luna.md](preflight/execution-preflight-luna.md) | #1038 | GPT-6 Luna contextual semantic preflight: Responses API, evidence quotes, 4K/16K, $0.25 cap |
 
 ## Boundaries
 
