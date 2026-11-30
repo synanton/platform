@@ -48,6 +48,21 @@ python3 tools/it-books-synthetic/model_benchmark/dry_run.py \
 
 Secrets (`api_key`, tokens, passwords, authorization headers) are rejected by the validator.
 
+## Semantic-only GPU-7 runner
+
+`gpu7_semantic_experiment.py` is offline by default. It makes no provider call
+unless both `--execute` and `--authorization-id` are supplied.
+
+- Strict `response_format` JSON schema; exposed reasoning output rejected.
+- 16K output ceiling; 4K input cap; two calls maximum.
+- Pre-call spend estimate and post-call provider-reported cost.
+- Truncation, null content, schema failure, token caps, and spend overruns block.
+- Deterministic binder resolves canonical evidence; semantic and evidence metrics
+  are reported separately.
+
+A new owner authorization is required before execution. See
+[`preflight/execution-preflight-v2.md`](../../../docs/research/external-models/preflight/execution-preflight-v2.md).
+
 ## Model-facing semantic contract
 
 The model returns only `chunk_id` plus `{text, type, confidence}` mentions. The

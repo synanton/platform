@@ -8,6 +8,7 @@
 | [gpu5-candidate-matrix.md](gpu5-candidate-matrix.md) | #1011 | 16-GB GPU-5 candidate matrix, configuration pins, smoke fixture, execution prerequisites |
 | [gpu7-catalog/](gpu7-catalog/) | #1012 | Dated OpenCode catalog snapshot, capability matrix, shortlist, guard-only runbook |
 | [preflight/](preflight/) | #1015 | Execution preflight, prompt/schema pins, budgets, stop conditions, separate GPU-5/GPU-7 authorization request |
+| [preflight/execution-preflight-v2.md](preflight/execution-preflight-v2.md) | #1030 | Semantic-only GPU-7 preflight: 16K ceiling, reasoning controls, strict JSON schema, deterministic binder, new authorization required |
 
 ## Boundaries
 
