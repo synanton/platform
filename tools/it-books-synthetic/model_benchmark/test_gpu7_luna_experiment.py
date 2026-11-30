@@ -1,0 +1,72 @@
+import json
+import sys
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE))
+from gpu7_luna_experiment import (
+    ProtocolError, _output_text, _usage_and_cost, build_payload, input_upper_bound,
+    parse_context_result, precall_estimate,
+)
+
+SCHEMA = json.loads((HERE / 'contracts' / 'lexical-mentions-context-v1.schema.json').read_text())
+
+
+class LunaPayloadTest(unittest.TestCase):
+    def test_responses_payload(self):
+        payload = build_payload('prompt', SCHEMA, 'canonical-full', 'RPC is used.')
+        self.assertEqual(payload['model'], 'gpt-6-luna')
+        self.assertEqual(payload['max_output_tokens'], 16384)
+        self.assertEqual(payload['reasoning'], {'effort': 'none'})
+        self.assertEqual(payload['text']['format']['type'], 'json_schema')
+        self.assertTrue(payload['text']['format']['strict'])
+        self.assertIn('chunk_id: canonical-full', payload['input'][1]['content'][0]['text'])
+
+    def test_input_cap_and_precall(self):
+        self.assertEqual(input_upper_bound('abc', 'def'), 135)
+        self.assertAlmostEqual(precall_estimate(), 0.008592, places=6)
+
+
+class LunaParseTest(unittest.TestCase):
+    def _valid(self):
+        return {'chunk_id': 'c1', 'mentions': [{
+            'text': 'RPC', 'type': 'Concept', 'confidence': 0.9,
+            'evidence_quote': 'RPC is used'}]}
+
+    def test_valid_context_result(self):
+        parsed = parse_context_result(json.dumps(self._valid()), 'c1')
+        self.assertEqual(parsed['mentions'][0]['evidence_quote'], 'RPC is used')
+
+    def test_missing_quote_is_rejected(self):
+        data = self._valid(); del data['mentions'][0]['evidence_quote']
+        with self.assertRaises(ProtocolError):
+            parse_context_result(json.dumps(data), 'c1')
+
+    def test_output_text(self):
+        data = {'status': 'completed', 'output': [{'type': 'message', 'content': [
+            {'type': 'output_text', 'text': '{"chunk_id":"c1","mentions":[]}'}]}]}
+        text, status, reasoning = _output_text(data)
+        self.assertIn('chunk_id', text)
+        self.assertEqual(status, 'completed')
+        self.assertEqual(reasoning, 0)
+
+    def test_incomplete_is_rejected(self):
+        with self.assertRaises(ProtocolError):
+            _output_text({'status': 'incomplete', 'incomplete_details': {'reason': 'max_output_tokens'}})
+
+    def test_exposed_reasoning_is_rejected(self):
+        with self.assertRaises(ProtocolError):
+            _output_text({'status': 'completed', 'output': [
+                {'type': 'reasoning', 'summary': [{'text': 'thinking'}]},
+                {'type': 'message', 'content': [{'type': 'output_text', 'text': '{}'}]}]})
+
+    def test_usage_and_cost(self):
+        data = {'usage': {'input_tokens': 100, 'output_tokens': 50,
+                          'output_tokens_details': {'reasoning_tokens': 0},
+                          'cost': 0.000123}}
+        self.assertEqual(_usage_and_cost(data), (100, 50, 0.000123, 0))
+
+
+if __name__ == '__main__':
+    unittest.main()
