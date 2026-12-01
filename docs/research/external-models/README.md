@@ -12,6 +12,7 @@
 | [preflight/execution-preflight-luna.md](preflight/execution-preflight-luna.md) | #1038 | GPT-6 Luna contextual semantic preflight: Responses API, evidence quotes, 4K/16K, $0.25 cap |
 | [occurrence-enumeration/](occurrence-enumeration/) | #1042 | Offline diagnosis of surface deduplication vs occurrence-complete extraction; synthetic fixture, prompt variant, metrics |
 | [preflight/execution-preflight-luna-occurrence.md](preflight/execution-preflight-luna-occurrence.md) | #1042 | Occurrence-complete Luna preflight: revised prompt, contextual binder, Responses API, new authorization required |
+| [preflight/execution-preflight-luna-prompt-v2.md](preflight/execution-preflight-luna-prompt-v2.md) | #1053 | Prompt-v2 8K Luna preflight: exact surfaces, policy gate, new authorization required |
 
 ## Boundaries
 

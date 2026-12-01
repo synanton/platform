@@ -1,0 +1,62 @@
+{
+  "checks": {
+    "approval_boundary_fails_closed": true,
+    "binder_rejects_invalid_quote": true,
+    "binder_resolves_complete_fixture": true,
+    "combined_overlap_rejected": true,
+    "complete_additional_recall": true,
+    "complete_evidence_resolution": true,
+    "complete_no_false_positives": true,
+    "complete_recall": true,
+    "complete_type_accuracy": true,
+    "exact_unicode_no_normalization": true,
+    "full_token_nodes": true,
+    "heading_body_independent": true,
+    "prompt_digest_pinned": true,
+    "reject_message_inside_messages": true,
+    "reject_singular_inside_plural": true,
+    "representative_under_enumerates": true
+  },
+  "pins": {
+    "binderVersion": "contextual-v1",
+    "evaluatorVersion": "layered-occurrence-v1",
+    "goldDatasetDigest": "sha256:125d84bbbd8b42216d40aa93cfa2ce6b37c6fad3d92ff8b2bfd9a1515ee02916",
+    "promptDigest": "sha256:3dd9412bc9bbff63ea25e6002416a6872980bd21e63a58ab0247a0749dc79f63",
+    "schemaDigest": "sha256:c339e91ff988075754ee159139e2194d118214078cb35c95673ae9037fe85475",
+    "surfacePolicyVersion": "gold-v2-exact-surface-v1"
+  },
+  "providerCalls": 0,
+  "status": "PASS",
+  "synthetic": {
+    "occurrenceComplete": {
+      "additionalOccurrenceRecall": 1.0,
+      "additionalOccurrences": 5,
+      "candidateRecall": 1.0,
+      "evidenceResolutionRate": 1.0,
+      "falsePositives": 0,
+      "goldOccurrences": 11,
+      "resolved": 11,
+      "returned": 11,
+      "statuses": {
+        "RESOLVED": 11
+      },
+      "typeAccuracyOnResolved": 1.0,
+      "variant": "occurrence_complete"
+    },
+    "representative": {
+      "additionalOccurrenceRecall": 0.0,
+      "additionalOccurrences": 5,
+      "candidateRecall": 0.5454545454545454,
+      "evidenceResolutionRate": 1.0,
+      "falsePositives": 0,
+      "goldOccurrences": 11,
+      "resolved": 6,
+      "returned": 6,
+      "statuses": {
+        "RESOLVED": 6
+      },
+      "typeAccuracyOnResolved": 1.0,
+      "variant": "representative_only"
+    }
+  }
+}

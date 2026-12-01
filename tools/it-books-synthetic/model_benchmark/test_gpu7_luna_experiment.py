@@ -20,6 +20,12 @@ class LunaContractTest(unittest.TestCase):
         self.assertEqual('sha256:' + hashlib.sha256(OCCURRENCE_PROMPT.read_bytes()).hexdigest(),
                          EXPECTED_OCCURRENCE_PROMPT_DIGEST)
 
+    def test_prompt_v2_digest(self):
+        import hashlib
+        from gpu7_luna_experiment import PROMPT_V2, EXPECTED_PROMPT_V2_DIGEST
+        self.assertEqual('sha256:' + hashlib.sha256(PROMPT_V2.read_bytes()).hexdigest(),
+                         EXPECTED_PROMPT_V2_DIGEST)
+
 
 class LunaPayloadTest(unittest.TestCase):
     def test_responses_payload(self):
@@ -78,3 +84,70 @@ class LunaParseTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ApprovalBoundaryTest(unittest.TestCase):
+    def _approval(self, **overrides):
+        base = {
+            'status': 'APPROVED',
+            'experiment_id': 'E2-GPU7-GPT6LUNA-CTX-V3',
+            'authorization_id': 'test-auth',
+            'provider': 'opencode',
+            'model': 'gpt-6-luna',
+            'canonical_model_id': 'openai/gpt-6-luna',
+            'api': 'responses',
+            'base_url': 'https://opencode.ai/inference/openai/v1',
+            'calls_max': 2,
+            'input_tokens_max': 8000,
+            'output_tokens_max': 16384,
+            'spend_usd_max': 0.25,
+            'fallback': 'NONE',
+            'reasoning_effort': 'none',
+            'evaluation': {'dataset_digest': 'sha256:' + 'a' * 64,
+                           'scope': 'LEXICAL_ONLY'},
+            'preflight': {'prompt_sha256': 'b' * 64, 'schema_sha256': 'c' * 64,
+                          'canonical_sha256': 'd' * 64},
+        }
+        base.update(overrides)
+        return base
+
+    def _write(self, td, data):
+        import yaml
+        path = Path(td) / 'approval.yaml'
+        path.write_text(yaml.safe_dump(data))
+        return path
+
+    def test_matching_approval_passes(self):
+        import tempfile
+        from gpu7_luna_experiment import verify_v3_approval
+        with tempfile.TemporaryDirectory() as td:
+            path = self._write(td, self._approval())
+            result = verify_v3_approval(path, 'sha256:' + 'b' * 64,
+                                        'sha256:' + 'c' * 64,
+                                        'sha256:' + 'd' * 64,
+                                        'sha256:' + 'a' * 64)
+        self.assertEqual(result['authorization_id'], 'test-auth')
+
+    def test_missing_or_non_approved_artifact_fails(self):
+        import tempfile
+        from gpu7_luna_experiment import ApprovalError, verify_v3_approval
+        with tempfile.TemporaryDirectory() as td:
+            with self.assertRaises(ApprovalError):
+                verify_v3_approval(Path(td) / 'missing.yaml', 'sha256:' + 'b' * 64,
+                                   'sha256:' + 'c' * 64, 'sha256:' + 'd' * 64,
+                                   'sha256:' + 'a' * 64)
+            path = self._write(td, self._approval(status='DENY'))
+            with self.assertRaises(ApprovalError):
+                verify_v3_approval(path, 'sha256:' + 'b' * 64,
+                                   'sha256:' + 'c' * 64, 'sha256:' + 'd' * 64,
+                                   'sha256:' + 'a' * 64)
+
+    def test_mismatched_experiment_configuration_fails(self):
+        import tempfile
+        from gpu7_luna_experiment import ApprovalError, verify_v3_approval
+        with tempfile.TemporaryDirectory() as td:
+            path = self._write(td, self._approval(input_tokens_max=4000))
+            with self.assertRaises(ApprovalError):
+                verify_v3_approval(path, 'sha256:' + 'b' * 64,
+                                   'sha256:' + 'c' * 64, 'sha256:' + 'd' * 64,
+                                   'sha256:' + 'a' * 64)
