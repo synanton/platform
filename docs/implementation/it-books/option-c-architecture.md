@@ -268,6 +268,9 @@ Stage 1 protocol: [option-c-abc-protocol.md](option-c-abc-protocol.md). Harness:
 Stage 2 fixed-document protocol: [option-c-stage2-protocol.md](option-c-stage2-protocol.md).
 Harness: `tools/knowledge-annotation/stage2_comparison.py`.
 
+Focused B-versus-C protocol: [option-c-stp-protocol.md](option-c-stp-protocol.md).
+Harness: `tools/knowledge-annotation/stp_comparison.py`.
+
 No inference is executed here.
 
 | Arm | Contract |
