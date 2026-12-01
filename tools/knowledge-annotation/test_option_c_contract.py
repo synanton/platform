@@ -3,8 +3,10 @@ import json
 import unittest
 
 from option_c_contract import (
-    ContractError, alignment_conflicts, alignment_id, append_lifecycle_event,
-    assertion_id, validate_alignment, validate_assertion, validate_derived_fact,
+    COMPATIBILITY_RULE, ContractError, alignment_conflicts, alignment_id,
+    append_alignment_execution, append_lifecycle_event, assertion_id,
+    compatibility_key, derived_fact_validity, validate_alignment,
+    validate_assertion, validate_derived_fact,
 )
 
 CANONICAL = 'The node uses Remote Procedure Call (RPC).'
@@ -41,7 +43,8 @@ def assertion():
     return record
 
 
-def alignment(ontology='v1', status='ACCEPTED', property_key='uses', run='run-1'):
+def alignment(ontology='v1', status='ACCEPTED', property_key='uses', run='run-1',
+              execution_status='COMPLETED', interpretation=None):
     record = {
         'assertionId': 'assertion-placeholder',
         'ontologyRelease': {'ontologyId': 'syn', 'releaseId': ontology,
@@ -49,15 +52,23 @@ def alignment(ontology='v1', status='ACCEPTED', property_key='uses', run='run-1'
         'stpRelease': {'stpId': 'lexical', 'version': '1', 'digest': 'sha256:' + '5' * 64},
         'alignmentRelease': {'version': '1', 'digest': 'sha256:' + '6' * 64},
         'alignmentPolicyVersion': '1',
-        'interpretation': {'subjectClass': 'Node', 'property': property_key,
-                           'direction': 'forward', 'objectClass': 'RPC'},
+        'compatibilityRule': COMPATIBILITY_RULE,
+        'interpretation': interpretation or {
+            'subjectClass': 'Node', 'property': property_key,
+            'direction': 'forward', 'objectClass': 'RPC'},
         'status': status,
-        'executionProvenance': {'producer': 'alignment-runner', 'runId': run,
-                                'configurationDigest': 'sha256:' + '7' * 64},
+        'executions': [{'producer': 'alignment-runner', 'runId': run,
+                        'status': execution_status,
+                        'configurationDigest': 'sha256:' + '7' * 64}],
         'evidence': ['m1', 'm2'],
     }
     record['alignmentId'] = alignment_id(record)
     return record
+
+
+def accept(record):
+    reviewed = append_lifecycle_event(record, 'REVIEWED', 'r1', 'evidence checked')
+    return append_lifecycle_event(reviewed, 'ACCEPTED', 'r1', 'accepted')
 
 
 class AssertionIdentityTest(unittest.TestCase):
@@ -78,8 +89,7 @@ class AssertionIdentityTest(unittest.TestCase):
     def test_evidence_is_unchanged_by_lifecycle(self):
         first = assertion()
         before = json.dumps(first['evidence'], sort_keys=True)
-        accepted = append_lifecycle_event(first, 'REVIEWED', 'r1', 'evidence checked')
-        accepted = append_lifecycle_event(accepted, 'ACCEPTED', 'r1', 'accepted')
+        accepted = accept(first)
         self.assertEqual(before, json.dumps(accepted['evidence'], sort_keys=True))
         with self.assertRaises(ContractError):
             append_lifecycle_event(accepted, 'CANDIDATE', 'r1', 'bad transition')
@@ -90,53 +100,112 @@ class AlignmentTest(unittest.TestCase):
         self.a = assertion()
         validate_assertion(self.a)
 
-    def _align(self, ontology='v1', property_key='uses', run='run-1'):
-        record = alignment(ontology, property_key=property_key, run=run)
+    def _align(self, ontology='v1', property_key='uses', run='run-1',
+               status='ACCEPTED', execution_status='COMPLETED', interpretation=None):
+        record = alignment(ontology, status=status, property_key=property_key, run=run,
+                           execution_status=execution_status, interpretation=interpretation)
         record['assertionId'] = self.a['assertionId']
         record['alignmentId'] = alignment_id(record)
         return record
 
-    def test_realignment_across_ontology_versions_preserves_assertion(self):
+    def test_source_assertion_maps_differently_under_two_ontology_releases(self):
         first = self._align('v1')
-        second = self._align('v2')
+        second = self._align('v2', interpretation={
+            'subjectClass': 'Entity', 'property': 'uses',
+            'direction': 'forward', 'objectClass': 'RemoteProcedureCall'})
         validate_alignment(first)
         validate_alignment(second)
         self.assertEqual(first['assertionId'], second['assertionId'])
         self.assertNotEqual(first['alignmentId'], second['alignmentId'])
+        self.assertEqual(first['evidence'], second['evidence'])
 
-    def test_rerun_does_not_overwrite_alignment_identity(self):
+    def test_rerun_preserves_identity_and_execution_history(self):
         first = self._align(run='run-1')
         second = self._align(run='run-2')
         self.assertEqual(first['alignmentId'], second['alignmentId'])
-        self.assertNotEqual(first['executionProvenance']['runId'],
-                            second['executionProvenance']['runId'])
+        merged = append_alignment_execution(first, second['executions'][0])
+        self.assertEqual(merged['alignmentId'], first['alignmentId'])
+        self.assertEqual([e['runId'] for e in merged['executions']], ['run-1', 'run-2'])
+        self.assertEqual([e['status'] for e in merged['executions']], ['COMPLETED', 'COMPLETED'])
 
-    def test_same_release_conflict_is_detected(self):
+    def test_failed_and_partial_executions_are_recorded(self):
+        base = self._align(run='run-1')
+        failed = append_alignment_execution(base, {'producer': 'alignment-runner',
+                                                   'runId': 'run-2', 'status': 'FAILED'})
+        partial = append_alignment_execution(failed, {'producer': 'alignment-runner',
+                                                      'runId': 'run-3', 'status': 'PARTIAL'})
+        validate_alignment(partial)
+        self.assertEqual([e['status'] for e in partial['executions']],
+                         ['COMPLETED', 'FAILED', 'PARTIAL'])
+
+    def test_identical_reruns_keep_both_histories(self):
+        first = self._align(run='run-1')
+        second = self._align(run='run-2')
+        self.assertEqual(compatibility_key(first), compatibility_key(second))
+        merged = append_alignment_execution(first, second['executions'][0])
+        self.assertEqual(len(merged['executions']), 2)
+        self.assertNotEqual(merged['executions'][0]['runId'], merged['executions'][1]['runId'])
+
+    def test_compatible_alternatives_are_not_conflicts(self):
+        first = self._align('v1')
+        second = self._align('v1', run='run-2')
+        second['confidence'] = 0.7
+        second['rationale'] = 'same property, independent review'
+        self.assertEqual(compatibility_key(first), compatibility_key(second))
+        self.assertEqual(alignment_conflicts([first, second]), [])
+
+    def test_incompatible_same_release_conflict_is_detected(self):
         first = self._align('v1', 'uses')
         second = self._align('v1', 'depends_on')
-        self.assertEqual(alignment_conflicts([first, second]), [(self.a['assertionId'], first['ontologyRelease']['releaseDigest'])])
+        self.assertEqual(alignment_conflicts([first, second]),
+                         [(self.a['assertionId'], first['ontologyRelease']['releaseDigest'])])
 
     def test_cross_release_interpretations_are_not_conflicts(self):
         self.assertEqual(alignment_conflicts([self._align('v1'), self._align('v2')]), [])
 
 
 class DerivedFactTest(unittest.TestCase):
-    def test_only_accepted_premises_and_alignment_can_materialise(self):
-        first = assertion()
-        accepted = append_lifecycle_event(first, 'REVIEWED', 'r', 'ok')
-        accepted = append_lifecycle_event(accepted, 'ACCEPTED', 'r', 'ok')
+    def _fact_fixture(self):
+        premise = accept(assertion())
         align = alignment('v1')
-        align['assertionId'] = accepted['assertionId']
+        align['assertionId'] = premise['assertionId']
         align['alignmentId'] = alignment_id(align)
         fact = {
             'factId': 'syn:fact:1', 'alignmentId': align['alignmentId'],
-            'ruleId': 'rule-1', 'premises': [accepted['assertionId']],
+            'ruleId': 'rule-1', 'premises': [premise['assertionId']],
             'evidence': ['m1', 'm2'], 'ontologyRelease': align['ontologyRelease'],
             'alignmentRelease': align['alignmentRelease'],
         }
-        validate_derived_fact(fact, {accepted['assertionId']: accepted},
+        return premise, align, fact
+
+    def test_accepted_premises_and_alignment_materialise(self):
+        premise, align, fact = self._fact_fixture()
+        validate_derived_fact(fact, {premise['assertionId']: premise},
                               {align['alignmentId']: align})
-        rejected = append_lifecycle_event(first, 'REJECTED', 'r', 'bad')
+        self.assertEqual(derived_fact_validity(fact, {premise['assertionId']: premise},
+                                               {align['alignmentId']: align})['status'], 'VALID')
+
+    def test_superseded_premise_makes_fact_stale(self):
+        premise, align, fact = self._fact_fixture()
+        superseded = append_lifecycle_event(premise, 'SUPERSEDED', 'r', 'source corrected')
+        validity = derived_fact_validity(fact, {superseded['assertionId']: superseded},
+                                         {align['alignmentId']: align})
+        self.assertEqual(validity['status'], 'STALE')
+        with self.assertRaises(ContractError):
+            validate_derived_fact(fact, {superseded['assertionId']: superseded},
+                                  {align['alignmentId']: align})
+
+    def test_disputed_alignment_makes_fact_stale(self):
+        premise, align, fact = self._fact_fixture()
+        disputed = copy.deepcopy(align)
+        disputed['status'] = 'DISPUTED'
+        validity = derived_fact_validity(fact, {premise['assertionId']: premise},
+                                         {disputed['alignmentId']: disputed})
+        self.assertEqual(validity['status'], 'STALE')
+
+    def test_rejected_premise_cannot_materialise(self):
+        premise, align, fact = self._fact_fixture()
+        rejected = append_lifecycle_event(assertion(), 'REJECTED', 'r', 'bad')
         with self.assertRaises(ContractError):
             validate_derived_fact(fact, {rejected['assertionId']: rejected},
                                   {align['alignmentId']: align})

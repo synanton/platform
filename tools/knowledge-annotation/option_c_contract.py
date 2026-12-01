@@ -22,6 +22,8 @@ LIFECYCLE_TRANSITIONS = {
     'RETRACTED': set(),
 }
 ALIGNMENT_STATUSES = {'CANDIDATE', 'ACCEPTED', 'REJECTED', 'DISPUTED', 'SUPERSEDED'}
+EXECUTION_STATUSES = {'COMPLETED', 'FAILED', 'PARTIAL'}
+COMPATIBILITY_RULE = 'property+direction+endpoint-classes'
 
 
 def _digest(value) -> str:
@@ -83,9 +85,14 @@ def validate_alignment(record: dict) -> str:
         raise ContractError('alignmentId does not match identity-bearing content')
     if record.get('status') not in ALIGNMENT_STATUSES:
         raise ContractError('unknown alignment status')
-    execution = record.get('executionProvenance')
-    if not isinstance(execution, dict) or not execution.get('runId'):
-        raise ContractError('alignment execution provenance is required')
+    if record.get('compatibilityRule') != COMPATIBILITY_RULE:
+        raise ContractError('alignment compatibility rule is missing or unsupported')
+    executions = record.get('executions')
+    if not isinstance(executions, list) or not executions:
+        raise ContractError('alignment execution history is required')
+    for execution in executions:
+        if not execution.get('runId') or execution.get('status') not in EXECUTION_STATUSES:
+            raise ContractError('alignment execution record is incomplete')
     if 'evidence' not in record or not record['evidence']:
         raise ContractError('alignment must carry evidence references')
     return expected
@@ -105,6 +112,26 @@ def append_lifecycle_event(record: dict, status: str, actor: str, reason: str,
     return result
 
 
+def compatibility_key(alignment: dict) -> str:
+    interpretation = alignment['interpretation']
+    return json.dumps({
+        'property': interpretation.get('property'),
+        'direction': interpretation.get('direction'),
+        'subjectClass': interpretation.get('subjectClass'),
+        'objectClass': interpretation.get('objectClass'),
+        'objectValue': interpretation.get('objectValue'),
+        'constraints': interpretation.get('constraints', {}),
+    }, sort_keys=True, separators=(',', ':'))
+
+
+def append_alignment_execution(record: dict, execution: dict) -> dict:
+    if execution.get('status') not in EXECUTION_STATUSES or not execution.get('runId'):
+        raise ContractError('invalid alignment execution')
+    result = copy.deepcopy(record)
+    result.setdefault('executions', []).append(copy.deepcopy(execution))
+    return result
+
+
 def alignment_conflicts(alignments: list[dict]) -> list[tuple[str, str]]:
     groups = defaultdict(list)
     for alignment in alignments:
@@ -116,13 +143,30 @@ def alignment_conflicts(alignments: list[dict]) -> list[tuple[str, str]]:
         groups[key].append(alignment)
     conflicts = []
     for key, accepted in groups.items():
-        interpretations = {
-            json.dumps(a['interpretation'], sort_keys=True, separators=(',', ':'))
-            for a in accepted
-        }
-        if len(interpretations) > 1:
+        if len({compatibility_key(a) for a in accepted}) > 1:
             conflicts.append((key[0], key[1]))
     return conflicts
+
+
+def derived_fact_validity(fact: dict, assertions: dict[str, dict],
+                          alignments: dict[str, dict]) -> dict:
+    reasons = []
+    for assertion_id_value in fact.get('premises', []):
+        assertion = assertions.get(assertion_id_value)
+        if assertion is None:
+            reasons.append(f'unknown premise assertion: {assertion_id_value}')
+        elif assertion['lifecycle']['status'] != 'ACCEPTED':
+            reasons.append(f'premise assertion not accepted: {assertion_id_value}')
+    alignment = alignments.get(fact.get('alignmentId'))
+    if alignment is None:
+        reasons.append('alignment missing')
+    elif alignment['status'] != 'ACCEPTED':
+        reasons.append('alignment not accepted')
+    elif alignment['ontologyRelease'] != fact['ontologyRelease']:
+        reasons.append('ontology release mismatch')
+    elif alignment['alignmentRelease'] != fact['alignmentRelease']:
+        reasons.append('alignment release mismatch')
+    return {'status': 'VALID' if not reasons else 'STALE', 'reasons': reasons}
 
 
 def validate_derived_fact(fact: dict, assertions: dict[str, dict],
@@ -137,10 +181,6 @@ def validate_derived_fact(fact: dict, assertions: dict[str, dict],
             raise ContractError('derived premise assertion is unknown')
         if assertion['lifecycle']['status'] != 'ACCEPTED':
             raise ContractError('derived premise assertion is not accepted')
-    alignment = alignments.get(fact.get('alignmentId'))
-    if alignment is None or alignment['status'] != 'ACCEPTED':
-        raise ContractError('derived fact requires an accepted alignment')
-    if alignment['ontologyRelease'] != fact['ontologyRelease']:
-        raise ContractError('derived fact ontology release mismatch')
-    if alignment['alignmentRelease'] != fact['alignmentRelease']:
-        raise ContractError('derived fact alignment release mismatch')
+    validity = derived_fact_validity(fact, assertions, alignments)
+    if validity['status'] != 'VALID':
+        raise ContractError('; '.join(validity['reasons']))
