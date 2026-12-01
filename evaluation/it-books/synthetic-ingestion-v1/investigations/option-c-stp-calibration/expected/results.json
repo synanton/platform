@@ -1,0 +1,296 @@
+{
+  "arms": {
+    "B": {
+      "dimensions": {
+        "arguments": {
+          "correct": 6,
+          "label": "argumentRoles",
+          "missing": 0,
+          "score": 1.0,
+          "total": 6,
+          "wrong": 0
+        },
+        "attribution": {
+          "correct": 5,
+          "label": "attribution",
+          "missing": 1,
+          "score": 0.833333,
+          "total": 6,
+          "wrong": 0
+        },
+        "modality": {
+          "correct": 4,
+          "label": "modality",
+          "missing": 2,
+          "score": 0.666667,
+          "total": 6,
+          "wrong": 0
+        },
+        "qualifiers": {
+          "correct": 4,
+          "label": "qualifiers",
+          "missing": 0,
+          "score": 0.666667,
+          "total": 6,
+          "wrong": 2
+        },
+        "relation": {
+          "correct": 6,
+          "label": "relationCompleteness",
+          "missing": 0,
+          "score": 1.0,
+          "total": 6,
+          "wrong": 0
+        },
+        "semanticType": {
+          "correct": 6,
+          "label": "semanticTypeConsistency",
+          "missing": 0,
+          "score": 1.0,
+          "total": 6,
+          "wrong": 0
+        },
+        "temporal": {
+          "correct": 3,
+          "label": "temporal",
+          "missing": 3,
+          "score": 0.5,
+          "total": 6,
+          "wrong": 0
+        }
+      },
+      "ontologyDependentBias": false,
+      "sourceFidelity": 1.0,
+      "unresolvedExpected": 1,
+      "unresolvedPreservation": 1.0,
+      "unresolvedPreserved": 1,
+      "unsupportedAssertions": 0,
+      "validUnannotatedRetained": 1
+    },
+    "C-baseline": {
+      "dimensions": {
+        "arguments": {
+          "correct": 4,
+          "label": "argumentRoles",
+          "missing": 0,
+          "score": 0.666667,
+          "total": 6,
+          "wrong": 2
+        },
+        "attribution": {
+          "correct": 6,
+          "label": "attribution",
+          "missing": 0,
+          "score": 1.0,
+          "total": 6,
+          "wrong": 0
+        },
+        "modality": {
+          "correct": 6,
+          "label": "modality",
+          "missing": 0,
+          "score": 1.0,
+          "total": 6,
+          "wrong": 0
+        },
+        "qualifiers": {
+          "correct": 4,
+          "label": "qualifiers",
+          "missing": 0,
+          "score": 0.666667,
+          "total": 6,
+          "wrong": 2
+        },
+        "relation": {
+          "correct": 6,
+          "label": "relationCompleteness",
+          "missing": 0,
+          "score": 1.0,
+          "total": 6,
+          "wrong": 0
+        },
+        "semanticType": {
+          "correct": 6,
+          "label": "semanticTypeConsistency",
+          "missing": 0,
+          "score": 1.0,
+          "total": 6,
+          "wrong": 0
+        },
+        "temporal": {
+          "correct": 6,
+          "label": "temporal",
+          "missing": 0,
+          "score": 1.0,
+          "total": 6,
+          "wrong": 0
+        }
+      },
+      "ontologyDependentBias": false,
+      "sourceFidelity": 1.0,
+      "unresolvedExpected": 1,
+      "unresolvedPreservation": 0.0,
+      "unresolvedPreserved": 0,
+      "unsupportedAssertions": 0,
+      "validUnannotatedRetained": 1
+    },
+    "C-calibrated": {
+      "dimensions": {
+        "arguments": {
+          "correct": 6,
+          "label": "argumentRoles",
+          "missing": 0,
+          "score": 1.0,
+          "total": 6,
+          "wrong": 0
+        },
+        "attribution": {
+          "correct": 6,
+          "label": "attribution",
+          "missing": 0,
+          "score": 1.0,
+          "total": 6,
+          "wrong": 0
+        },
+        "modality": {
+          "correct": 6,
+          "label": "modality",
+          "missing": 0,
+          "score": 1.0,
+          "total": 6,
+          "wrong": 0
+        },
+        "qualifiers": {
+          "correct": 6,
+          "label": "qualifiers",
+          "missing": 0,
+          "score": 1.0,
+          "total": 6,
+          "wrong": 0
+        },
+        "relation": {
+          "correct": 6,
+          "label": "relationCompleteness",
+          "missing": 0,
+          "score": 1.0,
+          "total": 6,
+          "wrong": 0
+        },
+        "semanticType": {
+          "correct": 6,
+          "label": "semanticTypeConsistency",
+          "missing": 0,
+          "score": 1.0,
+          "total": 6,
+          "wrong": 0
+        },
+        "temporal": {
+          "correct": 6,
+          "label": "temporal",
+          "missing": 0,
+          "score": 1.0,
+          "total": 6,
+          "wrong": 0
+        }
+      },
+      "ontologyDependentBias": false,
+      "sourceFidelity": 1.0,
+      "unresolvedExpected": 1,
+      "unresolvedPreservation": 1.0,
+      "unresolvedPreserved": 1,
+      "unsupportedAssertions": 0,
+      "validUnannotatedRetained": 1
+    }
+  },
+  "decision": {
+    "baselineStatus": "PARTIAL_WITH_REGRESSION",
+    "calibratedStatus": "CALIBRATED_NO_REGRESSION_FIXTURE_ONLY",
+    "improvemedDimensions": [
+      "modality",
+      "attribution",
+      "temporal",
+      "qualifiers"
+    ],
+    "modelEvaluationAuthorized": false,
+    "productionChangeAuthorized": false,
+    "regressions": [],
+    "stpAdvantageStillUnproven": true,
+    "unchanged": [
+      "relation",
+      "arguments",
+      "semanticType"
+    ]
+  },
+  "determinism": {
+    "checksum": "sha256:6dbfafe33d7bb8b299982d6a94afc01844def396e103c76b24de9f8a7f53fe42"
+  },
+  "diagnosis": {
+    "baselineArgumentOutcome": "wrong",
+    "calibratedArgumentOutcome": "correct",
+    "calibratedRule": "STP-HARD-COORDINATION-PRESERVE",
+    "calibratedUnresolvedStatus": "UNRESOLVED",
+    "candidateId": "cand-5",
+    "overConstrainingRule": "STP-ARG-CARDINALITY-ONE",
+    "ruleStatus": "RETIRED",
+    "unresolvedCandidate": "cand-6"
+  },
+  "dimensionComparison": {
+    "arguments": {
+      "B": 6,
+      "C-calibrated": 6,
+      "delta": 0,
+      "label": "argumentRoles",
+      "status": "UNCHANGED"
+    },
+    "attribution": {
+      "B": 5,
+      "C-calibrated": 6,
+      "delta": 1,
+      "label": "attribution",
+      "status": "IMPROVED"
+    },
+    "modality": {
+      "B": 4,
+      "C-calibrated": 6,
+      "delta": 2,
+      "label": "modality",
+      "status": "IMPROVED"
+    },
+    "qualifiers": {
+      "B": 4,
+      "C-calibrated": 6,
+      "delta": 2,
+      "label": "qualifiers",
+      "status": "IMPROVED"
+    },
+    "relation": {
+      "B": 6,
+      "C-calibrated": 6,
+      "delta": 0,
+      "label": "relationCompleteness",
+      "status": "UNCHANGED"
+    },
+    "semanticType": {
+      "B": 6,
+      "C-calibrated": 6,
+      "delta": 0,
+      "label": "semanticTypeConsistency",
+      "status": "UNCHANGED"
+    },
+    "temporal": {
+      "B": 3,
+      "C-calibrated": 6,
+      "delta": 3,
+      "label": "temporal",
+      "status": "IMPROVED"
+    }
+  },
+  "evidenceClass": "SYNTHETIC_CONTRACT_FIXTURE",
+  "experimentId": "option-c-stp-calibration-v1",
+  "safeguards": {
+    "fidelityLoss": 0.0,
+    "ontologyDependentBiasB": false,
+    "ontologyDependentBiasC": false,
+    "unsupportedIncrease": 0
+  }
+}

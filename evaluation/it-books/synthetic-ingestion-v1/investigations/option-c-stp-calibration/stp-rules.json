@@ -1,0 +1,66 @@
+{
+  "ruleCatalogVersion": "1",
+  "rules": [
+    {
+      "active": true,
+      "class": "HARD",
+      "description": "Evidence must bind to an exact source slice.",
+      "ruleId": "STP-HARD-EVIDENCE-EXACT"
+    },
+    {
+      "active": true,
+      "class": "HARD",
+      "description": "Preserve explicit subject and object roles.",
+      "ruleId": "STP-HARD-ARGUMENT-ROLE"
+    },
+    {
+      "active": true,
+      "class": "HARD",
+      "description": "Explicit coordination preserves all alternatives; ordering is soft.",
+      "ruleId": "STP-HARD-COORDINATION-PRESERVE"
+    },
+    {
+      "active": true,
+      "class": "HARD",
+      "description": "Preserve explicit modality.",
+      "ruleId": "STP-HARD-MODAL-VALUE"
+    },
+    {
+      "active": true,
+      "class": "HARD",
+      "description": "Preserve explicit attribution.",
+      "ruleId": "STP-HARD-ATTRIBUTION"
+    },
+    {
+      "active": true,
+      "class": "HARD",
+      "description": "Preserve explicit temporal qualification.",
+      "ruleId": "STP-HARD-TEMPORAL"
+    },
+    {
+      "active": true,
+      "class": "HARD",
+      "description": "Preserve explicit qualifiers.",
+      "ruleId": "STP-HARD-QUALIFIER"
+    },
+    {
+      "active": true,
+      "class": "SOFT",
+      "description": "Prefer a singular reading only when no coordination is present; never discard alternatives.",
+      "ruleId": "STP-SOFT-SINGULAR-PREFERENCE"
+    },
+    {
+      "active": true,
+      "class": "SOFT",
+      "description": "Prefer earlier mention for display order only.",
+      "ruleId": "STP-SOFT-EARLIER-MENTION"
+    },
+    {
+      "active": false,
+      "class": "HARD",
+      "description": "Over-constrained coordination by forcing one object argument; retired.",
+      "ruleId": "STP-ARG-CARDINALITY-ONE",
+      "status": "RETIRED"
+    }
+  ]
+}

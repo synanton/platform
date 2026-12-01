@@ -20,6 +20,7 @@ This directory provides a format-neutral, ontology-aware annotation schema for a
 | `abc_comparison.py` | Deterministic offline A/B/C comparison on frozen Option C fixtures |
 | `stage2_comparison.py` | Fixed-document Stage 2 A/B/C replay over Gold rev3 and captured candidates |
 | `stp_comparison.py` | Deterministic B-versus-C STP guidance comparison |
+| `stp_calibration.py` | Diagnoses and calibrates STP over-constraint against the B/C baseline |
 | `validate_gold_v2.py` | Structural/semantic validation without modifying the dataset |
 | `test_validate_gold_v2.py` | Regression tests for valid and invalid datasets |
 | `test_occurrence_identity.py` | Identity determinism and malformed-ID tests |
@@ -31,6 +32,7 @@ This directory provides a format-neutral, ontology-aware annotation schema for a
 | `test_abc_comparison.py` | Manifest parity, deterministic results, metric separation, and discriminating-case tests |
 | `test_stage2_comparison.py` | Stage 2 input pinning, shared-candidate baseline, inconclusive dimensions, and replay tests |
 | `test_stp_comparison.py` | B/C parity, dimension scoring, safeguards, mixed-decision, and negative-control tests |
+| `test_stp_calibration.py` | Hard/soft rule separation, regression trace, calibration, unresolved preservation, and negative controls |
 
 ## Design
 
