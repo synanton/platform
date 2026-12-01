@@ -295,4 +295,19 @@ Stop/go: C must preserve evidence and improve interpretation without unacceptabl
 5. A/B/C offline comparison.
 6. Review architecture; only then propose incremental implementation issues.
 
+## 13. Executable conformance suite
+
+The design invariants are executable in `tools/knowledge-annotation/option_c_contract.py`
+and `test_option_c_contract.py`:
+
+- assertion identity is independent of model/prompt/generation and changes with source version;
+- evidence is unchanged by lifecycle transitions;
+- re-alignment across ontology versions preserves assertion identity;
+- alignment reruns retain identity and separate run provenance;
+- same-release incompatible accepted interpretations are conflicts;
+- cross-release interpretations are distinct;
+- derived facts require accepted premises and an accepted alignment.
+
+These are contract tests, not production code or model-quality tests.
+
 No production code, ontology change, Gold mutation, model inference, provider spend, GPU, or K8S operation is part of this design task.
