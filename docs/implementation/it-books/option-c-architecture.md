@@ -165,20 +165,23 @@ Alignment record fields:
 - alignment release/version and digest;
 - subject class, property, direction, object class/value, constraints;
 - confidence, rationale, and basis fingerprint;
+- compatibility rule and derived compatibility key;
 - status: `CANDIDATE`, `ACCEPTED`, `REJECTED`, `DISPUTED`, `SUPERSEDED`;
-- execution provenance: alignment producer kind/id, configuration digest, run ID, timestamps;
+- execution history: one or more records with producer, configuration digest, run ID, timestamp, and `COMPLETED`/`FAILED`/`PARTIAL` status;
 - reviewer, timestamps, supersedes, and conflicts;
 - evidence references copied from the assertion, never rewritten.
 
 Rules:
 
 1. One assertion may have multiple alignment records across ontology releases.
-2. Within one ontology release and alignment policy, an accepted alignment is unique; incompatible candidates become `DISPUTED`.
-3. Multiple valid interpretations across different ontology releases are not contradictions. They are separate alignment records and separate graph views.
-4. A no-match/unresolved alignment is stored, not omitted.
-5. A new ontology release creates new alignment records; the assertion and evidence remain unchanged.
-6. A new alignment execution never overwrites an older record; it adds a new alignment run/provenance entry.
-7. Materialisation selects an explicit ontology release + alignment release pair.
+2. Within one ontology release and alignment policy, compatibility is explicit: same property, direction, endpoint classes/values, and constraints. Different serialized values alone are not a conflict.
+3. Compatible alternative alignments may coexist without becoming `DISPUTED`.
+4. Incompatible accepted interpretations within one release and policy become `DISPUTED`; neither is silently preferred.
+5. Multiple valid interpretations across different ontology releases are not contradictions. They are separate alignment records and separate graph views.
+6. A no-match/unresolved alignment is stored, not omitted.
+7. A new ontology release creates new alignment records; the assertion and evidence remain unchanged.
+8. Every alignment execution, including failed and partial runs, appends a distinct execution record. Identical reruns preserve all execution histories and do not overwrite or silently deduplicate provenance.
+9. Materialisation selects an explicit ontology release + alignment release pair.
 
 This supports mixed-ontology documents without duplicating source evidence.
 
@@ -234,6 +237,8 @@ Fact record:
 
 Derived facts additionally carry the rule ID and premise assertion/fact IDs. Every derived fact remains traceable to its evidence and interpretation release. No untraceable inferred fact is permitted. Rejected or disputed assertions/alignments cannot be premises; only accepted premises under the selected ontology/alignment release may contribute.
 
+Derived-fact validity is recomputed against current premise/alignment status. If a premise is superseded, retracted, or rejected, or if its alignment becomes disputed or superseded, the derived fact becomes `STALE` and must not remain silently accepted. Staleness is explicit and retains the original derivation provenance.
+
 ## 9. Re-alignability acceptance test
 
 The primary acceptance test:
@@ -242,14 +247,16 @@ The primary acceptance test:
 
 Offline fixtures must cover:
 
-1. Re-alignment across two ontology versions.
-2. Multiple valid alignment candidates for one assertion across ontologies.
-3. Incompatible alignments within one ontology release → `DISPUTED`, not silent selection.
+1. Re-alignment across two ontology versions, including an assertion that maps differently under each release.
+2. Multiple compatible alignment candidates for one assertion within one release, which must not become conflicts.
+3. Incompatible alignments within one ontology release → `DISPUTED`, not silent selection or arbitrary precedence.
 4. No-match/unresolved alignment retained.
 5. Temporal correction and supersession without evidence loss.
-6. Entity-resolution ambiguity preventing materialisation.
-7. Derived fact with explicit premises.
-8. Evidence digest preservation across re-alignment.
+6. Derived fact whose accepted premise is later superseded → `STALE`.
+7. Derived fact whose alignment is later disputed → `STALE`.
+8. Failed, partial, and identical rerun execution histories retained without overwrite.
+9. Entity-resolution ambiguity preventing materialisation.
+10. Evidence digest preservation across re-alignment.
 
 These are contract tests, not model-quality tests.
 
@@ -268,7 +275,8 @@ Controlled design:
 - Fix source, chunks, canonical evidence, evaluator, and Gold digest.
 - Use adjudicated Gold v2 for regression scoring, but keep exhaustive candidate discovery separate from the limited Gold inventory.
 - Use synthetic or frozen extraction outputs for the first offline comparison; no provider calls.
-- Measure semantic coverage, occurrence recall, additional-occurrence recall, exact-surface accuracy, type accuracy, evidence validity, ambiguity, alignment quality, graph fact precision/recall, operational complexity, and re-alignment/re-extraction counts.
+- Measure semantic assertion precision/recall, evidence binding validity, occurrence recall, additional-occurrence recall, exact-surface accuracy, type accuracy, relation/argument completeness, ontology alignment precision/ambiguity, entity-resolution quality, re-alignment cost and information loss, provenance completeness, determinism/reproducibility, graph fact precision/recall, and re-extraction counts.
+- Keep exhaustive candidate discovery separate from adjudicated Gold regression scoring so broader discovery is not penalized as a false positive.
 - Do not compare only one F1; report evidence, interpretation, and knowledge separably.
 
 Stop/go: C must preserve evidence and improve interpretation without unacceptable over-production before a model preflight is proposed.
@@ -294,5 +302,21 @@ Stop/go: C must preserve evidence and improve interpretation without unacceptabl
 4. Materialisation contract + fact provenance.
 5. A/B/C offline comparison.
 6. Review architecture; only then propose incremental implementation issues.
+
+## 13. Executable conformance suite
+
+The design invariants are executable in `tools/knowledge-annotation/option_c_contract.py`
+and `test_option_c_contract.py`:
+
+- assertion identity is independent of model/prompt/generation and changes with source version;
+- evidence is unchanged by lifecycle transitions;
+- re-alignment across ontology versions preserves assertion identity, including different mappings per release;
+- alignment reruns retain identity and separate completed, failed, and partial execution histories;
+- explicit compatibility distinguishes compatible alternatives from same-release conflicts;
+- cross-release interpretations are distinct;
+- derived facts require accepted premises and an accepted alignment;
+- superseded/retracted premises or disputed alignments make derived facts `STALE`.
+
+These are contract tests, not production code or model-quality tests.
 
 No production code, ontology change, Gold mutation, model inference, provider spend, GPU, or K8S operation is part of this design task.
