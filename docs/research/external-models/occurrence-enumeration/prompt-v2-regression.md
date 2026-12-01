@@ -24,6 +24,12 @@ output passing these tests does not prove a model will follow the prompt.
 | Combined expression | `Remote Procedure Call (RPC)` is one span; later `RPC` is separate | Splitting the combined expression into overlapping components is rejected |
 | Type discipline | `Raft`, `leader election`, `log replication` → Algorithm; `node`, `message` → Concept | Misclassifying leader election/log replication as Concept fails the contract |
 
+## Policy decision
+
+The exact-surface and combined-expression rules are now recorded in the Gold v2
+annotation policy. Revision 3 remains frozen; its legacy singular-inside-plural spans
+are not reinterpreted.
+
 ## Important limitation
 
 The deterministic binder remains exact-substring based. It cannot, by itself, enforce

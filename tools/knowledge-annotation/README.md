@@ -15,12 +15,14 @@ This directory provides a format-neutral, ontology-aware annotation schema for a
 | `build_gold_v2_rev3_candidates.py` | Revision-3 occurrence-level candidate builder with lineage and overlap flagging |
 | `review.py` | Review queue + human-adjudication workflow; preserves disagreements, rationale/sourceContext, lineage, carry-forward adjudications, target revisions, and rejects overlapping positive lexical occurrences and AI-proposed documents |
 | `review_packet.py` | Human-readable review packet + per-track coverage/gap report; can merge AI proposal rationale/sourceContext |
+| `surface_policy.py` | Exact-surface/token and combined-expression overlap policy checks |
 | `validate_gold_v2.py` | Structural/semantic validation without modifying the dataset |
 | `test_validate_gold_v2.py` | Regression tests for valid and invalid datasets |
 | `test_occurrence_identity.py` | Identity determinism and malformed-ID tests |
 | `test_build_candidate_inventory.py` | Inventory generation/determinism tests |
 | `test_review.py` | Queue, adjudication, disagreement, determinism, and lineage tests |
 | `test_review_packet.py` | Context-window, gap, packet, and coverage tests |
+| `test_surface_policy.py` | Exact-surface, inflection, repeated-occurrence, and combined-expression tests |
 
 ## Design
 
