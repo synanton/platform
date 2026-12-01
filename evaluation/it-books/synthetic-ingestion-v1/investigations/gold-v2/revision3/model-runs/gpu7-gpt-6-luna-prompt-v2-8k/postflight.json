@@ -1,0 +1,868 @@
+{
+  "api": "responses",
+  "binder": {
+    "ambiguous": 1,
+    "details": [
+      {
+        "canonicalEnd": 19,
+        "canonicalStart": 0,
+        "evidenceStatus": "RESOLVED",
+        "quote": "Distributed Systems: A Short Technical Primer",
+        "reason": "",
+        "text": "Distributed Systems",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 615,
+        "canonicalStart": 597,
+        "evidenceStatus": "RESOLVED",
+        "quote": "A **distributed system** is a collection of independent computing nodes",
+        "reason": "",
+        "text": "distributed system",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 664,
+        "canonicalStart": 659,
+        "evidenceStatus": "RESOLVED",
+        "quote": "computing nodes that communicate",
+        "reason": "",
+        "text": "nodes",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 711,
+        "canonicalStart": 706,
+        "evidenceStatus": "RESOLVED",
+        "quote": "The nodes do not share",
+        "reason": "",
+        "text": "nodes",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 772,
+        "canonicalStart": 768,
+        "evidenceStatus": "RESOLVED",
+        "quote": "1.2 Definition: Node",
+        "reason": "",
+        "text": "Node",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 781,
+        "canonicalStart": 777,
+        "evidenceStatus": "RESOLVED",
+        "quote": "A **node** is an independent computing participant",
+        "reason": "",
+        "text": "node",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 847,
+        "canonicalStart": 829,
+        "evidenceStatus": "RESOLVED",
+        "quote": "in a distributed system.",
+        "reason": "",
+        "text": "distributed system",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 855,
+        "canonicalStart": 851,
+        "evidenceStatus": "RESOLVED",
+        "quote": "A node may be a physical machine",
+        "reason": "",
+        "text": "node",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 928,
+        "canonicalStart": 921,
+        "evidenceStatus": "RESOLVED",
+        "quote": "1.3 Definition: Message",
+        "reason": "",
+        "text": "Message",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 940,
+        "canonicalStart": 933,
+        "evidenceStatus": "RESOLVED",
+        "quote": "A **message** is a unit of information",
+        "reason": "",
+        "text": "message",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 991,
+        "canonicalStart": 986,
+        "evidenceStatus": "RESOLVED",
+        "quote": "exchanged between nodes.",
+        "reason": "",
+        "text": "nodes",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1008,
+        "canonicalStart": 993,
+        "evidenceStatus": "RESOLVED",
+        "quote": "Message passing is the communication mechanism",
+        "reason": "",
+        "text": "Message passing",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1057,
+        "canonicalStart": 1052,
+        "evidenceStatus": "RESOLVED",
+        "quote": "used by the nodes in this primer.",
+        "reason": "",
+        "text": "nodes",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1080,
+        "canonicalStart": 1076,
+        "evidenceStatus": "RESOLVED",
+        "quote": "A node sends a message",
+        "reason": "",
+        "text": "node",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1096,
+        "canonicalStart": 1089,
+        "evidenceStatus": "RESOLVED",
+        "quote": "sends a message to another node.",
+        "reason": "",
+        "text": "message",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1112,
+        "canonicalStart": 1108,
+        "evidenceStatus": "RESOLVED",
+        "quote": "to another node.",
+        "reason": "",
+        "text": "node",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1132,
+        "canonicalStart": 1128,
+        "evidenceStatus": "RESOLVED",
+        "quote": "The receiving node processes",
+        "reason": "",
+        "text": "node",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1154,
+        "canonicalStart": 1147,
+        "evidenceStatus": "RESOLVED",
+        "quote": "processes the message and may",
+        "reason": "",
+        "text": "message",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1178,
+        "canonicalStart": 1170,
+        "evidenceStatus": "RESOLVED",
+        "quote": "send a response.",
+        "reason": "",
+        "text": "response",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1226,
+        "canonicalStart": 1199,
+        "evidenceStatus": "RESOLVED",
+        "quote": "**Remote Procedure Call (RPC)** is a mechanism",
+        "reason": "",
+        "text": "Remote Procedure Call (RPC)",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1196,
+        "canonicalStart": 1193,
+        "evidenceStatus": "RESOLVED",
+        "quote": "1.4 Acronym: RPC",
+        "reason": "",
+        "text": "RPC",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1265,
+        "canonicalStart": 1258,
+        "evidenceStatus": "RESOLVED",
+        "quote": "one process invoke an operation",
+        "reason": "",
+        "text": "process",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1285,
+        "canonicalStart": 1276,
+        "evidenceStatus": "RESOLVED",
+        "quote": "invoke an operation exposed",
+        "reason": "",
+        "text": "operation",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1312,
+        "canonicalStart": 1305,
+        "evidenceStatus": "RESOLVED",
+        "quote": "by another process.",
+        "reason": "",
+        "text": "process",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1363,
+        "canonicalStart": 1340,
+        "evidenceStatus": "RESOLVED",
+        "quote": "RPC is a communication mechanism",
+        "reason": "",
+        "text": "communication mechanism",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1456,
+        "canonicalStart": 1444,
+        "evidenceStatus": "RESOLVED",
+        "quote": "Chapter 2: Coordination and Reliability",
+        "reason": "",
+        "text": "Coordination",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1472,
+        "canonicalStart": 1461,
+        "evidenceStatus": "RESOLVED",
+        "quote": "Coordination and Reliability",
+        "reason": "",
+        "text": "Reliability",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1486,
+        "canonicalStart": 1477,
+        "evidenceStatus": "RESOLVED",
+        "quote": "2.1 Consensus",
+        "reason": "",
+        "text": "Consensus",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": null,
+        "canonicalStart": null,
+        "evidenceStatus": "TEXT_NOT_IN_QUOTE",
+        "quote": "**Consensus** is a process",
+        "reason": "target text does not occur inside evidence_quote",
+        "text": "consensus",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1513,
+        "canonicalStart": 1506,
+        "evidenceStatus": "RESOLVED",
+        "quote": "is a process through which multiple nodes",
+        "reason": "",
+        "text": "process",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1542,
+        "canonicalStart": 1537,
+        "evidenceStatus": "RESOLVED",
+        "quote": "multiple nodes agree",
+        "reason": "",
+        "text": "nodes",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1559,
+        "canonicalStart": 1554,
+        "evidenceStatus": "RESOLVED",
+        "quote": "agree on a value or decision.",
+        "reason": "",
+        "text": "value",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1571,
+        "canonicalStart": 1563,
+        "evidenceStatus": "RESOLVED",
+        "quote": "a value or decision.",
+        "reason": "",
+        "text": "decision",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1592,
+        "canonicalStart": 1573,
+        "evidenceStatus": "RESOLVED",
+        "quote": "Consensus protocols help coordinate",
+        "reason": "",
+        "text": "Consensus protocols",
+        "type": "Algorithm"
+      },
+      {
+        "canonicalEnd": 1625,
+        "canonicalStart": 1609,
+        "evidenceStatus": "RESOLVED",
+        "quote": "coordinate replicated state.",
+        "reason": "",
+        "text": "replicated state",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1635,
+        "canonicalStart": 1631,
+        "evidenceStatus": "RESOLVED",
+        "quote": "2.2 Raft",
+        "reason": "",
+        "text": "Raft",
+        "type": "Algorithm"
+      },
+      {
+        "canonicalEnd": 1642,
+        "canonicalStart": 1638,
+        "evidenceStatus": "RESOLVED",
+        "quote": "**Raft** is a consensus algorithm.",
+        "reason": "",
+        "text": "Raft",
+        "type": "Algorithm"
+      },
+      {
+        "canonicalEnd": 1669,
+        "canonicalStart": 1650,
+        "evidenceStatus": "RESOLVED",
+        "quote": "is a consensus algorithm.",
+        "reason": "",
+        "text": "consensus algorithm",
+        "type": "Algorithm"
+      },
+      {
+        "canonicalEnd": 1694,
+        "canonicalStart": 1679,
+        "evidenceStatus": "RESOLVED",
+        "quote": "uses leader election and log replication",
+        "reason": "",
+        "text": "leader election",
+        "type": "Algorithm"
+      },
+      {
+        "canonicalEnd": 1714,
+        "canonicalStart": 1699,
+        "evidenceStatus": "RESOLVED",
+        "quote": "leader election and log replication",
+        "reason": "",
+        "text": "log replication",
+        "type": "Algorithm"
+      },
+      {
+        "canonicalEnd": 1745,
+        "canonicalStart": 1731,
+        "evidenceStatus": "RESOLVED",
+        "quote": "coordinate a replicated log among",
+        "reason": "",
+        "text": "replicated log",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1771,
+        "canonicalStart": 1766,
+        "evidenceStatus": "RESOLVED",
+        "quote": "among participating nodes.",
+        "reason": "",
+        "text": "nodes",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1791,
+        "canonicalStart": 1777,
+        "evidenceStatus": "RESOLVED",
+        "quote": "2.3 Replicated Log",
+        "reason": "",
+        "text": "Replicated Log",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1810,
+        "canonicalStart": 1796,
+        "evidenceStatus": "RESOLVED",
+        "quote": "A **replicated log** is an ordered sequence",
+        "reason": "",
+        "text": "replicated log",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1835,
+        "canonicalStart": 1827,
+        "evidenceStatus": "RESOLVED",
+        "quote": "an ordered sequence of entries",
+        "reason": "",
+        "text": "sequence",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1846,
+        "canonicalStart": 1839,
+        "evidenceStatus": "RESOLVED",
+        "quote": "sequence of entries maintained",
+        "reason": "",
+        "text": "entries",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1879,
+        "canonicalStart": 1874,
+        "evidenceStatus": "RESOLVED",
+        "quote": "maintained across multiple nodes.",
+        "reason": "",
+        "text": "nodes",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1892,
+        "canonicalStart": 1888,
+        "evidenceStatus": "RESOLVED",
+        "quote": "In the Raft example",
+        "reason": "",
+        "text": "Raft",
+        "type": "Algorithm"
+      },
+      {
+        "canonicalEnd": 1917,
+        "canonicalStart": 1902,
+        "evidenceStatus": "RESOLVED",
+        "quote": "log replication helps participating nodes",
+        "reason": "",
+        "text": "log replication",
+        "type": "Algorithm"
+      },
+      {
+        "canonicalEnd": 1943,
+        "canonicalStart": 1938,
+        "evidenceStatus": "RESOLVED",
+        "quote": "helps participating nodes converge",
+        "reason": "",
+        "text": "nodes",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1973,
+        "canonicalStart": 1965,
+        "evidenceStatus": "RESOLVED",
+        "quote": "on the same sequence of committed entries.",
+        "reason": "",
+        "text": "sequence",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1994,
+        "canonicalStart": 1987,
+        "evidenceStatus": "RESOLVED",
+        "quote": "sequence of committed entries.",
+        "reason": "",
+        "text": "entries",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2015,
+        "canonicalStart": 2000,
+        "evidenceStatus": "RESOLVED",
+        "quote": "2.4 Fault Tolerance",
+        "reason": "",
+        "text": "Fault Tolerance",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2033,
+        "canonicalStart": 2018,
+        "evidenceStatus": "RESOLVED",
+        "quote": "**Fault tolerance** is the ability",
+        "reason": "",
+        "text": "Fault tolerance",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2062,
+        "canonicalStart": 2056,
+        "evidenceStatus": "RESOLVED",
+        "quote": "ability of a system to continue",
+        "reason": "",
+        "text": "system",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2105,
+        "canonicalStart": 2098,
+        "evidenceStatus": "RESOLVED",
+        "quote": "providing its intended service",
+        "reason": "",
+        "text": "service",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2122,
+        "canonicalStart": 2114,
+        "evidenceStatus": "RESOLVED",
+        "quote": "despite failures of some components.",
+        "reason": "",
+        "text": "failures",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2141,
+        "canonicalStart": 2131,
+        "evidenceStatus": "RESOLVED",
+        "quote": "failures of some components.",
+        "reason": "",
+        "text": "components",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2154,
+        "canonicalStart": 2143,
+        "evidenceStatus": "RESOLVED",
+        "quote": "Replication can contribute to fault tolerance",
+        "reason": "",
+        "text": "Replication",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2188,
+        "canonicalStart": 2173,
+        "evidenceStatus": "RESOLVED",
+        "quote": "contribute to fault tolerance",
+        "reason": "",
+        "text": "fault tolerance",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2205,
+        "canonicalStart": 2194,
+        "evidenceStatus": "RESOLVED",
+        "quote": "but replication alone does not guarantee it.",
+        "reason": "",
+        "text": "replication",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2310,
+        "canonicalStart": 2306,
+        "evidenceStatus": "RESOLVED",
+        "quote": "| Node | An independent participant |",
+        "reason": "",
+        "text": "Node",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2339,
+        "canonicalStart": 2328,
+        "evidenceStatus": "RESOLVED",
+        "quote": "An independent participant |",
+        "reason": "",
+        "text": "participant",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2351,
+        "canonicalStart": 2344,
+        "evidenceStatus": "RESOLVED",
+        "quote": "| Message | Information exchanged between nodes |",
+        "reason": "",
+        "text": "Message",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": null,
+        "canonicalStart": null,
+        "evidenceStatus": "TEXT_NOT_IN_QUOTE",
+        "quote": "Information exchanged between nodes",
+        "reason": "target text does not occur inside evidence_quote",
+        "text": "information",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2389,
+        "canonicalStart": 2384,
+        "evidenceStatus": "RESOLVED",
+        "quote": "exchanged between nodes |",
+        "reason": "",
+        "text": "nodes",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2397,
+        "canonicalStart": 2394,
+        "evidenceStatus": "RESOLVED",
+        "quote": "| RPC | Remote Procedure Call |",
+        "reason": "",
+        "text": "RPC",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2421,
+        "canonicalStart": 2400,
+        "evidenceStatus": "RESOLVED",
+        "quote": "RPC | Remote Procedure Call |",
+        "reason": "",
+        "text": "Remote Procedure Call",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2435,
+        "canonicalStart": 2426,
+        "evidenceStatus": "RESOLVED",
+        "quote": "| Consensus | Agreement on a value or decision |",
+        "reason": "",
+        "text": "Consensus",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": null,
+        "canonicalStart": null,
+        "evidenceStatus": "TEXT_NOT_IN_QUOTE",
+        "quote": "Agreement on a value or decision",
+        "reason": "target text does not occur inside evidence_quote",
+        "text": "agreement",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": null,
+        "canonicalStart": null,
+        "evidenceStatus": "AMBIGUOUS",
+        "quote": "on a value or decision",
+        "reason": "evidence_quote occurs more than once in the referenced chunk",
+        "text": "value",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2470,
+        "canonicalStart": 2462,
+        "evidenceStatus": "RESOLVED",
+        "quote": "value or decision |",
+        "reason": "",
+        "text": "decision",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2479,
+        "canonicalStart": 2475,
+        "evidenceStatus": "RESOLVED",
+        "quote": "| Raft | A consensus algorithm |",
+        "reason": "",
+        "text": "Raft",
+        "type": "Algorithm"
+      },
+      {
+        "canonicalEnd": 2503,
+        "canonicalStart": 2484,
+        "evidenceStatus": "RESOLVED",
+        "quote": "A consensus algorithm |",
+        "reason": "",
+        "text": "consensus algorithm",
+        "type": "Algorithm"
+      },
+      {
+        "canonicalEnd": 2522,
+        "canonicalStart": 2508,
+        "evidenceStatus": "RESOLVED",
+        "quote": "| Replicated log | An ordered sequence",
+        "reason": "",
+        "text": "Replicated log",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2544,
+        "canonicalStart": 2536,
+        "evidenceStatus": "RESOLVED",
+        "quote": "An ordered sequence of replicated entries",
+        "reason": "",
+        "text": "sequence",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2566,
+        "canonicalStart": 2559,
+        "evidenceStatus": "RESOLVED",
+        "quote": "sequence of replicated entries |",
+        "reason": "",
+        "text": "entries",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2586,
+        "canonicalStart": 2571,
+        "evidenceStatus": "RESOLVED",
+        "quote": "| Fault tolerance | Continued service",
+        "reason": "",
+        "text": "Fault tolerance",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2606,
+        "canonicalStart": 2599,
+        "evidenceStatus": "RESOLVED",
+        "quote": "Continued service despite component failures",
+        "reason": "",
+        "text": "service",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2633,
+        "canonicalStart": 2615,
+        "evidenceStatus": "RESOLVED",
+        "quote": "component failures |",
+        "reason": "",
+        "text": "component failures",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2667,
+        "canonicalStart": 2661,
+        "evidenceStatus": "RESOLVED",
+        "quote": "node-a -> message",
+        "reason": "",
+        "text": "node-a",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2678,
+        "canonicalStart": 2671,
+        "evidenceStatus": "RESOLVED",
+        "quote": "node-a -> message -> node-b",
+        "reason": "",
+        "text": "message",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2688,
+        "canonicalStart": 2682,
+        "evidenceStatus": "RESOLVED",
+        "quote": "message -> node-b",
+        "reason": "",
+        "text": "node-b",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2695,
+        "canonicalStart": 2689,
+        "evidenceStatus": "RESOLVED",
+        "quote": "node-b -> response",
+        "reason": "",
+        "text": "node-b",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2707,
+        "canonicalStart": 2699,
+        "evidenceStatus": "RESOLVED",
+        "quote": "node-b -> response -> node-a",
+        "reason": "",
+        "text": "response",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2717,
+        "canonicalStart": 2711,
+        "evidenceStatus": "RESOLVED",
+        "quote": "response -> node-a",
+        "reason": "",
+        "text": "node-a",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2768,
+        "canonicalStart": 2756,
+        "evidenceStatus": "RESOLVED",
+        "quote": "illustrate message flow",
+        "reason": "",
+        "text": "message flow",
+        "type": "Concept"
+      }
+    ],
+    "evidenceResolutionRate": 0.9540229885057471,
+    "invalidChunk": 0,
+    "mentions": 87,
+    "quoteNotFound": 0,
+    "resolved": 83,
+    "statuses": {
+      "AMBIGUOUS": 1,
+      "RESOLVED": 83,
+      "TEXT_NOT_IN_QUOTE": 3
+    },
+    "textNotInQuote": 3
+  },
+  "callCap": 2,
+  "calls": [
+    {
+      "callId": "probe-01",
+      "costUsd": 8.58e-05,
+      "finishStatus": "completed",
+      "httpStatus": 200,
+      "inputTokens": 543,
+      "latencyS": 8.313133390000075,
+      "model": "gpt-6-luna",
+      "outputTokens": 63,
+      "rawResponse": "provider-call-01-probe.json",
+      "reasoningItems": 0,
+      "reasoningTokens": 0,
+      "requestId": "resp_05af5904eec5b995016b0eb7c8619c87d285269fbc10c10fbb",
+      "structuredOutputValid": true,
+      "timestamp": "2026-12-01T12:04:26Z"
+    },
+    {
+      "callId": "extraction-02",
+      "costUsd": 0.0012493,
+      "finishStatus": "completed",
+      "httpStatus": 200,
+      "inputTokens": 1099,
+      "latencyS": 22.337378135000108,
+      "model": "gpt-6-luna",
+      "outputTokens": 2224,
+      "rawResponse": "provider-call-02-extraction.json",
+      "reasoningItems": 0,
+      "reasoningTokens": 0,
+      "requestId": "resp_0cc8cacf4bd997c2016b0eb7d2887087d298d6bd2a3e867a04",
+      "structuredOutputValid": true,
+      "timestamp": "2026-12-01T12:04:48Z"
+    }
+  ],
+  "callsUsed": 2,
+  "estimatedSpendUsd": 0.0013351,
+  "evaluation": {
+    "metrics": {
+      "ambiguous": 40,
+      "candidatesAfterScope": 83,
+      "duplicates": 0,
+      "evidenceInvalid": 0,
+      "exactSpanMatches": 31,
+      "exactSpanRecall": 0.7045454545454546,
+      "exactSpanTypeMatches": 28,
+      "exactSpanTypeRecall": 0.6363636363636364,
+      "exactSpanWrongType": 3,
+      "goldLexicalOccurrences": 44,
+      "invalidCandidates": 0,
+      "mode": "SELECTED_OCCURRENCE",
+      "outOfScope": 1,
+      "overlapOnly": 11,
+      "precision": null,
+      "recall": 0.6363636363636364,
+      "typeAccuracyOnExactSpan": 0.9032258064516129,
+      "unclassified": 0,
+      "validUnannotated": 0
+    },
+    "outcome": "FAIL"
+  },
+  "model": "gpt-6-luna",
+  "provider": "opencode",
+  "spendCapUsd": 0.25,
+  "status": "COMPLETE",
+  "timestamp": "2026-12-01T12:04:48Z"
+}

@@ -1,0 +1,150 @@
+{
+  "background": false,
+  "completed_at": 1796126687,
+  "created_at": 1796126674,
+  "error": null,
+  "id": "resp_0cc8cacf4bd997c2016b0eb7d2887087d298d6bd2a3e867a04",
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": 16384,
+  "max_tool_calls": null,
+  "model": "gpt-6-luna",
+  "moderation": null,
+  "object": "response",
+  "output": [
+    {
+      "content": [
+        {
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"chunk_id\":\"canonical-full\",\"mentions\":[{\"text\":\"Distributed Systems\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"Distributed Systems: A Short Technical Primer\"},{\"text\":\"distributed system\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"A **distributed system** is a collection of independent computing nodes\"},{\"text\":\"nodes\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"computing nodes that communicate\"},{\"text\":\"nodes\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"The nodes do not share\"},{\"text\":\"Node\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"1.2 Definition: Node\"},{\"text\":\"node\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"A **node** is an independent computing participant\"},{\"text\":\"distributed system\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"in a distributed system.\"},{\"text\":\"node\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"A node may be a physical machine\"},{\"text\":\"Message\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"1.3 Definition: Message\"},{\"text\":\"message\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"A **message** is a unit of information\"},{\"text\":\"nodes\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"exchanged between nodes.\"},{\"text\":\"Message passing\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"Message passing is the communication mechanism\"},{\"text\":\"nodes\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"used by the nodes in this primer.\"},{\"text\":\"node\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"A node sends a message\"},{\"text\":\"message\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"sends a message to another node.\"},{\"text\":\"node\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"to another node.\"},{\"text\":\"node\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"The receiving node processes\"},{\"text\":\"message\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"processes the message and may\"},{\"text\":\"response\",\"type\":\"Concept\",\"confidence\":0.88,\"evidence_quote\":\"send a response.\"},{\"text\":\"Remote Procedure Call (RPC)\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"**Remote Procedure Call (RPC)** is a mechanism\"},{\"text\":\"RPC\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"1.4 Acronym: RPC\"},{\"text\":\"process\",\"type\":\"Concept\",\"confidence\":0.97,\"evidence_quote\":\"one process invoke an operation\"},{\"text\":\"operation\",\"type\":\"Concept\",\"confidence\":0.94,\"evidence_quote\":\"invoke an operation exposed\"},{\"text\":\"process\",\"type\":\"Concept\",\"confidence\":0.97,\"evidence_quote\":\"by another process.\"},{\"text\":\"communication mechanism\",\"type\":\"Concept\",\"confidence\":0.98,\"evidence_quote\":\"RPC is a communication mechanism\"},{\"text\":\"Coordination\",\"type\":\"Concept\",\"confidence\":0.93,\"evidence_quote\":\"Chapter 2: Coordination and Reliability\"},{\"text\":\"Reliability\",\"type\":\"Concept\",\"confidence\":0.91,\"evidence_quote\":\"Coordination and Reliability\"},{\"text\":\"Consensus\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"2.1 Consensus\"},{\"text\":\"consensus\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"**Consensus** is a process\"},{\"text\":\"process\",\"type\":\"Concept\",\"confidence\":0.97,\"evidence_quote\":\"is a process through which multiple nodes\"},{\"text\":\"nodes\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"multiple nodes agree\"},{\"text\":\"value\",\"type\":\"Concept\",\"confidence\":0.93,\"evidence_quote\":\"agree on a value or decision.\"},{\"text\":\"decision\",\"type\":\"Concept\",\"confidence\":0.94,\"evidence_quote\":\"a value or decision.\"},{\"text\":\"Consensus protocols\",\"type\":\"Algorithm\",\"confidence\":0.94,\"evidence_quote\":\"Consensus protocols help coordinate\"},{\"text\":\"replicated state\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"coordinate replicated state.\"},{\"text\":\"Raft\",\"type\":\"Algorithm\",\"confidence\":1,\"evidence_quote\":\"2.2 Raft\"},{\"text\":\"Raft\",\"type\":\"Algorithm\",\"confidence\":1,\"evidence_quote\":\"**Raft** is a consensus algorithm.\"},{\"text\":\"consensus algorithm\",\"type\":\"Algorithm\",\"confidence\":0.99,\"evidence_quote\":\"is a consensus algorithm.\"},{\"text\":\"leader election\",\"type\":\"Algorithm\",\"confidence\":0.99,\"evidence_quote\":\"uses leader election and log replication\"},{\"text\":\"log replication\",\"type\":\"Algorithm\",\"confidence\":0.99,\"evidence_quote\":\"leader election and log replication\"},{\"text\":\"replicated log\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"coordinate a replicated log among\"},{\"text\":\"nodes\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"among participating nodes.\"},{\"text\":\"Replicated Log\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"2.3 Replicated Log\"},{\"text\":\"replicated log\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"A **replicated log** is an ordered sequence\"},{\"text\":\"sequence\",\"type\":\"Concept\",\"confidence\":0.95,\"evidence_quote\":\"an ordered sequence of entries\"},{\"text\":\"entries\",\"type\":\"Concept\",\"confidence\":0.94,\"evidence_quote\":\"sequence of entries maintained\"},{\"text\":\"nodes\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"maintained across multiple nodes.\"},{\"text\":\"Raft\",\"type\":\"Algorithm\",\"confidence\":1,\"evidence_quote\":\"In the Raft example\"},{\"text\":\"log replication\",\"type\":\"Algorithm\",\"confidence\":0.99,\"evidence_quote\":\"log replication helps participating nodes\"},{\"text\":\"nodes\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"helps participating nodes converge\"},{\"text\":\"sequence\",\"type\":\"Concept\",\"confidence\":0.95,\"evidence_quote\":\"on the same sequence of committed entries.\"},{\"text\":\"entries\",\"type\":\"Concept\",\"confidence\":0.94,\"evidence_quote\":\"sequence of committed entries.\"},{\"text\":\"Fault Tolerance\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"2.4 Fault Tolerance\"},{\"text\":\"Fault tolerance\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"**Fault tolerance** is the ability\"},{\"text\":\"system\",\"type\":\"Concept\",\"confidence\":0.95,\"evidence_quote\":\"ability of a system to continue\"},{\"text\":\"service\",\"type\":\"Concept\",\"confidence\":0.93,\"evidence_quote\":\"providing its intended service\"},{\"text\":\"failures\",\"type\":\"Concept\",\"confidence\":0.93,\"evidence_quote\":\"despite failures of some components.\"},{\"text\":\"components\",\"type\":\"Concept\",\"confidence\":0.94,\"evidence_quote\":\"failures of some components.\"},{\"text\":\"Replication\",\"type\":\"Concept\",\"confidence\":0.98,\"evidence_quote\":\"Replication can contribute to fault tolerance\"},{\"text\":\"fault tolerance\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"contribute to fault tolerance\"},{\"text\":\"replication\",\"type\":\"Concept\",\"confidence\":0.98,\"evidence_quote\":\"but replication alone does not guarantee it.\"},{\"text\":\"Node\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"| Node | An independent participant |\"},{\"text\":\"participant\",\"type\":\"Concept\",\"confidence\":0.92,\"evidence_quote\":\"An independent participant |\"},{\"text\":\"Message\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"| Message | Information exchanged between nodes |\"},{\"text\":\"information\",\"type\":\"Concept\",\"confidence\":0.92,\"evidence_quote\":\"Information exchanged between nodes\"},{\"text\":\"nodes\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"exchanged between nodes |\"},{\"text\":\"RPC\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"| RPC | Remote Procedure Call |\"},{\"text\":\"Remote Procedure Call\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"RPC | Remote Procedure Call |\"},{\"text\":\"Consensus\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"| Consensus | Agreement on a value or decision |\"},{\"text\":\"agreement\",\"type\":\"Concept\",\"confidence\":0.94,\"evidence_quote\":\"Agreement on a value or decision\"},{\"text\":\"value\",\"type\":\"Concept\",\"confidence\":0.93,\"evidence_quote\":\"on a value or decision\"},{\"text\":\"decision\",\"type\":\"Concept\",\"confidence\":0.94,\"evidence_quote\":\"value or decision |\"},{\"text\":\"Raft\",\"type\":\"Algorithm\",\"confidence\":1,\"evidence_quote\":\"| Raft | A consensus algorithm |\"},{\"text\":\"consensus algorithm\",\"type\":\"Algorithm\",\"confidence\":0.99,\"evidence_quote\":\"A consensus algorithm |\"},{\"text\":\"Replicated log\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"| Replicated log | An ordered sequence\"},{\"text\":\"sequence\",\"type\":\"Concept\",\"confidence\":0.95,\"evidence_quote\":\"An ordered sequence of replicated entries\"},{\"text\":\"entries\",\"type\":\"Concept\",\"confidence\":0.94,\"evidence_quote\":\"sequence of replicated entries |\"},{\"text\":\"Fault tolerance\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"| Fault tolerance | Continued service\"},{\"text\":\"service\",\"type\":\"Concept\",\"confidence\":0.93,\"evidence_quote\":\"Continued service despite component failures\"},{\"text\":\"component failures\",\"type\":\"Concept\",\"confidence\":0.97,\"evidence_quote\":\"component failures |\"},{\"text\":\"node-a\",\"type\":\"Concept\",\"confidence\":0.9,\"evidence_quote\":\"node-a -> message\"},{\"text\":\"message\",\"type\":\"Concept\",\"confidence\":0.99,\"evidence_quote\":\"node-a -> message -> node-b\"},{\"text\":\"node-b\",\"type\":\"Concept\",\"confidence\":0.9,\"evidence_quote\":\"message -> node-b\"},{\"text\":\"node-b\",\"type\":\"Concept\",\"confidence\":0.9,\"evidence_quote\":\"node-b -> response\"},{\"text\":\"response\",\"type\":\"Concept\",\"confidence\":0.88,\"evidence_quote\":\"node-b -> response -> node-a\"},{\"text\":\"node-a\",\"type\":\"Concept\",\"confidence\":0.9,\"evidence_quote\":\"response -> node-a\"},{\"text\":\"message flow\",\"type\":\"Concept\",\"confidence\":0.96,\"evidence_quote\":\"illustrate message flow\"}]}",
+          "type": "output_text"
+        }
+      ],
+      "id": "msg_0cc8cacf4bd997c2016b0eb7d456f487d2ae76a9ed59fe8f4b",
+      "phase": "final_answer",
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "previous_response_id": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+    "context": "all_turns",
+    "effort": "none",
+    "mode": "standard",
+    "summary": null
+  },
+  "status": "completed",
+  "temperature": 1,
+  "text": {
+    "format": {
+      "description": null,
+      "name": "lexical_mentions_context_v1",
+      "schema": {
+        "$id": "https://synanton.example/schemas/lexical-mentions-context-v1.json",
+        "additionalProperties": false,
+        "properties": {
+          "chunk_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "mentions": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "confidence": {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "evidence_quote": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "text": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": {
+                  "enum": [
+                    "Concept",
+                    "Algorithm"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text",
+                "type",
+                "confidence",
+                "evidence_quote"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "chunk_id",
+          "mentions"
+        ],
+        "title": "Model-facing lexical mention result with verbatim evidence context",
+        "type": "object"
+      },
+      "strict": true,
+      "type": "json_schema"
+    },
+    "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 0,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "total_tokens": 0
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  },
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+    "cost": 0.0012493,
+    "input_tokens": 1099,
+    "input_tokens_details": {
+      "cache_write_tokens": 1096,
+      "cached_tokens": 0
+    },
+    "opencode": {
+      "billing_source": "balance",
+      "list_cost": 0.0012493,
+      "tokens": {
+        "cache_read": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 1096,
+        "input": 3,
+        "output": 2224,
+        "reasoning": 0
+      }
+    },
+    "output_tokens": 2224,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3323
+  }
+}
