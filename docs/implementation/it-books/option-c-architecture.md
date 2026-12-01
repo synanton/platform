@@ -262,8 +262,11 @@ These are contract tests, not model-quality tests.
 
 ## 10. A/B/C experiment design
 
-Protocol: [option-c-abc-protocol.md](option-c-abc-protocol.md). Executable harness:
+Stage 1 protocol: [option-c-abc-protocol.md](option-c-abc-protocol.md). Harness:
 `tools/knowledge-annotation/abc_comparison.py`.
+
+Stage 2 fixed-document protocol: [option-c-stage2-protocol.md](option-c-stage2-protocol.md).
+Harness: `tools/knowledge-annotation/stage2_comparison.py`.
 
 No inference is executed here.
 

@@ -1,0 +1,37 @@
+{
+  "evidenceClass": "FIXED_DOCUMENT_REPLAY",
+  "experimentId": "option-c-stage2-fixed-gold-v3",
+  "inputChecksums": {
+    "docs/implementation/it-books/option-c-stage2-protocol.md": "sha256:03f693f8598b8ce638075c5051bd05a3a8fedc86c2d73b2507d0ac7472d69571",
+    "evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/revision3/gold-v2-adjudicated.json": "sha256:4c6e4f1910f06d468561600e54bcc2ad3ed49fb1b38f8b3b13d2dcf0cb39d616",
+    "evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/revision3/model-runs/gpu7-gpt-6-luna-prompt-v2-8k/evaluated-results.json": "sha256:fc0126bcc0e4d8ee64ae93eb5d2842dda3ff0d88cd179fa6dbe60d6bae8b3e6f",
+    "evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/revision3/model-runs/gpu7-gpt-6-luna-prompt-v2-8k/manifest.json": "sha256:d23eb3c114dd1b400256018a6e02b00246f255c043b7a7955ea897befa66cae2",
+    "evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/revision3/model-runs/gpu7-gpt-6-luna-prompt-v2-8k/raw-candidates.json": "sha256:ce3f66e230bb3a4f20cb72e961b2d5b494faab474764e31a08df129cbd8e45f8",
+    "evaluation/it-books/synthetic-ingestion-v1/investigations/option-c-stage2/arm-policies.json": "sha256:c020137cf54dc2f23fdec1a6cf2b8bddc35eca088a54eb93c72dcd5c566aaf60",
+    "evaluation/it-books/synthetic-ingestion-v1/investigations/option-c-stage2/candidate-inventory.json": "sha256:e5c608223ab622fb348301ccc859b72bc3e7c1688cfaeedcbe0107db6194a666",
+    "evaluation/it-books/synthetic-ingestion-v1/investigations/option-c-stage2/ontology-v2-fixture.json": "sha256:5a9605048e183a60d67c2a57c39b5e3d43f5341a4c4a959b6cbd24638ada6381",
+    "evaluation/it-books/synthetic-ingestion-v1/source/distributed-systems-primer.md": "sha256:db4f2e992df82deb62578b0245eed4e99c04cb6bc16c88674820fbcb73add063"
+  },
+  "inputs": {
+    "armPolicies": "evaluation/it-books/synthetic-ingestion-v1/investigations/option-c-stage2/arm-policies.json",
+    "candidateInventory": "evaluation/it-books/synthetic-ingestion-v1/investigations/option-c-stage2/candidate-inventory.json",
+    "evaluatedResults": "evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/revision3/model-runs/gpu7-gpt-6-luna-prompt-v2-8k/evaluated-results.json",
+    "goldDataset": "evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/revision3/gold-v2-adjudicated.json",
+    "ontologyV2Fixture": "evaluation/it-books/synthetic-ingestion-v1/investigations/option-c-stage2/ontology-v2-fixture.json",
+    "rawCandidates": "evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/revision3/model-runs/gpu7-gpt-6-luna-prompt-v2-8k/raw-candidates.json",
+    "runManifest": "evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/revision3/model-runs/gpu7-gpt-6-luna-prompt-v2-8k/manifest.json",
+    "source": "evaluation/it-books/synthetic-ingestion-v1/source/distributed-systems-primer.md"
+  },
+  "manifestVersion": "1",
+  "protocol": "docs/implementation/it-books/option-c-stage2-protocol.md",
+  "run": {
+    "approvalId": "AUTH-GPU7-GPT6LUNA-CTX-V3-20261201T115003Z",
+    "configurationDigest": "sha256:e7e6724aba443d535360c6474f784cc6669e0ef64cb6a8eded1491981c096f07",
+    "modelId": "gpt-6-luna",
+    "outcome": "FAIL",
+    "promptDigest": "sha256:3dd9412bc9bbff63ea25e6002416a6872980bd21e63a58ab0247a0749dc79f63",
+    "provider": "opencode",
+    "runId": "gpu7-gpt-6-luna-prompt-v2-8k",
+    "schemaDigest": "sha256:c339e91ff988075754ee159139e2194d118214078cb35c95673ae9037fe85475"
+  }
+}

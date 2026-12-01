@@ -1,0 +1,192 @@
+{
+  "arms": {
+    "A": {
+      "acceptedCandidates": 83,
+      "alignmentReleases": [
+        "v1"
+      ],
+      "conflictPreservation": 0.0,
+      "conflictsPreserved": 0,
+      "conflictsTotal": 3,
+      "excludedCandidates": 0,
+      "executionHistoryStatus": "NOT_CAPTURED",
+      "informationLoss": 1,
+      "name": "ontology-guided",
+      "provenanceComplete": 83,
+      "provenanceCompleteness": 1.0,
+      "provenanceTotal": 83,
+      "reExtractionEvents": 1,
+      "reExtractionFree": false
+    },
+    "B": {
+      "acceptedCandidates": 83,
+      "alignmentReleases": [
+        "v1",
+        "v2"
+      ],
+      "conflictPreservation": 1.0,
+      "conflictsPreserved": 3,
+      "conflictsTotal": 3,
+      "excludedCandidates": 0,
+      "executionHistoryStatus": "NOT_CAPTURED",
+      "informationLoss": 0,
+      "name": "ontology-independent",
+      "provenanceComplete": 83,
+      "provenanceCompleteness": 1.0,
+      "provenanceTotal": 83,
+      "reExtractionEvents": 0,
+      "reExtractionFree": true
+    },
+    "C": {
+      "acceptedCandidates": 83,
+      "alignmentReleases": [
+        "v1",
+        "v2"
+      ],
+      "conflictPreservation": 1.0,
+      "conflictsPreserved": 3,
+      "conflictsTotal": 3,
+      "excludedCandidates": 0,
+      "executionHistoryStatus": "NOT_CAPTURED",
+      "informationLoss": 0,
+      "name": "hybrid",
+      "provenanceComplete": 83,
+      "provenanceCompleteness": 1.0,
+      "provenanceTotal": 83,
+      "reExtractionEvents": 0,
+      "reExtractionFree": true
+    }
+  },
+  "decision": {
+    "A": "FAILS_MEASURED_REEXTRACTION_AND_CONFLICT",
+    "B": "PASSES_MEASURED_REALIGNMENT_AND_CONFLICT",
+    "C": "PASSES_MEASURED_REALIGNMENT_AND_CONFLICT_HISTORY_NOT_MEASURED",
+    "architectureDirection": "C retained as design direction; no semantic advantage established.",
+    "production": "NO_CHANGE",
+    "semanticComparison": "INCONCLUSIVE",
+    "stage3": "NOT_AUTHORIZED"
+  },
+  "determinism": {
+    "checksum": "sha256:536ece39c4d51ac4df7f9eb4bcaa70b832c4503bab66f439dd07fa756edea38f"
+  },
+  "dimensions": {
+    "alignment": {
+      "arms": {
+        "A": {
+          "alignmentReleases": [
+            "v1"
+          ],
+          "conflictPreservation": 0.0,
+          "conflictsPreserved": 0,
+          "conflictsTotal": 3
+        },
+        "B": {
+          "alignmentReleases": [
+            "v1",
+            "v2"
+          ],
+          "conflictPreservation": 1.0,
+          "conflictsPreserved": 3,
+          "conflictsTotal": 3
+        },
+        "C": {
+          "alignmentReleases": [
+            "v1",
+            "v2"
+          ],
+          "conflictPreservation": 1.0,
+          "conflictsPreserved": 3,
+          "conflictsTotal": 3
+        }
+      },
+      "status": "MEASURED"
+    },
+    "derivedFacts": {
+      "reason": "No derived-fact outputs were captured.",
+      "status": "NOT_APPLICABLE"
+    },
+    "entityResolution": {
+      "reason": "No entity-resolution outputs were captured.",
+      "status": "NOT_APPLICABLE"
+    },
+    "evidenceBinding": {
+      "invalid": 0,
+      "status": "SHARED_BASELINE",
+      "total": 83,
+      "valid": 83
+    },
+    "executionHistory": {
+      "reason": "No repeated alignment executions exist for this material.",
+      "status": "NOT_CAPTURED"
+    },
+    "realignment": {
+      "arms": {
+        "A": {
+          "informationLoss": 1,
+          "reExtractionEvents": 1,
+          "reExtractionFree": false
+        },
+        "B": {
+          "informationLoss": 0,
+          "reExtractionEvents": 0,
+          "reExtractionFree": true
+        },
+        "C": {
+          "informationLoss": 0,
+          "reExtractionEvents": 0,
+          "reExtractionFree": true
+        }
+      },
+      "status": "MEASURED"
+    },
+    "semanticDiscovery": {
+      "reason": "All arms receive the same captured candidates; model discovery behavior cannot be compared.",
+      "shared": {
+        "ambiguous": 40,
+        "candidateCount": 83,
+        "evidenceInvalid": 0,
+        "exactMatches": 28,
+        "exactSpanWrongType": 3,
+        "falseNegatives": 16,
+        "goldLexicalOccurrences": 44,
+        "outOfScope": 1,
+        "overlapOnly": 11,
+        "recall": 0.636364,
+        "strictPrecision": 0.666667,
+        "validUnannotated": 0
+      },
+      "status": "INCONCLUSIVE_SHARED_CANDIDATES"
+    }
+  },
+  "evidenceClass": "FIXED_DOCUMENT_REPLAY",
+  "experimentId": "option-c-stage2-fixed-gold-v3",
+  "inputs": {
+    "approvalId": "AUTH-GPU7-GPT6LUNA-CTX-V3-20261201T115003Z",
+    "configurationDigest": "sha256:e7e6724aba443d535360c6474f784cc6669e0ef64cb6a8eded1491981c096f07",
+    "goldDatasetDigest": "sha256:125d84bbbd8b42216d40aa93cfa2ce6b37c6fad3d92ff8b2bfd9a1515ee02916",
+    "goldDatasetId": "it-books-gold-v2-candidate",
+    "goldDatasetRevision": 3,
+    "modelId": "gpt-6-luna",
+    "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+    "ontologyV2FixtureDigest": "sha256:1603879811f6e13e84f2187cea3f70f56d3772ce28ff3428900c52a9ae3a1b84",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "promptDigest": "sha256:3dd9412bc9bbff63ea25e6002416a6872980bd21e63a58ab0247a0749dc79f63",
+    "runId": "gpu7-gpt-6-luna-prompt-v2-8k",
+    "schemaDigest": "sha256:c339e91ff988075754ee159139e2194d118214078cb35c95673ae9037fe85475",
+    "sourceDigest": "db4f2e992df82deb62578b0245eed4e99c04cb6bc16c88674820fbcb73add063"
+  },
+  "shared": {
+    "ambiguous": 40,
+    "candidateCount": 83,
+    "evidenceInvalid": 0,
+    "exactMatches": 28,
+    "exactSpanWrongType": 3,
+    "falseNegatives": 16,
+    "goldLexicalOccurrences": 44,
+    "outOfScope": 1,
+    "overlapOnly": 11,
+    "recall": 0.636364,
+    "strictPrecision": 0.666667,
+    "validUnannotated": 0
+  }
+}

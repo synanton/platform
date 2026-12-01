@@ -1,0 +1,1247 @@
+[
+  {
+    "candidateId": "luna-ctx-0001",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0001",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      0,
+      19
+    ],
+    "surface": "Distributed Systems",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0002",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:4377992c6e3a78290bb0c55af2457f71b9e6c6957efe8a64d398f01bb14ec431",
+    "occurrenceId": "cand:luna-ctx-0002",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      597,
+      615
+    ],
+    "surface": "distributed system",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0003",
+    "evaluatorCategory": "OVERLAP_ONLY",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:b4c0c7b69a4aaa76596846a9fbf2412440f4f906326a31dd1391a5ccb37861d4",
+    "occurrenceId": "cand:luna-ctx-0003",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      659,
+      664
+    ],
+    "surface": "nodes",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0004",
+    "evaluatorCategory": "OVERLAP_ONLY",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:c968eeabab945874844306384cf7bee6f0238c954b8f1b24722bbb0b8defc9e0",
+    "occurrenceId": "cand:luna-ctx-0004",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      706,
+      711
+    ],
+    "surface": "nodes",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0005",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0005",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      768,
+      772
+    ],
+    "surface": "Node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0006",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:108acda26910ddb7c547436ef35ec6b0c42b7037f908c3a5fcb413cffb94efde",
+    "occurrenceId": "cand:luna-ctx-0006",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      777,
+      781
+    ],
+    "surface": "node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0007",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:dac874882fd01f2c8e4e80d49531e9be589c4b0a1b1ac0d2569d9762cd7f714c",
+    "occurrenceId": "cand:luna-ctx-0007",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      829,
+      847
+    ],
+    "surface": "distributed system",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0008",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:026f59736f229b82e65ddc82b7cc2c40aec6fac0672542e73dfbb111e7c515e3",
+    "occurrenceId": "cand:luna-ctx-0008",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      851,
+      855
+    ],
+    "surface": "node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0009",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0009",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      921,
+      928
+    ],
+    "surface": "Message",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0010",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:896fab959efdba3023c5c757d1445a0a7008e3cf0daec5f49b962b975dd03c82",
+    "occurrenceId": "cand:luna-ctx-0010",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      933,
+      940
+    ],
+    "surface": "message",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0011",
+    "evaluatorCategory": "OVERLAP_ONLY",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:3dca6bca8bd5a0ce22ac2237d126fae7819562ed8ea8ae1138e608b4359ddaad",
+    "occurrenceId": "cand:luna-ctx-0011",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      986,
+      991
+    ],
+    "surface": "nodes",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0012",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:6b75e526fb367850075ad0540981b99d446e2387699173e6dbbab290c3171003",
+    "occurrenceId": "cand:luna-ctx-0012",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      993,
+      1008
+    ],
+    "surface": "Message passing",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0013",
+    "evaluatorCategory": "OVERLAP_ONLY",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:3c2fd426228a0e434e85a37d7342844da8f9e16936b850c66bd9767e3f563992",
+    "occurrenceId": "cand:luna-ctx-0013",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1052,
+      1057
+    ],
+    "surface": "nodes",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0014",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:d9755af93f16ee1a83a60b55b72438b8d3bc3df5c516bc24b53d3b2677ddea4c",
+    "occurrenceId": "cand:luna-ctx-0014",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1076,
+      1080
+    ],
+    "surface": "node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0015",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:a1ce32be9ccefb892c756615737a6a141bf7081228585ed56aba315ec737512d",
+    "occurrenceId": "cand:luna-ctx-0015",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1089,
+      1096
+    ],
+    "surface": "message",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0016",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:201e38aaef05e1f5747aec86e186ec23d70a94c6c308d4fddd12f579db8cb526",
+    "occurrenceId": "cand:luna-ctx-0016",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1108,
+      1112
+    ],
+    "surface": "node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0017",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:8629e9895a8950e148e45c715a8dcac051fcd2a7ca00a37ce037840f1a907b06",
+    "occurrenceId": "cand:luna-ctx-0017",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1128,
+      1132
+    ],
+    "surface": "node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0018",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:8f35d8ab90e153a26f9fc484ec37a6f7bf47dcb4a9c61a1d80ab379692a1dc47",
+    "occurrenceId": "cand:luna-ctx-0018",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1147,
+      1154
+    ],
+    "surface": "message",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0019",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0019",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1170,
+      1178
+    ],
+    "surface": "response",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0020",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:967f94248aedd84bf92d29ccbae35150ec2699d8b5e4ad825e85fbf569a441a1",
+    "occurrenceId": "cand:luna-ctx-0020",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1199,
+      1226
+    ],
+    "surface": "Remote Procedure Call (RPC)",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0021",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:6c893bc6c8d4baec5b1bc2babf9c7e302d5ed180c22082fc8c17805ad9546c4c",
+    "occurrenceId": "cand:luna-ctx-0021",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1193,
+      1196
+    ],
+    "surface": "RPC",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0022",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0022",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1258,
+      1265
+    ],
+    "surface": "process",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0023",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0023",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1276,
+      1285
+    ],
+    "surface": "operation",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0024",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0024",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1305,
+      1312
+    ],
+    "surface": "process",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0025",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0025",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1340,
+      1363
+    ],
+    "surface": "communication mechanism",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0026",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0026",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1444,
+      1456
+    ],
+    "surface": "Coordination",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0027",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0027",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1461,
+      1472
+    ],
+    "surface": "Reliability",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0028",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:5cfc5b3c10510885484d2b615908e825006b734b29a0cce81a54d4d1cf97562a",
+    "occurrenceId": "cand:luna-ctx-0028",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1477,
+      1486
+    ],
+    "surface": "Consensus",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0030",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0030",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1506,
+      1513
+    ],
+    "surface": "process",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0031",
+    "evaluatorCategory": "OVERLAP_ONLY",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:58ab9924c0af65ccce828a24a465d55eeb1610e8bb90be5459192d95d967ddcf",
+    "occurrenceId": "cand:luna-ctx-0031",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1537,
+      1542
+    ],
+    "surface": "nodes",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0032",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0032",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1554,
+      1559
+    ],
+    "surface": "value",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0033",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0033",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1563,
+      1571
+    ],
+    "surface": "decision",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0034",
+    "evaluatorCategory": "OVERLAP_ONLY",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:f4ff8a4d9bbf21450232e9704c7393438db0197d93d78c7108e7e64a489dfc44",
+    "occurrenceId": "cand:luna-ctx-0034",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Algorithm",
+    "span": [
+      1573,
+      1592
+    ],
+    "surface": "Consensus protocols",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0035",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0035",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1609,
+      1625
+    ],
+    "surface": "replicated state",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0036",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:3284257bdc177d5d08e5920a0c858491844a979b4274d737af011afdd83da3af",
+    "occurrenceId": "cand:luna-ctx-0036",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Algorithm",
+    "span": [
+      1631,
+      1635
+    ],
+    "surface": "Raft",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0037",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:985bcb60fe9f9bbe8d6ee9259fe07cf4e4649d02f346f3af33ef281df9ca6148",
+    "occurrenceId": "cand:luna-ctx-0037",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Algorithm",
+    "span": [
+      1638,
+      1642
+    ],
+    "surface": "Raft",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0038",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0038",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Algorithm",
+    "span": [
+      1650,
+      1669
+    ],
+    "surface": "consensus algorithm",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0039",
+    "evaluatorCategory": "EXACT_SPAN_WRONG_TYPE",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:94aae3339ba39f0a0db3f55411919328521018eb70eb66421b5e4780ed13bb49",
+    "occurrenceId": "cand:luna-ctx-0039",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Algorithm",
+    "span": [
+      1679,
+      1694
+    ],
+    "surface": "leader election",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0040",
+    "evaluatorCategory": "EXACT_SPAN_WRONG_TYPE",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:fd55fe25cf50950fdfef9c4d5c61e6da5528549e5d78d95225e593fe2e88f54c",
+    "occurrenceId": "cand:luna-ctx-0040",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Algorithm",
+    "span": [
+      1699,
+      1714
+    ],
+    "surface": "log replication",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0041",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:831d38fb086f17e30db0c34c677e0131de04c0e744a05e866f88f7f45e047162",
+    "occurrenceId": "cand:luna-ctx-0041",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1731,
+      1745
+    ],
+    "surface": "replicated log",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0042",
+    "evaluatorCategory": "OVERLAP_ONLY",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:d755470d80bafb7bde97fec45b239d9992622b0176fbf7cb0c756cfec97e8dc3",
+    "occurrenceId": "cand:luna-ctx-0042",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1766,
+      1771
+    ],
+    "surface": "nodes",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0043",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0043",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1777,
+      1791
+    ],
+    "surface": "Replicated Log",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0044",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:1dfbffbc8f8d925117240e4565daace2c172b27c2b644ebea005a18f834f4128",
+    "occurrenceId": "cand:luna-ctx-0044",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1796,
+      1810
+    ],
+    "surface": "replicated log",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0045",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0045",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1827,
+      1835
+    ],
+    "surface": "sequence",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0046",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0046",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1839,
+      1846
+    ],
+    "surface": "entries",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0047",
+    "evaluatorCategory": "OVERLAP_ONLY",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:f944464dd4c6cf317719371656d225271380487106d1472947043f5340d2b0d5",
+    "occurrenceId": "cand:luna-ctx-0047",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1874,
+      1879
+    ],
+    "surface": "nodes",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0048",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:7d4cac4c2776203a7b5aba122f1510409c43a2b7e36024244ca93e3363f5ba22",
+    "occurrenceId": "cand:luna-ctx-0048",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Algorithm",
+    "span": [
+      1888,
+      1892
+    ],
+    "surface": "Raft",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0049",
+    "evaluatorCategory": "EXACT_SPAN_WRONG_TYPE",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:952cf6abbb9e35cef4954f7f1b81e63f6bdb53d64ed32a1100aaa5650640f49d",
+    "occurrenceId": "cand:luna-ctx-0049",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Algorithm",
+    "span": [
+      1902,
+      1917
+    ],
+    "surface": "log replication",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0050",
+    "evaluatorCategory": "OVERLAP_ONLY",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:a97066541744d67ccefa54028853140b472a2300a12e80b202c1cbcd6d8ca972",
+    "occurrenceId": "cand:luna-ctx-0050",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1938,
+      1943
+    ],
+    "surface": "nodes",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0051",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0051",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1965,
+      1973
+    ],
+    "surface": "sequence",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0052",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0052",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      1987,
+      1994
+    ],
+    "surface": "entries",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0053",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0053",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2000,
+      2015
+    ],
+    "surface": "Fault Tolerance",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0054",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:04c62c22bce668cae77311b5a80a9d61d3dc132efd1c1c1b8aba8577a09989d1",
+    "occurrenceId": "cand:luna-ctx-0054",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2018,
+      2033
+    ],
+    "surface": "Fault tolerance",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0055",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0055",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2056,
+      2062
+    ],
+    "surface": "system",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0056",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0056",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2098,
+      2105
+    ],
+    "surface": "service",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0057",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0057",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2114,
+      2122
+    ],
+    "surface": "failures",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0058",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0058",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2131,
+      2141
+    ],
+    "surface": "components",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0059",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0059",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2143,
+      2154
+    ],
+    "surface": "Replication",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0060",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:f91c8c52acc7222f4e92ff2da2fb0dc1d970e7caf745ccec2c8395dcbfb19582",
+    "occurrenceId": "cand:luna-ctx-0060",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2173,
+      2188
+    ],
+    "surface": "fault tolerance",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0061",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0061",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2194,
+      2205
+    ],
+    "surface": "replication",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0062",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:950c7b387d6e70a48569b5cc1a5c086cd2c4e0f19dd4f691ea6cb79dd0befa33",
+    "occurrenceId": "cand:luna-ctx-0062",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2306,
+      2310
+    ],
+    "surface": "Node",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0063",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0063",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2328,
+      2339
+    ],
+    "surface": "participant",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0064",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:a2e8ce37f60787f247fbce1d794deb245a62d4d4f45e2fbbf769d42f050b5b7e",
+    "occurrenceId": "cand:luna-ctx-0064",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2344,
+      2351
+    ],
+    "surface": "Message",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0066",
+    "evaluatorCategory": "OVERLAP_ONLY",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:f59d7a422e27664e0c2e35472770e893b9460ceefc7e5fda602ccba8dd2a6a30",
+    "occurrenceId": "cand:luna-ctx-0066",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2384,
+      2389
+    ],
+    "surface": "nodes",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0067",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:d894d40ba78652d1331f5f34934c240244c73189f6b948f1c55f18ac98491a55",
+    "occurrenceId": "cand:luna-ctx-0067",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2394,
+      2397
+    ],
+    "surface": "RPC",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0068",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0068",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2400,
+      2421
+    ],
+    "surface": "Remote Procedure Call",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0069",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:3c45331da5fa0064b3ddded6295c39c206fdeb747a27b26a2e755df006e025f9",
+    "occurrenceId": "cand:luna-ctx-0069",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2426,
+      2435
+    ],
+    "surface": "Consensus",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0072",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0072",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2462,
+      2470
+    ],
+    "surface": "decision",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0073",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:df91a3824c9aa05588883c1a038c8abfe3e512c3d6b278a5dc9173c7c02a7618",
+    "occurrenceId": "cand:luna-ctx-0073",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Algorithm",
+    "span": [
+      2475,
+      2479
+    ],
+    "surface": "Raft",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0074",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0074",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Algorithm",
+    "span": [
+      2484,
+      2503
+    ],
+    "surface": "consensus algorithm",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0075",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:37225cedb49ae671fc217275982d6665ce0e3fce482ad878cfa8071466b2bfde",
+    "occurrenceId": "cand:luna-ctx-0075",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2508,
+      2522
+    ],
+    "surface": "Replicated log",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0076",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0076",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2536,
+      2544
+    ],
+    "surface": "sequence",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0077",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0077",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2559,
+      2566
+    ],
+    "surface": "entries",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0078",
+    "evaluatorCategory": "EXACT_MATCH",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:2dd3ffccfa15581fff5a6e32c8ed7dc42bfc3277eb1b0c42d2649873b87b3cfc",
+    "occurrenceId": "cand:luna-ctx-0078",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2571,
+      2586
+    ],
+    "surface": "Fault tolerance",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0079",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0079",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2599,
+      2606
+    ],
+    "surface": "service",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0080",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0080",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2615,
+      2633
+    ],
+    "surface": "component failures",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0081",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0081",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2661,
+      2667
+    ],
+    "surface": "node-a",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0082",
+    "evaluatorCategory": "OUT_OF_SCOPE",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:0ca316304b399ec5acf20362cc01db1b9668f026ef6281728ca5d8199a261a46",
+    "occurrenceId": "cand:luna-ctx-0082",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2671,
+      2678
+    ],
+    "surface": "message",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0083",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0083",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2682,
+      2688
+    ],
+    "surface": "node-b",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0084",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0084",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2689,
+      2695
+    ],
+    "surface": "node-b",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0085",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0085",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2699,
+      2707
+    ],
+    "surface": "response",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0086",
+    "evaluatorCategory": "AMBIGUOUS",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": null,
+    "occurrenceId": "cand:luna-ctx-0086",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2711,
+      2717
+    ],
+    "surface": "node-a",
+    "track": "LEXICAL"
+  },
+  {
+    "candidateId": "luna-ctx-0087",
+    "evaluatorCategory": "OVERLAP_ONLY",
+    "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+    "matchedOccurrenceId": "gold2:occ:2699e6b95eae39fcfa56161a05032e1a2a370dab16f2d375a655634508059ab5",
+    "occurrenceId": "cand:luna-ctx-0087",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "proposedType": "Concept",
+    "span": [
+      2756,
+      2768
+    ],
+    "surface": "message flow",
+    "track": "LEXICAL"
+  }
+]
