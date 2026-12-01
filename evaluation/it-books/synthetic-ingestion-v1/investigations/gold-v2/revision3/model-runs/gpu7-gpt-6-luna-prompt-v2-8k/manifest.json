@@ -1,0 +1,72 @@
+{
+  "approvalId": "AUTH-GPU7-GPT6LUNA-CTX-V3-20261201T115003Z",
+  "approvalRecord": "docs/research/external-models/preflight/authorization-approval-luna-prompt-v2.yaml",
+  "binder": {
+    "implementation": "evidence_binder.py",
+    "ownsCanonicalOffsets": true,
+    "version": "contextual-v1"
+  },
+  "budget": {
+    "callsUsed": 2,
+    "estimatedSpendUsd": 0.0013351,
+    "inputCap": 8000,
+    "maxCalls": 2,
+    "maxSpendUsd": 0.25,
+    "outputCap": 16384,
+    "preCallEstimateUsd": 0.008992
+  },
+  "configurationDigest": "sha256:e7e6724aba443d535360c6474f784cc6669e0ef64cb6a8eded1491981c096f07",
+  "corpusDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+  "createdAt": "2026-12-01T12:04:48Z",
+  "evaluationScope": "LEXICAL_ONLY",
+  "evaluatorVersion": "layered-occurrence-v1",
+  "external": {
+    "api": "responses",
+    "baseUrl": "https://opencode.ai/inference/openai/v1",
+    "canonicalModelId": "openai/gpt-6-luna",
+    "modelId": "gpt-6-luna",
+    "pricingPolicy": "catalog $0.10/$0.50 per M; hard cap $0.25",
+    "providerId": "opencode"
+  },
+  "goldDatasetDigest": "sha256:125d84bbbd8b42216d40aa93cfa2ce6b37c6fad3d92ff8b2bfd9a1515ee02916",
+  "goldDatasetId": "it-books-gold-v2-candidate",
+  "goldDatasetRevision": 3,
+  "goldDatasetStatus": "ADJUDICATED",
+  "harnessVersion": "gold-v2-luna-runner-v1",
+  "modelId": "gpt-6-luna",
+  "modelRevision": "openai/gpt-6-luna",
+  "outcome": "FAIL",
+  "profile": "GPU7",
+  "promptDigest": "sha256:3dd9412bc9bbff63ea25e6002416a6872980bd21e63a58ab0247a0749dc79f63",
+  "provider": "opencode",
+  "providerCallCount": 2,
+  "quantization": "provider-managed",
+  "reasoning": {
+    "exposedOutput": "DISABLED_REQUESTED",
+    "reasoningEffort": "none"
+  },
+  "requestIds": [
+    "resp_05af5904eec5b995016b0eb7c8619c87d285269fbc10c10fbb",
+    "resp_0cc8cacf4bd997c2016b0eb7d2887087d298d6bd2a3e867a04"
+  ],
+  "runId": "gpu7-gpt-6-luna-prompt-v2-8k",
+  "runtime": "https-responses",
+  "schemaDigest": "sha256:c339e91ff988075754ee159139e2194d118214078cb35c95673ae9037fe85475",
+  "schemaVersion": "model-experiment-manifest-v1",
+  "structuredOutput": {
+    "claim": "SCHEMA_REQUESTED_RESPONSE_VALIDATED",
+    "mode": "RESPONSES_JSON_SCHEMA",
+    "providerEnforcementProven": false,
+    "requested": true,
+    "responseValidated": true,
+    "schemaDigest": "sha256:c339e91ff988075754ee159139e2194d118214078cb35c95673ae9037fe85475",
+    "strict": true
+  },
+  "tracksDeferred": [
+    "STRUCTURAL",
+    "METADATA"
+  ],
+  "tracksEvaluated": [
+    "LEXICAL"
+  ]
+}

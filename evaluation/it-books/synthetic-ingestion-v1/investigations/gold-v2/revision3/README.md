@@ -94,6 +94,13 @@ cover the singular substring inside plural `nodes` tokens. They remain frozen an
 not reinterpreted; future revisions must annotate exact source surfaces. Overlap-only
 matches against these spans are not exact matches.
 
+## Luna V1/V2/V3 comparison
+
+`analysis/luna-v1-v2-v3-comparison.md` compares the frozen Luna runs. V3 prompt-v2
+reaches full surface coverage and 28/44 occurrence recall, but additional-occurrence
+recall regressed slightly and unmatched resolved candidates increased. V3 is frozen as
+FAIL; no further prompt iteration is inferred without a new hypothesis.
+
 ## Artifacts
 
 - `candidate-inventory.json` — 70-occurrence candidate draft.

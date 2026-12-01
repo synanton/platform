@@ -1,0 +1,1823 @@
+{
+  "binder": {
+    "ambiguous": 1,
+    "details": [
+      {
+        "canonicalEnd": 19,
+        "canonicalStart": 0,
+        "evidenceStatus": "RESOLVED",
+        "quote": "Distributed Systems: A Short Technical Primer",
+        "reason": "",
+        "text": "Distributed Systems",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 615,
+        "canonicalStart": 597,
+        "evidenceStatus": "RESOLVED",
+        "quote": "A **distributed system** is a collection of independent computing nodes",
+        "reason": "",
+        "text": "distributed system",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 664,
+        "canonicalStart": 659,
+        "evidenceStatus": "RESOLVED",
+        "quote": "computing nodes that communicate",
+        "reason": "",
+        "text": "nodes",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 711,
+        "canonicalStart": 706,
+        "evidenceStatus": "RESOLVED",
+        "quote": "The nodes do not share",
+        "reason": "",
+        "text": "nodes",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 772,
+        "canonicalStart": 768,
+        "evidenceStatus": "RESOLVED",
+        "quote": "1.2 Definition: Node",
+        "reason": "",
+        "text": "Node",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 781,
+        "canonicalStart": 777,
+        "evidenceStatus": "RESOLVED",
+        "quote": "A **node** is an independent computing participant",
+        "reason": "",
+        "text": "node",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 847,
+        "canonicalStart": 829,
+        "evidenceStatus": "RESOLVED",
+        "quote": "in a distributed system.",
+        "reason": "",
+        "text": "distributed system",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 855,
+        "canonicalStart": 851,
+        "evidenceStatus": "RESOLVED",
+        "quote": "A node may be a physical machine",
+        "reason": "",
+        "text": "node",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 928,
+        "canonicalStart": 921,
+        "evidenceStatus": "RESOLVED",
+        "quote": "1.3 Definition: Message",
+        "reason": "",
+        "text": "Message",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 940,
+        "canonicalStart": 933,
+        "evidenceStatus": "RESOLVED",
+        "quote": "A **message** is a unit of information",
+        "reason": "",
+        "text": "message",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 991,
+        "canonicalStart": 986,
+        "evidenceStatus": "RESOLVED",
+        "quote": "exchanged between nodes.",
+        "reason": "",
+        "text": "nodes",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1008,
+        "canonicalStart": 993,
+        "evidenceStatus": "RESOLVED",
+        "quote": "Message passing is the communication mechanism",
+        "reason": "",
+        "text": "Message passing",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1057,
+        "canonicalStart": 1052,
+        "evidenceStatus": "RESOLVED",
+        "quote": "used by the nodes in this primer.",
+        "reason": "",
+        "text": "nodes",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1080,
+        "canonicalStart": 1076,
+        "evidenceStatus": "RESOLVED",
+        "quote": "A node sends a message",
+        "reason": "",
+        "text": "node",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1096,
+        "canonicalStart": 1089,
+        "evidenceStatus": "RESOLVED",
+        "quote": "sends a message to another node.",
+        "reason": "",
+        "text": "message",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1112,
+        "canonicalStart": 1108,
+        "evidenceStatus": "RESOLVED",
+        "quote": "to another node.",
+        "reason": "",
+        "text": "node",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1132,
+        "canonicalStart": 1128,
+        "evidenceStatus": "RESOLVED",
+        "quote": "The receiving node processes",
+        "reason": "",
+        "text": "node",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1154,
+        "canonicalStart": 1147,
+        "evidenceStatus": "RESOLVED",
+        "quote": "processes the message and may",
+        "reason": "",
+        "text": "message",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1178,
+        "canonicalStart": 1170,
+        "evidenceStatus": "RESOLVED",
+        "quote": "send a response.",
+        "reason": "",
+        "text": "response",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1226,
+        "canonicalStart": 1199,
+        "evidenceStatus": "RESOLVED",
+        "quote": "**Remote Procedure Call (RPC)** is a mechanism",
+        "reason": "",
+        "text": "Remote Procedure Call (RPC)",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1196,
+        "canonicalStart": 1193,
+        "evidenceStatus": "RESOLVED",
+        "quote": "1.4 Acronym: RPC",
+        "reason": "",
+        "text": "RPC",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1265,
+        "canonicalStart": 1258,
+        "evidenceStatus": "RESOLVED",
+        "quote": "one process invoke an operation",
+        "reason": "",
+        "text": "process",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1285,
+        "canonicalStart": 1276,
+        "evidenceStatus": "RESOLVED",
+        "quote": "invoke an operation exposed",
+        "reason": "",
+        "text": "operation",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1312,
+        "canonicalStart": 1305,
+        "evidenceStatus": "RESOLVED",
+        "quote": "by another process.",
+        "reason": "",
+        "text": "process",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1363,
+        "canonicalStart": 1340,
+        "evidenceStatus": "RESOLVED",
+        "quote": "RPC is a communication mechanism",
+        "reason": "",
+        "text": "communication mechanism",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1456,
+        "canonicalStart": 1444,
+        "evidenceStatus": "RESOLVED",
+        "quote": "Chapter 2: Coordination and Reliability",
+        "reason": "",
+        "text": "Coordination",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1472,
+        "canonicalStart": 1461,
+        "evidenceStatus": "RESOLVED",
+        "quote": "Coordination and Reliability",
+        "reason": "",
+        "text": "Reliability",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1486,
+        "canonicalStart": 1477,
+        "evidenceStatus": "RESOLVED",
+        "quote": "2.1 Consensus",
+        "reason": "",
+        "text": "Consensus",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": null,
+        "canonicalStart": null,
+        "evidenceStatus": "TEXT_NOT_IN_QUOTE",
+        "quote": "**Consensus** is a process",
+        "reason": "target text does not occur inside evidence_quote",
+        "text": "consensus",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1513,
+        "canonicalStart": 1506,
+        "evidenceStatus": "RESOLVED",
+        "quote": "is a process through which multiple nodes",
+        "reason": "",
+        "text": "process",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1542,
+        "canonicalStart": 1537,
+        "evidenceStatus": "RESOLVED",
+        "quote": "multiple nodes agree",
+        "reason": "",
+        "text": "nodes",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1559,
+        "canonicalStart": 1554,
+        "evidenceStatus": "RESOLVED",
+        "quote": "agree on a value or decision.",
+        "reason": "",
+        "text": "value",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1571,
+        "canonicalStart": 1563,
+        "evidenceStatus": "RESOLVED",
+        "quote": "a value or decision.",
+        "reason": "",
+        "text": "decision",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1592,
+        "canonicalStart": 1573,
+        "evidenceStatus": "RESOLVED",
+        "quote": "Consensus protocols help coordinate",
+        "reason": "",
+        "text": "Consensus protocols",
+        "type": "Algorithm"
+      },
+      {
+        "canonicalEnd": 1625,
+        "canonicalStart": 1609,
+        "evidenceStatus": "RESOLVED",
+        "quote": "coordinate replicated state.",
+        "reason": "",
+        "text": "replicated state",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1635,
+        "canonicalStart": 1631,
+        "evidenceStatus": "RESOLVED",
+        "quote": "2.2 Raft",
+        "reason": "",
+        "text": "Raft",
+        "type": "Algorithm"
+      },
+      {
+        "canonicalEnd": 1642,
+        "canonicalStart": 1638,
+        "evidenceStatus": "RESOLVED",
+        "quote": "**Raft** is a consensus algorithm.",
+        "reason": "",
+        "text": "Raft",
+        "type": "Algorithm"
+      },
+      {
+        "canonicalEnd": 1669,
+        "canonicalStart": 1650,
+        "evidenceStatus": "RESOLVED",
+        "quote": "is a consensus algorithm.",
+        "reason": "",
+        "text": "consensus algorithm",
+        "type": "Algorithm"
+      },
+      {
+        "canonicalEnd": 1694,
+        "canonicalStart": 1679,
+        "evidenceStatus": "RESOLVED",
+        "quote": "uses leader election and log replication",
+        "reason": "",
+        "text": "leader election",
+        "type": "Algorithm"
+      },
+      {
+        "canonicalEnd": 1714,
+        "canonicalStart": 1699,
+        "evidenceStatus": "RESOLVED",
+        "quote": "leader election and log replication",
+        "reason": "",
+        "text": "log replication",
+        "type": "Algorithm"
+      },
+      {
+        "canonicalEnd": 1745,
+        "canonicalStart": 1731,
+        "evidenceStatus": "RESOLVED",
+        "quote": "coordinate a replicated log among",
+        "reason": "",
+        "text": "replicated log",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1771,
+        "canonicalStart": 1766,
+        "evidenceStatus": "RESOLVED",
+        "quote": "among participating nodes.",
+        "reason": "",
+        "text": "nodes",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1791,
+        "canonicalStart": 1777,
+        "evidenceStatus": "RESOLVED",
+        "quote": "2.3 Replicated Log",
+        "reason": "",
+        "text": "Replicated Log",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1810,
+        "canonicalStart": 1796,
+        "evidenceStatus": "RESOLVED",
+        "quote": "A **replicated log** is an ordered sequence",
+        "reason": "",
+        "text": "replicated log",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1835,
+        "canonicalStart": 1827,
+        "evidenceStatus": "RESOLVED",
+        "quote": "an ordered sequence of entries",
+        "reason": "",
+        "text": "sequence",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1846,
+        "canonicalStart": 1839,
+        "evidenceStatus": "RESOLVED",
+        "quote": "sequence of entries maintained",
+        "reason": "",
+        "text": "entries",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1879,
+        "canonicalStart": 1874,
+        "evidenceStatus": "RESOLVED",
+        "quote": "maintained across multiple nodes.",
+        "reason": "",
+        "text": "nodes",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1892,
+        "canonicalStart": 1888,
+        "evidenceStatus": "RESOLVED",
+        "quote": "In the Raft example",
+        "reason": "",
+        "text": "Raft",
+        "type": "Algorithm"
+      },
+      {
+        "canonicalEnd": 1917,
+        "canonicalStart": 1902,
+        "evidenceStatus": "RESOLVED",
+        "quote": "log replication helps participating nodes",
+        "reason": "",
+        "text": "log replication",
+        "type": "Algorithm"
+      },
+      {
+        "canonicalEnd": 1943,
+        "canonicalStart": 1938,
+        "evidenceStatus": "RESOLVED",
+        "quote": "helps participating nodes converge",
+        "reason": "",
+        "text": "nodes",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1973,
+        "canonicalStart": 1965,
+        "evidenceStatus": "RESOLVED",
+        "quote": "on the same sequence of committed entries.",
+        "reason": "",
+        "text": "sequence",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 1994,
+        "canonicalStart": 1987,
+        "evidenceStatus": "RESOLVED",
+        "quote": "sequence of committed entries.",
+        "reason": "",
+        "text": "entries",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2015,
+        "canonicalStart": 2000,
+        "evidenceStatus": "RESOLVED",
+        "quote": "2.4 Fault Tolerance",
+        "reason": "",
+        "text": "Fault Tolerance",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2033,
+        "canonicalStart": 2018,
+        "evidenceStatus": "RESOLVED",
+        "quote": "**Fault tolerance** is the ability",
+        "reason": "",
+        "text": "Fault tolerance",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2062,
+        "canonicalStart": 2056,
+        "evidenceStatus": "RESOLVED",
+        "quote": "ability of a system to continue",
+        "reason": "",
+        "text": "system",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2105,
+        "canonicalStart": 2098,
+        "evidenceStatus": "RESOLVED",
+        "quote": "providing its intended service",
+        "reason": "",
+        "text": "service",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2122,
+        "canonicalStart": 2114,
+        "evidenceStatus": "RESOLVED",
+        "quote": "despite failures of some components.",
+        "reason": "",
+        "text": "failures",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2141,
+        "canonicalStart": 2131,
+        "evidenceStatus": "RESOLVED",
+        "quote": "failures of some components.",
+        "reason": "",
+        "text": "components",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2154,
+        "canonicalStart": 2143,
+        "evidenceStatus": "RESOLVED",
+        "quote": "Replication can contribute to fault tolerance",
+        "reason": "",
+        "text": "Replication",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2188,
+        "canonicalStart": 2173,
+        "evidenceStatus": "RESOLVED",
+        "quote": "contribute to fault tolerance",
+        "reason": "",
+        "text": "fault tolerance",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2205,
+        "canonicalStart": 2194,
+        "evidenceStatus": "RESOLVED",
+        "quote": "but replication alone does not guarantee it.",
+        "reason": "",
+        "text": "replication",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2310,
+        "canonicalStart": 2306,
+        "evidenceStatus": "RESOLVED",
+        "quote": "| Node | An independent participant |",
+        "reason": "",
+        "text": "Node",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2339,
+        "canonicalStart": 2328,
+        "evidenceStatus": "RESOLVED",
+        "quote": "An independent participant |",
+        "reason": "",
+        "text": "participant",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2351,
+        "canonicalStart": 2344,
+        "evidenceStatus": "RESOLVED",
+        "quote": "| Message | Information exchanged between nodes |",
+        "reason": "",
+        "text": "Message",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": null,
+        "canonicalStart": null,
+        "evidenceStatus": "TEXT_NOT_IN_QUOTE",
+        "quote": "Information exchanged between nodes",
+        "reason": "target text does not occur inside evidence_quote",
+        "text": "information",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2389,
+        "canonicalStart": 2384,
+        "evidenceStatus": "RESOLVED",
+        "quote": "exchanged between nodes |",
+        "reason": "",
+        "text": "nodes",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2397,
+        "canonicalStart": 2394,
+        "evidenceStatus": "RESOLVED",
+        "quote": "| RPC | Remote Procedure Call |",
+        "reason": "",
+        "text": "RPC",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2421,
+        "canonicalStart": 2400,
+        "evidenceStatus": "RESOLVED",
+        "quote": "RPC | Remote Procedure Call |",
+        "reason": "",
+        "text": "Remote Procedure Call",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2435,
+        "canonicalStart": 2426,
+        "evidenceStatus": "RESOLVED",
+        "quote": "| Consensus | Agreement on a value or decision |",
+        "reason": "",
+        "text": "Consensus",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": null,
+        "canonicalStart": null,
+        "evidenceStatus": "TEXT_NOT_IN_QUOTE",
+        "quote": "Agreement on a value or decision",
+        "reason": "target text does not occur inside evidence_quote",
+        "text": "agreement",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": null,
+        "canonicalStart": null,
+        "evidenceStatus": "AMBIGUOUS",
+        "quote": "on a value or decision",
+        "reason": "evidence_quote occurs more than once in the referenced chunk",
+        "text": "value",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2470,
+        "canonicalStart": 2462,
+        "evidenceStatus": "RESOLVED",
+        "quote": "value or decision |",
+        "reason": "",
+        "text": "decision",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2479,
+        "canonicalStart": 2475,
+        "evidenceStatus": "RESOLVED",
+        "quote": "| Raft | A consensus algorithm |",
+        "reason": "",
+        "text": "Raft",
+        "type": "Algorithm"
+      },
+      {
+        "canonicalEnd": 2503,
+        "canonicalStart": 2484,
+        "evidenceStatus": "RESOLVED",
+        "quote": "A consensus algorithm |",
+        "reason": "",
+        "text": "consensus algorithm",
+        "type": "Algorithm"
+      },
+      {
+        "canonicalEnd": 2522,
+        "canonicalStart": 2508,
+        "evidenceStatus": "RESOLVED",
+        "quote": "| Replicated log | An ordered sequence",
+        "reason": "",
+        "text": "Replicated log",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2544,
+        "canonicalStart": 2536,
+        "evidenceStatus": "RESOLVED",
+        "quote": "An ordered sequence of replicated entries",
+        "reason": "",
+        "text": "sequence",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2566,
+        "canonicalStart": 2559,
+        "evidenceStatus": "RESOLVED",
+        "quote": "sequence of replicated entries |",
+        "reason": "",
+        "text": "entries",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2586,
+        "canonicalStart": 2571,
+        "evidenceStatus": "RESOLVED",
+        "quote": "| Fault tolerance | Continued service",
+        "reason": "",
+        "text": "Fault tolerance",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2606,
+        "canonicalStart": 2599,
+        "evidenceStatus": "RESOLVED",
+        "quote": "Continued service despite component failures",
+        "reason": "",
+        "text": "service",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2633,
+        "canonicalStart": 2615,
+        "evidenceStatus": "RESOLVED",
+        "quote": "component failures |",
+        "reason": "",
+        "text": "component failures",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2667,
+        "canonicalStart": 2661,
+        "evidenceStatus": "RESOLVED",
+        "quote": "node-a -> message",
+        "reason": "",
+        "text": "node-a",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2678,
+        "canonicalStart": 2671,
+        "evidenceStatus": "RESOLVED",
+        "quote": "node-a -> message -> node-b",
+        "reason": "",
+        "text": "message",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2688,
+        "canonicalStart": 2682,
+        "evidenceStatus": "RESOLVED",
+        "quote": "message -> node-b",
+        "reason": "",
+        "text": "node-b",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2695,
+        "canonicalStart": 2689,
+        "evidenceStatus": "RESOLVED",
+        "quote": "node-b -> response",
+        "reason": "",
+        "text": "node-b",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2707,
+        "canonicalStart": 2699,
+        "evidenceStatus": "RESOLVED",
+        "quote": "node-b -> response -> node-a",
+        "reason": "",
+        "text": "response",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2717,
+        "canonicalStart": 2711,
+        "evidenceStatus": "RESOLVED",
+        "quote": "response -> node-a",
+        "reason": "",
+        "text": "node-a",
+        "type": "Concept"
+      },
+      {
+        "canonicalEnd": 2768,
+        "canonicalStart": 2756,
+        "evidenceStatus": "RESOLVED",
+        "quote": "illustrate message flow",
+        "reason": "",
+        "text": "message flow",
+        "type": "Concept"
+      }
+    ],
+    "evidenceResolutionRate": 0.9540229885057471,
+    "invalidChunk": 0,
+    "mentions": 87,
+    "quoteNotFound": 0,
+    "resolved": 83,
+    "statuses": {
+      "AMBIGUOUS": 1,
+      "RESOLVED": 83,
+      "TEXT_NOT_IN_QUOTE": 3
+    },
+    "textNotInQuote": 3
+  },
+  "findings": [
+    {
+      "candidate_id": "luna-ctx-0002",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:4377992c6e3a78290bb0c55af2457f71b9e6c6957efe8a64d398f01bb14ec431",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        597,
+        615
+      ],
+      "surface": "distributed system"
+    },
+    {
+      "candidate_id": "luna-ctx-0007",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:dac874882fd01f2c8e4e80d49531e9be589c4b0a1b1ac0d2569d9762cd7f714c",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        829,
+        847
+      ],
+      "surface": "distributed system"
+    },
+    {
+      "candidate_id": "luna-ctx-0003",
+      "category": "OVERLAP_ONLY",
+      "matched_occurrence_id": "gold2:occ:b4c0c7b69a4aaa76596846a9fbf2412440f4f906326a31dd1391a5ccb37861d4",
+      "proposed_type": "Concept",
+      "reason": "intersects gold span but not exact",
+      "span": [
+        659,
+        664
+      ],
+      "surface": "nodes"
+    },
+    {
+      "candidate_id": "luna-ctx-0004",
+      "category": "OVERLAP_ONLY",
+      "matched_occurrence_id": "gold2:occ:c968eeabab945874844306384cf7bee6f0238c954b8f1b24722bbb0b8defc9e0",
+      "proposed_type": "Concept",
+      "reason": "intersects gold span but not exact",
+      "span": [
+        706,
+        711
+      ],
+      "surface": "nodes"
+    },
+    {
+      "candidate_id": "luna-ctx-0006",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:108acda26910ddb7c547436ef35ec6b0c42b7037f908c3a5fcb413cffb94efde",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        777,
+        781
+      ],
+      "surface": "node"
+    },
+    {
+      "candidate_id": "luna-ctx-0008",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:026f59736f229b82e65ddc82b7cc2c40aec6fac0672542e73dfbb111e7c515e3",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        851,
+        855
+      ],
+      "surface": "node"
+    },
+    {
+      "candidate_id": "luna-ctx-0011",
+      "category": "OVERLAP_ONLY",
+      "matched_occurrence_id": "gold2:occ:3dca6bca8bd5a0ce22ac2237d126fae7819562ed8ea8ae1138e608b4359ddaad",
+      "proposed_type": "Concept",
+      "reason": "intersects gold span but not exact",
+      "span": [
+        986,
+        991
+      ],
+      "surface": "nodes"
+    },
+    {
+      "candidate_id": "luna-ctx-0013",
+      "category": "OVERLAP_ONLY",
+      "matched_occurrence_id": "gold2:occ:3c2fd426228a0e434e85a37d7342844da8f9e16936b850c66bd9767e3f563992",
+      "proposed_type": "Concept",
+      "reason": "intersects gold span but not exact",
+      "span": [
+        1052,
+        1057
+      ],
+      "surface": "nodes"
+    },
+    {
+      "candidate_id": "luna-ctx-0014",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:d9755af93f16ee1a83a60b55b72438b8d3bc3df5c516bc24b53d3b2677ddea4c",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1076,
+        1080
+      ],
+      "surface": "node"
+    },
+    {
+      "candidate_id": "luna-ctx-0016",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:201e38aaef05e1f5747aec86e186ec23d70a94c6c308d4fddd12f579db8cb526",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1108,
+        1112
+      ],
+      "surface": "node"
+    },
+    {
+      "candidate_id": "luna-ctx-0017",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:8629e9895a8950e148e45c715a8dcac051fcd2a7ca00a37ce037840f1a907b06",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1128,
+        1132
+      ],
+      "surface": "node"
+    },
+    {
+      "candidate_id": "luna-ctx-0031",
+      "category": "OVERLAP_ONLY",
+      "matched_occurrence_id": "gold2:occ:58ab9924c0af65ccce828a24a465d55eeb1610e8bb90be5459192d95d967ddcf",
+      "proposed_type": "Concept",
+      "reason": "intersects gold span but not exact",
+      "span": [
+        1537,
+        1542
+      ],
+      "surface": "nodes"
+    },
+    {
+      "candidate_id": "luna-ctx-0042",
+      "category": "OVERLAP_ONLY",
+      "matched_occurrence_id": "gold2:occ:d755470d80bafb7bde97fec45b239d9992622b0176fbf7cb0c756cfec97e8dc3",
+      "proposed_type": "Concept",
+      "reason": "intersects gold span but not exact",
+      "span": [
+        1766,
+        1771
+      ],
+      "surface": "nodes"
+    },
+    {
+      "candidate_id": "luna-ctx-0047",
+      "category": "OVERLAP_ONLY",
+      "matched_occurrence_id": "gold2:occ:f944464dd4c6cf317719371656d225271380487106d1472947043f5340d2b0d5",
+      "proposed_type": "Concept",
+      "reason": "intersects gold span but not exact",
+      "span": [
+        1874,
+        1879
+      ],
+      "surface": "nodes"
+    },
+    {
+      "candidate_id": "luna-ctx-0050",
+      "category": "OVERLAP_ONLY",
+      "matched_occurrence_id": "gold2:occ:a97066541744d67ccefa54028853140b472a2300a12e80b202c1cbcd6d8ca972",
+      "proposed_type": "Concept",
+      "reason": "intersects gold span but not exact",
+      "span": [
+        1938,
+        1943
+      ],
+      "surface": "nodes"
+    },
+    {
+      "candidate_id": "luna-ctx-0066",
+      "category": "OVERLAP_ONLY",
+      "matched_occurrence_id": "gold2:occ:f59d7a422e27664e0c2e35472770e893b9460ceefc7e5fda602ccba8dd2a6a30",
+      "proposed_type": "Concept",
+      "reason": "intersects gold span but not exact",
+      "span": [
+        2384,
+        2389
+      ],
+      "surface": "nodes"
+    },
+    {
+      "candidate_id": "luna-ctx-0010",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:896fab959efdba3023c5c757d1445a0a7008e3cf0daec5f49b962b975dd03c82",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        933,
+        940
+      ],
+      "surface": "message"
+    },
+    {
+      "candidate_id": "luna-ctx-0015",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:a1ce32be9ccefb892c756615737a6a141bf7081228585ed56aba315ec737512d",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1089,
+        1096
+      ],
+      "surface": "message"
+    },
+    {
+      "candidate_id": "luna-ctx-0018",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:8f35d8ab90e153a26f9fc484ec37a6f7bf47dcb4a9c61a1d80ab379692a1dc47",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1147,
+        1154
+      ],
+      "surface": "message"
+    },
+    {
+      "candidate_id": "luna-ctx-0087",
+      "category": "OVERLAP_ONLY",
+      "matched_occurrence_id": "gold2:occ:2699e6b95eae39fcfa56161a05032e1a2a370dab16f2d375a655634508059ab5",
+      "proposed_type": "Concept",
+      "reason": "intersects gold span but not exact",
+      "span": [
+        2756,
+        2768
+      ],
+      "surface": "message flow"
+    },
+    {
+      "candidate_id": "luna-ctx-0012",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:6b75e526fb367850075ad0540981b99d446e2387699173e6dbbab290c3171003",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        993,
+        1008
+      ],
+      "surface": "Message passing"
+    },
+    {
+      "candidate_id": "luna-ctx-0021",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:6c893bc6c8d4baec5b1bc2babf9c7e302d5ed180c22082fc8c17805ad9546c4c",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1193,
+        1196
+      ],
+      "surface": "RPC"
+    },
+    {
+      "candidate_id": "luna-ctx-0067",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:d894d40ba78652d1331f5f34934c240244c73189f6b948f1c55f18ac98491a55",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2394,
+        2397
+      ],
+      "surface": "RPC"
+    },
+    {
+      "candidate_id": "luna-ctx-0028",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:5cfc5b3c10510885484d2b615908e825006b734b29a0cce81a54d4d1cf97562a",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1477,
+        1486
+      ],
+      "surface": "Consensus"
+    },
+    {
+      "candidate_id": "luna-ctx-0034",
+      "category": "OVERLAP_ONLY",
+      "matched_occurrence_id": "gold2:occ:f4ff8a4d9bbf21450232e9704c7393438db0197d93d78c7108e7e64a489dfc44",
+      "proposed_type": "Algorithm",
+      "reason": "intersects gold span but not exact",
+      "span": [
+        1573,
+        1592
+      ],
+      "surface": "Consensus protocols"
+    },
+    {
+      "candidate_id": "luna-ctx-0069",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:3c45331da5fa0064b3ddded6295c39c206fdeb747a27b26a2e755df006e025f9",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2426,
+        2435
+      ],
+      "surface": "Consensus"
+    },
+    {
+      "candidate_id": "luna-ctx-0036",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:3284257bdc177d5d08e5920a0c858491844a979b4274d737af011afdd83da3af",
+      "proposed_type": "Algorithm",
+      "reason": "",
+      "span": [
+        1631,
+        1635
+      ],
+      "surface": "Raft"
+    },
+    {
+      "candidate_id": "luna-ctx-0037",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:985bcb60fe9f9bbe8d6ee9259fe07cf4e4649d02f346f3af33ef281df9ca6148",
+      "proposed_type": "Algorithm",
+      "reason": "",
+      "span": [
+        1638,
+        1642
+      ],
+      "surface": "Raft"
+    },
+    {
+      "candidate_id": "luna-ctx-0048",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:7d4cac4c2776203a7b5aba122f1510409c43a2b7e36024244ca93e3363f5ba22",
+      "proposed_type": "Algorithm",
+      "reason": "",
+      "span": [
+        1888,
+        1892
+      ],
+      "surface": "Raft"
+    },
+    {
+      "candidate_id": "luna-ctx-0073",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:df91a3824c9aa05588883c1a038c8abfe3e512c3d6b278a5dc9173c7c02a7618",
+      "proposed_type": "Algorithm",
+      "reason": "",
+      "span": [
+        2475,
+        2479
+      ],
+      "surface": "Raft"
+    },
+    {
+      "candidate_id": "luna-ctx-0039",
+      "category": "EXACT_SPAN_WRONG_TYPE",
+      "matched_occurrence_id": "gold2:occ:94aae3339ba39f0a0db3f55411919328521018eb70eb66421b5e4780ed13bb49",
+      "proposed_type": "Algorithm",
+      "reason": "exact span but incorrect surface/type",
+      "span": [
+        1679,
+        1694
+      ],
+      "surface": "leader election"
+    },
+    {
+      "candidate_id": "luna-ctx-0040",
+      "category": "EXACT_SPAN_WRONG_TYPE",
+      "matched_occurrence_id": "gold2:occ:fd55fe25cf50950fdfef9c4d5c61e6da5528549e5d78d95225e593fe2e88f54c",
+      "proposed_type": "Algorithm",
+      "reason": "exact span but incorrect surface/type",
+      "span": [
+        1699,
+        1714
+      ],
+      "surface": "log replication"
+    },
+    {
+      "candidate_id": "luna-ctx-0049",
+      "category": "EXACT_SPAN_WRONG_TYPE",
+      "matched_occurrence_id": "gold2:occ:952cf6abbb9e35cef4954f7f1b81e63f6bdb53d64ed32a1100aaa5650640f49d",
+      "proposed_type": "Algorithm",
+      "reason": "exact span but incorrect surface/type",
+      "span": [
+        1902,
+        1917
+      ],
+      "surface": "log replication"
+    },
+    {
+      "candidate_id": "luna-ctx-0041",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:831d38fb086f17e30db0c34c677e0131de04c0e744a05e866f88f7f45e047162",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1731,
+        1745
+      ],
+      "surface": "replicated log"
+    },
+    {
+      "candidate_id": "luna-ctx-0044",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:1dfbffbc8f8d925117240e4565daace2c172b27c2b644ebea005a18f834f4128",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1796,
+        1810
+      ],
+      "surface": "replicated log"
+    },
+    {
+      "candidate_id": "luna-ctx-0060",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:f91c8c52acc7222f4e92ff2da2fb0dc1d970e7caf745ccec2c8395dcbfb19582",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2173,
+        2188
+      ],
+      "surface": "fault tolerance"
+    },
+    {
+      "candidate_id": "luna-ctx-0020",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:967f94248aedd84bf92d29ccbae35150ec2699d8b5e4ad825e85fbf569a441a1",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1199,
+        1226
+      ],
+      "surface": "Remote Procedure Call (RPC)"
+    },
+    {
+      "candidate_id": "luna-ctx-0054",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:04c62c22bce668cae77311b5a80a9d61d3dc132efd1c1c1b8aba8577a09989d1",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2018,
+        2033
+      ],
+      "surface": "Fault tolerance"
+    },
+    {
+      "candidate_id": "luna-ctx-0062",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:950c7b387d6e70a48569b5cc1a5c086cd2c4e0f19dd4f691ea6cb79dd0befa33",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2306,
+        2310
+      ],
+      "surface": "Node"
+    },
+    {
+      "candidate_id": "luna-ctx-0064",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:a2e8ce37f60787f247fbce1d794deb245a62d4d4f45e2fbbf769d42f050b5b7e",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2344,
+        2351
+      ],
+      "surface": "Message"
+    },
+    {
+      "candidate_id": "luna-ctx-0075",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:37225cedb49ae671fc217275982d6665ce0e3fce482ad878cfa8071466b2bfde",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2508,
+        2522
+      ],
+      "surface": "Replicated log"
+    },
+    {
+      "candidate_id": "luna-ctx-0078",
+      "category": "EXACT_MATCH",
+      "matched_occurrence_id": "gold2:occ:2dd3ffccfa15581fff5a6e32c8ed7dc42bfc3277eb1b0c42d2649873b87b3cfc",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2571,
+        2586
+      ],
+      "surface": "Fault tolerance"
+    },
+    {
+      "candidate_id": "luna-ctx-0001",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        0,
+        19
+      ],
+      "surface": "Distributed Systems"
+    },
+    {
+      "candidate_id": "luna-ctx-0005",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        768,
+        772
+      ],
+      "surface": "Node"
+    },
+    {
+      "candidate_id": "luna-ctx-0009",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        921,
+        928
+      ],
+      "surface": "Message"
+    },
+    {
+      "candidate_id": "luna-ctx-0019",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1170,
+        1178
+      ],
+      "surface": "response"
+    },
+    {
+      "candidate_id": "luna-ctx-0022",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1258,
+        1265
+      ],
+      "surface": "process"
+    },
+    {
+      "candidate_id": "luna-ctx-0023",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1276,
+        1285
+      ],
+      "surface": "operation"
+    },
+    {
+      "candidate_id": "luna-ctx-0024",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1305,
+        1312
+      ],
+      "surface": "process"
+    },
+    {
+      "candidate_id": "luna-ctx-0025",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1340,
+        1363
+      ],
+      "surface": "communication mechanism"
+    },
+    {
+      "candidate_id": "luna-ctx-0026",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1444,
+        1456
+      ],
+      "surface": "Coordination"
+    },
+    {
+      "candidate_id": "luna-ctx-0027",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1461,
+        1472
+      ],
+      "surface": "Reliability"
+    },
+    {
+      "candidate_id": "luna-ctx-0030",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1506,
+        1513
+      ],
+      "surface": "process"
+    },
+    {
+      "candidate_id": "luna-ctx-0032",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1554,
+        1559
+      ],
+      "surface": "value"
+    },
+    {
+      "candidate_id": "luna-ctx-0033",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1563,
+        1571
+      ],
+      "surface": "decision"
+    },
+    {
+      "candidate_id": "luna-ctx-0035",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1609,
+        1625
+      ],
+      "surface": "replicated state"
+    },
+    {
+      "candidate_id": "luna-ctx-0038",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Algorithm",
+      "reason": "",
+      "span": [
+        1650,
+        1669
+      ],
+      "surface": "consensus algorithm"
+    },
+    {
+      "candidate_id": "luna-ctx-0043",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1777,
+        1791
+      ],
+      "surface": "Replicated Log"
+    },
+    {
+      "candidate_id": "luna-ctx-0045",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1827,
+        1835
+      ],
+      "surface": "sequence"
+    },
+    {
+      "candidate_id": "luna-ctx-0046",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1839,
+        1846
+      ],
+      "surface": "entries"
+    },
+    {
+      "candidate_id": "luna-ctx-0051",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1965,
+        1973
+      ],
+      "surface": "sequence"
+    },
+    {
+      "candidate_id": "luna-ctx-0052",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        1987,
+        1994
+      ],
+      "surface": "entries"
+    },
+    {
+      "candidate_id": "luna-ctx-0053",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2000,
+        2015
+      ],
+      "surface": "Fault Tolerance"
+    },
+    {
+      "candidate_id": "luna-ctx-0055",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2056,
+        2062
+      ],
+      "surface": "system"
+    },
+    {
+      "candidate_id": "luna-ctx-0056",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2098,
+        2105
+      ],
+      "surface": "service"
+    },
+    {
+      "candidate_id": "luna-ctx-0057",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2114,
+        2122
+      ],
+      "surface": "failures"
+    },
+    {
+      "candidate_id": "luna-ctx-0058",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2131,
+        2141
+      ],
+      "surface": "components"
+    },
+    {
+      "candidate_id": "luna-ctx-0059",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2143,
+        2154
+      ],
+      "surface": "Replication"
+    },
+    {
+      "candidate_id": "luna-ctx-0061",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2194,
+        2205
+      ],
+      "surface": "replication"
+    },
+    {
+      "candidate_id": "luna-ctx-0063",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2328,
+        2339
+      ],
+      "surface": "participant"
+    },
+    {
+      "candidate_id": "luna-ctx-0068",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2400,
+        2421
+      ],
+      "surface": "Remote Procedure Call"
+    },
+    {
+      "candidate_id": "luna-ctx-0072",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2462,
+        2470
+      ],
+      "surface": "decision"
+    },
+    {
+      "candidate_id": "luna-ctx-0074",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Algorithm",
+      "reason": "",
+      "span": [
+        2484,
+        2503
+      ],
+      "surface": "consensus algorithm"
+    },
+    {
+      "candidate_id": "luna-ctx-0076",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2536,
+        2544
+      ],
+      "surface": "sequence"
+    },
+    {
+      "candidate_id": "luna-ctx-0077",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2559,
+        2566
+      ],
+      "surface": "entries"
+    },
+    {
+      "candidate_id": "luna-ctx-0079",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2599,
+        2606
+      ],
+      "surface": "service"
+    },
+    {
+      "candidate_id": "luna-ctx-0080",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2615,
+        2633
+      ],
+      "surface": "component failures"
+    },
+    {
+      "candidate_id": "luna-ctx-0081",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2661,
+        2667
+      ],
+      "surface": "node-a"
+    },
+    {
+      "candidate_id": "luna-ctx-0082",
+      "category": "OUT_OF_SCOPE",
+      "matched_occurrence_id": "gold2:occ:0ca316304b399ec5acf20362cc01db1b9668f026ef6281728ca5d8199a261a46",
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2671,
+        2678
+      ],
+      "surface": "message"
+    },
+    {
+      "candidate_id": "luna-ctx-0083",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2682,
+        2688
+      ],
+      "surface": "node-b"
+    },
+    {
+      "candidate_id": "luna-ctx-0084",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2689,
+        2695
+      ],
+      "surface": "node-b"
+    },
+    {
+      "candidate_id": "luna-ctx-0085",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2699,
+        2707
+      ],
+      "surface": "response"
+    },
+    {
+      "candidate_id": "luna-ctx-0086",
+      "category": "AMBIGUOUS",
+      "matched_occurrence_id": null,
+      "proposed_type": "Concept",
+      "reason": "",
+      "span": [
+        2711,
+        2717
+      ],
+      "surface": "node-a"
+    }
+  ],
+  "metrics": {
+    "ambiguous": 40,
+    "candidatesAfterScope": 83,
+    "duplicates": 0,
+    "evidenceInvalid": 0,
+    "exactSpanMatches": 31,
+    "exactSpanRecall": 0.7045454545454546,
+    "exactSpanTypeMatches": 28,
+    "exactSpanTypeRecall": 0.6363636363636364,
+    "exactSpanWrongType": 3,
+    "goldLexicalOccurrences": 44,
+    "invalidCandidates": 0,
+    "mode": "SELECTED_OCCURRENCE",
+    "outOfScope": 1,
+    "overlapOnly": 11,
+    "precision": null,
+    "recall": 0.6363636363636364,
+    "typeAccuracyOnExactSpan": 0.9032258064516129,
+    "unclassified": 0,
+    "validUnannotated": 0
+  },
+  "notes": [],
+  "outcome": "FAIL",
+  "track": "lexical"
+}
