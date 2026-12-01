@@ -2,12 +2,12 @@
   "evidenceClass": "FIXED_DOCUMENT_REPLAY",
   "experimentId": "option-c-stage2-fixed-gold-v3",
   "inputChecksums": {
-    "docs/implementation/it-books/option-c-stage2-protocol.md": "sha256:03f693f8598b8ce638075c5051bd05a3a8fedc86c2d73b2507d0ac7472d69571",
+    "docs/implementation/it-books/option-c-stage2-protocol.md": "sha256:e0bbeaa700d58588e2ccb5bebad45ccf7481c7ac83f45c42aa7cbbdbf46ad45d",
     "evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/revision3/gold-v2-adjudicated.json": "sha256:4c6e4f1910f06d468561600e54bcc2ad3ed49fb1b38f8b3b13d2dcf0cb39d616",
     "evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/revision3/model-runs/gpu7-gpt-6-luna-prompt-v2-8k/evaluated-results.json": "sha256:fc0126bcc0e4d8ee64ae93eb5d2842dda3ff0d88cd179fa6dbe60d6bae8b3e6f",
     "evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/revision3/model-runs/gpu7-gpt-6-luna-prompt-v2-8k/manifest.json": "sha256:d23eb3c114dd1b400256018a6e02b00246f255c043b7a7955ea897befa66cae2",
     "evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/revision3/model-runs/gpu7-gpt-6-luna-prompt-v2-8k/raw-candidates.json": "sha256:ce3f66e230bb3a4f20cb72e961b2d5b494faab474764e31a08df129cbd8e45f8",
-    "evaluation/it-books/synthetic-ingestion-v1/investigations/option-c-stage2/arm-policies.json": "sha256:c020137cf54dc2f23fdec1a6cf2b8bddc35eca088a54eb93c72dcd5c566aaf60",
+    "evaluation/it-books/synthetic-ingestion-v1/investigations/option-c-stage2/arm-policies.json": "sha256:dcba408ae92101c7d9fbeb2f6c017d318b05ffcadf60541bc6decab6fa54a637",
     "evaluation/it-books/synthetic-ingestion-v1/investigations/option-c-stage2/candidate-inventory.json": "sha256:e5c608223ab622fb348301ccc859b72bc3e7c1688cfaeedcbe0107db6194a666",
     "evaluation/it-books/synthetic-ingestion-v1/investigations/option-c-stage2/ontology-v2-fixture.json": "sha256:5a9605048e183a60d67c2a57c39b5e3d43f5341a4c4a959b6cbd24638ada6381",
     "evaluation/it-books/synthetic-ingestion-v1/source/distributed-systems-primer.md": "sha256:db4f2e992df82deb62578b0245eed4e99c04cb6bc16c88674820fbcb73add063"

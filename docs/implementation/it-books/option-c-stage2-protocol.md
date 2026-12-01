@@ -40,6 +40,24 @@ All three arms receive every candidate in the inventory. Every arm must account 
 
 The adapters are deterministic policy projections, not model runs. They test what each architecture can preserve given the same candidates.
 
+A's re-extraction cost is architectural: the ontology slice is part of extraction context, so changing the ontology requires a new extraction run. B and C keep source assertions independent and therefore re-align the same captured candidates.
+
+## Conflict and candidate accounting
+
+Every arm reports an explicit candidate accountability count: accepted + excluded must equal the shared inventory.
+
+Every measured conflict retains the original candidate ID, occurrence ID, surface, span, proposed type, Gold type, evidence generation, and projection digest. Conflict preservation changes only the alignment status, not assertion identity or evidence.
+
+## Historical provenance audit
+
+The Stage 2 inputs pin the source run manifest, raw candidates, and evaluated results by digest. Candidate-level `evidenceGeneration` fields are preserved exactly as captured.
+
+The frozen V3 candidates contain a hardcoded `evidenceGeneration` value (`gpu7-gpt-6-luna-context-v1`) that does not match the run package (`gpu7-gpt-6-luna-prompt-v2-8k`). Stage 2 reports this as a provenance mismatch and treats the pinned run manifest as authoritative. It does not silently rewrite the field.
+
+## Shared baseline scoring
+
+The 28/44 exact-match result is a shared captured-candidate baseline. It is not an A/B/C comparative score and must not be used to rank semantic discovery.
+
 ## Dimensions
 
 | Dimension | Status |

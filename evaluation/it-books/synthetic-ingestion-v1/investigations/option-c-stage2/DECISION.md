@@ -10,18 +10,23 @@ Evidence class: `FIXED_DOCUMENT_REPLAY`.
 - B and C preserve 3/3 measured conflicts and are re-extraction-free.
 - Entity resolution, derived facts, and repeated alignment execution history are not captured, so those dimensions are not scored.
 
-## Decision
+## Architectural conclusion
 
-- A is rejected for the Option C architecture direction on measured re-alignment and conflict behavior.
+- Separating source assertions from ontology interpretation is supported.
 - B and C are indistinguishable on the dimensions this replay can measure.
-- C remains the design direction from Stage 1 because it carries versioned alignment and append-only execution history by contract, but Stage 2 did **not** measure those advantages on this material.
+- The incremental value of STP guidance over B is **not demonstrated**.
+- C is retained only as the design direction because it carries versioned alignment and append-only execution history by contract; Stage 2 did not measure those advantages.
+
+## Provenance finding
+
+The captured candidates preserve identity, evidence generation, and projection digest. However, the frozen candidate-level `evidenceGeneration` field is hardcoded to `gpu7-gpt-6-luna-context-v1` while the run package is `gpu7-gpt-6-luna-prompt-v2-8k`. Stage 2 records this mismatch and treats the pinned run manifest as authoritative. It does not rewrite the captured field.
 
 ## Unresolved trade-offs
 
-- The captured candidates are identical across arms, so semantic discovery is inconclusive.
+- All arms receive the same captured candidates, so semantic discovery is inconclusive.
 - No entity-resolution, derived-fact, or repeated-alignment-execution artifacts exist for this material.
-- Stage 2 does not establish that C or B produces better assertions than A with any model.
+- Stage 2 does not establish that C produces better assertions than B or A with any model.
 
 ## Gate
 
-No Stage 3 model evaluation, production graph change, Gold mutation, or implementation proposal is authorized by this result. If semantic discovery becomes decision-critical, Stage 3 requires separate authorization and must retain this Stage 2 baseline.
+No Stage 3 model evaluation, production graph change, Gold mutation, or implementation proposal is authorized by this result. The next step is a focused B-versus-C design experiment on deterministic fixtures that define what STP guidance is expected to improve.

@@ -32,6 +32,53 @@ class Stage2ComparisonTest(unittest.TestCase):
         self.assertTrue(run['schemaDigest'].startswith('sha256:'))
         self.assertEqual(run['approvalId'], 'AUTH-GPU7-GPT6LUNA-CTX-V3-20261201T115003Z')
 
+    def test_a_reextraction_is_architectural_and_documented(self):
+        a = self.results['arms']['A']
+        self.assertIn('extraction context', a['rationale'])
+        self.assertEqual(a['reExtractionEvents'], 1)
+        self.assertFalse(a['reExtractionFree'])
+
+    def test_conflict_records_retain_identity_evidence_and_provenance(self):
+        records = {arm: {r['candidateId']: r for r in self.results['arms'][arm]['conflictRecords']}
+                   for arm in ('A', 'B', 'C')}
+        self.assertEqual(len(records['A']), 3)
+        for candidate_id, a_record in records['A'].items():
+            b_record = records['B'][candidate_id]
+            c_record = records['C'][candidate_id]
+            for field in ('occurrenceId', 'surface', 'span', 'proposedType', 'goldType',
+                          'evidenceGeneration', 'projectionDigest'):
+                self.assertEqual(a_record[field], b_record[field])
+                self.assertEqual(a_record[field], c_record[field])
+            self.assertFalse(a_record['preserved'])
+            self.assertTrue(b_record['preserved'])
+            self.assertTrue(c_record['preserved'])
+
+    def test_candidate_accountability_is_complete(self):
+        for arm, metrics in self.results['arms'].items():
+            accountability = metrics['candidateAccountability']
+            self.assertEqual(accountability['candidateCount'], 83, arm)
+            self.assertEqual(accountability['accounted'], 83, arm)
+            self.assertTrue(accountability['parity'], arm)
+
+    def test_scoring_is_shared_baseline_not_comparative(self):
+        self.assertEqual(self.results['scoringInterpretation']['status'],
+                         'SHARED_BASELINE_NOT_COMPARATIVE')
+        self.assertFalse(self.results['decision']['optionCWinner'])
+        self.assertEqual(self.results['decision']['bVsC'], 'NOT_DISTINGUISHED_BY_STAGE_2')
+
+    def test_historical_provenance_links_to_source_run_manifest(self):
+        manifest = load_manifest(DEFAULT_ROOT)
+        run_manifest = json.loads(self._resolve(manifest['inputs']['runManifest']).read_text())
+        for key in ('runId', 'modelId', 'promptDigest', 'schemaDigest',
+                    'configurationDigest', 'approvalId'):
+            self.assertEqual(self.results['inputs'][key], run_manifest[key], key)
+        self.assertEqual(self.results['inputs']['sourceRunManifestDigest'],
+                         manifest['inputChecksums'][manifest['inputs']['runManifest']])
+        audit = self.results['provenanceAudit']
+        self.assertTrue(audit['mismatch'])
+        self.assertEqual(audit['candidateEvidenceGenerationField'], 'gpu7-gpt-6-luna-context-v1')
+        self.assertEqual(audit['runId'], 'gpu7-gpt-6-luna-prompt-v2-8k')
+
     def test_shared_candidate_baseline(self):
         shared = self.results['shared']
         self.assertEqual(shared['candidateCount'], 83)

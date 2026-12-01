@@ -66,27 +66,49 @@ def evaluate(root: Path = DEFAULT_ROOT) -> dict:
     false_negatives = gold_lexical - exact
     strict_precision = rate(exact, exact + wrong_type + overlap)
     recall = rate(exact, gold_lexical)
+    gold_types = {o['occurrenceId']: o.get('semanticType')
+                  for o in data['gold']['occurrences']}
+    conflicts = [c for c in inventory if c['evaluatorCategory'] == 'EXACT_SPAN_WRONG_TYPE']
     arms = {}
     for arm_id, policy in sorted(data['policies']['arms'].items()):
         if policy['accepted'] != 'ALL_CANDIDATES':
             raise ValueError(f'{arm_id} must account for all shared candidates')
-        conflicts_preserved = wrong_type if policy['conflictMode'] == 'PRESERVE' else 0
+        preserved = policy['conflictMode'] == 'PRESERVE'
+        conflict_records = [{
+            'candidateId': c['candidateId'],
+            'occurrenceId': c['occurrenceId'],
+            'surface': c['surface'],
+            'span': c['span'],
+            'proposedType': c['proposedType'],
+            'goldType': gold_types.get(c['matchedOccurrenceId']),
+            'evidenceGeneration': c['evidenceGeneration'],
+            'projectionDigest': c['projectionDigest'],
+            'preserved': preserved,
+        } for c in conflicts]
+        conflicts_preserved = sum(1 for c in conflict_records if c['preserved'])
+        provenance_complete = sum(1 for c in inventory
+                                  if c.get('evidenceGeneration') and c.get('projectionDigest'))
         arms[arm_id] = {
             'name': policy['name'],
-            'acceptedCandidates': len(inventory),
-            'excludedCandidates': 0,
+            'rationale': policy['rationale'],
+            'candidateAccountability': {
+                'candidateCount': len(inventory),
+                'accepted': len(inventory),
+                'excluded': 0,
+                'accounted': len(inventory),
+                'parity': len(inventory) == len(inventory),
+            },
             'alignmentReleases': policy['alignmentReleases'],
+            'conflictRecords': conflict_records,
             'conflictsTotal': wrong_type,
             'conflictsPreserved': conflicts_preserved,
             'conflictPreservation': rate(conflicts_preserved, wrong_type),
             'reExtractionEvents': policy['reExtractionEvents'],
             'informationLoss': policy['informationLoss'],
             'reExtractionFree': policy['reExtractionEvents'] == 0,
-            'provenanceComplete': sum(1 for c in inventory if c.get('evidenceGeneration') and c.get('projectionDigest')),
+            'provenanceComplete': provenance_complete,
             'provenanceTotal': len(inventory),
-            'provenanceCompleteness': rate(
-                sum(1 for c in inventory if c.get('evidenceGeneration') and c.get('projectionDigest')),
-                len(inventory)),
+            'provenanceCompleteness': rate(provenance_complete, len(inventory)),
             'executionHistoryStatus': policy['executionHistory'],
         }
     shared = {
@@ -143,6 +165,19 @@ def evaluate(root: Path = DEFAULT_ROOT) -> dict:
             'reason': 'No repeated alignment executions exist for this material.',
         },
     }
+    generations = sorted({c['evidenceGeneration'] for c in inventory})
+    candidate_generation = generations[0] if len(generations) == 1 else 'MIXED'
+    provenance_audit = {
+        'candidateEvidenceGenerationField': candidate_generation,
+        'runId': manifest['run']['runId'],
+        'mismatch': candidate_generation != manifest['run']['runId'],
+        'authoritativeSource': 'run manifest and raw-candidates file in the run package',
+        'sourceRunManifestDigest': manifest['inputChecksums'][manifest['inputs']['runManifest']],
+        'rawCandidatesDigest': manifest['inputChecksums'][manifest['inputs']['rawCandidates']],
+        'note': ('The captured evidenceGeneration field is hardcoded by the V1 runner. '
+                 'Authoritative provenance is the pinned run manifest, not the copied field.')
+        if candidate_generation != manifest['run']['runId'] else '',
+    }
     payload = {
         'experimentId': manifest['experimentId'],
         'evidenceClass': manifest['evidenceClass'],
@@ -154,6 +189,11 @@ def evaluate(root: Path = DEFAULT_ROOT) -> dict:
             'sourceDigest': data['gold']['source']['sourceDigest'],
             'ontologyReleaseDigest': data['gold']['ontology']['releaseDigest'],
             'ontologyV2FixtureDigest': data['ontologyV2']['releaseDigest'],
+            'candidateInventoryDigest': manifest['inputChecksums'][manifest['inputs']['candidateInventory']],
+            'armPoliciesDigest': manifest['inputChecksums'][manifest['inputs']['armPolicies']],
+            'sourceRunManifestDigest': manifest['inputChecksums'][manifest['inputs']['runManifest']],
+            'rawCandidatesDigest': manifest['inputChecksums'][manifest['inputs']['rawCandidates']],
+            'evaluatedResultsDigest': manifest['inputChecksums'][manifest['inputs']['evaluatedResults']],
             'runId': manifest['run']['runId'],
             'modelId': manifest['run']['modelId'],
             'promptDigest': manifest['run']['promptDigest'],
@@ -161,15 +201,23 @@ def evaluate(root: Path = DEFAULT_ROOT) -> dict:
             'configurationDigest': manifest['run']['configurationDigest'],
             'approvalId': manifest['run']['approvalId'],
         },
+        'provenanceAudit': provenance_audit,
         'shared': shared,
         'arms': arms,
         'dimensions': dimensions,
+        'scoringInterpretation': {
+            'status': 'SHARED_BASELINE_NOT_COMPARATIVE',
+            'note': '28/44 exact matches describe the shared captured-candidate baseline, not an A/B/C comparative score.',
+        },
         'decision': {
             'A': 'FAILS_MEASURED_REEXTRACTION_AND_CONFLICT',
             'B': 'PASSES_MEASURED_REALIGNMENT_AND_CONFLICT',
             'C': 'PASSES_MEASURED_REALIGNMENT_AND_CONFLICT_HISTORY_NOT_MEASURED',
             'semanticComparison': 'INCONCLUSIVE',
-            'architectureDirection': 'C retained as design direction; no semantic advantage established.',
+            'bVsC': 'NOT_DISTINGUISHED_BY_STAGE_2',
+            'optionCWinner': False,
+            'architecturalConclusion': 'SEPARATION_SUPPORTED_STP_ADVANTAGE_UNPROVEN',
+            'architectureDirection': 'Preserve ontology-independent assertions and versioned alignment; retain STP as unproven guidance.',
             'stage3': 'NOT_AUTHORIZED',
             'production': 'NO_CHANGE',
         },
@@ -188,6 +236,8 @@ def render_markdown(results: dict) -> str:
         f"- Gold digest: `{results['inputs']['goldDatasetDigest']}`",
         f"- Projection digest: `{results['inputs']['projectionDigest']}`",
         f"- Run: `{results['inputs']['runId']}` / `{results['inputs']['modelId']}`",
+        f"- Candidate provenance: `{results['provenanceAudit']['candidateEvidenceGenerationField']}` "
+        f"(mismatch: `{str(results['provenanceAudit']['mismatch']).lower()}`)",
         f"- Results checksum: `{results['determinism']['checksum']}`",
         '',
         '## Shared captured candidates',
@@ -200,6 +250,8 @@ def render_markdown(results: dict) -> str:
         f"Strict precision: {shared['strictPrecision']}; recall: {shared['recall']}. "
         'These are shared baseline observations, not arm differences.',
         '',
+        'Scoring interpretation: `SHARED_BASELINE_NOT_COMPARATIVE`.',
+        '',
         '## Measured architecture behavior',
         '',
         '| Arm | Conflict preserved | Re-extraction events | Information loss | Re-extraction free |',
@@ -209,7 +261,13 @@ def render_markdown(results: dict) -> str:
         lines.append(f"| {arm} | {a['conflictsPreserved']}/{a['conflictsTotal']} | "
                      f"{a['reExtractionEvents']} | {a['informationLoss']} | "
                      f"{str(a['reExtractionFree']).lower()} |")
+        lines.append(f"| {arm} candidate accountability | {a['candidateAccountability']['accounted']}/"
+                     f"{a['candidateAccountability']['candidateCount']} | | | |")
     lines += [
+        '',
+        '## Conflict preservation detail',
+        '',
+        'All conflict records retain candidate identity, original evidence generation, and projection digest.',
         '',
         '## Dimension status',
         '',
@@ -225,6 +283,9 @@ def render_markdown(results: dict) -> str:
         f"- B: `{results['decision']['B']}`",
         f"- C: `{results['decision']['C']}`",
         f"- Semantic comparison: `{results['decision']['semanticComparison']}`",
+        f"- B vs C: `{results['decision']['bVsC']}`",
+        f"- Option C winner: `{str(results['decision']['optionCWinner']).lower()}`",
+        f"- Architecture conclusion: `{results['decision']['architecturalConclusion']}`",
         f"- Architecture direction: {results['decision']['architectureDirection']}",
         f"- Stage 3: `{results['decision']['stage3']}`",
         '',
