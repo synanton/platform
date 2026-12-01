@@ -10,6 +10,8 @@ import sys
 import time
 import urllib.error
 import urllib.request
+
+import yaml
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -346,8 +348,53 @@ def _blocked(out_dir, manifest, calls, reason):
     return postflight
 
 
+class ApprovalError(ValueError):
+    pass
+
+
+def verify_v3_approval(path: Path, prompt_digest: str, schema_digest: str,
+                       canonical_digest: str, gold_digest: str) -> dict:
+    path = Path(path)
+    if not path.is_file():
+        raise ApprovalError(f'approval artifact not found: {path}')
+    approval = yaml.safe_load(path.read_text())
+    expected = {
+        'status': 'APPROVED',
+        'experiment_id': 'E2-GPU7-GPT6LUNA-CTX-V3',
+        'provider': 'opencode',
+        'model': 'gpt-6-luna',
+        'canonical_model_id': 'openai/gpt-6-luna',
+        'api': 'responses',
+        'base_url': 'https://opencode.ai/inference/openai/v1',
+        'calls_max': 2,
+        'input_tokens_max': 8000,
+        'output_tokens_max': 16384,
+        'spend_usd_max': 0.25,
+        'fallback': 'NONE',
+        'reasoning_effort': 'none',
+    }
+    for field, value in expected.items():
+        if approval.get(field) != value:
+            raise ApprovalError(f'approval {field} mismatch: {approval.get(field)!r} != {value!r}')
+    if not approval.get('authorization_id'):
+        raise ApprovalError('approval authorization_id is missing')
+    evaluation = approval.get('evaluation') or {}
+    if evaluation.get('dataset_digest') != gold_digest:
+        raise ApprovalError('approval Gold digest mismatch')
+    if evaluation.get('scope') != 'LEXICAL_ONLY':
+        raise ApprovalError('approval scope mismatch')
+    preflight = approval.get('preflight') or {}
+    if preflight.get('prompt_sha256') != prompt_digest[len('sha256:'):]:
+        raise ApprovalError('approval prompt digest mismatch')
+    if preflight.get('schema_sha256') != schema_digest[len('sha256:'):]:
+        raise ApprovalError('approval schema digest mismatch')
+    if preflight.get('canonical_sha256') != canonical_digest[len('sha256:'):]:
+        raise ApprovalError('approval canonical digest mismatch')
+    return approval
+
+
 def run(out_dir: Path, approval_id: str, occurrence: bool = False,
-        prompt_v2: bool = False) -> dict:
+        prompt_v2: bool = False, approval_file: Path | None = None) -> dict:
     global RUN_ID, APPROVAL_RECORD, PROMPT_VARIANT
     if prompt_v2:
         RUN_ID = PROMPT_V2_RUN_ID
@@ -392,6 +439,10 @@ def run(out_dir: Path, approval_id: str, occurrence: bool = False,
     canonical_digest = _digest(canonical)
     if canonical_digest != gold['source']['canonicalProjection']['digest']:
         raise ValueError('canonical digest mismatch')
+    if prompt_v2:
+        verify_v3_approval(
+            Path(approval_file) if approval_file else Path(PROMPT_V2_APPROVAL_RECORD),
+            prompt_digest, schema_digest, canonical_digest, gold['datasetDigest'])
     try:
         assert_input_cap(prompt, PROBE_TEXT)
         assert_input_cap(prompt, canonical)
@@ -450,6 +501,14 @@ def run(out_dir: Path, approval_id: str, occurrence: bool = False,
                              calls, total_cost, 'BLOCKED', canonical_digest)
         return _blocked(out_dir, manifest, calls, f'probe failed: {error}')
 
+    if total_cost + precall_estimate() > MAX_SPEND_USD:
+        record = {'callId': 'extraction-02', 'error': 'pre-call spend estimate exceeds cap',
+                  'timestamp': _utc_now(), 'inputTokens': 0, 'outputTokens': 0,
+                  'reasoningTokens': 0, 'costUsd': 0.0}
+        calls.append(record)
+        manifest = _manifest(gold, validation, prompt_digest, schema_digest, approval_id,
+                             calls, total_cost, 'BLOCKED', canonical_digest)
+        return _blocked(out_dir, manifest, calls, 'pre-call spend estimate exceeds cap')
     extraction_payload = build_payload(prompt, schema, CHUNK_ID, canonical)
     try:
         status, data, headers, latency = _post(extraction_payload, key)
@@ -548,6 +607,7 @@ def main(argv=None):
     parser.add_argument('--execute', action='store_true')
     parser.add_argument('--occurrence', action='store_true')
     parser.add_argument('--prompt-v2', action='store_true')
+    parser.add_argument('--approval-file', type=Path)
     parser.add_argument('--finalize-raw', action='store_true')
     args = parser.parse_args(argv)
     if args.finalize_raw:
@@ -560,7 +620,8 @@ def main(argv=None):
         return 0
     print(json.dumps(run(args.out, args.approval_id or '',
                          occurrence=args.occurrence or args.prompt_v2,
-                         prompt_v2=args.prompt_v2), indent=2, sort_keys=True))
+                         prompt_v2=args.prompt_v2,
+                         approval_file=args.approval_file), indent=2, sort_keys=True))
     return 0
 
 

@@ -70,3 +70,8 @@ The readiness gate passes with 0 provider calls:
 A new durable owner authorization is required. The previous 8K authorization
 `AUTH-GPU7-GPT6LUNA-CTX-V2-8K-20261130T165204Z` is consumed and cannot authorize
 this prompt-v2 run.
+
+The runner verifies `authorization-approval-luna-prompt-v2.yaml` before any provider
+request: status, experiment ID, provider/model/API, 2 calls, 8K/16K caps, $0.25 cap,
+fallback NONE, lexical-only scope, Gold digest, and prompt/schema/canonical digests.
+A missing or mismatched approval fails closed before any network call.

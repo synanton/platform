@@ -22,6 +22,7 @@
 | binder_resolves_complete_fixture | True |
 | binder_rejects_invalid_quote | True |
 | prompt_digest_pinned | True |
+| approval_boundary_fails_closed | True |
 
 ## Pins
 

@@ -1,5 +1,6 @@
 {
   "checks": {
+    "approval_boundary_fails_closed": true,
     "binder_rejects_invalid_quote": true,
     "binder_resolves_complete_fixture": true,
     "combined_overlap_rejected": true,

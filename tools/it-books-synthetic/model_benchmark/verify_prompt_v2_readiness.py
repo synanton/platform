@@ -17,6 +17,7 @@ from surface_policy import (
     POLICY_VERSION, find_overlapping_positive, is_full_token_span,
     validate_exact_surface,
 )
+from gpu7_luna_experiment import ApprovalError, verify_v3_approval
 
 PROMPT = Path('docs/research/external-models/occurrence-enumeration/occurrence-prompt-v2.txt')
 SCHEMA = Path('tools/it-books-synthetic/model_benchmark/contracts/lexical-mentions-context-v1.schema.json')
@@ -81,6 +82,14 @@ def run_gate() -> dict:
     checks['binder_rejects_invalid_quote'] = invalid[0].evidence_status is EvidenceStatus.QUOTE_NOT_FOUND
 
     checks['prompt_digest_pinned'] = digest(PROMPT) == EXPECTED_PROMPT_DIGEST
+
+    # Runner must fail closed without a matching durable approval artifact.
+    try:
+        verify_v3_approval(Path('/nonexistent/approval.yaml'), digest(PROMPT),
+                           digest(SCHEMA), 'sha256:' + '0' * 64, GOLD_DIGEST)
+        checks['approval_boundary_fails_closed'] = False
+    except ApprovalError:
+        checks['approval_boundary_fails_closed'] = True
     status = 'PASS' if all(checks.values()) else 'FAIL'
     return {
         'status': status,

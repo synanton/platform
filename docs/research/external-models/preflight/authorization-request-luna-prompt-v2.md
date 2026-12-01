@@ -27,6 +27,14 @@ The prompt contract changed to exact surfaces, independent heading/body occurren
 combined-expression boundaries, and stronger type discipline. The previous 8K
 authorization is consumed.
 
+## Execution boundary
+
+The runner verifies the durable approval artifact before any provider request. It
+requires `authorization-approval-luna-prompt-v2.yaml` with `status: APPROVED`, the
+exact experiment ID and authorization ID, 8K/16K limits, 2 calls, $0.25 cap, no
+fallback, lexical-only Gold rev3, and matching prompt/schema/canonical digests.
+Missing or mismatched approval fails closed before any network call.
+
 ## Explicit non-authorizations
 
 - No Astra/Sol or other model.
