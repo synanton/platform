@@ -179,6 +179,9 @@ Important negative findings:
 
 ## 9. Proposed conceptual models A, B, C
 
+The Option C design contract is developed in
+[`docs/implementation/it-books/option-c-architecture.md`](../implementation/it-books/option-c-architecture.md).
+
 ### A. Ontology-guided extraction
 
 ```mermaid
