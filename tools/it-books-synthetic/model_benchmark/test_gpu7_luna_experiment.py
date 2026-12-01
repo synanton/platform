@@ -20,6 +20,12 @@ class LunaContractTest(unittest.TestCase):
         self.assertEqual('sha256:' + hashlib.sha256(OCCURRENCE_PROMPT.read_bytes()).hexdigest(),
                          EXPECTED_OCCURRENCE_PROMPT_DIGEST)
 
+    def test_prompt_v2_digest(self):
+        import hashlib
+        from gpu7_luna_experiment import PROMPT_V2, EXPECTED_PROMPT_V2_DIGEST
+        self.assertEqual('sha256:' + hashlib.sha256(PROMPT_V2.read_bytes()).hexdigest(),
+                         EXPECTED_PROMPT_V2_DIGEST)
+
 
 class LunaPayloadTest(unittest.TestCase):
     def test_responses_payload(self):

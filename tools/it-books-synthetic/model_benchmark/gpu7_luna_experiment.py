@@ -30,6 +30,7 @@ GOLD = REPO / 'evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2
 CANONICAL = REPO / 'evaluation/it-books/synthetic-ingestion-v1/investigations/v6a3/data/canonical-text.txt'
 PROMPT = REPO / 'docs/research/external-models/preflight/lexical-context-prompt-v1.txt'
 OCCURRENCE_PROMPT = REPO / 'docs/research/external-models/occurrence-enumeration/occurrence-prompt-v1.txt'
+PROMPT_V2 = REPO / 'docs/research/external-models/occurrence-enumeration/occurrence-prompt-v2.txt'
 SCHEMA = REPO / 'tools/it-books-synthetic/model_benchmark/contracts/lexical-mentions-context-v1.schema.json'
 DEFAULT_OUT = REPO / 'evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/revision3/model-runs/gpu7-gpt-6-luna-context-v1'
 MODEL = 'gpt-6-luna'
@@ -47,13 +48,17 @@ PRICE_IN_PER_M = 0.10
 PRICE_OUT_PER_M = 0.50
 EXPECTED_PROMPT_DIGEST = 'sha256:561f885ef1212317d586f1823180061c4dc9a04c884be147008cfaa8b5cec002'
 EXPECTED_OCCURRENCE_PROMPT_DIGEST = 'sha256:9532b18dde7254e45b60ce615ef84c16c2aa905a5d6be7b755d9bf863945bd72'
+EXPECTED_PROMPT_V2_DIGEST = 'sha256:3dd9412bc9bbff63ea25e6002416a6872980bd21e63a58ab0247a0749dc79f63'
 EXPECTED_SCHEMA_DIGEST = 'sha256:c339e91ff988075754ee159139e2194d118214078cb35c95673ae9037fe85475'
 CONTEXT_RUN_ID = 'gpu7-gpt-6-luna-context-v1'
 OCCURRENCE_RUN_ID = 'gpu7-gpt-6-luna-occurrence-v2'
+PROMPT_V2_RUN_ID = 'gpu7-gpt-6-luna-prompt-v2-8k'
 CONTEXT_APPROVAL_RECORD = 'docs/research/external-models/preflight/authorization-approval-luna.yaml'
 OCCURRENCE_APPROVAL_RECORD = 'docs/research/external-models/preflight/authorization-approval-luna-occurrence.yaml'
+PROMPT_V2_APPROVAL_RECORD = 'docs/research/external-models/preflight/authorization-approval-luna-prompt-v2.yaml'
 RUN_ID = CONTEXT_RUN_ID
 APPROVAL_RECORD = CONTEXT_APPROVAL_RECORD
+PROMPT_VARIANT = 'v1'
 
 
 class ProviderError(RuntimeError):
@@ -231,6 +236,7 @@ def _manifest(gold, validation, prompt_digest, schema_digest, approval_id,
             'baseUrl': BASE_URL, 'scope': 'LEXICAL_ONLY', 'maxCalls': MAX_CALLS,
             'inputCap': INPUT_CAP, 'outputCap': OUTPUT_CAP,
             'reasoningEffort': 'none', 'binder': 'contextual-v1',
+            'promptVariant': PROMPT_VARIANT,
         }),
         'harnessVersion': 'gold-v2-luna-runner-v1',
         'createdAt': created_at or _utc_now(),
@@ -340,18 +346,35 @@ def _blocked(out_dir, manifest, calls, reason):
     return postflight
 
 
-def run(out_dir: Path, approval_id: str, occurrence: bool = False) -> dict:
-    global RUN_ID, APPROVAL_RECORD
-    RUN_ID = OCCURRENCE_RUN_ID if occurrence else CONTEXT_RUN_ID
-    APPROVAL_RECORD = OCCURRENCE_APPROVAL_RECORD if occurrence else CONTEXT_APPROVAL_RECORD
+def run(out_dir: Path, approval_id: str, occurrence: bool = False,
+        prompt_v2: bool = False) -> dict:
+    global RUN_ID, APPROVAL_RECORD, PROMPT_VARIANT
+    if prompt_v2:
+        RUN_ID = PROMPT_V2_RUN_ID
+        APPROVAL_RECORD = PROMPT_V2_APPROVAL_RECORD
+        PROMPT_VARIANT = 'v2'
+    elif occurrence:
+        RUN_ID = OCCURRENCE_RUN_ID
+        APPROVAL_RECORD = OCCURRENCE_APPROVAL_RECORD
+        PROMPT_VARIANT = 'v1-occurrence'
+    else:
+        RUN_ID = CONTEXT_RUN_ID
+        APPROVAL_RECORD = CONTEXT_APPROVAL_RECORD
+        PROMPT_VARIANT = 'v1'
     if not approval_id:
         raise ValueError('approval-id is required for execution')
     out_dir = Path(out_dir)
     if out_dir.exists() and any(out_dir.iterdir()):
         raise FileExistsError(f'refusing to overwrite {out_dir}')
-    prompt_path = OCCURRENCE_PROMPT if occurrence else PROMPT
-    expected_prompt_digest = (EXPECTED_OCCURRENCE_PROMPT_DIGEST if occurrence
-                              else EXPECTED_PROMPT_DIGEST)
+    if prompt_v2:
+        prompt_path = PROMPT_V2
+        expected_prompt_digest = EXPECTED_PROMPT_V2_DIGEST
+    elif occurrence:
+        prompt_path = OCCURRENCE_PROMPT
+        expected_prompt_digest = EXPECTED_OCCURRENCE_PROMPT_DIGEST
+    else:
+        prompt_path = PROMPT
+        expected_prompt_digest = EXPECTED_PROMPT_DIGEST
     prompt = prompt_path.read_text()
     schema = json.loads(SCHEMA.read_text())
     prompt_digest = _digest(prompt)
@@ -524,6 +547,7 @@ def main(argv=None):
     parser.add_argument('--approval-id')
     parser.add_argument('--execute', action='store_true')
     parser.add_argument('--occurrence', action='store_true')
+    parser.add_argument('--prompt-v2', action='store_true')
     parser.add_argument('--finalize-raw', action='store_true')
     args = parser.parse_args(argv)
     if args.finalize_raw:
@@ -534,8 +558,9 @@ def main(argv=None):
                           'preCallEstimateUsd': precall_estimate(), 'maxCalls': MAX_CALLS,
                           'message': 'No provider call made.'}, indent=2))
         return 0
-    print(json.dumps(run(args.out, args.approval_id or '', occurrence=args.occurrence),
-                     indent=2, sort_keys=True))
+    print(json.dumps(run(args.out, args.approval_id or '',
+                         occurrence=args.occurrence or args.prompt_v2,
+                         prompt_v2=args.prompt_v2), indent=2, sort_keys=True))
     return 0
 
 
