@@ -62,14 +62,15 @@ assertionId = "syn:assertion:" + sha256(canonical_json({
   sourceFormat,
   chunkId,
   evidence: {quote, subjectSpan, relationSpan, objectSpan},
-  assertionPayload: {subject, relationPhrase, object/value, qualifiers, modality, polarity, attribution, uncertainty},
-  extractionProducer: {kind, id, generation, configurationDigest}
+  assertionPayload: {subject, relationPhrase, object/value, qualifiers, modality, polarity, attribution, uncertainty}
 }))
 ```
 
-- Stable across ontology alignment, entity resolution, graph materialisation, and ontology release changes.
-- Changes when the source identity, evidence, assertion payload, or extraction generation changes.
-- Does not include model provider, prompt text, ontology release, entity ID, alignment ID, or graph fact ID.
+- Stable across ontology alignment, entity resolution, graph materialisation, ontology release changes, and re-extraction when the source identity, evidence, and assertion payload are unchanged.
+- Changes when the source version, evidence, or assertion payload changes.
+- Does not include model provider, prompt version, extraction generation, ontology release, entity ID, alignment ID, or graph fact ID.
+- Model/prompt/configuration provenance is recorded on the assertion record but is not identity-bearing.
+- A changed source version produces a new assertion occurrence. A changed interpretation of the same immutable source occurrence preserves assertion identity.
 - A correction that changes the source assertion is a **new assertion** with `supersedes` pointing to the prior assertion; the prior record remains.
 
 ### 4.2 Record
@@ -165,6 +166,7 @@ Alignment record fields:
 - subject class, property, direction, object class/value, constraints;
 - confidence, rationale, and basis fingerprint;
 - status: `CANDIDATE`, `ACCEPTED`, `REJECTED`, `DISPUTED`, `SUPERSEDED`;
+- execution provenance: alignment producer kind/id, configuration digest, run ID, timestamps;
 - reviewer, timestamps, supersedes, and conflicts;
 - evidence references copied from the assertion, never rewritten.
 
@@ -172,9 +174,11 @@ Rules:
 
 1. One assertion may have multiple alignment records across ontology releases.
 2. Within one ontology release and alignment policy, an accepted alignment is unique; incompatible candidates become `DISPUTED`.
-3. A no-match/unresolved alignment is stored, not omitted.
-4. A new ontology release creates new alignment records; the assertion and evidence remain unchanged.
-5. Materialisation selects an explicit ontology release + alignment release pair.
+3. Multiple valid interpretations across different ontology releases are not contradictions. They are separate alignment records and separate graph views.
+4. A no-match/unresolved alignment is stored, not omitted.
+5. A new ontology release creates new alignment records; the assertion and evidence remain unchanged.
+6. A new alignment execution never overwrites an older record; it adds a new alignment run/provenance entry.
+7. Materialisation selects an explicit ontology release + alignment release pair.
 
 This supports mixed-ontology documents without duplicating source evidence.
 
@@ -228,7 +232,7 @@ Fact record:
 }
 ```
 
-Derived facts additionally carry the rule ID and premise assertion/fact IDs. Every derived fact remains traceable to its evidence and interpretation release. No untraceable inferred fact is permitted.
+Derived facts additionally carry the rule ID and premise assertion/fact IDs. Every derived fact remains traceable to its evidence and interpretation release. No untraceable inferred fact is permitted. Rejected or disputed assertions/alignments cannot be premises; only accepted premises under the selected ontology/alignment release may contribute.
 
 ## 9. Re-alignability acceptance test
 
