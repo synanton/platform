@@ -1,0 +1,46 @@
+status: APPROVED
+experiment_id: E2-GPU7-GPT6LUNA-CTX-V3
+authorization_id: AUTH-GPU7-GPT6LUNA-CTX-V3-20261201T115003Z
+supersedes: AUTH-GPU7-GPT6LUNA-CTX-V2-8K-20261130T165204Z
+provider: opencode
+model: gpt-6-luna
+canonical_model_id: openai/gpt-6-luna
+api: responses
+base_url: https://opencode.ai/inference/openai/v1
+calls_max: 2
+input_tokens_max: 8000
+output_tokens_max: 16384
+spend_usd_max: 0.25
+fallback: NONE
+reasoning_effort: none
+structured_output:
+  mode: RESPONSES_JSON_SCHEMA
+  claim: SCHEMA_REQUESTED_RESPONSE_VALIDATED
+  provider_enforcement_proven: false
+evaluation:
+  dataset: Gold v2 revision 3
+  dataset_digest: sha256:125d84bbbd8b42216d40aa93cfa2ce6b37c6fad3d92ff8b2bfd9a1515ee02916
+  scope: LEXICAL_ONLY
+run_directory: evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/revision3/model-runs/gpu7-gpt-6-luna-prompt-v2-8k
+owner: andreminin
+approved_at: 2026-12-01T11:50:03Z
+issue: 1055
+preflight:
+  path: docs/research/external-models/preflight/execution-preflight-luna-prompt-v2.md
+  commit: 9f9e57bc5bde91b230d60f21889966fd09fd4b4a
+  sha256: 92c9e886e9cf187694f390dd606ac073d5b2455d4dc70269de66c2d794cfbf78
+  prompt_sha256: 3dd9412bc9bbff63ea25e6002416a6872980bd21e63a58ab0247a0749dc79f63
+  schema_sha256: c339e91ff988075754ee159139e2194d118214078cb35c95673ae9037fe85475
+  canonical_sha256: 7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834
+runner:
+  path: tools/it-books-synthetic/model_benchmark/gpu7_luna_experiment.py
+  commit: 9f9e57bc5bde91b230d60f21889966fd09fd4b4a
+  mode: prompt-v2
+binder:
+  path: tools/it-books-synthetic/model_benchmark/evidence_binder.py
+  commit: 6a5cd373edce41680a9548eed2397b470d31b263
+  version: contextual-v1
+surface_policy:
+  path: tools/knowledge-annotation/surface_policy.py
+  commit: 962281308ac7df73b263a80c35e52b9bf9f87799
+  version: gold-v2-exact-surface-v1
