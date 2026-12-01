@@ -1,0 +1,363 @@
+{
+  "arms": {
+    "A": {
+      "alignmentReleases": [
+        "v1"
+      ],
+      "candidateAccountability": {
+        "accepted": 83,
+        "accounted": 83,
+        "candidateCount": 83,
+        "excluded": 0,
+        "parity": true
+      },
+      "conflictPreservation": 0.0,
+      "conflictRecords": [
+        {
+          "candidateId": "luna-ctx-0039",
+          "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+          "goldType": "Concept",
+          "occurrenceId": "cand:luna-ctx-0039",
+          "preserved": false,
+          "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+          "proposedType": "Algorithm",
+          "span": [
+            1679,
+            1694
+          ],
+          "surface": "leader election"
+        },
+        {
+          "candidateId": "luna-ctx-0040",
+          "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+          "goldType": "Concept",
+          "occurrenceId": "cand:luna-ctx-0040",
+          "preserved": false,
+          "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+          "proposedType": "Algorithm",
+          "span": [
+            1699,
+            1714
+          ],
+          "surface": "log replication"
+        },
+        {
+          "candidateId": "luna-ctx-0049",
+          "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+          "goldType": "Concept",
+          "occurrenceId": "cand:luna-ctx-0049",
+          "preserved": false,
+          "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+          "proposedType": "Algorithm",
+          "span": [
+            1902,
+            1917
+          ],
+          "surface": "log replication"
+        }
+      ],
+      "conflictsPreserved": 0,
+      "conflictsTotal": 3,
+      "executionHistoryStatus": "NOT_CAPTURED",
+      "informationLoss": 1,
+      "name": "ontology-guided",
+      "provenanceComplete": 83,
+      "provenanceCompleteness": 1.0,
+      "provenanceTotal": 83,
+      "rationale": "Ontology slice is part of extraction context; an ontology release change requires a new extraction run, so captured v1 candidates are not reusable for v2.",
+      "reExtractionEvents": 1,
+      "reExtractionFree": false
+    },
+    "B": {
+      "alignmentReleases": [
+        "v1",
+        "v2"
+      ],
+      "candidateAccountability": {
+        "accepted": 83,
+        "accounted": 83,
+        "candidateCount": 83,
+        "excluded": 0,
+        "parity": true
+      },
+      "conflictPreservation": 1.0,
+      "conflictRecords": [
+        {
+          "candidateId": "luna-ctx-0039",
+          "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+          "goldType": "Concept",
+          "occurrenceId": "cand:luna-ctx-0039",
+          "preserved": true,
+          "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+          "proposedType": "Algorithm",
+          "span": [
+            1679,
+            1694
+          ],
+          "surface": "leader election"
+        },
+        {
+          "candidateId": "luna-ctx-0040",
+          "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+          "goldType": "Concept",
+          "occurrenceId": "cand:luna-ctx-0040",
+          "preserved": true,
+          "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+          "proposedType": "Algorithm",
+          "span": [
+            1699,
+            1714
+          ],
+          "surface": "log replication"
+        },
+        {
+          "candidateId": "luna-ctx-0049",
+          "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+          "goldType": "Concept",
+          "occurrenceId": "cand:luna-ctx-0049",
+          "preserved": true,
+          "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+          "proposedType": "Algorithm",
+          "span": [
+            1902,
+            1917
+          ],
+          "surface": "log replication"
+        }
+      ],
+      "conflictsPreserved": 3,
+      "conflictsTotal": 3,
+      "executionHistoryStatus": "NOT_CAPTURED",
+      "informationLoss": 0,
+      "name": "ontology-independent",
+      "provenanceComplete": 83,
+      "provenanceCompleteness": 1.0,
+      "provenanceTotal": 83,
+      "rationale": "Source assertions are ontology-independent; v1 and v2 alignment are deterministic post-hoc projections over the same captured assertions.",
+      "reExtractionEvents": 0,
+      "reExtractionFree": true
+    },
+    "C": {
+      "alignmentReleases": [
+        "v1",
+        "v2"
+      ],
+      "candidateAccountability": {
+        "accepted": 83,
+        "accounted": 83,
+        "candidateCount": 83,
+        "excluded": 0,
+        "parity": true
+      },
+      "conflictPreservation": 1.0,
+      "conflictRecords": [
+        {
+          "candidateId": "luna-ctx-0039",
+          "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+          "goldType": "Concept",
+          "occurrenceId": "cand:luna-ctx-0039",
+          "preserved": true,
+          "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+          "proposedType": "Algorithm",
+          "span": [
+            1679,
+            1694
+          ],
+          "surface": "leader election"
+        },
+        {
+          "candidateId": "luna-ctx-0040",
+          "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+          "goldType": "Concept",
+          "occurrenceId": "cand:luna-ctx-0040",
+          "preserved": true,
+          "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+          "proposedType": "Algorithm",
+          "span": [
+            1699,
+            1714
+          ],
+          "surface": "log replication"
+        },
+        {
+          "candidateId": "luna-ctx-0049",
+          "evidenceGeneration": "gpu7-gpt-6-luna-context-v1",
+          "goldType": "Concept",
+          "occurrenceId": "cand:luna-ctx-0049",
+          "preserved": true,
+          "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+          "proposedType": "Algorithm",
+          "span": [
+            1902,
+            1917
+          ],
+          "surface": "log replication"
+        }
+      ],
+      "conflictsPreserved": 3,
+      "conflictsTotal": 3,
+      "executionHistoryStatus": "NOT_CAPTURED",
+      "informationLoss": 0,
+      "name": "hybrid",
+      "provenanceComplete": 83,
+      "provenanceCompleteness": 1.0,
+      "provenanceTotal": 83,
+      "rationale": "Hybrid keeps assertions ontology-independent and re-aligns v1/v2; STP guidance is not measured by this replay because candidates are shared.",
+      "reExtractionEvents": 0,
+      "reExtractionFree": true
+    }
+  },
+  "decision": {
+    "A": "FAILS_MEASURED_REEXTRACTION_AND_CONFLICT",
+    "B": "PASSES_MEASURED_REALIGNMENT_AND_CONFLICT",
+    "C": "PASSES_MEASURED_REALIGNMENT_AND_CONFLICT_HISTORY_NOT_MEASURED",
+    "architecturalConclusion": "SEPARATION_SUPPORTED_STP_ADVANTAGE_UNPROVEN",
+    "architectureDirection": "Preserve ontology-independent assertions and versioned alignment; retain STP as unproven guidance.",
+    "bVsC": "NOT_DISTINGUISHED_BY_STAGE_2",
+    "optionCWinner": false,
+    "production": "NO_CHANGE",
+    "semanticComparison": "INCONCLUSIVE",
+    "stage3": "NOT_AUTHORIZED"
+  },
+  "determinism": {
+    "checksum": "sha256:dc40fb54b55fe438dfc68ef1e9f6a7850704b95a5f92dc1f13221d185dec5d05"
+  },
+  "dimensions": {
+    "alignment": {
+      "arms": {
+        "A": {
+          "alignmentReleases": [
+            "v1"
+          ],
+          "conflictPreservation": 0.0,
+          "conflictsPreserved": 0,
+          "conflictsTotal": 3
+        },
+        "B": {
+          "alignmentReleases": [
+            "v1",
+            "v2"
+          ],
+          "conflictPreservation": 1.0,
+          "conflictsPreserved": 3,
+          "conflictsTotal": 3
+        },
+        "C": {
+          "alignmentReleases": [
+            "v1",
+            "v2"
+          ],
+          "conflictPreservation": 1.0,
+          "conflictsPreserved": 3,
+          "conflictsTotal": 3
+        }
+      },
+      "status": "MEASURED"
+    },
+    "derivedFacts": {
+      "reason": "No derived-fact outputs were captured.",
+      "status": "NOT_APPLICABLE"
+    },
+    "entityResolution": {
+      "reason": "No entity-resolution outputs were captured.",
+      "status": "NOT_APPLICABLE"
+    },
+    "evidenceBinding": {
+      "invalid": 0,
+      "status": "SHARED_BASELINE",
+      "total": 83,
+      "valid": 83
+    },
+    "executionHistory": {
+      "reason": "No repeated alignment executions exist for this material.",
+      "status": "NOT_CAPTURED"
+    },
+    "realignment": {
+      "arms": {
+        "A": {
+          "informationLoss": 1,
+          "reExtractionEvents": 1,
+          "reExtractionFree": false
+        },
+        "B": {
+          "informationLoss": 0,
+          "reExtractionEvents": 0,
+          "reExtractionFree": true
+        },
+        "C": {
+          "informationLoss": 0,
+          "reExtractionEvents": 0,
+          "reExtractionFree": true
+        }
+      },
+      "status": "MEASURED"
+    },
+    "semanticDiscovery": {
+      "reason": "All arms receive the same captured candidates; model discovery behavior cannot be compared.",
+      "shared": {
+        "ambiguous": 40,
+        "candidateCount": 83,
+        "evidenceInvalid": 0,
+        "exactMatches": 28,
+        "exactSpanWrongType": 3,
+        "falseNegatives": 16,
+        "goldLexicalOccurrences": 44,
+        "outOfScope": 1,
+        "overlapOnly": 11,
+        "recall": 0.636364,
+        "strictPrecision": 0.666667,
+        "validUnannotated": 0
+      },
+      "status": "INCONCLUSIVE_SHARED_CANDIDATES"
+    }
+  },
+  "evidenceClass": "FIXED_DOCUMENT_REPLAY",
+  "experimentId": "option-c-stage2-fixed-gold-v3",
+  "inputs": {
+    "approvalId": "AUTH-GPU7-GPT6LUNA-CTX-V3-20261201T115003Z",
+    "armPoliciesDigest": "sha256:dcba408ae92101c7d9fbeb2f6c017d318b05ffcadf60541bc6decab6fa54a637",
+    "candidateInventoryDigest": "sha256:e5c608223ab622fb348301ccc859b72bc3e7c1688cfaeedcbe0107db6194a666",
+    "configurationDigest": "sha256:e7e6724aba443d535360c6474f784cc6669e0ef64cb6a8eded1491981c096f07",
+    "evaluatedResultsDigest": "sha256:fc0126bcc0e4d8ee64ae93eb5d2842dda3ff0d88cd179fa6dbe60d6bae8b3e6f",
+    "goldDatasetDigest": "sha256:125d84bbbd8b42216d40aa93cfa2ce6b37c6fad3d92ff8b2bfd9a1515ee02916",
+    "goldDatasetId": "it-books-gold-v2-candidate",
+    "goldDatasetRevision": 3,
+    "modelId": "gpt-6-luna",
+    "ontologyReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+    "ontologyV2FixtureDigest": "sha256:1603879811f6e13e84f2187cea3f70f56d3772ce28ff3428900c52a9ae3a1b84",
+    "projectionDigest": "sha256:7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "promptDigest": "sha256:3dd9412bc9bbff63ea25e6002416a6872980bd21e63a58ab0247a0749dc79f63",
+    "rawCandidatesDigest": "sha256:ce3f66e230bb3a4f20cb72e961b2d5b494faab474764e31a08df129cbd8e45f8",
+    "runId": "gpu7-gpt-6-luna-prompt-v2-8k",
+    "schemaDigest": "sha256:c339e91ff988075754ee159139e2194d118214078cb35c95673ae9037fe85475",
+    "sourceDigest": "db4f2e992df82deb62578b0245eed4e99c04cb6bc16c88674820fbcb73add063",
+    "sourceRunManifestDigest": "sha256:d23eb3c114dd1b400256018a6e02b00246f255c043b7a7955ea897befa66cae2"
+  },
+  "provenanceAudit": {
+    "authoritativeSource": "run manifest and raw-candidates file in the run package",
+    "candidateEvidenceGenerationField": "gpu7-gpt-6-luna-context-v1",
+    "mismatch": true,
+    "note": "The captured evidenceGeneration field is hardcoded by the V1 runner. Authoritative provenance is the pinned run manifest, not the copied field.",
+    "rawCandidatesDigest": "sha256:ce3f66e230bb3a4f20cb72e961b2d5b494faab474764e31a08df129cbd8e45f8",
+    "runId": "gpu7-gpt-6-luna-prompt-v2-8k",
+    "sourceRunManifestDigest": "sha256:d23eb3c114dd1b400256018a6e02b00246f255c043b7a7955ea897befa66cae2"
+  },
+  "scoringInterpretation": {
+    "note": "28/44 exact matches describe the shared captured-candidate baseline, not an A/B/C comparative score.",
+    "status": "SHARED_BASELINE_NOT_COMPARATIVE"
+  },
+  "shared": {
+    "ambiguous": 40,
+    "candidateCount": 83,
+    "evidenceInvalid": 0,
+    "exactMatches": 28,
+    "exactSpanWrongType": 3,
+    "falseNegatives": 16,
+    "goldLexicalOccurrences": 44,
+    "outOfScope": 1,
+    "overlapOnly": 11,
+    "recall": 0.636364,
+    "strictPrecision": 0.666667,
+    "validUnannotated": 0
+  }
+}

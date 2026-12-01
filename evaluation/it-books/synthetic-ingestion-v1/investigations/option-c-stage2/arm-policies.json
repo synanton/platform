@@ -1,0 +1,43 @@
+{
+  "adapterVersion": "stage2-arm-policies-v1",
+  "arms": {
+    "A": {
+      "accepted": "ALL_CANDIDATES",
+      "alignmentReleases": [
+        "v1"
+      ],
+      "conflictMode": "PRECEDENCE",
+      "executionHistory": "NOT_CAPTURED",
+      "informationLoss": 1,
+      "name": "ontology-guided",
+      "rationale": "Ontology slice is part of extraction context; an ontology release change requires a new extraction run, so captured v1 candidates are not reusable for v2.",
+      "reExtractionEvents": 1
+    },
+    "B": {
+      "accepted": "ALL_CANDIDATES",
+      "alignmentReleases": [
+        "v1",
+        "v2"
+      ],
+      "conflictMode": "PRESERVE",
+      "executionHistory": "NOT_CAPTURED",
+      "informationLoss": 0,
+      "name": "ontology-independent",
+      "rationale": "Source assertions are ontology-independent; v1 and v2 alignment are deterministic post-hoc projections over the same captured assertions.",
+      "reExtractionEvents": 0
+    },
+    "C": {
+      "accepted": "ALL_CANDIDATES",
+      "alignmentReleases": [
+        "v1",
+        "v2"
+      ],
+      "conflictMode": "PRESERVE",
+      "executionHistory": "NOT_CAPTURED",
+      "informationLoss": 0,
+      "name": "hybrid",
+      "rationale": "Hybrid keeps assertions ontology-independent and re-aligns v1/v2; STP guidance is not measured by this replay because candidates are shared.",
+      "reExtractionEvents": 0
+    }
+  }
+}

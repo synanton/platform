@@ -1,0 +1,16 @@
+{
+  "classAliases": {
+    "Algorithm": "Procedure",
+    "Author": "Person",
+    "Book": "Document",
+    "Chapter": "Section",
+    "Concept": "EntityConcept"
+  },
+  "note": "Deterministic class-alias release for re-alignment mechanics only; not a governed ontology release.",
+  "ontologyId": "it-books",
+  "parentReleaseDigest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+  "parentReleaseId": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+  "releaseDigest": "sha256:1603879811f6e13e84f2187cea3f70f56d3772ce28ff3428900c52a9ae3a1b84",
+  "releaseId": "stage2-release-change-fixture",
+  "synthetic": true
+}
