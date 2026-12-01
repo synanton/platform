@@ -1,0 +1,650 @@
+{
+  "arms": {
+    "A": {
+      "conflicts": [
+        {
+          "occurrenceId": "occ-conflict",
+          "preserved": false,
+          "resolution": "ARBITRARY_PRECEDENCE"
+        }
+      ],
+      "derivedFacts": [
+        {
+          "derivedKey": "d-quorum",
+          "expectedStatus": "STALE",
+          "status": "VALID"
+        }
+      ],
+      "description": "ontology-guided extraction; typed facts emitted directly",
+      "excludedCandidates": [
+        {
+          "architecturalConstraint": "ONTOLOGY_SCOPE_EXCLUSION",
+          "candidateId": "cand-valid",
+          "reason": "valid source assertion outside ontology v1 scope"
+        },
+        {
+          "architecturalConstraint": "ONTOLOGY_SCOPE_EXCLUSION",
+          "candidateId": "cand-false",
+          "reason": "candidate outside ontology v1 scope"
+        }
+      ],
+      "executions": [
+        {
+          "alignmentKey": "g-node",
+          "histories": 1,
+          "runs": 2
+        }
+      ],
+      "failureAttribution": [
+        {
+          "case": "crossReleaseMapping",
+          "constraint": "REEXTRACTION_REQUIRED"
+        },
+        {
+          "case": "validUnannotatedRetention",
+          "constraint": "ONTOLOGY_SCOPE_EXCLUSION"
+        },
+        {
+          "case": "sameReleaseConflict",
+          "constraint": "ARBITRARY_PRECEDENCE"
+        },
+        {
+          "case": "derivedPremiseSuperseded",
+          "constraint": "NO_DERIVED_INVALIDATION"
+        },
+        {
+          "case": "identicalReruns",
+          "constraint": "NO_EXECUTION_HISTORY"
+        },
+        {
+          "case": "compatibleAlternatives",
+          "constraint": "SINGLE_INTERPRETATION_SLOT"
+        }
+      ],
+      "semanticOutputs": [
+        {
+          "alignment": {
+            "accepted": true,
+            "compatibleAlternatives": 1,
+            "conflicts": 0,
+            "objectClass": "RPC",
+            "ontologyRelease": "v1",
+            "property": "uses",
+            "subjectClass": "Node"
+          },
+          "assertionKey": "a-node",
+          "candidateId": "cand-node",
+          "entityResolution": "CORRECT",
+          "evidenceValid": true,
+          "goldKey": "g-node",
+          "occurrenceId": "occ-node",
+          "provenanceComplete": true,
+          "realignment": {
+            "informationLoss": 1,
+            "reExtractions": 1
+          },
+          "relationComplete": true,
+          "semanticKey": "node|uses|rpc"
+        },
+        {
+          "alignment": {
+            "accepted": true,
+            "compatibleAlternatives": 1,
+            "conflicts": 0,
+            "objectClass": "Protocol",
+            "ontologyRelease": "v1",
+            "property": "implements",
+            "subjectClass": "Algorithm"
+          },
+          "assertionKey": "a-leader",
+          "candidateId": "cand-leader",
+          "entityResolution": "CORRECT",
+          "evidenceValid": true,
+          "goldKey": "g-leader",
+          "occurrenceId": "occ-leader",
+          "provenanceComplete": true,
+          "realignment": {
+            "informationLoss": 1,
+            "reExtractions": 1
+          },
+          "relationComplete": true,
+          "semanticKey": "leader-election|implements|consensus"
+        },
+        {
+          "alignment": {
+            "accepted": true,
+            "compatibleAlternatives": 1,
+            "conflicts": 0,
+            "objectClass": "Majority",
+            "ontologyRelease": "v1",
+            "property": "requires",
+            "subjectClass": "Quorum"
+          },
+          "assertionKey": "a-quorum",
+          "candidateId": "cand-quorum",
+          "entityResolution": "CORRECT",
+          "evidenceValid": true,
+          "goldKey": "g-quorum",
+          "occurrenceId": "occ-quorum",
+          "provenanceComplete": true,
+          "realignment": {
+            "informationLoss": 1,
+            "reExtractions": 1
+          },
+          "relationComplete": true,
+          "semanticKey": "quorum|requires|majority"
+        }
+      ]
+    },
+    "B": {
+      "conflicts": [
+        {
+          "occurrenceId": "occ-conflict",
+          "preserved": true,
+          "resolution": "DISPUTED"
+        }
+      ],
+      "derivedFacts": [
+        {
+          "derivedKey": "d-quorum",
+          "expectedStatus": "STALE",
+          "status": "STALE"
+        }
+      ],
+      "description": "ontology-independent assertions; post-hoc alignment",
+      "excludedCandidates": [],
+      "executions": [
+        {
+          "alignmentKey": "g-node",
+          "histories": 2,
+          "runs": 2
+        }
+      ],
+      "failureAttribution": [
+        {
+          "case": "falseCandidateFiltering",
+          "constraint": "NO_ONTOLOGY_OR_STP_FILTER"
+        },
+        {
+          "case": "compatibleAlternatives",
+          "constraint": "SINGLE_INTERPRETATION_SLOT"
+        }
+      ],
+      "semanticOutputs": [
+        {
+          "alignment": {
+            "accepted": true,
+            "compatibleAlternatives": 1,
+            "conflicts": 0,
+            "objectClass": "RPC",
+            "ontologyRelease": "v1",
+            "property": "uses",
+            "subjectClass": "Node"
+          },
+          "assertionKey": "b-node",
+          "candidateId": "cand-node",
+          "entityResolution": "CORRECT",
+          "evidenceValid": true,
+          "goldKey": "g-node",
+          "occurrenceId": "occ-node",
+          "provenanceComplete": true,
+          "realignment": {
+            "informationLoss": 0,
+            "reExtractions": 0
+          },
+          "relationComplete": true,
+          "semanticKey": "node|uses|rpc"
+        },
+        {
+          "alignment": {
+            "accepted": true,
+            "compatibleAlternatives": 1,
+            "conflicts": 0,
+            "objectClass": "Protocol",
+            "ontologyRelease": "v1",
+            "property": "implements",
+            "subjectClass": "Algorithm"
+          },
+          "assertionKey": "b-leader",
+          "candidateId": "cand-leader",
+          "entityResolution": "CORRECT",
+          "evidenceValid": true,
+          "goldKey": "g-leader",
+          "occurrenceId": "occ-leader",
+          "provenanceComplete": true,
+          "realignment": {
+            "informationLoss": 0,
+            "reExtractions": 0
+          },
+          "relationComplete": true,
+          "semanticKey": "leader-election|implements|consensus"
+        },
+        {
+          "alignment": {
+            "accepted": true,
+            "compatibleAlternatives": 1,
+            "conflicts": 0,
+            "objectClass": "Majority",
+            "ontologyRelease": "v1",
+            "property": "requires",
+            "subjectClass": "Quorum"
+          },
+          "assertionKey": "b-quorum",
+          "candidateId": "cand-quorum",
+          "entityResolution": "CORRECT",
+          "evidenceValid": true,
+          "goldKey": "g-quorum",
+          "occurrenceId": "occ-quorum",
+          "provenanceComplete": true,
+          "realignment": {
+            "informationLoss": 0,
+            "reExtractions": 0
+          },
+          "relationComplete": true,
+          "semanticKey": "quorum|requires|majority"
+        },
+        {
+          "alignment": {
+            "accepted": true,
+            "compatibleAlternatives": 1,
+            "conflicts": 0,
+            "objectClass": "Pod",
+            "ontologyRelease": "v1",
+            "property": "manages",
+            "subjectClass": "ReplicaSet"
+          },
+          "assertionKey": "b-valid",
+          "candidateId": "cand-valid",
+          "entityResolution": "CORRECT",
+          "evidenceValid": true,
+          "occurrenceId": "occ-valid",
+          "provenanceComplete": true,
+          "realignment": {
+            "informationLoss": 0,
+            "reExtractions": 0
+          },
+          "relationComplete": true,
+          "semanticKey": "replica-set|manages|pod",
+          "validKey": "v-replica"
+        },
+        {
+          "alignment": {
+            "accepted": true,
+            "compatibleAlternatives": 1,
+            "conflicts": 0,
+            "objectClass": "Consensus",
+            "ontologyRelease": "v1",
+            "property": "is",
+            "subjectClass": "LogReplication"
+          },
+          "assertionKey": "b-false",
+          "candidateId": "cand-false",
+          "entityResolution": "NOT_APPLICABLE",
+          "evidenceValid": true,
+          "occurrenceId": "occ-conflict",
+          "provenanceComplete": true,
+          "realignment": {
+            "informationLoss": 0,
+            "reExtractions": 0
+          },
+          "relationComplete": true,
+          "semanticKey": "log-replication|is|consensus"
+        }
+      ]
+    },
+    "C": {
+      "conflicts": [
+        {
+          "occurrenceId": "occ-conflict",
+          "preserved": true,
+          "resolution": "DISPUTED"
+        }
+      ],
+      "derivedFacts": [
+        {
+          "derivedKey": "d-quorum",
+          "expectedStatus": "STALE",
+          "status": "STALE"
+        }
+      ],
+      "description": "STP-guided assertions with separately versioned alignment",
+      "excludedCandidates": [
+        {
+          "architecturalConstraint": "STP_SCOPE_EXCLUSION",
+          "candidateId": "cand-false",
+          "reason": "candidate rejected by STP scope"
+        }
+      ],
+      "executions": [
+        {
+          "alignmentKey": "g-node",
+          "histories": 2,
+          "runs": 2
+        }
+      ],
+      "failureAttribution": [],
+      "semanticOutputs": [
+        {
+          "alignment": {
+            "accepted": true,
+            "compatibleAlternatives": 2,
+            "conflicts": 0,
+            "objectClass": "RPC",
+            "ontologyRelease": "v1",
+            "property": "uses",
+            "subjectClass": "Node"
+          },
+          "assertionKey": "c-node",
+          "candidateId": "cand-node",
+          "entityResolution": "CORRECT",
+          "evidenceValid": true,
+          "goldKey": "g-node",
+          "occurrenceId": "occ-node",
+          "provenanceComplete": true,
+          "realignment": {
+            "informationLoss": 0,
+            "reExtractions": 0
+          },
+          "relationComplete": true,
+          "semanticKey": "node|uses|rpc"
+        },
+        {
+          "alignment": {
+            "accepted": true,
+            "compatibleAlternatives": 1,
+            "conflicts": 0,
+            "objectClass": "RemoteProcedureCall",
+            "ontologyRelease": "v2",
+            "property": "uses",
+            "subjectClass": "Entity"
+          },
+          "assertionKey": "c-node-v2",
+          "candidateId": "cand-node",
+          "entityResolution": "CORRECT",
+          "evidenceValid": true,
+          "goldKey": "g-node",
+          "occurrenceId": "occ-node",
+          "provenanceComplete": true,
+          "realignment": {
+            "informationLoss": 0,
+            "reExtractions": 0
+          },
+          "relationComplete": true,
+          "semanticKey": "node|uses|rpc"
+        },
+        {
+          "alignment": {
+            "accepted": true,
+            "compatibleAlternatives": 1,
+            "conflicts": 0,
+            "objectClass": "Protocol",
+            "ontologyRelease": "v1",
+            "property": "implements",
+            "subjectClass": "Algorithm"
+          },
+          "assertionKey": "c-leader",
+          "candidateId": "cand-leader",
+          "entityResolution": "CORRECT",
+          "evidenceValid": true,
+          "goldKey": "g-leader",
+          "occurrenceId": "occ-leader",
+          "provenanceComplete": true,
+          "realignment": {
+            "informationLoss": 0,
+            "reExtractions": 0
+          },
+          "relationComplete": true,
+          "semanticKey": "leader-election|implements|consensus"
+        },
+        {
+          "alignment": {
+            "accepted": true,
+            "compatibleAlternatives": 1,
+            "conflicts": 0,
+            "objectClass": "Majority",
+            "ontologyRelease": "v1",
+            "property": "requires",
+            "subjectClass": "Quorum"
+          },
+          "assertionKey": "c-quorum",
+          "candidateId": "cand-quorum",
+          "entityResolution": "CORRECT",
+          "evidenceValid": true,
+          "goldKey": "g-quorum",
+          "occurrenceId": "occ-quorum",
+          "provenanceComplete": true,
+          "realignment": {
+            "informationLoss": 0,
+            "reExtractions": 0
+          },
+          "relationComplete": true,
+          "semanticKey": "quorum|requires|majority"
+        },
+        {
+          "alignment": {
+            "accepted": true,
+            "compatibleAlternatives": 1,
+            "conflicts": 0,
+            "objectClass": "Pod",
+            "ontologyRelease": "v1",
+            "property": "manages",
+            "subjectClass": "ReplicaSet"
+          },
+          "assertionKey": "c-valid",
+          "candidateId": "cand-valid",
+          "entityResolution": "CORRECT",
+          "evidenceValid": true,
+          "occurrenceId": "occ-valid",
+          "provenanceComplete": true,
+          "realignment": {
+            "informationLoss": 0,
+            "reExtractions": 0
+          },
+          "relationComplete": true,
+          "semanticKey": "replica-set|manages|pod",
+          "validKey": "v-replica"
+        }
+      ]
+    }
+  },
+  "candidateInventory": [
+    {
+      "candidateId": "cand-node",
+      "goldKey": "g-node",
+      "occurrenceId": "occ-node",
+      "semanticKey": "node|uses|rpc"
+    },
+    {
+      "candidateId": "cand-leader",
+      "goldKey": "g-leader",
+      "occurrenceId": "occ-leader",
+      "semanticKey": "leader-election|implements|consensus"
+    },
+    {
+      "candidateId": "cand-quorum",
+      "goldKey": "g-quorum",
+      "occurrenceId": "occ-quorum",
+      "semanticKey": "quorum|requires|majority"
+    },
+    {
+      "candidateId": "cand-valid",
+      "occurrenceId": "occ-valid",
+      "semanticKey": "replica-set|manages|pod",
+      "valid": true,
+      "validKey": "v-replica"
+    },
+    {
+      "candidateId": "cand-false",
+      "occurrenceId": "occ-conflict",
+      "semanticKey": "log-replication|is|consensus",
+      "valid": false
+    }
+  ],
+  "cases": {
+    "compatibleAlternatives": {
+      "assertionKey": "g-node",
+      "count": 2
+    },
+    "crossReleaseMapping": {
+      "assertionKey": "g-node",
+      "v1": "Node/uses/RPC",
+      "v2": "Entity/uses/RemoteProcedureCall"
+    },
+    "derivedPremiseSuperseded": {
+      "derivedKey": "d-quorum",
+      "expectedStatus": "STALE",
+      "premiseKey": "g-quorum"
+    },
+    "identicalReruns": {
+      "assertionKey": "g-node",
+      "historyCount": 2,
+      "runCount": 2
+    },
+    "sameReleaseConflict": {
+      "expected": "DISPUTED",
+      "interpretations": [
+        "LogReplication/is/Consensus",
+        "LogReplication/implements/Protocol"
+      ],
+      "occurrenceId": "occ-conflict"
+    }
+  },
+  "documents": [
+    {
+      "canonicalProjection": {
+        "contractId": "canonical-v1",
+        "contractVersion": "1",
+        "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "projectionId": "proj-alpha"
+      },
+      "documentId": "doc-alpha",
+      "occurrences": [
+        {
+          "occurrenceId": "occ-node",
+          "span": [
+            4,
+            8
+          ],
+          "surface": "node",
+          "track": "lexical"
+        },
+        {
+          "occurrenceId": "occ-leader",
+          "span": [
+            50,
+            65
+          ],
+          "surface": "leader election",
+          "track": "structural"
+        },
+        {
+          "occurrenceId": "occ-quorum",
+          "span": [
+            110,
+            116
+          ],
+          "surface": "quorum",
+          "track": "lexical"
+        },
+        {
+          "occurrenceId": "occ-valid",
+          "span": [
+            70,
+            81
+          ],
+          "surface": "replica set",
+          "track": "lexical"
+        },
+        {
+          "occurrenceId": "occ-conflict",
+          "span": [
+            90,
+            105
+          ],
+          "surface": "log replication",
+          "track": "lexical"
+        }
+      ],
+      "sourceFormat": "markdown",
+      "sourceVersion": "1"
+    }
+  ],
+  "evidenceClass": "SYNTHETIC_CONTRACT_FIXTURE",
+  "experimentId": "option-c-abc-synthetic-v1",
+  "fixtureVersion": "1",
+  "gold": {
+    "assertions": [
+      {
+        "assertionKey": "g-node",
+        "expectedAlignment": {
+          "alternateAlignments": [
+            {
+              "objectClass": "RemoteProcedureCall",
+              "ontologyRelease": "v2",
+              "property": "uses",
+              "subjectClass": "Entity"
+            }
+          ],
+          "objectClass": "RPC",
+          "ontologyRelease": "v1",
+          "property": "uses",
+          "subjectClass": "Node"
+        },
+        "occurrenceIds": [
+          "occ-node"
+        ],
+        "semanticKey": "node|uses|rpc"
+      },
+      {
+        "assertionKey": "g-leader",
+        "expectedAlignment": {
+          "objectClass": "Protocol",
+          "ontologyRelease": "v1",
+          "property": "implements",
+          "subjectClass": "Algorithm"
+        },
+        "occurrenceIds": [
+          "occ-leader"
+        ],
+        "semanticKey": "leader-election|implements|consensus"
+      },
+      {
+        "assertionKey": "g-quorum",
+        "expectedAlignment": {
+          "objectClass": "Majority",
+          "ontologyRelease": "v1",
+          "property": "requires",
+          "subjectClass": "Quorum"
+        },
+        "occurrenceIds": [
+          "occ-quorum"
+        ],
+        "semanticKey": "quorum|requires|majority"
+      }
+    ],
+    "goldId": "option-c-abc-gold-v1",
+    "scope": "synthetic adjudicated regression subset; not exhaustive",
+    "validUnannotated": [
+      {
+        "assertionKey": "v-replica",
+        "occurrenceIds": [
+          "occ-valid"
+        ],
+        "reason": "valid source assertion outside the adjudicated inventory",
+        "semanticKey": "replica-set|manages|pod"
+      }
+    ]
+  },
+  "ontologyReleases": {
+    "v1": {
+      "ontologyId": "syn",
+      "releaseDigest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "releaseId": "v1"
+    },
+    "v2": {
+      "ontologyId": "syn",
+      "releaseDigest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "releaseId": "v2"
+    }
+  }
+}

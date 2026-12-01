@@ -1,0 +1,11 @@
+{
+  "evidenceClass": "SYNTHETIC_CONTRACT_FIXTURE",
+  "experimentId": "option-c-abc-synthetic-v1",
+  "fixture": "fixture.json",
+  "inputChecksums": {
+    "docs/implementation/it-books/option-c-abc-protocol.md": "sha256:8c88952233209b89d369ffe648d0af2b03a9fbcab86610b50f930d42f252d7cc",
+    "fixture.json": "sha256:baa090504c2616f73642d44bd9f72e164abaf6846330995547594d37deb1811b"
+  },
+  "manifestVersion": "1",
+  "protocol": "docs/implementation/it-books/option-c-abc-protocol.md"
+}

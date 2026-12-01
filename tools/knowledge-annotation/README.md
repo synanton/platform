@@ -17,6 +17,7 @@ This directory provides a format-neutral, ontology-aware annotation schema for a
 | `review_packet.py` | Human-readable review packet + per-track coverage/gap report; can merge AI proposal rationale/sourceContext |
 | `surface_policy.py` | Exact-surface/token and combined-expression overlap policy checks |
 | `option_c_contract.py` | Executable Option C identity, lifecycle, alignment, conflict, and derived-fact invariants |
+| `abc_comparison.py` | Deterministic offline A/B/C comparison on frozen Option C fixtures |
 | `validate_gold_v2.py` | Structural/semantic validation without modifying the dataset |
 | `test_validate_gold_v2.py` | Regression tests for valid and invalid datasets |
 | `test_occurrence_identity.py` | Identity determinism and malformed-ID tests |
@@ -25,6 +26,7 @@ This directory provides a format-neutral, ontology-aware annotation schema for a
 | `test_review_packet.py` | Context-window, gap, packet, and coverage tests |
 | `test_surface_policy.py` | Exact-surface, inflection, repeated-occurrence, and combined-expression tests |
 | `test_option_c_contract.py` | Option C conformance tests for identity, evidence, re-alignment, conflict, and derived premises |
+| `test_abc_comparison.py` | Manifest parity, deterministic results, metric separation, and discriminating-case tests |
 
 ## Design
 

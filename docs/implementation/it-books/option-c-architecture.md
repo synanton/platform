@@ -262,6 +262,9 @@ These are contract tests, not model-quality tests.
 
 ## 10. A/B/C experiment design
 
+Protocol: [option-c-abc-protocol.md](option-c-abc-protocol.md). Executable harness:
+`tools/knowledge-annotation/abc_comparison.py`.
+
 No inference is executed here.
 
 | Arm | Contract |
