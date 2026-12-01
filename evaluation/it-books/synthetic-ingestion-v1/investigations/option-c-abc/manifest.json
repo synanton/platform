@@ -1,0 +1,11 @@
+{
+  "evidenceClass": "SYNTHETIC_CONTRACT_FIXTURE",
+  "experimentId": "option-c-abc-synthetic-v1",
+  "fixture": "fixture.json",
+  "inputChecksums": {
+    "docs/implementation/it-books/option-c-abc-protocol.md": "sha256:60e34e1e20d753a96916707afafdd80ff428a67ac0b48728742ced97cdf88093",
+    "evaluation/it-books/synthetic-ingestion-v1/investigations/option-c-abc/fixture.json": "sha256:91a95b6681f8ffa7415b87217df244ed4544daf7cf3a9fc430e6e3dbeb660561"
+  },
+  "manifestVersion": "1",
+  "protocol": "docs/implementation/it-books/option-c-abc-protocol.md"
+}
