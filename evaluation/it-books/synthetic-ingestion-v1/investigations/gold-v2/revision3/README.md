@@ -101,6 +101,16 @@ reaches full surface coverage and 28/44 occurrence recall, but additional-occurr
 recall regressed slightly and unmatched resolved candidates increased. V3 is frozen as
 FAIL; no further prompt iteration is inferred without a new hypothesis.
 
+## Luna V3 four-part error attribution
+
+`analysis/gpt-6-luna-prompt-v2-8k-errors.md` and
+`gpt-6-luna-prompt-v2-8k-error-findings.md` attribute the remaining V3 errors:
+13 occurrence omissions, 51 unmatched resolved candidates (15 overlap Gold, 36
+full-token unannotated), 3 type errors, and 4 evidence failures. Two policy conflicts
+must be resolved offline before another run: prompt-v2 Algorithm examples for
+leader election/log replication versus Gold `Concept`, and rev3 legacy singular-inside-
+plural spans versus the exact-surface policy.
+
 ## Artifacts
 
 - `candidate-inventory.json` — 70-occurrence candidate draft.

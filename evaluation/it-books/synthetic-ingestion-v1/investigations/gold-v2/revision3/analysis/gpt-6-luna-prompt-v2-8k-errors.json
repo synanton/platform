@@ -1,0 +1,2008 @@
+{
+  "evidenceFailures": [
+    {
+      "category": "CASE_MISMATCH",
+      "quote": "**Consensus** is a process",
+      "reason": "target text does not occur inside evidence_quote",
+      "status": "TEXT_NOT_IN_QUOTE",
+      "text": "consensus",
+      "type": "Concept"
+    },
+    {
+      "category": "CASE_MISMATCH",
+      "quote": "Information exchanged between nodes",
+      "reason": "target text does not occur inside evidence_quote",
+      "status": "TEXT_NOT_IN_QUOTE",
+      "text": "information",
+      "type": "Concept"
+    },
+    {
+      "category": "CASE_MISMATCH",
+      "quote": "Agreement on a value or decision",
+      "reason": "target text does not occur inside evidence_quote",
+      "status": "TEXT_NOT_IN_QUOTE",
+      "text": "agreement",
+      "type": "Concept"
+    },
+    {
+      "category": "REPEATED_QUOTE",
+      "quote": "on a value or decision",
+      "reason": "evidence_quote occurs more than once in the referenced chunk",
+      "status": "AMBIGUOUS",
+      "text": "value",
+      "type": "Concept"
+    }
+  ],
+  "goldDatasetDigest": "sha256:125d84bbbd8b42216d40aa93cfa2ce6b37c6fad3d92ff8b2bfd9a1515ee02916",
+  "occurrenceOmissions": [
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": "unication\n1.1 Distributed Systems\nA **distributed system** is a collection of independent computing [node]s that communicate to coordinate work. The nodes do not share one physical memory space.\n1.2 Definit",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 8,
+      "modelTypes": [
+        "Concept"
+      ],
+      "occurrenceId": "gold2:occ:b4c0c7b69a4aaa76596846a9fbf2412440f4f906326a31dd1391a5ccb37861d4",
+      "overlappingResolvedMentions": [
+        {
+          "quote": "computing nodes that communicate",
+          "span": [
+            659,
+            664
+          ],
+          "text": "nodes",
+          "type": "Concept"
+        }
+      ],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "1.2 Definition: Node",
+          "span": [
+            768,
+            772
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A **node** is an independent computing participant",
+          "span": [
+            777,
+            781
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node may be a physical machine",
+          "span": [
+            851,
+            855
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node sends a message",
+          "span": [
+            1076,
+            1080
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "to another node.",
+          "span": [
+            1108,
+            1112
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "The receiving node processes",
+          "span": [
+            1128,
+            1132
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "| Node | An independent participant |",
+          "span": [
+            2306,
+            2310
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        659,
+        663
+      ],
+      "surface": "node"
+    },
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": "ed system** is a collection of independent computing nodes that communicate to coordinate work. The [node]s do not share one physical memory space.\n1.2 Definition: Node\nA **node** is an independent computin",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 8,
+      "modelTypes": [
+        "Concept"
+      ],
+      "occurrenceId": "gold2:occ:c968eeabab945874844306384cf7bee6f0238c954b8f1b24722bbb0b8defc9e0",
+      "overlappingResolvedMentions": [
+        {
+          "quote": "The nodes do not share",
+          "span": [
+            706,
+            711
+          ],
+          "text": "nodes",
+          "type": "Concept"
+        }
+      ],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "1.2 Definition: Node",
+          "span": [
+            768,
+            772
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A **node** is an independent computing participant",
+          "span": [
+            777,
+            781
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node may be a physical machine",
+          "span": [
+            851,
+            855
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node sends a message",
+          "span": [
+            1076,
+            1080
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "to another node.",
+          "span": [
+            1108,
+            1112
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "The receiving node processes",
+          "span": [
+            1128,
+            1132
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "| Node | An independent participant |",
+          "span": [
+            2306,
+            2310
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        706,
+        710
+      ],
+      "surface": "node"
+    },
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": " software process.\n1.3 Definition: Message\nA **message** is a unit of information exchanged between [node]s. Message passing is the communication mechanism used by the nodes in this primer.\nA node sends a m",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 12,
+      "modelTypes": [
+        "Concept"
+      ],
+      "occurrenceId": "gold2:occ:3dca6bca8bd5a0ce22ac2237d126fae7819562ed8ea8ae1138e608b4359ddaad",
+      "overlappingResolvedMentions": [
+        {
+          "quote": "exchanged between nodes.",
+          "span": [
+            986,
+            991
+          ],
+          "text": "nodes",
+          "type": "Concept"
+        }
+      ],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "1.2 Definition: Node",
+          "span": [
+            768,
+            772
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A **node** is an independent computing participant",
+          "span": [
+            777,
+            781
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node may be a physical machine",
+          "span": [
+            851,
+            855
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node sends a message",
+          "span": [
+            1076,
+            1080
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "to another node.",
+          "span": [
+            1108,
+            1112
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "The receiving node processes",
+          "span": [
+            1128,
+            1132
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "| Node | An independent participant |",
+          "span": [
+            2306,
+            2310
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        986,
+        990
+      ],
+      "surface": "node"
+    },
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": " of information exchanged between nodes. Message passing is the communication mechanism used by the [node]s in this primer.\nA node sends a message to another node. The receiving node processes the message a",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 12,
+      "modelTypes": [
+        "Concept"
+      ],
+      "occurrenceId": "gold2:occ:3c2fd426228a0e434e85a37d7342844da8f9e16936b850c66bd9767e3f563992",
+      "overlappingResolvedMentions": [
+        {
+          "quote": "used by the nodes in this primer.",
+          "span": [
+            1052,
+            1057
+          ],
+          "text": "nodes",
+          "type": "Concept"
+        }
+      ],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "1.2 Definition: Node",
+          "span": [
+            768,
+            772
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A **node** is an independent computing participant",
+          "span": [
+            777,
+            781
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node may be a physical machine",
+          "span": [
+            851,
+            855
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node sends a message",
+          "span": [
+            1076,
+            1080
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "to another node.",
+          "span": [
+            1108,
+            1112
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "The receiving node processes",
+          "span": [
+            1128,
+            1132
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "| Node | An independent participant |",
+          "span": [
+            2306,
+            2310
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        1052,
+        1056
+      ],
+      "surface": "node"
+    },
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": "ter 2: Coordination and Reliability\n2.1 Consensus\n**Consensus** is a process through which multiple [node]s agree on a value or decision. Consensus protocols help coordinate replicated state.\n2.2 Raft\n**Raf",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 18,
+      "modelTypes": [
+        "Concept"
+      ],
+      "occurrenceId": "gold2:occ:58ab9924c0af65ccce828a24a465d55eeb1610e8bb90be5459192d95d967ddcf",
+      "overlappingResolvedMentions": [
+        {
+          "quote": "multiple nodes agree",
+          "span": [
+            1537,
+            1542
+          ],
+          "text": "nodes",
+          "type": "Concept"
+        }
+      ],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "1.2 Definition: Node",
+          "span": [
+            768,
+            772
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A **node** is an independent computing participant",
+          "span": [
+            777,
+            781
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node may be a physical machine",
+          "span": [
+            851,
+            855
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node sends a message",
+          "span": [
+            1076,
+            1080
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "to another node.",
+          "span": [
+            1108,
+            1112
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "The receiving node processes",
+          "span": [
+            1128,
+            1132
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "| Node | An independent participant |",
+          "span": [
+            2306,
+            2310
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        1537,
+        1541
+      ],
+      "surface": "node"
+    },
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": "thm. It uses leader election and log replication to coordinate a replicated log among participating [node]s.\n2.3 Replicated Log\nA **replicated log** is an ordered sequence of entries maintained across multi",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 20,
+      "modelTypes": [
+        "Concept"
+      ],
+      "occurrenceId": "gold2:occ:d755470d80bafb7bde97fec45b239d9992622b0176fbf7cb0c756cfec97e8dc3",
+      "overlappingResolvedMentions": [
+        {
+          "quote": "among participating nodes.",
+          "span": [
+            1766,
+            1771
+          ],
+          "text": "nodes",
+          "type": "Concept"
+        }
+      ],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "1.2 Definition: Node",
+          "span": [
+            768,
+            772
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A **node** is an independent computing participant",
+          "span": [
+            777,
+            781
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node may be a physical machine",
+          "span": [
+            851,
+            855
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node sends a message",
+          "span": [
+            1076,
+            1080
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "to another node.",
+          "span": [
+            1108,
+            1112
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "The receiving node processes",
+          "span": [
+            1128,
+            1132
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "| Node | An independent participant |",
+          "span": [
+            2306,
+            2310
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        1766,
+        1770
+      ],
+      "surface": "node"
+    },
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": ".3 Replicated Log\nA **replicated log** is an ordered sequence of entries maintained across multiple [node]s. In the Raft example, log replication helps participating nodes converge on the same sequence of c",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 22,
+      "modelTypes": [
+        "Concept"
+      ],
+      "occurrenceId": "gold2:occ:f944464dd4c6cf317719371656d225271380487106d1472947043f5340d2b0d5",
+      "overlappingResolvedMentions": [
+        {
+          "quote": "maintained across multiple nodes.",
+          "span": [
+            1874,
+            1879
+          ],
+          "text": "nodes",
+          "type": "Concept"
+        }
+      ],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "1.2 Definition: Node",
+          "span": [
+            768,
+            772
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A **node** is an independent computing participant",
+          "span": [
+            777,
+            781
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node may be a physical machine",
+          "span": [
+            851,
+            855
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node sends a message",
+          "span": [
+            1076,
+            1080
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "to another node.",
+          "span": [
+            1108,
+            1112
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "The receiving node processes",
+          "span": [
+            1128,
+            1132
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "| Node | An independent participant |",
+          "span": [
+            2306,
+            2310
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        1874,
+        1878
+      ],
+      "surface": "node"
+    },
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": " entries maintained across multiple nodes. In the Raft example, log replication helps participating [node]s converge on the same sequence of committed entries.\n2.4 Fault Tolerance\n**Fault tolerance** is the",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 22,
+      "modelTypes": [
+        "Concept"
+      ],
+      "occurrenceId": "gold2:occ:a97066541744d67ccefa54028853140b472a2300a12e80b202c1cbcd6d8ca972",
+      "overlappingResolvedMentions": [
+        {
+          "quote": "helps participating nodes converge",
+          "span": [
+            1938,
+            1943
+          ],
+          "text": "nodes",
+          "type": "Concept"
+        }
+      ],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "1.2 Definition: Node",
+          "span": [
+            768,
+            772
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A **node** is an independent computing participant",
+          "span": [
+            777,
+            781
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node may be a physical machine",
+          "span": [
+            851,
+            855
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node sends a message",
+          "span": [
+            1076,
+            1080
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "to another node.",
+          "span": [
+            1108,
+            1112
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "The receiving node processes",
+          "span": [
+            1128,
+            1132
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "| Node | An independent participant |",
+          "span": [
+            2306,
+            2310
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        1938,
+        1942
+      ],
+      "surface": "node"
+    },
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": "ription |\n|---|---|\n| Node | An independent participant |\n| Message | Information exchanged between [node]s |\n| RPC | Remote Procedure Call |\n| Consensus | Agreement on a value or decision |\n| Raft | A cons",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 29,
+      "modelTypes": [
+        "Concept"
+      ],
+      "occurrenceId": "gold2:occ:f59d7a422e27664e0c2e35472770e893b9460ceefc7e5fda602ccba8dd2a6a30",
+      "overlappingResolvedMentions": [
+        {
+          "quote": "exchanged between nodes |",
+          "span": [
+            2384,
+            2389
+          ],
+          "text": "nodes",
+          "type": "Concept"
+        }
+      ],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "1.2 Definition: Node",
+          "span": [
+            768,
+            772
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A **node** is an independent computing participant",
+          "span": [
+            777,
+            781
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node may be a physical machine",
+          "span": [
+            851,
+            855
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "A node sends a message",
+          "span": [
+            1076,
+            1080
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "to another node.",
+          "span": [
+            1108,
+            1112
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "The receiving node processes",
+          "span": [
+            1128,
+            1132
+          ],
+          "status": "RESOLVED",
+          "text": "node",
+          "type": "Concept"
+        },
+        {
+          "quote": "| Node | An independent participant |",
+          "span": [
+            2306,
+            2310
+          ],
+          "status": "RESOLVED",
+          "text": "Node",
+          "type": "Concept"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        2384,
+        2388
+      ],
+      "surface": "node"
+    },
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": "mple\nnode-a -> message -> node-b\nnode-b -> response -> node-a\nThe arrows in this example illustrate [message] flow; they are not additional domain entities or ontology predicates.",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 38,
+      "modelTypes": [
+        "Concept"
+      ],
+      "occurrenceId": "gold2:occ:2699e6b95eae39fcfa56161a05032e1a2a370dab16f2d375a655634508059ab5",
+      "overlappingResolvedMentions": [
+        {
+          "quote": "illustrate message flow",
+          "span": [
+            2756,
+            2768
+          ],
+          "text": "message flow",
+          "type": "Concept"
+        }
+      ],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "1.3 Definition: Message",
+          "span": [
+            921,
+            928
+          ],
+          "status": "RESOLVED",
+          "text": "Message",
+          "type": "Concept"
+        },
+        {
+          "quote": "A **message** is a unit of information",
+          "span": [
+            933,
+            940
+          ],
+          "status": "RESOLVED",
+          "text": "message",
+          "type": "Concept"
+        },
+        {
+          "quote": "sends a message to another node.",
+          "span": [
+            1089,
+            1096
+          ],
+          "status": "RESOLVED",
+          "text": "message",
+          "type": "Concept"
+        },
+        {
+          "quote": "processes the message and may",
+          "span": [
+            1147,
+            1154
+          ],
+          "status": "RESOLVED",
+          "text": "message",
+          "type": "Concept"
+        },
+        {
+          "quote": "| Message | Information exchanged between nodes |",
+          "span": [
+            2344,
+            2351
+          ],
+          "status": "RESOLVED",
+          "text": "Message",
+          "type": "Concept"
+        },
+        {
+          "quote": "node-a -> message -> node-b",
+          "span": [
+            2671,
+            2678
+          ],
+          "status": "RESOLVED",
+          "text": "message",
+          "type": "Concept"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        2756,
+        2763
+      ],
+      "surface": "message"
+    },
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": " a mechanism that lets one process invoke an operation exposed by another process. In this fixture, [RPC] is a communication mechanism; the acronym must not be extracted from the metadata comments above.\nC",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 15,
+      "modelTypes": [
+        "Concept"
+      ],
+      "occurrenceId": "gold2:occ:37b4886b97e6bc6ab424eebb61c9d7b0658d3a83d098c5f6f5e10e52751c361e",
+      "overlappingResolvedMentions": [],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "1.4 Acronym: RPC",
+          "span": [
+            1193,
+            1196
+          ],
+          "status": "RESOLVED",
+          "text": "RPC",
+          "type": "Concept"
+        },
+        {
+          "quote": "| RPC | Remote Procedure Call |",
+          "span": [
+            2394,
+            2397
+          ],
+          "status": "RESOLVED",
+          "text": "RPC",
+          "type": "Concept"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        1331,
+        1334
+      ],
+      "surface": "RPC"
+    },
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "RESOLVED",
+        "TEXT_NOT_IN_QUOTE"
+      ],
+      "context": "extracted from the metadata comments above.\nChapter 2: Coordination and Reliability\n2.1 Consensus\n**[Consensus]** is a process through which multiple nodes agree on a value or decision. Consensus protocols help ",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 18,
+      "modelTypes": [
+        "Concept"
+      ],
+      "occurrenceId": "gold2:occ:4b2178d45dee169bd1d361dce2d6287c339c754d3ecfe61d1abf1a40cdf1bdf7",
+      "overlappingResolvedMentions": [],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "2.1 Consensus",
+          "span": [
+            1477,
+            1486
+          ],
+          "status": "RESOLVED",
+          "text": "Consensus",
+          "type": "Concept"
+        },
+        {
+          "quote": "**Consensus** is a process",
+          "span": [
+            null,
+            null
+          ],
+          "status": "TEXT_NOT_IN_QUOTE",
+          "text": "consensus",
+          "type": "Concept"
+        },
+        {
+          "quote": "| Consensus | Agreement on a value or decision |",
+          "span": [
+            2426,
+            2435
+          ],
+          "status": "RESOLVED",
+          "text": "Consensus",
+          "type": "Concept"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        1489,
+        1498
+      ],
+      "surface": "Consensus"
+    },
+    {
+      "attribution": "MODEL_OCCURRENCE_OMISSION",
+      "attributionFamily": "MODEL_OMISSION",
+      "binderStatuses": [
+        "RESOLVED",
+        "TEXT_NOT_IN_QUOTE"
+      ],
+      "context": "2.1 Consensus\n**Consensus** is a process through which multiple nodes agree on a value or decision. [Consensus] protocols help coordinate replicated state.\n2.2 Raft\n**Raft** is a consensus algorithm. It uses lea",
+      "goldStatus": "POSITIVE",
+      "lineNumber": 18,
+      "modelTypes": [
+        "Concept"
+      ],
+      "occurrenceId": "gold2:occ:f4ff8a4d9bbf21450232e9704c7393438db0197d93d78c7108e7e64a489dfc44",
+      "overlappingResolvedMentions": [
+        {
+          "quote": "Consensus protocols help coordinate",
+          "span": [
+            1573,
+            1592
+          ],
+          "text": "Consensus protocols",
+          "type": "Algorithm"
+        }
+      ],
+      "sameSurfaceModelMentions": [
+        {
+          "quote": "2.1 Consensus",
+          "span": [
+            1477,
+            1486
+          ],
+          "status": "RESOLVED",
+          "text": "Consensus",
+          "type": "Concept"
+        },
+        {
+          "quote": "**Consensus** is a process",
+          "span": [
+            null,
+            null
+          ],
+          "status": "TEXT_NOT_IN_QUOTE",
+          "text": "consensus",
+          "type": "Concept"
+        },
+        {
+          "quote": "| Consensus | Agreement on a value or decision |",
+          "span": [
+            2426,
+            2435
+          ],
+          "status": "RESOLVED",
+          "text": "Consensus",
+          "type": "Concept"
+        }
+      ],
+      "semanticType": "Concept",
+      "span": [
+        1573,
+        1582
+      ],
+      "surface": "Consensus"
+    }
+  ],
+  "providerCalls": 0,
+  "run": "evaluation/it-books/synthetic-ingestion-v1/investigations/gold-v2/revision3/model-runs/gpu7-gpt-6-luna-prompt-v2-8k",
+  "summary": {
+    "additionalOccurrenceOmissions": 13,
+    "evidenceFailureCategories": {
+      "CASE_MISMATCH": 3,
+      "REPEATED_QUOTE": 1
+    },
+    "evidenceFailures": 4,
+    "typeErrors": 3,
+    "unmatchedCategories": {
+      "OVERLAPS_GOLD": 15,
+      "UNANNOTATED_FULL_TOKEN": 36
+    },
+    "unmatchedResolvedCandidates": 51
+  },
+  "typeErrors": [
+    {
+      "attribution": "RESOLVED_WRONG_TYPE",
+      "attributionFamily": "TYPE_ERROR",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": "sus protocols help coordinate replicated state.\n2.2 Raft\n**Raft** is a consensus algorithm. It uses [leader election] and log replication to coordinate a replicated log among participating nodes.\n2.3 Replicated Log\nA ",
+      "goldStatus": "POSITIVE",
+      "modelTypes": [
+        "Algorithm"
+      ],
+      "occurrenceId": "gold2:occ:94aae3339ba39f0a0db3f55411919328521018eb70eb66421b5e4780ed13bb49",
+      "semanticType": "Concept",
+      "span": [
+        1679,
+        1694
+      ],
+      "surface": "leader election"
+    },
+    {
+      "attribution": "RESOLVED_WRONG_TYPE",
+      "attributionFamily": "TYPE_ERROR",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": "oordinate replicated state.\n2.2 Raft\n**Raft** is a consensus algorithm. It uses leader election and [log replication] to coordinate a replicated log among participating nodes.\n2.3 Replicated Log\nA **replicated log** i",
+      "goldStatus": "POSITIVE",
+      "modelTypes": [
+        "Algorithm"
+      ],
+      "occurrenceId": "gold2:occ:fd55fe25cf50950fdfef9c4d5c61e6da5528549e5d78d95225e593fe2e88f54c",
+      "semanticType": "Concept",
+      "span": [
+        1699,
+        1714
+      ],
+      "surface": "log replication"
+    },
+    {
+      "attribution": "RESOLVED_WRONG_TYPE",
+      "attributionFamily": "TYPE_ERROR",
+      "binderStatuses": [
+        "RESOLVED"
+      ],
+      "context": "ated log** is an ordered sequence of entries maintained across multiple nodes. In the Raft example, [log replication] helps participating nodes converge on the same sequence of committed entries.\n2.4 Fault Tolerance\n*",
+      "goldStatus": "POSITIVE",
+      "modelTypes": [
+        "Algorithm"
+      ],
+      "occurrenceId": "gold2:occ:952cf6abbb9e35cef4954f7f1b81e63f6bdb53d64ed32a1100aaa5650640f49d",
+      "semanticType": "Concept",
+      "span": [
+        1902,
+        1917
+      ],
+      "surface": "log replication"
+    }
+  ],
+  "unmatchedCandidates": [
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "Distributed Systems: A Short Technical Primer",
+      "span": [
+        0,
+        19
+      ],
+      "text": "Distributed Systems",
+      "type": "Concept"
+    },
+    {
+      "category": "OVERLAPS_GOLD",
+      "overlappingGold": [
+        {
+          "span": [
+            659,
+            663
+          ],
+          "status": "POSITIVE",
+          "surface": "node",
+          "type": "Concept"
+        }
+      ],
+      "quote": "computing nodes that communicate",
+      "span": [
+        659,
+        664
+      ],
+      "text": "nodes",
+      "type": "Concept"
+    },
+    {
+      "category": "OVERLAPS_GOLD",
+      "overlappingGold": [
+        {
+          "span": [
+            706,
+            710
+          ],
+          "status": "POSITIVE",
+          "surface": "node",
+          "type": "Concept"
+        }
+      ],
+      "quote": "The nodes do not share",
+      "span": [
+        706,
+        711
+      ],
+      "text": "nodes",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "1.2 Definition: Node",
+      "span": [
+        768,
+        772
+      ],
+      "text": "Node",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "1.3 Definition: Message",
+      "span": [
+        921,
+        928
+      ],
+      "text": "Message",
+      "type": "Concept"
+    },
+    {
+      "category": "OVERLAPS_GOLD",
+      "overlappingGold": [
+        {
+          "span": [
+            986,
+            990
+          ],
+          "status": "POSITIVE",
+          "surface": "node",
+          "type": "Concept"
+        }
+      ],
+      "quote": "exchanged between nodes.",
+      "span": [
+        986,
+        991
+      ],
+      "text": "nodes",
+      "type": "Concept"
+    },
+    {
+      "category": "OVERLAPS_GOLD",
+      "overlappingGold": [
+        {
+          "span": [
+            1052,
+            1056
+          ],
+          "status": "POSITIVE",
+          "surface": "node",
+          "type": "Concept"
+        }
+      ],
+      "quote": "used by the nodes in this primer.",
+      "span": [
+        1052,
+        1057
+      ],
+      "text": "nodes",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "send a response.",
+      "span": [
+        1170,
+        1178
+      ],
+      "text": "response",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "one process invoke an operation",
+      "span": [
+        1258,
+        1265
+      ],
+      "text": "process",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "invoke an operation exposed",
+      "span": [
+        1276,
+        1285
+      ],
+      "text": "operation",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "by another process.",
+      "span": [
+        1305,
+        1312
+      ],
+      "text": "process",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "RPC is a communication mechanism",
+      "span": [
+        1340,
+        1363
+      ],
+      "text": "communication mechanism",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "Chapter 2: Coordination and Reliability",
+      "span": [
+        1444,
+        1456
+      ],
+      "text": "Coordination",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "Coordination and Reliability",
+      "span": [
+        1461,
+        1472
+      ],
+      "text": "Reliability",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "is a process through which multiple nodes",
+      "span": [
+        1506,
+        1513
+      ],
+      "text": "process",
+      "type": "Concept"
+    },
+    {
+      "category": "OVERLAPS_GOLD",
+      "overlappingGold": [
+        {
+          "span": [
+            1537,
+            1541
+          ],
+          "status": "POSITIVE",
+          "surface": "node",
+          "type": "Concept"
+        }
+      ],
+      "quote": "multiple nodes agree",
+      "span": [
+        1537,
+        1542
+      ],
+      "text": "nodes",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "agree on a value or decision.",
+      "span": [
+        1554,
+        1559
+      ],
+      "text": "value",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "a value or decision.",
+      "span": [
+        1563,
+        1571
+      ],
+      "text": "decision",
+      "type": "Concept"
+    },
+    {
+      "category": "OVERLAPS_GOLD",
+      "overlappingGold": [
+        {
+          "span": [
+            1573,
+            1582
+          ],
+          "status": "POSITIVE",
+          "surface": "Consensus",
+          "type": "Concept"
+        }
+      ],
+      "quote": "Consensus protocols help coordinate",
+      "span": [
+        1573,
+        1592
+      ],
+      "text": "Consensus protocols",
+      "type": "Algorithm"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "coordinate replicated state.",
+      "span": [
+        1609,
+        1625
+      ],
+      "text": "replicated state",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "is a consensus algorithm.",
+      "span": [
+        1650,
+        1669
+      ],
+      "text": "consensus algorithm",
+      "type": "Algorithm"
+    },
+    {
+      "category": "OVERLAPS_GOLD",
+      "overlappingGold": [
+        {
+          "span": [
+            1766,
+            1770
+          ],
+          "status": "POSITIVE",
+          "surface": "node",
+          "type": "Concept"
+        }
+      ],
+      "quote": "among participating nodes.",
+      "span": [
+        1766,
+        1771
+      ],
+      "text": "nodes",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "2.3 Replicated Log",
+      "span": [
+        1777,
+        1791
+      ],
+      "text": "Replicated Log",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "an ordered sequence of entries",
+      "span": [
+        1827,
+        1835
+      ],
+      "text": "sequence",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "sequence of entries maintained",
+      "span": [
+        1839,
+        1846
+      ],
+      "text": "entries",
+      "type": "Concept"
+    },
+    {
+      "category": "OVERLAPS_GOLD",
+      "overlappingGold": [
+        {
+          "span": [
+            1874,
+            1878
+          ],
+          "status": "POSITIVE",
+          "surface": "node",
+          "type": "Concept"
+        }
+      ],
+      "quote": "maintained across multiple nodes.",
+      "span": [
+        1874,
+        1879
+      ],
+      "text": "nodes",
+      "type": "Concept"
+    },
+    {
+      "category": "OVERLAPS_GOLD",
+      "overlappingGold": [
+        {
+          "span": [
+            1938,
+            1942
+          ],
+          "status": "POSITIVE",
+          "surface": "node",
+          "type": "Concept"
+        }
+      ],
+      "quote": "helps participating nodes converge",
+      "span": [
+        1938,
+        1943
+      ],
+      "text": "nodes",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "on the same sequence of committed entries.",
+      "span": [
+        1965,
+        1973
+      ],
+      "text": "sequence",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "sequence of committed entries.",
+      "span": [
+        1987,
+        1994
+      ],
+      "text": "entries",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "2.4 Fault Tolerance",
+      "span": [
+        2000,
+        2015
+      ],
+      "text": "Fault Tolerance",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "ability of a system to continue",
+      "span": [
+        2056,
+        2062
+      ],
+      "text": "system",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "providing its intended service",
+      "span": [
+        2098,
+        2105
+      ],
+      "text": "service",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "despite failures of some components.",
+      "span": [
+        2114,
+        2122
+      ],
+      "text": "failures",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "failures of some components.",
+      "span": [
+        2131,
+        2141
+      ],
+      "text": "components",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "Replication can contribute to fault tolerance",
+      "span": [
+        2143,
+        2154
+      ],
+      "text": "Replication",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "but replication alone does not guarantee it.",
+      "span": [
+        2194,
+        2205
+      ],
+      "text": "replication",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "An independent participant |",
+      "span": [
+        2328,
+        2339
+      ],
+      "text": "participant",
+      "type": "Concept"
+    },
+    {
+      "category": "OVERLAPS_GOLD",
+      "overlappingGold": [
+        {
+          "span": [
+            2384,
+            2388
+          ],
+          "status": "POSITIVE",
+          "surface": "node",
+          "type": "Concept"
+        }
+      ],
+      "quote": "exchanged between nodes |",
+      "span": [
+        2384,
+        2389
+      ],
+      "text": "nodes",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "RPC | Remote Procedure Call |",
+      "span": [
+        2400,
+        2421
+      ],
+      "text": "Remote Procedure Call",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "value or decision |",
+      "span": [
+        2462,
+        2470
+      ],
+      "text": "decision",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "A consensus algorithm |",
+      "span": [
+        2484,
+        2503
+      ],
+      "text": "consensus algorithm",
+      "type": "Algorithm"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "An ordered sequence of replicated entries",
+      "span": [
+        2536,
+        2544
+      ],
+      "text": "sequence",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "sequence of replicated entries |",
+      "span": [
+        2559,
+        2566
+      ],
+      "text": "entries",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "Continued service despite component failures",
+      "span": [
+        2599,
+        2606
+      ],
+      "text": "service",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "component failures |",
+      "span": [
+        2615,
+        2633
+      ],
+      "text": "component failures",
+      "type": "Concept"
+    },
+    {
+      "category": "OVERLAPS_GOLD",
+      "overlappingGold": [
+        {
+          "span": [
+            2661,
+            2665
+          ],
+          "status": "OUT_OF_SCOPE",
+          "surface": "node",
+          "type": "Concept"
+        }
+      ],
+      "quote": "node-a -> message",
+      "span": [
+        2661,
+        2667
+      ],
+      "text": "node-a",
+      "type": "Concept"
+    },
+    {
+      "category": "OVERLAPS_GOLD",
+      "overlappingGold": [
+        {
+          "span": [
+            2682,
+            2686
+          ],
+          "status": "OUT_OF_SCOPE",
+          "surface": "node",
+          "type": "Concept"
+        }
+      ],
+      "quote": "message -> node-b",
+      "span": [
+        2682,
+        2688
+      ],
+      "text": "node-b",
+      "type": "Concept"
+    },
+    {
+      "category": "OVERLAPS_GOLD",
+      "overlappingGold": [
+        {
+          "span": [
+            2689,
+            2693
+          ],
+          "status": "OUT_OF_SCOPE",
+          "surface": "node",
+          "type": "Concept"
+        }
+      ],
+      "quote": "node-b -> response",
+      "span": [
+        2689,
+        2695
+      ],
+      "text": "node-b",
+      "type": "Concept"
+    },
+    {
+      "category": "UNANNOTATED_FULL_TOKEN",
+      "overlappingGold": [],
+      "quote": "node-b -> response -> node-a",
+      "span": [
+        2699,
+        2707
+      ],
+      "text": "response",
+      "type": "Concept"
+    },
+    {
+      "category": "OVERLAPS_GOLD",
+      "overlappingGold": [
+        {
+          "span": [
+            2711,
+            2715
+          ],
+          "status": "OUT_OF_SCOPE",
+          "surface": "node",
+          "type": "Concept"
+        }
+      ],
+      "quote": "response -> node-a",
+      "span": [
+        2711,
+        2717
+      ],
+      "text": "node-a",
+      "type": "Concept"
+    },
+    {
+      "category": "OVERLAPS_GOLD",
+      "overlappingGold": [
+        {
+          "span": [
+            2756,
+            2763
+          ],
+          "status": "POSITIVE",
+          "surface": "message",
+          "type": "Concept"
+        }
+      ],
+      "quote": "illustrate message flow",
+      "span": [
+        2756,
+        2768
+      ],
+      "text": "message flow",
+      "type": "Concept"
+    }
+  ]
+}
