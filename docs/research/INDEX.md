@@ -1,7 +1,7 @@
 ---
 title: "Demo Research"
 status: "current"
-last_reviewed: "2026-11-08"
+last_reviewed: "2026-12-01"
 ---
 
 # Demo Research
@@ -20,6 +20,7 @@ last_reviewed: "2026-11-08"
 | [`hybrid-baseline-readiness-2026-10-25.md`](./hybrid-baseline-readiness-2026-10-25.md) | Hybrid baseline readiness — corpus/BM25/provisional table, dense and graded-judgment gaps |
 | [`bm25-provisional-baseline-2026-10-25.md`](./bm25-provisional-baseline-2026-10-25.md) | Provisional BM25 baseline (binary judgments, bootstrap CIs) — not the official/RRF reference |
 | [`grading-protocol-v1.md`](./grading-protocol-v1.md) | Blind four-level grading protocol, inter-rater plan, unjudged/depth disclosure |
+| [`utopia-comparative-architecture.md`](./utopia-comparative-architecture.md) | Source-level comparison of Utopia open assertions, ontology alignment, entity resolution, temporal graph, prompts, and Synanton A/B/C architecture options |
 
 ## Related
 
