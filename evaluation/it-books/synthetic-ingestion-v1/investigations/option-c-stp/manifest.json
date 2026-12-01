@@ -1,0 +1,11 @@
+{
+  "evidenceClass": "SYNTHETIC_CONTRACT_FIXTURE",
+  "experimentId": "option-c-stp-b-vs-c-v1",
+  "fixture": "fixture.json",
+  "inputChecksums": {
+    "docs/implementation/it-books/option-c-stp-protocol.md": "sha256:fc41a0a537d31992b721b4d189363187276b0ef401ca6a13661530be88794a1d",
+    "fixture.json": "sha256:97ea9db0371891354d62009516de4fa4362253c9de9ad5622efcf4729f42ed24"
+  },
+  "manifestVersion": "1",
+  "protocol": "docs/implementation/it-books/option-c-stp-protocol.md"
+}
