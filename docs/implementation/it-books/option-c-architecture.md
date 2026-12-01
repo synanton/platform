@@ -271,6 +271,9 @@ Harness: `tools/knowledge-annotation/stage2_comparison.py`.
 Focused B-versus-C protocol: [option-c-stp-protocol.md](option-c-stp-protocol.md).
 Harness: `tools/knowledge-annotation/stp_comparison.py`.
 
+STP calibration protocol: [option-c-stp-calibration-protocol.md](option-c-stp-calibration-protocol.md).
+Harness: `tools/knowledge-annotation/stp_calibration.py`.
+
 No inference is executed here.
 
 | Arm | Contract |

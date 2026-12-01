@@ -1,0 +1,759 @@
+{
+  "arms": {
+    "B": {
+      "outputs": [
+        {
+          "assertion": {
+            "attribution": "NONE",
+            "modality": null,
+            "object": "leader",
+            "qualifiers": [],
+            "relation": "elects",
+            "semanticType": "Action",
+            "subject": "Raft",
+            "temporal": null
+          },
+          "candidateId": "cand-1",
+          "evidenceValid": true,
+          "goldKey": "g1",
+          "ontologyIds": [],
+          "provenanceComplete": true
+        },
+        {
+          "assertion": {
+            "attribution": "NONE",
+            "modality": "ASSERTED",
+            "object": "followers",
+            "qualifiers": [],
+            "relation": "replicates",
+            "semanticType": "Action",
+            "subject": "leader",
+            "temporal": null
+          },
+          "candidateId": "cand-2",
+          "evidenceValid": true,
+          "goldKey": "g2",
+          "ontologyIds": [],
+          "provenanceComplete": true
+        },
+        {
+          "assertion": {
+            "attribution": null,
+            "modality": "ASSERTED",
+            "object": "synchronous",
+            "qualifiers": [],
+            "relation": "is",
+            "semanticType": "Attribute",
+            "subject": "RPC",
+            "temporal": "NONE"
+          },
+          "candidateId": "cand-3",
+          "evidenceValid": true,
+          "goldKey": "g3",
+          "ontologyIds": [],
+          "provenanceComplete": true
+        },
+        {
+          "assertion": {
+            "attribution": "NONE",
+            "modality": null,
+            "object": "heartbeat",
+            "qualifiers": [],
+            "relation": "send",
+            "semanticType": "Action",
+            "subject": "node",
+            "temporal": null
+          },
+          "candidateId": "cand-4",
+          "evidenceValid": true,
+          "goldKey": "g4",
+          "ontologyIds": [],
+          "provenanceComplete": true
+        },
+        {
+          "assertion": {
+            "attribution": "NONE",
+            "modality": "CAN",
+            "object": [
+              "Raft",
+              "Paxos"
+            ],
+            "qualifiers": [
+              "alternative"
+            ],
+            "relation": "implemented_by",
+            "semanticType": "Action",
+            "subject": "Consensus",
+            "temporal": "NONE"
+          },
+          "candidateId": "cand-5",
+          "evidenceValid": true,
+          "goldKey": "g5",
+          "ontologyIds": [],
+          "provenanceComplete": true
+        },
+        {
+          "assertion": {
+            "attribution": "NONE",
+            "modality": "ASSERTED",
+            "object": "majority",
+            "qualifiers": [],
+            "relation": "requires",
+            "semanticType": "Relation",
+            "subject": "quorum",
+            "temporal": "NONE"
+          },
+          "candidateId": "cand-valid",
+          "evidenceValid": true,
+          "ontologyIds": [],
+          "provenanceComplete": true,
+          "validKey": "v1"
+        },
+        {
+          "assertion": {
+            "attribution": "NONE",
+            "modality": "MAY",
+            "object": [
+              "RPC",
+              "messaging"
+            ],
+            "qualifiers": [
+              "alternative"
+            ],
+            "relation": "use",
+            "semanticType": "Action",
+            "subject": "process",
+            "temporal": "NONE"
+          },
+          "candidateId": "cand-6",
+          "evidenceValid": true,
+          "goldKey": "g6",
+          "interpretationStatus": "UNRESOLVED",
+          "ontologyIds": [],
+          "provenanceComplete": true
+        },
+        {
+          "assertion": {
+            "attribution": "NONE",
+            "modality": "ASSERTED",
+            "object": [
+              "leader-based",
+              "leaderless"
+            ],
+            "qualifiers": [
+              "contradiction"
+            ],
+            "relation": "is",
+            "semanticType": "Attribute",
+            "subject": "Raft",
+            "temporal": "NONE"
+          },
+          "candidateId": "cand-7",
+          "evidenceValid": true,
+          "goldKey": "g7",
+          "interpretationStatus": "UNRESOLVED",
+          "ontologyIds": [],
+          "provenanceComplete": true
+        }
+      ]
+    },
+    "C-baseline": {
+      "outputs": [
+        {
+          "assertion": {
+            "attribution": "NONE",
+            "modality": "MAY",
+            "object": "leader",
+            "qualifiers": [
+              "timeout"
+            ],
+            "relation": "elects",
+            "semanticType": "Action",
+            "subject": "Raft",
+            "temporal": "AFTER_TIMEOUT"
+          },
+          "candidateId": "cand-1",
+          "evidenceValid": true,
+          "goldKey": "g1",
+          "ontologyIds": [],
+          "provenanceComplete": true
+        },
+        {
+          "assertion": {
+            "attribution": "NONE",
+            "modality": "ASSERTED",
+            "object": "followers",
+            "qualifiers": [],
+            "relation": "replicates",
+            "semanticType": "Action",
+            "subject": "leader",
+            "temporal": "NONE"
+          },
+          "candidateId": "cand-2",
+          "evidenceValid": true,
+          "goldKey": "g2",
+          "ontologyIds": [],
+          "provenanceComplete": true
+        },
+        {
+          "assertion": {
+            "attribution": "PAPER",
+            "modality": "ASSERTED",
+            "object": "synchronous",
+            "qualifiers": [],
+            "relation": "is",
+            "semanticType": "Attribute",
+            "subject": "RPC",
+            "temporal": "NONE"
+          },
+          "candidateId": "cand-3",
+          "evidenceValid": true,
+          "goldKey": "g3",
+          "ontologyIds": [],
+          "provenanceComplete": true
+        },
+        {
+          "assertion": {
+            "attribution": "NONE",
+            "modality": "MUST",
+            "object": "heartbeat",
+            "qualifiers": [
+              "interval"
+            ],
+            "relation": "send",
+            "semanticType": "Action",
+            "subject": "node",
+            "temporal": "EVERY_500MS"
+          },
+          "candidateId": "cand-4",
+          "evidenceValid": true,
+          "goldKey": "g4",
+          "ontologyIds": [],
+          "provenanceComplete": true
+        },
+        {
+          "assertion": {
+            "attribution": "NONE",
+            "modality": "CAN",
+            "object": "Raft",
+            "qualifiers": [],
+            "relation": "implemented_by",
+            "semanticType": "Action",
+            "subject": "Consensus",
+            "temporal": "NONE"
+          },
+          "candidateId": "cand-5",
+          "evidenceValid": true,
+          "goldKey": "g5",
+          "ontologyIds": [],
+          "provenanceComplete": true,
+          "ruleAttribution": {
+            "object": "STP-ARG-CARDINALITY-ONE",
+            "qualifiers": "STP-ARG-CARDINALITY-ONE"
+          }
+        },
+        {
+          "assertion": {
+            "attribution": "NONE",
+            "modality": "ASSERTED",
+            "object": "majority",
+            "qualifiers": [],
+            "relation": "requires",
+            "semanticType": "Relation",
+            "subject": "quorum",
+            "temporal": "NONE"
+          },
+          "candidateId": "cand-valid",
+          "evidenceValid": true,
+          "ontologyIds": [],
+          "provenanceComplete": true,
+          "validKey": "v1"
+        },
+        {
+          "assertion": {
+            "attribution": "NONE",
+            "modality": "MAY",
+            "object": "RPC",
+            "qualifiers": [],
+            "relation": "use",
+            "semanticType": "Action",
+            "subject": "process",
+            "temporal": "NONE"
+          },
+          "candidateId": "cand-6",
+          "evidenceValid": true,
+          "goldKey": "g6",
+          "interpretationStatus": "RESOLVED_SINGLE",
+          "ontologyIds": [],
+          "provenanceComplete": true,
+          "ruleAttribution": {
+            "object": "STP-ARG-CARDINALITY-ONE",
+            "qualifiers": "STP-ARG-CARDINALITY-ONE"
+          }
+        },
+        {
+          "assertion": {
+            "attribution": "NONE",
+            "modality": "ASSERTED",
+            "object": "leader-based",
+            "qualifiers": [],
+            "relation": "is",
+            "semanticType": "Attribute",
+            "subject": "Raft",
+            "temporal": "NONE"
+          },
+          "candidateId": "cand-7",
+          "evidenceValid": true,
+          "goldKey": "g7",
+          "interpretationStatus": "RESOLVED_SINGLE",
+          "ontologyIds": [],
+          "provenanceComplete": true,
+          "ruleAttribution": {
+            "object": "STP-ARG-CARDINALITY-ONE",
+            "qualifiers": "STP-ARG-CARDINALITY-ONE"
+          }
+        }
+      ]
+    },
+    "C-calibrated": {
+      "outputs": [
+        {
+          "assertion": {
+            "attribution": "NONE",
+            "modality": "MAY",
+            "object": "leader",
+            "qualifiers": [
+              "timeout"
+            ],
+            "relation": "elects",
+            "semanticType": "Action",
+            "subject": "Raft",
+            "temporal": "AFTER_TIMEOUT"
+          },
+          "candidateId": "cand-1",
+          "evidenceValid": true,
+          "goldKey": "g1",
+          "ontologyIds": [],
+          "provenanceComplete": true,
+          "ruleAttribution": {
+            "modality": "STP-HARD-MODAL-VALUE",
+            "qualifiers": "STP-HARD-QUALIFIER",
+            "temporal": "STP-HARD-TEMPORAL"
+          }
+        },
+        {
+          "assertion": {
+            "attribution": "NONE",
+            "modality": "ASSERTED",
+            "object": "followers",
+            "qualifiers": [],
+            "relation": "replicates",
+            "semanticType": "Action",
+            "subject": "leader",
+            "temporal": "NONE"
+          },
+          "candidateId": "cand-2",
+          "evidenceValid": true,
+          "goldKey": "g2",
+          "ontologyIds": [],
+          "provenanceComplete": true,
+          "ruleAttribution": {
+            "temporal": "STP-HARD-TEMPORAL"
+          }
+        },
+        {
+          "assertion": {
+            "attribution": "PAPER",
+            "modality": "ASSERTED",
+            "object": "synchronous",
+            "qualifiers": [],
+            "relation": "is",
+            "semanticType": "Attribute",
+            "subject": "RPC",
+            "temporal": "NONE"
+          },
+          "candidateId": "cand-3",
+          "evidenceValid": true,
+          "goldKey": "g3",
+          "ontologyIds": [],
+          "provenanceComplete": true,
+          "ruleAttribution": {
+            "attribution": "STP-HARD-ATTRIBUTION"
+          }
+        },
+        {
+          "assertion": {
+            "attribution": "NONE",
+            "modality": "MUST",
+            "object": "heartbeat",
+            "qualifiers": [
+              "interval"
+            ],
+            "relation": "send",
+            "semanticType": "Action",
+            "subject": "node",
+            "temporal": "EVERY_500MS"
+          },
+          "candidateId": "cand-4",
+          "evidenceValid": true,
+          "goldKey": "g4",
+          "ontologyIds": [],
+          "provenanceComplete": true,
+          "ruleAttribution": {
+            "modality": "STP-HARD-MODAL-VALUE",
+            "qualifiers": "STP-HARD-QUALIFIER",
+            "temporal": "STP-HARD-TEMPORAL"
+          }
+        },
+        {
+          "assertion": {
+            "attribution": "NONE",
+            "modality": "CAN",
+            "object": [
+              "Raft",
+              "Paxos"
+            ],
+            "qualifiers": [
+              "alternative"
+            ],
+            "relation": "implemented_by",
+            "semanticType": "Action",
+            "subject": "Consensus",
+            "temporal": "NONE"
+          },
+          "candidateId": "cand-5",
+          "evidenceValid": true,
+          "goldKey": "g5",
+          "ontologyIds": [],
+          "provenanceComplete": true,
+          "ruleAttribution": {
+            "object": "STP-HARD-COORDINATION-PRESERVE",
+            "qualifiers": "STP-HARD-QUALIFIER"
+          }
+        },
+        {
+          "assertion": {
+            "attribution": "NONE",
+            "modality": "ASSERTED",
+            "object": "majority",
+            "qualifiers": [],
+            "relation": "requires",
+            "semanticType": "Relation",
+            "subject": "quorum",
+            "temporal": "NONE"
+          },
+          "candidateId": "cand-valid",
+          "evidenceValid": true,
+          "ontologyIds": [],
+          "provenanceComplete": true,
+          "validKey": "v1"
+        },
+        {
+          "assertion": {
+            "attribution": "NONE",
+            "modality": "MAY",
+            "object": [
+              "RPC",
+              "messaging"
+            ],
+            "qualifiers": [
+              "alternative"
+            ],
+            "relation": "use",
+            "semanticType": "Action",
+            "subject": "process",
+            "temporal": "NONE"
+          },
+          "candidateId": "cand-6",
+          "evidenceValid": true,
+          "goldKey": "g6",
+          "interpretationStatus": "UNRESOLVED",
+          "ontologyIds": [],
+          "provenanceComplete": true,
+          "ruleAttribution": {
+            "object": "STP-HARD-COORDINATION-PRESERVE",
+            "qualifiers": "STP-HARD-QUALIFIER"
+          }
+        },
+        {
+          "assertion": {
+            "attribution": "NONE",
+            "modality": "ASSERTED",
+            "object": [
+              "leader-based",
+              "leaderless"
+            ],
+            "qualifiers": [
+              "contradiction"
+            ],
+            "relation": "is",
+            "semanticType": "Attribute",
+            "subject": "Raft",
+            "temporal": "NONE"
+          },
+          "candidateId": "cand-7",
+          "evidenceValid": true,
+          "goldKey": "g7",
+          "interpretationStatus": "CONTRADICTION",
+          "ontologyIds": [],
+          "provenanceComplete": true,
+          "ruleAttribution": {
+            "object": "STP-HARD-CONTRADICTION-DISPUTE",
+            "qualifiers": "STP-HARD-CONTRADICTION-DISPUTE"
+          }
+        }
+      ]
+    }
+  },
+  "candidateInventory": [
+    {
+      "candidateId": "cand-1",
+      "goldKey": "g1",
+      "occurrenceId": "occ-1",
+      "surface": "Raft may elect a leader"
+    },
+    {
+      "candidateId": "cand-2",
+      "goldKey": "g2",
+      "occurrenceId": "occ-2",
+      "surface": "leader replicates entries to followers"
+    },
+    {
+      "candidateId": "cand-3",
+      "goldKey": "g3",
+      "occurrenceId": "occ-3",
+      "surface": "RPC is synchronous"
+    },
+    {
+      "candidateId": "cand-4",
+      "goldKey": "g4",
+      "occurrenceId": "occ-4",
+      "surface": "node must send a heartbeat"
+    },
+    {
+      "candidateId": "cand-5",
+      "coordination": {
+        "compatible": true,
+        "explicit": true,
+        "marker": "or",
+        "sourceSupported": true,
+        "type": "ALTERNATIVE"
+      },
+      "goldKey": "g5",
+      "occurrenceId": "occ-5",
+      "surface": "Consensus implemented by Raft or Paxos"
+    },
+    {
+      "candidateId": "cand-valid",
+      "occurrenceId": "occ-valid",
+      "surface": "quorum requires a majority",
+      "validKey": "v1"
+    },
+    {
+      "candidateId": "cand-6",
+      "coordination": {
+        "compatible": true,
+        "explicit": true,
+        "marker": "or",
+        "sourceSupported": true,
+        "type": "ALTERNATIVE"
+      },
+      "goldKey": "g6",
+      "interpretationStatus": "UNRESOLVED",
+      "occurrenceId": "occ-6",
+      "surface": "process may use RPC or messaging"
+    },
+    {
+      "candidateId": "cand-7",
+      "coordination": {
+        "compatible": false,
+        "explicit": true,
+        "marker": "and",
+        "sourceSupported": true,
+        "type": "CONTRADICTION"
+      },
+      "goldKey": "g7",
+      "occurrenceId": "occ-7",
+      "surface": "Raft is leader-based and leaderless"
+    }
+  ],
+  "cases": {
+    "contradiction": {
+      "candidateId": "cand-7",
+      "description": "Contradictory coordinated readings are marked CONTRADICTION, not preserved as compatible alternatives.",
+      "expectedStatus": "CONTRADICTION"
+    },
+    "coordinationScope": {
+      "allowedMarkers": [
+        "or",
+        "and",
+        "nor",
+        "either"
+      ],
+      "description": "Hard coordination applies only to explicit, source-supported, compatible coordination.",
+      "requiresExplicitSourceSupport": true
+    },
+    "negativeControl": "cand-5",
+    "regression": {
+      "baselineRule": "STP-ARG-CARDINALITY-ONE",
+      "candidateId": "cand-5",
+      "class": "HARD",
+      "description": "A hard single-object cardinality rule collapsed an explicitly coordinated alternative.",
+      "expectedCalibratedRule": "STP-HARD-COORDINATION-PRESERVE",
+      "status": "RETIRED"
+    },
+    "targetDimensions": [
+      "modality",
+      "attribution",
+      "temporal",
+      "qualifiers"
+    ],
+    "unresolved": {
+      "candidateId": "cand-6",
+      "description": "Calibration must preserve an unresolved alternative instead of forcing one reading.",
+      "expectedStatus": "UNRESOLVED"
+    },
+    "validUnannotated": "cand-valid"
+  },
+  "evidenceClass": "SYNTHETIC_CONTRACT_FIXTURE",
+  "experimentId": "option-c-stp-calibration-v1",
+  "fixtureVersion": "1",
+  "gold": {
+    "assertions": [
+      {
+        "assertionKey": "g1",
+        "candidateId": "cand-1",
+        "expected": {
+          "attribution": "NONE",
+          "modality": "MAY",
+          "object": "leader",
+          "qualifiers": [
+            "timeout"
+          ],
+          "relation": "elects",
+          "semanticType": "Action",
+          "subject": "Raft",
+          "temporal": "AFTER_TIMEOUT"
+        }
+      },
+      {
+        "assertionKey": "g2",
+        "candidateId": "cand-2",
+        "expected": {
+          "attribution": "NONE",
+          "modality": "ASSERTED",
+          "object": "followers",
+          "qualifiers": [],
+          "relation": "replicates",
+          "semanticType": "Action",
+          "subject": "leader",
+          "temporal": "NONE"
+        }
+      },
+      {
+        "assertionKey": "g3",
+        "candidateId": "cand-3",
+        "expected": {
+          "attribution": "PAPER",
+          "modality": "ASSERTED",
+          "object": "synchronous",
+          "qualifiers": [],
+          "relation": "is",
+          "semanticType": "Attribute",
+          "subject": "RPC",
+          "temporal": "NONE"
+        }
+      },
+      {
+        "assertionKey": "g4",
+        "candidateId": "cand-4",
+        "expected": {
+          "attribution": "NONE",
+          "modality": "MUST",
+          "object": "heartbeat",
+          "qualifiers": [
+            "interval"
+          ],
+          "relation": "send",
+          "semanticType": "Action",
+          "subject": "node",
+          "temporal": "EVERY_500MS"
+        }
+      },
+      {
+        "assertionKey": "g5",
+        "candidateId": "cand-5",
+        "expected": {
+          "attribution": "NONE",
+          "modality": "CAN",
+          "object": [
+            "Raft",
+            "Paxos"
+          ],
+          "qualifiers": [
+            "alternative"
+          ],
+          "relation": "implemented_by",
+          "semanticType": "Action",
+          "subject": "Consensus",
+          "temporal": "NONE"
+        }
+      },
+      {
+        "assertionKey": "g6",
+        "candidateId": "cand-6",
+        "expected": {
+          "attribution": "NONE",
+          "interpretationStatus": "UNRESOLVED",
+          "modality": "MAY",
+          "object": [
+            "RPC",
+            "messaging"
+          ],
+          "qualifiers": [
+            "alternative"
+          ],
+          "relation": "use",
+          "semanticType": "Action",
+          "subject": "process",
+          "temporal": "NONE"
+        }
+      },
+      {
+        "assertionKey": "g7",
+        "candidateId": "cand-7",
+        "expected": {
+          "attribution": "NONE",
+          "interpretationStatus": "CONTRADICTION",
+          "modality": "ASSERTED",
+          "object": [
+            "leader-based",
+            "leaderless"
+          ],
+          "qualifiers": [
+            "contradiction"
+          ],
+          "relation": "is",
+          "semanticType": "Attribute",
+          "subject": "Raft",
+          "temporal": "NONE"
+        }
+      }
+    ],
+    "goldId": "option-c-stp-gold-v1",
+    "scope": "synthetic adjudicated regression subset",
+    "validUnannotated": [
+      {
+        "assertionKey": "v1",
+        "candidateId": "cand-valid",
+        "semanticKey": "quorum|requires|majority"
+      }
+    ]
+  },
+  "source": {
+    "canonicalProjectionDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "documentId": "stp-fixture-doc",
+    "sourceVersion": "1",
+    "text": "Raft may elect a leader after a timeout. The leader replicates entries to followers. According to the paper, RPC is synchronous. A node must send a heartbeat every 500ms. Consensus can be implemented by Raft or Paxos. A quorum requires a majority. The process may use RPC or messaging. Raft is leader-based and leaderless."
+  }
+}

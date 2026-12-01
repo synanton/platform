@@ -1,0 +1,13 @@
+{
+  "evidenceClass": "SYNTHETIC_CONTRACT_FIXTURE",
+  "experimentId": "option-c-stp-calibration-v1",
+  "fixture": "fixture.json",
+  "inputChecksums": {
+    "docs/implementation/it-books/option-c-stp-calibration-protocol.md": "sha256:9246fd9940b611a7f83f3f6928326154ce3a5c198435f64395998416fee836e0",
+    "fixture.json": "sha256:385ab53b5c34ac537964328aea54a306ddcd08ce1b3ae19993fec6ea739c3bec",
+    "stp-rules.json": "sha256:d8a56c7c468046a92a3ab4d9527041ea8f77bc01dc3613c1671bc1703596a550"
+  },
+  "manifestVersion": "1",
+  "protocol": "docs/implementation/it-books/option-c-stp-calibration-protocol.md",
+  "rules": "stp-rules.json"
+}
