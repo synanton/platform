@@ -154,6 +154,19 @@ class AlignmentTest(unittest.TestCase):
         self.assertEqual(compatibility_key(first), compatibility_key(second))
         self.assertEqual(alignment_conflicts([first, second]), [])
 
+    def test_compatibility_covers_direction_class_and_constraints(self):
+        base = self._align('v1')
+
+        def variant(**changes):
+            record = copy.deepcopy(base)
+            record['interpretation'].update(changes)
+            record['alignmentId'] = alignment_id(record)
+            return record
+
+        for changes in ({'direction': 'reverse'}, {'subjectClass': 'Entity'},
+                        {'objectClass': 'Procedure'}, {'constraints': {'scope': 'cluster'}}):
+            self.assertEqual(len(alignment_conflicts([base, variant(**changes)])), 1, changes)
+
     def test_incompatible_same_release_conflict_is_detected(self):
         first = self._align('v1', 'uses')
         second = self._align('v1', 'depends_on')

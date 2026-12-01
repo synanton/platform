@@ -30,7 +30,20 @@ The comparison must not collapse these into one F1 score.
 
 Every arm consumes the same `fixture.json` source, Gold, ontology releases, and case definitions. Arms differ only in frozen outputs. No arm may add or remove source occurrences.
 
+All candidate opportunities are listed once in `candidateInventory`. Each arm must account for every candidate either as an output or as an explicit exclusion with a reason and architectural constraint. Silent omission fails validation.
+
 Gold is a limited adjudicated regression subset. Valid but unannotated candidates are reported separately and are not counted as false positives.
+
+## Fairness and failure attribution
+
+The fixture is not allowed to weaken an arm by hiding inputs. It may only encode behavior attributable to the arm's architecture.
+
+Each failure must be declared in `failureAttribution` with:
+
+- the case that failed;
+- the architectural constraint that explains it.
+
+The harness recomputes observed failures from the frozen outputs and rejects any mismatch between observed and declared failures. Missing implementation, silent candidate omission, or an un-attributed regression is a validation failure, not a comparison result.
 
 ## Required discriminating cases
 
@@ -44,6 +57,8 @@ Gold is a limited adjudicated regression subset. Valid but unannotated candidate
 
 Each arm reports:
 
+- an explicit `runStatus`;
+- numerators, denominators, and `MEASURED`/`NOT_APPLICABLE` status for applicable metrics;
 - semantic assertion precision and recall;
 - valid-unannotated retention;
 - evidence-binding validity;
@@ -56,7 +71,7 @@ Each arm reports:
 - execution-history retention;
 - deterministic results checksum.
 
-False positives exclude valid-unannotated candidates. Gold recall is reported separately from candidate discovery.
+False positives exclude valid-unannotated candidates. Gold recall is reported separately from candidate discovery. A zero denominator is reported as `NOT_APPLICABLE`, never silently treated as a good score.
 
 ## Artifacts
 
@@ -74,7 +89,27 @@ python3 tools/knowledge-annotation/abc_comparison.py \
   --out /tmp/option-c-abc
 ```
 
-The harness refuses inputs whose checksums do not match the manifest.
+The harness refuses inputs whose checksums do not match the manifest. A clean replay can copy `manifest.json` and `fixture.json` to an empty directory and reproduce `results.json`, `results.md`, and `SHA256SUMS`.
+
+## Negative controls
+
+The suite must fail when:
+
+- an arm silently omits a candidate;
+- a preservation failure has no attribution;
+- a false preservation claim is encoded;
+- an execution history is lost;
+- compatible alternatives are collapsed.
+
+## Evidence stages
+
+| Stage | Scope | Gate |
+|---|---|---|
+| 1 | Synthetic contract fixtures (this protocol) | Architecture mechanics and instrument validity |
+| 2 | Fixed canonical documents and adjudicated Gold, using deterministic or previously captured outputs | Architecture behavior on real Synanton material without new inference |
+| 3 | Controlled model evaluation, separately authorized | Remaining semantic-quality questions only |
+
+Stage 2 must keep exhaustive candidate discovery separate from regression-Gold scoring. Stage 3 is out of scope until Stage 2 evidence justifies it.
 
 ## Decision rule
 

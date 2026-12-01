@@ -11,6 +11,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_ROOT = REPO_ROOT / 'evaluation/it-books/synthetic-ingestion-v1/investigations/option-c-abc'
 REQUIRED_CASES = {'crossReleaseMapping', 'sameReleaseConflict', 'derivedPremiseSuperseded',
                   'compatibleAlternatives', 'identicalReruns'}
+OBSERVED_CASES = REQUIRED_CASES | {'validUnannotatedRetention', 'falseCandidateFiltering'}
 
 
 def canonical_json(value) -> str:
@@ -29,13 +30,42 @@ def rate(numerator: int, denominator: int) -> float:
     return round(numerator / denominator, 6) if denominator else 0.0
 
 
+def measure_status(denominator: int) -> str:
+    return 'MEASURED' if denominator else 'NOT_APPLICABLE'
+
+
 def load_fixture(root: Path = DEFAULT_ROOT) -> dict:
     manifest = json.loads((root / 'manifest.json').read_text())
     for relative, expected in manifest['inputChecksums'].items():
-        actual = sha256_file(REPO_ROOT / relative)
+        path = root / relative
+        if not path.exists():
+            path = REPO_ROOT / relative
+        actual = sha256_file(path)
         if actual != expected:
             raise ValueError(f'input checksum mismatch for {relative}: {actual} != {expected}')
     return json.loads((root / manifest['fixture']).read_text())
+
+
+def observed_failures(fixture: dict, arm: dict) -> set[str]:
+    result = evaluate_arm(fixture, arm)
+    failures = set()
+    if result['realignment']['reExtractions'] > 0:
+        failures.add('crossReleaseMapping')
+    if result['validUnannotated']['retained'] < result['validUnannotated']['available']:
+        failures.add('validUnannotatedRetention')
+    if result['alignment']['conflictsPreserved'] < result['alignment']['conflictsTotal']:
+        failures.add('sameReleaseConflict')
+    if result['governance']['staleCorrect'] < result['governance']['staleExpected']:
+        failures.add('derivedPremiseSuperseded')
+    if result['executionHistory']['retained'] < result['executionHistory']['required']:
+        failures.add('identicalReruns')
+    required = fixture['cases']['compatibleAlternatives']['count']
+    if not any(o.get('alignment', {}).get('compatibleAlternatives', 0) >= required
+               for o in arm['semanticOutputs']):
+        failures.add('compatibleAlternatives')
+    if result['semantic']['falsePositives'] > 0:
+        failures.add('falseCandidateFiltering')
+    return failures
 
 
 def validate_fixture(fixture: dict) -> None:
@@ -45,13 +75,47 @@ def validate_fixture(fixture: dict) -> None:
     if missing:
         raise ValueError(f'missing discriminating cases: {sorted(missing)}')
     occurrences = {o['occurrenceId'] for doc in fixture['documents'] for o in doc['occurrences']}
+    inventory = {c['candidateId']: c for c in fixture['candidateInventory']}
+    if not inventory:
+        raise ValueError('candidate inventory is empty')
+    for candidate in inventory.values():
+        if candidate['occurrenceId'] not in occurrences:
+            raise ValueError(f"candidate references unknown occurrence: {candidate['candidateId']}")
     for assertion in fixture['gold']['assertions'] + fixture['gold']['validUnannotated']:
         if not set(assertion['occurrenceIds']) <= occurrences:
             raise ValueError(f"Gold assertion references unknown occurrence: {assertion['assertionKey']}")
     for arm_name, arm in fixture['arms'].items():
-        for output in arm['semanticOutputs']:
+        outputs = arm['semanticOutputs']
+        excluded = arm.get('excludedCandidates', [])
+        for output in outputs:
+            candidate = inventory.get(output.get('candidateId'))
+            if candidate is None:
+                raise ValueError(f'{arm_name} output uses unknown candidate: {output.get("candidateId")}')
             if output['occurrenceId'] not in occurrences:
                 raise ValueError(f'{arm_name} references unknown occurrence: {output["occurrenceId"]}')
+            if output['occurrenceId'] != candidate['occurrenceId']:
+                raise ValueError(f'{arm_name} output occurrence does not match its candidate')
+        output_candidates = {o['candidateId'] for o in outputs}
+        for exclusion in excluded:
+            if exclusion.get('candidateId') not in inventory:
+                raise ValueError(f'{arm_name} excludes unknown candidate: {exclusion.get("candidateId")}')
+            if exclusion.get('candidateId') in output_candidates:
+                raise ValueError(f'{arm_name} both outputs and excludes a candidate')
+            if not exclusion.get('reason') or not exclusion.get('architecturalConstraint'):
+                raise ValueError(f'{arm_name} exclusion lacks reason or constraint')
+        covered = {o['candidateId'] for o in outputs} | {e['candidateId'] for e in excluded}
+        if covered != set(inventory):
+            raise ValueError(f'{arm_name} does not account for candidate inventory: '
+                             f'missing={sorted(set(inventory) - covered)} extra={sorted(covered - set(inventory))}')
+        claimed = {f['case'] for f in arm.get('failureAttribution', [])}
+        if not claimed <= OBSERVED_CASES:
+            raise ValueError(f'{arm_name} claims unknown failure attribution: {sorted(claimed - OBSERVED_CASES)}')
+        if any(not f.get('constraint') for f in arm.get('failureAttribution', [])):
+            raise ValueError(f'{arm_name} failure attribution lacks architectural constraint')
+        observed = observed_failures(fixture, arm)
+        if claimed != observed:
+            raise ValueError(f'{arm_name} failure attribution mismatch: observed={sorted(observed)} '
+                             f'claimed={sorted(claimed)}')
     c = fixture['arms']['C']
     if not any(o.get('alignment', {}).get('ontologyRelease') == 'v2' for o in c['semanticOutputs']):
         raise ValueError('C must exercise the second ontology release')
@@ -82,78 +146,90 @@ def evaluate_arm(fixture: dict, arm: dict) -> dict:
     valid_by_key = {a['assertionKey']: a for a in gold['validUnannotated']}
     outputs = arm['semanticOutputs']
     matched = {o['goldKey'] for o in outputs if o.get('goldKey') in gold_by_key}
-    true_positive_keys = matched
     false_positive_keys = {o['assertionKey'] for o in outputs
                            if not o.get('goldKey') and not o.get('validKey')}
-    false_negative_keys = set(gold_by_key) - matched
     retained_valid = {o['validKey'] for o in outputs if o.get('validKey') in valid_by_key}
     accepted = [o for o in outputs if o.get('goldKey') in gold_by_key
                 and o.get('alignment', {}).get('accepted')]
     correct_alignments = [o for o in accepted if
                           _alignment_matches(o['alignment'], gold_by_key[o['goldKey']]['expectedAlignment'])]
     entity_outputs = [o for o in outputs if o.get('entityResolution') not in (None, 'NOT_APPLICABLE')]
-    entity_correct = [o for o in entity_outputs if o['entityResolution'] == 'CORRECT']
     conflicts = arm.get('conflicts', [])
     derived = arm.get('derivedFacts', [])
     stale_expected = [d for d in derived if d.get('expectedStatus') == 'STALE']
-    stale_correct = [d for d in stale_expected if d.get('status') == 'STALE']
     executions = arm.get('executions', [])
+    required_compat = fixture['cases']['compatibleAlternatives']['count']
+    available_compat = max((o.get('alignment', {}).get('compatibleAlternatives', 0) for o in outputs),
+                           default=0)
+    tp, fp, fn = len(matched), len(false_positive_keys), len(gold_by_key) - len(matched)
+    evidence_valid = sum(1 for o in outputs if o.get('evidenceValid'))
+    relation_complete = sum(1 for o in outputs if o.get('relationComplete'))
+    provenance_complete = sum(1 for o in outputs if o.get('provenanceComplete'))
+    entity_total = len(entity_outputs)
+    entity_correct = sum(1 for o in entity_outputs if o['entityResolution'] == 'CORRECT')
+    conflicts_preserved = sum(1 for c in conflicts if c.get('preserved'))
+    stale_correct = sum(1 for d in stale_expected if d.get('status') == 'STALE')
+    history_retained = sum(1 for e in executions if e.get('histories', 0) >= e.get('runs', 0))
     return {
+        'runStatus': 'RUN',
         'semantic': {
-            'truePositives': len(true_positive_keys),
-            'falsePositives': len(false_positive_keys),
-            'falseNegatives': len(false_negative_keys),
-            'precision': rate(len(true_positive_keys), len(true_positive_keys) + len(false_positive_keys)),
-            'recall': rate(len(true_positive_keys), len(true_positive_keys) + len(false_negative_keys)),
+            'truePositives': tp, 'falsePositives': fp, 'falseNegatives': fn,
+            'precision': rate(tp, tp + fp), 'recall': rate(tp, tp + fn),
+            'precisionDenominator': tp + fp, 'recallDenominator': tp + fn,
+            'precisionStatus': measure_status(tp + fp), 'recallStatus': measure_status(tp + fn),
         },
         'validUnannotated': {
-            'available': len(valid_by_key),
-            'retained': len(retained_valid),
+            'available': len(valid_by_key), 'retained': len(retained_valid),
             'retentionRate': rate(len(retained_valid), len(valid_by_key)),
+            'denominator': len(valid_by_key), 'status': measure_status(len(valid_by_key)),
         },
         'evidenceBinding': {
-            'valid': sum(1 for o in outputs if o.get('evidenceValid')),
-            'total': len(outputs),
-            'validity': rate(sum(1 for o in outputs if o.get('evidenceValid')), len(outputs)),
+            'valid': evidence_valid, 'total': len(outputs),
+            'validity': rate(evidence_valid, len(outputs)),
+            'denominator': len(outputs), 'status': measure_status(len(outputs)),
         },
         'relationCompleteness': {
-            'complete': sum(1 for o in outputs if o.get('relationComplete')),
-            'total': len(outputs),
-            'rate': rate(sum(1 for o in outputs if o.get('relationComplete')), len(outputs)),
+            'complete': relation_complete, 'total': len(outputs),
+            'rate': rate(relation_complete, len(outputs)),
+            'denominator': len(outputs), 'status': measure_status(len(outputs)),
         },
         'alignment': {
-            'correct': len(correct_alignments),
-            'accepted': len(accepted),
+            'correct': len(correct_alignments), 'accepted': len(accepted),
             'precision': rate(len(correct_alignments), len(accepted)),
-            'conflictsTotal': len(conflicts),
-            'conflictsPreserved': sum(1 for c in conflicts if c.get('preserved')),
-            'conflictPreservation': rate(sum(1 for c in conflicts if c.get('preserved')), len(conflicts)),
+            'conflictsTotal': len(conflicts), 'conflictsPreserved': conflicts_preserved,
+            'conflictPreservation': rate(conflicts_preserved, len(conflicts)),
+            'compatibleAlternativesRequired': required_compat,
+            'compatibleAlternativesAvailable': available_compat,
+            'compatibilityPreservation': 1.0 if available_compat >= required_compat else 0.0,
+            'denominator': len(accepted), 'status': measure_status(len(accepted)),
+            'conflictStatus': measure_status(len(conflicts)),
         },
         'entityResolution': {
-            'correct': len(entity_correct),
-            'total': len(entity_outputs),
-            'quality': rate(len(entity_correct), len(entity_outputs)),
+            'correct': entity_correct, 'total': entity_total,
+            'quality': rate(entity_correct, entity_total),
+            'denominator': entity_total, 'status': measure_status(entity_total),
         },
         'realignment': {
             'reExtractions': sum(o.get('realignment', {}).get('reExtractions', 0) for o in outputs),
             'informationLoss': sum(o.get('realignment', {}).get('informationLoss', 0) for o in outputs),
             'reExtractionFree': all(o.get('realignment', {}).get('reExtractions', 0) == 0 for o in outputs),
+            'status': 'MEASURED',
         },
         'provenance': {
-            'complete': sum(1 for o in outputs if o.get('provenanceComplete')),
-            'total': len(outputs),
-            'completeness': rate(sum(1 for o in outputs if o.get('provenanceComplete')), len(outputs)),
+            'complete': provenance_complete, 'total': len(outputs),
+            'completeness': rate(provenance_complete, len(outputs)),
+            'denominator': len(outputs), 'status': measure_status(len(outputs)),
         },
         'governance': {
-            'derivedFacts': len(derived),
-            'staleExpected': len(stale_expected),
-            'staleCorrect': len(stale_correct),
-            'staleCorrectness': rate(len(stale_correct), len(stale_expected)),
+            'derivedFacts': len(derived), 'staleExpected': len(stale_expected),
+            'staleCorrect': stale_correct,
+            'staleCorrectness': rate(stale_correct, len(stale_expected)),
+            'denominator': len(stale_expected), 'status': measure_status(len(stale_expected)),
         },
         'executionHistory': {
-            'required': len(executions),
-            'retained': sum(1 for e in executions if e.get('histories', 0) >= e.get('runs', 0)),
-            'retentionRate': rate(sum(1 for e in executions if e.get('histories', 0) >= e.get('runs', 0)), len(executions)),
+            'required': len(executions), 'retained': history_retained,
+            'retentionRate': rate(history_retained, len(executions)),
+            'denominator': len(executions), 'status': measure_status(len(executions)),
         },
     }
 
@@ -194,6 +270,7 @@ def render_markdown(results: dict) -> str:
         ('Relation completeness', 'relationCompleteness', 'rate'),
         ('Alignment precision', 'alignment', 'precision'),
         ('Conflict preservation', 'alignment', 'conflictPreservation'),
+        ('Compatible-alternative preservation', 'alignment', 'compatibilityPreservation'),
         ('Entity-resolution quality', 'entityResolution', 'quality'),
         ('Provenance completeness', 'provenance', 'completeness'),
         ('Stale-derived correctness', 'governance', 'staleCorrectness'),

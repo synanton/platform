@@ -3,180 +3,258 @@
     "A": {
       "alignment": {
         "accepted": 3,
+        "compatibilityPreservation": 0.0,
+        "compatibleAlternativesAvailable": 1,
+        "compatibleAlternativesRequired": 2,
         "conflictPreservation": 0.0,
+        "conflictStatus": "MEASURED",
         "conflictsPreserved": 0,
         "conflictsTotal": 1,
         "correct": 3,
-        "precision": 1.0
+        "denominator": 3,
+        "precision": 1.0,
+        "status": "MEASURED"
       },
       "entityResolution": {
         "correct": 3,
+        "denominator": 3,
         "quality": 1.0,
+        "status": "MEASURED",
         "total": 3
       },
       "evidenceBinding": {
+        "denominator": 3,
+        "status": "MEASURED",
         "total": 3,
         "valid": 3,
         "validity": 1.0
       },
       "executionHistory": {
+        "denominator": 1,
         "required": 1,
         "retained": 0,
-        "retentionRate": 0.0
+        "retentionRate": 0.0,
+        "status": "MEASURED"
       },
       "governance": {
+        "denominator": 1,
         "derivedFacts": 1,
         "staleCorrect": 0,
         "staleCorrectness": 0.0,
-        "staleExpected": 1
+        "staleExpected": 1,
+        "status": "MEASURED"
       },
       "provenance": {
         "complete": 3,
         "completeness": 1.0,
+        "denominator": 3,
+        "status": "MEASURED",
         "total": 3
       },
       "realignment": {
         "informationLoss": 3,
         "reExtractionFree": false,
-        "reExtractions": 3
+        "reExtractions": 3,
+        "status": "MEASURED"
       },
       "relationCompleteness": {
         "complete": 3,
+        "denominator": 3,
         "rate": 1.0,
+        "status": "MEASURED",
         "total": 3
       },
+      "runStatus": "RUN",
       "semantic": {
         "falseNegatives": 0,
         "falsePositives": 0,
         "precision": 1.0,
+        "precisionDenominator": 3,
+        "precisionStatus": "MEASURED",
         "recall": 1.0,
+        "recallDenominator": 3,
+        "recallStatus": "MEASURED",
         "truePositives": 3
       },
       "validUnannotated": {
         "available": 1,
+        "denominator": 1,
         "retained": 0,
-        "retentionRate": 0.0
+        "retentionRate": 0.0,
+        "status": "MEASURED"
       }
     },
     "B": {
       "alignment": {
         "accepted": 3,
+        "compatibilityPreservation": 0.0,
+        "compatibleAlternativesAvailable": 1,
+        "compatibleAlternativesRequired": 2,
         "conflictPreservation": 1.0,
+        "conflictStatus": "MEASURED",
         "conflictsPreserved": 1,
         "conflictsTotal": 1,
-        "correct": 2,
-        "precision": 0.666667
+        "correct": 3,
+        "denominator": 3,
+        "precision": 1.0,
+        "status": "MEASURED"
       },
       "entityResolution": {
         "correct": 4,
-        "quality": 0.8,
-        "total": 5
-      },
-      "evidenceBinding": {
-        "total": 5,
-        "valid": 4,
-        "validity": 0.8
-      },
-      "executionHistory": {
-        "required": 1,
-        "retained": 1,
-        "retentionRate": 1.0
-      },
-      "governance": {
-        "derivedFacts": 1,
-        "staleCorrect": 1,
-        "staleCorrectness": 1.0,
-        "staleExpected": 1
-      },
-      "provenance": {
-        "complete": 4,
-        "completeness": 0.8,
-        "total": 5
-      },
-      "realignment": {
-        "informationLoss": 0,
-        "reExtractionFree": true,
-        "reExtractions": 0
-      },
-      "relationCompleteness": {
-        "complete": 3,
-        "rate": 0.6,
-        "total": 5
-      },
-      "semantic": {
-        "falseNegatives": 0,
-        "falsePositives": 1,
-        "precision": 0.75,
-        "recall": 1.0,
-        "truePositives": 3
-      },
-      "validUnannotated": {
-        "available": 1,
-        "retained": 1,
-        "retentionRate": 1.0
-      }
-    },
-    "C": {
-      "alignment": {
-        "accepted": 4,
-        "conflictPreservation": 1.0,
-        "conflictsPreserved": 1,
-        "conflictsTotal": 1,
-        "correct": 4,
-        "precision": 1.0
-      },
-      "entityResolution": {
-        "correct": 5,
+        "denominator": 4,
         "quality": 1.0,
-        "total": 5
+        "status": "MEASURED",
+        "total": 4
       },
       "evidenceBinding": {
+        "denominator": 5,
+        "status": "MEASURED",
         "total": 5,
         "valid": 5,
         "validity": 1.0
       },
       "executionHistory": {
+        "denominator": 1,
         "required": 1,
         "retained": 1,
-        "retentionRate": 1.0
+        "retentionRate": 1.0,
+        "status": "MEASURED"
       },
       "governance": {
+        "denominator": 1,
         "derivedFacts": 1,
         "staleCorrect": 1,
         "staleCorrectness": 1.0,
-        "staleExpected": 1
+        "staleExpected": 1,
+        "status": "MEASURED"
       },
       "provenance": {
         "complete": 5,
         "completeness": 1.0,
+        "denominator": 5,
+        "status": "MEASURED",
         "total": 5
       },
       "realignment": {
         "informationLoss": 0,
         "reExtractionFree": true,
-        "reExtractions": 0
+        "reExtractions": 0,
+        "status": "MEASURED"
       },
       "relationCompleteness": {
         "complete": 5,
+        "denominator": 5,
         "rate": 1.0,
+        "status": "MEASURED",
         "total": 5
       },
+      "runStatus": "RUN",
       "semantic": {
         "falseNegatives": 0,
-        "falsePositives": 0,
-        "precision": 1.0,
+        "falsePositives": 1,
+        "precision": 0.75,
+        "precisionDenominator": 4,
+        "precisionStatus": "MEASURED",
         "recall": 1.0,
+        "recallDenominator": 3,
+        "recallStatus": "MEASURED",
         "truePositives": 3
       },
       "validUnannotated": {
         "available": 1,
+        "denominator": 1,
         "retained": 1,
-        "retentionRate": 1.0
+        "retentionRate": 1.0,
+        "status": "MEASURED"
+      }
+    },
+    "C": {
+      "alignment": {
+        "accepted": 4,
+        "compatibilityPreservation": 1.0,
+        "compatibleAlternativesAvailable": 2,
+        "compatibleAlternativesRequired": 2,
+        "conflictPreservation": 1.0,
+        "conflictStatus": "MEASURED",
+        "conflictsPreserved": 1,
+        "conflictsTotal": 1,
+        "correct": 4,
+        "denominator": 4,
+        "precision": 1.0,
+        "status": "MEASURED"
+      },
+      "entityResolution": {
+        "correct": 5,
+        "denominator": 5,
+        "quality": 1.0,
+        "status": "MEASURED",
+        "total": 5
+      },
+      "evidenceBinding": {
+        "denominator": 5,
+        "status": "MEASURED",
+        "total": 5,
+        "valid": 5,
+        "validity": 1.0
+      },
+      "executionHistory": {
+        "denominator": 1,
+        "required": 1,
+        "retained": 1,
+        "retentionRate": 1.0,
+        "status": "MEASURED"
+      },
+      "governance": {
+        "denominator": 1,
+        "derivedFacts": 1,
+        "staleCorrect": 1,
+        "staleCorrectness": 1.0,
+        "staleExpected": 1,
+        "status": "MEASURED"
+      },
+      "provenance": {
+        "complete": 5,
+        "completeness": 1.0,
+        "denominator": 5,
+        "status": "MEASURED",
+        "total": 5
+      },
+      "realignment": {
+        "informationLoss": 0,
+        "reExtractionFree": true,
+        "reExtractions": 0,
+        "status": "MEASURED"
+      },
+      "relationCompleteness": {
+        "complete": 5,
+        "denominator": 5,
+        "rate": 1.0,
+        "status": "MEASURED",
+        "total": 5
+      },
+      "runStatus": "RUN",
+      "semantic": {
+        "falseNegatives": 0,
+        "falsePositives": 0,
+        "precision": 1.0,
+        "precisionDenominator": 3,
+        "precisionStatus": "MEASURED",
+        "recall": 1.0,
+        "recallDenominator": 3,
+        "recallStatus": "MEASURED",
+        "truePositives": 3
+      },
+      "validUnannotated": {
+        "available": 1,
+        "denominator": 1,
+        "retained": 1,
+        "retentionRate": 1.0,
+        "status": "MEASURED"
       }
     }
   },
   "determinism": {
-    "checksum": "sha256:ba57c1d50751e38580730d94db8e60e0a0bb90c2bbc96c6865c0df8cf6b8a7f3"
+    "checksum": "sha256:046f4315360b49f32564cf9ffc3a7aa44a1f7325a7382025ba093f8c042c42dc"
   },
   "evidenceClass": "SYNTHETIC_CONTRACT_FIXTURE",
   "experimentId": "option-c-abc-synthetic-v1",

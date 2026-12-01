@@ -16,11 +16,49 @@
         }
       ],
       "description": "ontology-guided extraction; typed facts emitted directly",
+      "excludedCandidates": [
+        {
+          "architecturalConstraint": "ONTOLOGY_SCOPE_EXCLUSION",
+          "candidateId": "cand-valid",
+          "reason": "valid source assertion outside ontology v1 scope"
+        },
+        {
+          "architecturalConstraint": "ONTOLOGY_SCOPE_EXCLUSION",
+          "candidateId": "cand-false",
+          "reason": "candidate outside ontology v1 scope"
+        }
+      ],
       "executions": [
         {
           "alignmentKey": "g-node",
           "histories": 1,
           "runs": 2
+        }
+      ],
+      "failureAttribution": [
+        {
+          "case": "crossReleaseMapping",
+          "constraint": "REEXTRACTION_REQUIRED"
+        },
+        {
+          "case": "validUnannotatedRetention",
+          "constraint": "ONTOLOGY_SCOPE_EXCLUSION"
+        },
+        {
+          "case": "sameReleaseConflict",
+          "constraint": "ARBITRARY_PRECEDENCE"
+        },
+        {
+          "case": "derivedPremiseSuperseded",
+          "constraint": "NO_DERIVED_INVALIDATION"
+        },
+        {
+          "case": "identicalReruns",
+          "constraint": "NO_EXECUTION_HISTORY"
+        },
+        {
+          "case": "compatibleAlternatives",
+          "constraint": "SINGLE_INTERPRETATION_SLOT"
         }
       ],
       "semanticOutputs": [
@@ -35,6 +73,7 @@
             "subjectClass": "Node"
           },
           "assertionKey": "a-node",
+          "candidateId": "cand-node",
           "entityResolution": "CORRECT",
           "evidenceValid": true,
           "goldKey": "g-node",
@@ -58,6 +97,7 @@
             "subjectClass": "Algorithm"
           },
           "assertionKey": "a-leader",
+          "candidateId": "cand-leader",
           "entityResolution": "CORRECT",
           "evidenceValid": true,
           "goldKey": "g-leader",
@@ -81,6 +121,7 @@
             "subjectClass": "Quorum"
           },
           "assertionKey": "a-quorum",
+          "candidateId": "cand-quorum",
           "entityResolution": "CORRECT",
           "evidenceValid": true,
           "goldKey": "g-quorum",
@@ -111,11 +152,22 @@
         }
       ],
       "description": "ontology-independent assertions; post-hoc alignment",
+      "excludedCandidates": [],
       "executions": [
         {
           "alignmentKey": "g-node",
           "histories": 2,
           "runs": 2
+        }
+      ],
+      "failureAttribution": [
+        {
+          "case": "falseCandidateFiltering",
+          "constraint": "NO_ONTOLOGY_OR_STP_FILTER"
+        },
+        {
+          "case": "compatibleAlternatives",
+          "constraint": "SINGLE_INTERPRETATION_SLOT"
         }
       ],
       "semanticOutputs": [
@@ -130,6 +182,7 @@
             "subjectClass": "Node"
           },
           "assertionKey": "b-node",
+          "candidateId": "cand-node",
           "entityResolution": "CORRECT",
           "evidenceValid": true,
           "goldKey": "g-node",
@@ -147,12 +200,13 @@
             "accepted": true,
             "compatibleAlternatives": 1,
             "conflicts": 0,
-            "objectClass": "Process",
+            "objectClass": "Protocol",
             "ontologyRelease": "v1",
             "property": "implements",
             "subjectClass": "Algorithm"
           },
           "assertionKey": "b-leader",
+          "candidateId": "cand-leader",
           "entityResolution": "CORRECT",
           "evidenceValid": true,
           "goldKey": "g-leader",
@@ -162,7 +216,7 @@
             "informationLoss": 0,
             "reExtractions": 0
           },
-          "relationComplete": false,
+          "relationComplete": true,
           "semanticKey": "leader-election|implements|consensus"
         },
         {
@@ -176,6 +230,7 @@
             "subjectClass": "Quorum"
           },
           "assertionKey": "b-quorum",
+          "candidateId": "cand-quorum",
           "entityResolution": "CORRECT",
           "evidenceValid": true,
           "goldKey": "g-quorum",
@@ -199,6 +254,7 @@
             "subjectClass": "ReplicaSet"
           },
           "assertionKey": "b-valid",
+          "candidateId": "cand-valid",
           "entityResolution": "CORRECT",
           "evidenceValid": true,
           "occurrenceId": "occ-valid",
@@ -222,15 +278,16 @@
             "subjectClass": "LogReplication"
           },
           "assertionKey": "b-false",
-          "entityResolution": "WRONG",
-          "evidenceValid": false,
+          "candidateId": "cand-false",
+          "entityResolution": "NOT_APPLICABLE",
+          "evidenceValid": true,
           "occurrenceId": "occ-conflict",
-          "provenanceComplete": false,
+          "provenanceComplete": true,
           "realignment": {
             "informationLoss": 0,
             "reExtractions": 0
           },
-          "relationComplete": false,
+          "relationComplete": true,
           "semanticKey": "log-replication|is|consensus"
         }
       ]
@@ -251,6 +308,13 @@
         }
       ],
       "description": "STP-guided assertions with separately versioned alignment",
+      "excludedCandidates": [
+        {
+          "architecturalConstraint": "STP_SCOPE_EXCLUSION",
+          "candidateId": "cand-false",
+          "reason": "candidate rejected by STP scope"
+        }
+      ],
       "executions": [
         {
           "alignmentKey": "g-node",
@@ -258,6 +322,7 @@
           "runs": 2
         }
       ],
+      "failureAttribution": [],
       "semanticOutputs": [
         {
           "alignment": {
@@ -270,6 +335,7 @@
             "subjectClass": "Node"
           },
           "assertionKey": "c-node",
+          "candidateId": "cand-node",
           "entityResolution": "CORRECT",
           "evidenceValid": true,
           "goldKey": "g-node",
@@ -293,6 +359,7 @@
             "subjectClass": "Entity"
           },
           "assertionKey": "c-node-v2",
+          "candidateId": "cand-node",
           "entityResolution": "CORRECT",
           "evidenceValid": true,
           "goldKey": "g-node",
@@ -316,6 +383,7 @@
             "subjectClass": "Algorithm"
           },
           "assertionKey": "c-leader",
+          "candidateId": "cand-leader",
           "entityResolution": "CORRECT",
           "evidenceValid": true,
           "goldKey": "g-leader",
@@ -339,6 +407,7 @@
             "subjectClass": "Quorum"
           },
           "assertionKey": "c-quorum",
+          "candidateId": "cand-quorum",
           "entityResolution": "CORRECT",
           "evidenceValid": true,
           "goldKey": "g-quorum",
@@ -362,6 +431,7 @@
             "subjectClass": "ReplicaSet"
           },
           "assertionKey": "c-valid",
+          "candidateId": "cand-valid",
           "entityResolution": "CORRECT",
           "evidenceValid": true,
           "occurrenceId": "occ-valid",
@@ -377,6 +447,39 @@
       ]
     }
   },
+  "candidateInventory": [
+    {
+      "candidateId": "cand-node",
+      "goldKey": "g-node",
+      "occurrenceId": "occ-node",
+      "semanticKey": "node|uses|rpc"
+    },
+    {
+      "candidateId": "cand-leader",
+      "goldKey": "g-leader",
+      "occurrenceId": "occ-leader",
+      "semanticKey": "leader-election|implements|consensus"
+    },
+    {
+      "candidateId": "cand-quorum",
+      "goldKey": "g-quorum",
+      "occurrenceId": "occ-quorum",
+      "semanticKey": "quorum|requires|majority"
+    },
+    {
+      "candidateId": "cand-valid",
+      "occurrenceId": "occ-valid",
+      "semanticKey": "replica-set|manages|pod",
+      "valid": true,
+      "validKey": "v-replica"
+    },
+    {
+      "candidateId": "cand-false",
+      "occurrenceId": "occ-conflict",
+      "semanticKey": "log-replication|is|consensus",
+      "valid": false
+    }
+  ],
   "cases": {
     "compatibleAlternatives": {
       "assertionKey": "g-node",
