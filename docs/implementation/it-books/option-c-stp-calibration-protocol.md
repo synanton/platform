@@ -21,10 +21,22 @@ Gold expects object `["Raft", "Paxos"]` and qualifier `["alternative"]`. C-basel
 
 ## Rule classes
 
-- `HARD`: evidence exactness, explicit argument roles, coordination preservation, explicit modality/attribution/temporal/qualifier preservation.
+- `HARD`: evidence exactness, explicit argument roles, coordination preservation, contradiction dispute, explicit modality/attribution/temporal/qualifier preservation.
 - `SOFT`: singular preference only when no coordination is present; earlier-mention preference for display order only.
 
+Precedence is explicit:
+
+- contradiction dispute outranks coordination preservation;
+- coordination preservation outranks singular and earlier-mention preferences;
+- soft rules carry `cannotOverrideHard: true`.
+
 Soft rules may rank interpretations. They may not delete compatible alternatives.
+
+## Coordination scope
+
+`STP-HARD-COORDINATION-PRESERVE` applies only when the source explicitly supports coordination, the coordination marker is in the pinned allowed set, and the alternatives are compatible. It must not infer alternatives from arbitrary lists and must not preserve contradictory readings as compatible alternatives.
+
+`STP-HARD-CONTRADICTION-DISPUTE` marks incompatible coordinated readings as `CONTRADICTION`, not `UNRESOLVED` or a single forced reading.
 
 ## Controls
 
@@ -32,7 +44,11 @@ Soft rules may rank interpretations. They may not delete compatible alternatives
 2. Negative: C-calibrated must not force a single reading when alternatives are explicit.
 3. Negative: an active hard single-object rule fails validation.
 4. Negative: an improvement without a cataloged rule attribution fails validation.
-5. Parity: B, C-baseline, and C-calibrated account for every candidate.
+5. Negative: coordination applied outside explicit compatible scope fails validation.
+6. Negative: coordination applied to a contradiction fails validation.
+7. Negative: soft preference precedence above hard coordination fails validation.
+8. Failure attribution recomputes the original regression as resolved and rejects reintroduction of the retired rule.
+9. Parity: B, C-baseline, and C-calibrated account for every candidate.
 
 ## Decision rule
 

@@ -131,6 +131,29 @@
           "interpretationStatus": "UNRESOLVED",
           "ontologyIds": [],
           "provenanceComplete": true
+        },
+        {
+          "assertion": {
+            "attribution": "NONE",
+            "modality": "ASSERTED",
+            "object": [
+              "leader-based",
+              "leaderless"
+            ],
+            "qualifiers": [
+              "contradiction"
+            ],
+            "relation": "is",
+            "semanticType": "Attribute",
+            "subject": "Raft",
+            "temporal": "NONE"
+          },
+          "candidateId": "cand-7",
+          "evidenceValid": true,
+          "goldKey": "g7",
+          "interpretationStatus": "UNRESOLVED",
+          "ontologyIds": [],
+          "provenanceComplete": true
         }
       ]
     },
@@ -260,6 +283,28 @@
           "candidateId": "cand-6",
           "evidenceValid": true,
           "goldKey": "g6",
+          "interpretationStatus": "RESOLVED_SINGLE",
+          "ontologyIds": [],
+          "provenanceComplete": true,
+          "ruleAttribution": {
+            "object": "STP-ARG-CARDINALITY-ONE",
+            "qualifiers": "STP-ARG-CARDINALITY-ONE"
+          }
+        },
+        {
+          "assertion": {
+            "attribution": "NONE",
+            "modality": "ASSERTED",
+            "object": "leader-based",
+            "qualifiers": [],
+            "relation": "is",
+            "semanticType": "Attribute",
+            "subject": "Raft",
+            "temporal": "NONE"
+          },
+          "candidateId": "cand-7",
+          "evidenceValid": true,
+          "goldKey": "g7",
           "interpretationStatus": "RESOLVED_SINGLE",
           "ontologyIds": [],
           "provenanceComplete": true,
@@ -429,6 +474,33 @@
             "object": "STP-HARD-COORDINATION-PRESERVE",
             "qualifiers": "STP-HARD-QUALIFIER"
           }
+        },
+        {
+          "assertion": {
+            "attribution": "NONE",
+            "modality": "ASSERTED",
+            "object": [
+              "leader-based",
+              "leaderless"
+            ],
+            "qualifiers": [
+              "contradiction"
+            ],
+            "relation": "is",
+            "semanticType": "Attribute",
+            "subject": "Raft",
+            "temporal": "NONE"
+          },
+          "candidateId": "cand-7",
+          "evidenceValid": true,
+          "goldKey": "g7",
+          "interpretationStatus": "CONTRADICTION",
+          "ontologyIds": [],
+          "provenanceComplete": true,
+          "ruleAttribution": {
+            "object": "STP-HARD-CONTRADICTION-DISPUTE",
+            "qualifiers": "STP-HARD-CONTRADICTION-DISPUTE"
+          }
         }
       ]
     }
@@ -460,6 +532,13 @@
     },
     {
       "candidateId": "cand-5",
+      "coordination": {
+        "compatible": true,
+        "explicit": true,
+        "marker": "or",
+        "sourceSupported": true,
+        "type": "ALTERNATIVE"
+      },
       "goldKey": "g5",
       "occurrenceId": "occ-5",
       "surface": "Consensus implemented by Raft or Paxos"
@@ -472,13 +551,48 @@
     },
     {
       "candidateId": "cand-6",
+      "coordination": {
+        "compatible": true,
+        "explicit": true,
+        "marker": "or",
+        "sourceSupported": true,
+        "type": "ALTERNATIVE"
+      },
       "goldKey": "g6",
       "interpretationStatus": "UNRESOLVED",
       "occurrenceId": "occ-6",
       "surface": "process may use RPC or messaging"
+    },
+    {
+      "candidateId": "cand-7",
+      "coordination": {
+        "compatible": false,
+        "explicit": true,
+        "marker": "and",
+        "sourceSupported": true,
+        "type": "CONTRADICTION"
+      },
+      "goldKey": "g7",
+      "occurrenceId": "occ-7",
+      "surface": "Raft is leader-based and leaderless"
     }
   ],
   "cases": {
+    "contradiction": {
+      "candidateId": "cand-7",
+      "description": "Contradictory coordinated readings are marked CONTRADICTION, not preserved as compatible alternatives.",
+      "expectedStatus": "CONTRADICTION"
+    },
+    "coordinationScope": {
+      "allowedMarkers": [
+        "or",
+        "and",
+        "nor",
+        "either"
+      ],
+      "description": "Hard coordination applies only to explicit, source-supported, compatible coordination.",
+      "requiresExplicitSourceSupport": true
+    },
     "negativeControl": "cand-5",
     "regression": {
       "baselineRule": "STP-ARG-CARDINALITY-ONE",
@@ -604,6 +718,26 @@
           "subject": "process",
           "temporal": "NONE"
         }
+      },
+      {
+        "assertionKey": "g7",
+        "candidateId": "cand-7",
+        "expected": {
+          "attribution": "NONE",
+          "interpretationStatus": "CONTRADICTION",
+          "modality": "ASSERTED",
+          "object": [
+            "leader-based",
+            "leaderless"
+          ],
+          "qualifiers": [
+            "contradiction"
+          ],
+          "relation": "is",
+          "semanticType": "Attribute",
+          "subject": "Raft",
+          "temporal": "NONE"
+        }
       }
     ],
     "goldId": "option-c-stp-gold-v1",
@@ -620,6 +754,6 @@
     "canonicalProjectionDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     "documentId": "stp-fixture-doc",
     "sourceVersion": "1",
-    "text": "Raft may elect a leader after a timeout. The leader replicates entries to followers. According to the paper, RPC is synchronous. A node must send a heartbeat every 500ms. Consensus can be implemented by Raft or Paxos. A quorum requires a majority. The process may use RPC or messaging."
+    "text": "Raft may elect a leader after a timeout. The leader replicates entries to followers. According to the paper, RPC is synchronous. A node must send a heartbeat every 500ms. Consensus can be implemented by Raft or Paxos. A quorum requires a majority. The process may use RPC or messaging. Raft is leader-based and leaderless."
   }
 }

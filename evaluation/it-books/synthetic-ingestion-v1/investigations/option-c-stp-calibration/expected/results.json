@@ -1,61 +1,64 @@
 {
   "arms": {
     "B": {
+      "contradictionExpected": 1,
+      "contradictionPreservation": 0.0,
+      "contradictionPreserved": 0,
       "dimensions": {
         "arguments": {
-          "correct": 6,
+          "correct": 7,
           "label": "argumentRoles",
           "missing": 0,
           "score": 1.0,
-          "total": 6,
+          "total": 7,
           "wrong": 0
         },
         "attribution": {
-          "correct": 5,
+          "correct": 6,
           "label": "attribution",
           "missing": 1,
-          "score": 0.833333,
-          "total": 6,
+          "score": 0.857143,
+          "total": 7,
           "wrong": 0
         },
         "modality": {
-          "correct": 4,
+          "correct": 5,
           "label": "modality",
           "missing": 2,
-          "score": 0.666667,
-          "total": 6,
+          "score": 0.714286,
+          "total": 7,
           "wrong": 0
         },
         "qualifiers": {
-          "correct": 4,
+          "correct": 5,
           "label": "qualifiers",
           "missing": 0,
-          "score": 0.666667,
-          "total": 6,
+          "score": 0.714286,
+          "total": 7,
           "wrong": 2
         },
         "relation": {
-          "correct": 6,
+          "correct": 7,
           "label": "relationCompleteness",
           "missing": 0,
           "score": 1.0,
-          "total": 6,
+          "total": 7,
           "wrong": 0
         },
         "semanticType": {
-          "correct": 6,
+          "correct": 7,
           "label": "semanticTypeConsistency",
           "missing": 0,
           "score": 1.0,
-          "total": 6,
+          "total": 7,
           "wrong": 0
         },
         "temporal": {
-          "correct": 3,
+          "correct": 4,
           "label": "temporal",
           "missing": 3,
-          "score": 0.5,
-          "total": 6,
+          "score": 0.571429,
+          "total": 7,
           "wrong": 0
         }
       },
@@ -68,61 +71,64 @@
       "validUnannotatedRetained": 1
     },
     "C-baseline": {
+      "contradictionExpected": 1,
+      "contradictionPreservation": 0.0,
+      "contradictionPreserved": 0,
       "dimensions": {
         "arguments": {
           "correct": 4,
           "label": "argumentRoles",
           "missing": 0,
-          "score": 0.666667,
-          "total": 6,
-          "wrong": 2
+          "score": 0.571429,
+          "total": 7,
+          "wrong": 3
         },
         "attribution": {
-          "correct": 6,
+          "correct": 7,
           "label": "attribution",
           "missing": 0,
           "score": 1.0,
-          "total": 6,
+          "total": 7,
           "wrong": 0
         },
         "modality": {
-          "correct": 6,
+          "correct": 7,
           "label": "modality",
           "missing": 0,
           "score": 1.0,
-          "total": 6,
+          "total": 7,
           "wrong": 0
         },
         "qualifiers": {
           "correct": 4,
           "label": "qualifiers",
           "missing": 0,
-          "score": 0.666667,
-          "total": 6,
-          "wrong": 2
+          "score": 0.571429,
+          "total": 7,
+          "wrong": 3
         },
         "relation": {
-          "correct": 6,
+          "correct": 7,
           "label": "relationCompleteness",
           "missing": 0,
           "score": 1.0,
-          "total": 6,
+          "total": 7,
           "wrong": 0
         },
         "semanticType": {
-          "correct": 6,
+          "correct": 7,
           "label": "semanticTypeConsistency",
           "missing": 0,
           "score": 1.0,
-          "total": 6,
+          "total": 7,
           "wrong": 0
         },
         "temporal": {
-          "correct": 6,
+          "correct": 7,
           "label": "temporal",
           "missing": 0,
           "score": 1.0,
-          "total": 6,
+          "total": 7,
           "wrong": 0
         }
       },
@@ -135,61 +141,64 @@
       "validUnannotatedRetained": 1
     },
     "C-calibrated": {
+      "contradictionExpected": 1,
+      "contradictionPreservation": 1.0,
+      "contradictionPreserved": 1,
       "dimensions": {
         "arguments": {
-          "correct": 6,
+          "correct": 7,
           "label": "argumentRoles",
           "missing": 0,
           "score": 1.0,
-          "total": 6,
+          "total": 7,
           "wrong": 0
         },
         "attribution": {
-          "correct": 6,
+          "correct": 7,
           "label": "attribution",
           "missing": 0,
           "score": 1.0,
-          "total": 6,
+          "total": 7,
           "wrong": 0
         },
         "modality": {
-          "correct": 6,
+          "correct": 7,
           "label": "modality",
           "missing": 0,
           "score": 1.0,
-          "total": 6,
+          "total": 7,
           "wrong": 0
         },
         "qualifiers": {
-          "correct": 6,
+          "correct": 7,
           "label": "qualifiers",
           "missing": 0,
           "score": 1.0,
-          "total": 6,
+          "total": 7,
           "wrong": 0
         },
         "relation": {
-          "correct": 6,
+          "correct": 7,
           "label": "relationCompleteness",
           "missing": 0,
           "score": 1.0,
-          "total": 6,
+          "total": 7,
           "wrong": 0
         },
         "semanticType": {
-          "correct": 6,
+          "correct": 7,
           "label": "semanticTypeConsistency",
           "missing": 0,
           "score": 1.0,
-          "total": 6,
+          "total": 7,
           "wrong": 0
         },
         "temporal": {
-          "correct": 6,
+          "correct": 7,
           "label": "temporal",
           "missing": 0,
           "score": 1.0,
-          "total": 6,
+          "total": 7,
           "wrong": 0
         }
       },
@@ -205,7 +214,7 @@
   "decision": {
     "baselineStatus": "PARTIAL_WITH_REGRESSION",
     "calibratedStatus": "CALIBRATED_NO_REGRESSION_FIXTURE_ONLY",
-    "improvemedDimensions": [
+    "improvedDimensions": [
       "modality",
       "attribution",
       "temporal",
@@ -222,64 +231,70 @@
     ]
   },
   "determinism": {
-    "checksum": "sha256:6dbfafe33d7bb8b299982d6a94afc01844def396e103c76b24de9f8a7f53fe42"
+    "checksum": "sha256:85893ea825aaa0dbeba30384144afd953533872f61d28614cd9ae3617adeb45c"
   },
   "diagnosis": {
     "baselineArgumentOutcome": "wrong",
     "calibratedArgumentOutcome": "correct",
+    "calibratedContradictionStatus": "CONTRADICTION",
     "calibratedRule": "STP-HARD-COORDINATION-PRESERVE",
     "calibratedUnresolvedStatus": "UNRESOLVED",
     "candidateId": "cand-5",
+    "contradictionCandidate": "cand-7",
+    "coordinationPrecedence": 100,
     "overConstrainingRule": "STP-ARG-CARDINALITY-ONE",
+    "regressionResolved": true,
+    "reintroducedCardinalityRule": false,
     "ruleStatus": "RETIRED",
+    "singularPrecedence": 10,
     "unresolvedCandidate": "cand-6"
   },
   "dimensionComparison": {
     "arguments": {
-      "B": 6,
-      "C-calibrated": 6,
+      "B": 7,
+      "C-calibrated": 7,
       "delta": 0,
       "label": "argumentRoles",
       "status": "UNCHANGED"
     },
     "attribution": {
-      "B": 5,
-      "C-calibrated": 6,
+      "B": 6,
+      "C-calibrated": 7,
       "delta": 1,
       "label": "attribution",
       "status": "IMPROVED"
     },
     "modality": {
-      "B": 4,
-      "C-calibrated": 6,
+      "B": 5,
+      "C-calibrated": 7,
       "delta": 2,
       "label": "modality",
       "status": "IMPROVED"
     },
     "qualifiers": {
-      "B": 4,
-      "C-calibrated": 6,
+      "B": 5,
+      "C-calibrated": 7,
       "delta": 2,
       "label": "qualifiers",
       "status": "IMPROVED"
     },
     "relation": {
-      "B": 6,
-      "C-calibrated": 6,
+      "B": 7,
+      "C-calibrated": 7,
       "delta": 0,
       "label": "relationCompleteness",
       "status": "UNCHANGED"
     },
     "semanticType": {
-      "B": 6,
-      "C-calibrated": 6,
+      "B": 7,
+      "C-calibrated": 7,
       "delta": 0,
       "label": "semanticTypeConsistency",
       "status": "UNCHANGED"
     },
     "temporal": {
-      "B": 3,
-      "C-calibrated": 6,
+      "B": 4,
+      "C-calibrated": 7,
       "delta": 3,
       "label": "temporal",
       "status": "IMPROVED"

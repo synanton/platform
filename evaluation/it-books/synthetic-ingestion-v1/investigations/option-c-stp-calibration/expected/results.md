@@ -1,7 +1,7 @@
 # option-c-stp-calibration-v1
 
 - Evidence class: `SYNTHETIC_CONTRACT_FIXTURE`
-- Results checksum: `sha256:6dbfafe33d7bb8b299982d6a94afc01844def396e103c76b24de9f8a7f53fe42`
+- Results checksum: `sha256:85893ea825aaa0dbeba30384144afd953533872f61d28614cd9ae3617adeb45c`
 
 ## Diagnosis
 
@@ -13,13 +13,13 @@
 
 | Dimension | B | C-calibrated | Delta | Status |
 |---|---:|---:|---:|---|
-| relationCompleteness | 6 | 6 | +0 | UNCHANGED |
-| argumentRoles | 6 | 6 | +0 | UNCHANGED |
-| semanticTypeConsistency | 6 | 6 | +0 | UNCHANGED |
-| modality | 4 | 6 | +2 | IMPROVED |
-| attribution | 5 | 6 | +1 | IMPROVED |
-| temporal | 3 | 6 | +3 | IMPROVED |
-| qualifiers | 4 | 6 | +2 | IMPROVED |
+| relationCompleteness | 7 | 7 | +0 | UNCHANGED |
+| argumentRoles | 7 | 7 | +0 | UNCHANGED |
+| semanticTypeConsistency | 7 | 7 | +0 | UNCHANGED |
+| modality | 5 | 7 | +2 | IMPROVED |
+| attribution | 6 | 7 | +1 | IMPROVED |
+| temporal | 4 | 7 | +3 | IMPROVED |
+| qualifiers | 5 | 7 | +2 | IMPROVED |
 
 ## Decision
 

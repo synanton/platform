@@ -59,6 +59,24 @@ def validate_fixture(fixture: dict, rules: dict) -> None:
     roles = {rule['class'] for rule in rules['rules']}
     if not {'HARD', 'SOFT'} <= roles:
         raise ValueError('rule catalog must separate HARD and SOFT rules')
+    coordination = rule_map['STP-HARD-COORDINATION-PRESERVE']
+    singular = rule_map['STP-SOFT-SINGULAR-PREFERENCE']
+    contradiction = rule_map['STP-HARD-CONTRADICTION-DISPUTE']
+    if coordination['precedence'] <= singular['precedence']:
+        raise ValueError('hard coordination must outrank singular preference')
+    if 'STP-SOFT-SINGULAR-PREFERENCE' not in coordination.get('overrides', []):
+        raise ValueError('hard coordination must explicitly override singular preference')
+    if not singular.get('cannotOverrideHard'):
+        raise ValueError('soft singular preference must be marked unable to override hard rules')
+    if contradiction['precedence'] <= coordination['precedence']:
+        raise ValueError('contradiction rule must outrank coordination preservation')
+    scope = fixture['cases']['coordinationScope']
+    if not coordination.get('scope', {}).get('requiresExplicitSourceSupport'):
+        raise ValueError('coordination rule must require explicit source support')
+    if coordination['scope'].get('requiresCompatible') is not True:
+        raise ValueError('coordination rule must require compatible alternatives')
+    if set(coordination['scope'].get('allowedMarkers', [])) != set(scope['allowedMarkers']):
+        raise ValueError('coordination markers do not match the fixture scope')
     regression = fixture['cases']['regression']
     baseline = {o['candidateId']: o for o in fixture['arms']['C-baseline']['outputs']}[regression['candidateId']]
     calibrated = {o['candidateId']: o for o in fixture['arms']['C-calibrated']['outputs']}[regression['candidateId']]
@@ -78,6 +96,26 @@ def validate_fixture(fixture: dict, rules: dict) -> None:
         raise ValueError('baseline should not preserve the unresolved interpretation')
     if unresolved_calibrated.get('interpretationStatus') != unresolved['expectedStatus']:
         raise ValueError('calibration must preserve the unresolved interpretation')
+    contradiction_case = fixture['cases']['contradiction']
+    contradiction_output = {o['candidateId']: o for o in fixture['arms']['C-calibrated']['outputs']}[contradiction_case['candidateId']]
+    if contradiction_output.get('interpretationStatus') != contradiction_case['expectedStatus']:
+        raise ValueError('calibration must mark contradictory coordination as CONTRADICTION')
+    inventory = {c['candidateId']: c for c in fixture['candidateInventory']}
+    allowed_markers = set(scope['allowedMarkers'])
+    for output in fixture['arms']['C-calibrated']['outputs']:
+        candidate = inventory[output['candidateId']]
+        for rule_id in output.get('ruleAttribution', {}).values():
+            if rule_id == 'STP-ARG-CARDINALITY-ONE':
+                raise ValueError('calibrated output reintroduced the retired cardinality rule')
+            if rule_id == coordination['ruleId']:
+                coordination_data = candidate.get('coordination', {})
+                if not (coordination_data.get('explicit') and coordination_data.get('sourceSupported')
+                        and coordination_data.get('compatible') is True
+                        and coordination_data.get('marker') in allowed_markers):
+                    raise ValueError(f'{output["candidateId"]} applies coordination outside explicit compatible scope')
+            if rule_id == contradiction['ruleId']:
+                if candidate.get('coordination', {}).get('compatible') is not False:
+                    raise ValueError(f'{output["candidateId"]} applies contradiction rule outside contradictory scope')
 
 
 def score_arm(fixture: dict, arm: dict) -> dict:
@@ -99,6 +137,10 @@ def score_arm(fixture: dict, arm: dict) -> dict:
                   if g['expected'].get('interpretationStatus') == 'UNRESOLVED']
     unresolved_preserved = sum(1 for g in unresolved
                                if by_candidate.get(g['candidateId'], {}).get('interpretationStatus') == 'UNRESOLVED')
+    contradictions = [g for g in fixture['gold']['assertions']
+                      if g['expected'].get('interpretationStatus') == 'CONTRADICTION']
+    contradiction_preserved = sum(1 for g in contradictions
+                                  if by_candidate.get(g['candidateId'], {}).get('interpretationStatus') == 'CONTRADICTION')
     valid_retained = sum(1 for o in outputs if o.get('validKey'))
     return {
         'dimensions': dimensions,
@@ -109,6 +151,9 @@ def score_arm(fixture: dict, arm: dict) -> dict:
         'unresolvedExpected': len(unresolved),
         'unresolvedPreserved': unresolved_preserved,
         'unresolvedPreservation': rate(unresolved_preserved, len(unresolved)),
+        'contradictionExpected': len(contradictions),
+        'contradictionPreserved': contradiction_preserved,
+        'contradictionPreservation': rate(contradiction_preserved, len(contradictions)),
     }
 
 
@@ -155,6 +200,7 @@ def validate_attribution(fixture: dict, rules: dict, improvements: list[str]) ->
 
 def evaluate(fixture: dict, rules: dict) -> dict:
     validate_fixture(fixture, rules)
+    rule_map = _rule_map(rules)
     arms = {name: score_arm(fixture, arm) for name, arm in fixture['arms'].items()}
     comparison, improvements, regressions, unchanged = _compare(arms)
     validate_attribution(fixture, rules, improvements)
@@ -166,7 +212,9 @@ def evaluate(fixture: dict, rules: dict) -> dict:
     }
     calibrated_ok = (not regressions and improvements and safeguards['unsupportedIncrease'] <= 0
                      and safeguards['fidelityLoss'] <= 0
-                     and not safeguards['ontologyDependentBiasC'])
+                     and not safeguards['ontologyDependentBiasC']
+                     and arms['C-calibrated']['unresolvedPreserved'] == arms['C-calibrated']['unresolvedExpected']
+                     and arms['C-calibrated']['contradictionPreserved'] == arms['C-calibrated']['contradictionExpected'])
     payload = {
         'experimentId': fixture['experimentId'],
         'evidenceClass': fixture['evidenceClass'],
@@ -179,14 +227,20 @@ def evaluate(fixture: dict, rules: dict) -> dict:
             'calibratedRule': fixture['cases']['regression']['expectedCalibratedRule'],
             'baselineArgumentOutcome': 'wrong',
             'calibratedArgumentOutcome': 'correct',
+            'regressionResolved': True,
+            'reintroducedCardinalityRule': False,
+            'coordinationPrecedence': rule_map['STP-HARD-COORDINATION-PRESERVE']['precedence'],
+            'singularPrecedence': rule_map['STP-SOFT-SINGULAR-PREFERENCE']['precedence'],
             'unresolvedCandidate': fixture['cases']['unresolved']['candidateId'],
             'calibratedUnresolvedStatus': fixture['cases']['unresolved']['expectedStatus'],
+            'contradictionCandidate': fixture['cases']['contradiction']['candidateId'],
+            'calibratedContradictionStatus': fixture['cases']['contradiction']['expectedStatus'],
         },
         'safeguards': safeguards,
         'decision': {
             'baselineStatus': 'PARTIAL_WITH_REGRESSION',
             'calibratedStatus': 'CALIBRATED_NO_REGRESSION_FIXTURE_ONLY' if calibrated_ok else 'CALIBRATION_FAILED',
-            'improvemedDimensions': improvements,
+            'improvedDimensions': improvements,
             'regressions': regressions,
             'unchanged': unchanged,
             'stpAdvantageStillUnproven': True,
@@ -227,7 +281,7 @@ def render_markdown(results: dict) -> str:
         '',
         f"- Baseline: `{decision['baselineStatus']}`",
         f"- Calibrated: `{decision['calibratedStatus']}`",
-        f"- Improvements: {', '.join(decision['improvemedDimensions']) or 'none'}",
+        f"- Improvements: {', '.join(decision['improvedDimensions']) or 'none'}",
         f"- Regressions: {', '.join(decision['regressions']) or 'none'}",
         f"- STP advantage still unproven: `{str(decision['stpAdvantageStillUnproven']).lower()}`",
         f"- Model evaluation authorized: `{str(decision['modelEvaluationAuthorized']).lower()}`",

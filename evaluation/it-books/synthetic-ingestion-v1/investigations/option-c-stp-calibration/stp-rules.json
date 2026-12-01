@@ -5,54 +5,79 @@
       "active": true,
       "class": "HARD",
       "description": "Evidence must bind to an exact source slice.",
+      "precedence": 100,
       "ruleId": "STP-HARD-EVIDENCE-EXACT"
     },
     {
       "active": true,
       "class": "HARD",
       "description": "Preserve explicit subject and object roles.",
+      "precedence": 100,
       "ruleId": "STP-HARD-ARGUMENT-ROLE"
     },
     {
       "active": true,
       "class": "HARD",
       "description": "Explicit coordination preserves all alternatives; ordering is soft.",
-      "ruleId": "STP-HARD-COORDINATION-PRESERVE"
+      "overrides": [
+        "STP-SOFT-SINGULAR-PREFERENCE",
+        "STP-SOFT-EARLIER-MENTION"
+      ],
+      "precedence": 100,
+      "ruleId": "STP-HARD-COORDINATION-PRESERVE",
+      "scope": {
+        "allowedMarkers": [
+          "or",
+          "and",
+          "nor",
+          "either"
+        ],
+        "requiresCompatible": true,
+        "requiresExplicitSourceSupport": true
+      }
     },
     {
       "active": true,
       "class": "HARD",
       "description": "Preserve explicit modality.",
+      "precedence": 100,
       "ruleId": "STP-HARD-MODAL-VALUE"
     },
     {
       "active": true,
       "class": "HARD",
       "description": "Preserve explicit attribution.",
+      "precedence": 100,
       "ruleId": "STP-HARD-ATTRIBUTION"
     },
     {
       "active": true,
       "class": "HARD",
       "description": "Preserve explicit temporal qualification.",
+      "precedence": 100,
       "ruleId": "STP-HARD-TEMPORAL"
     },
     {
       "active": true,
       "class": "HARD",
       "description": "Preserve explicit qualifiers.",
+      "precedence": 100,
       "ruleId": "STP-HARD-QUALIFIER"
     },
     {
       "active": true,
+      "cannotOverrideHard": true,
       "class": "SOFT",
       "description": "Prefer a singular reading only when no coordination is present; never discard alternatives.",
+      "precedence": 10,
       "ruleId": "STP-SOFT-SINGULAR-PREFERENCE"
     },
     {
       "active": true,
+      "cannotOverrideHard": true,
       "class": "SOFT",
       "description": "Prefer earlier mention for display order only.",
+      "precedence": 10,
       "ruleId": "STP-SOFT-EARLIER-MENTION"
     },
     {
@@ -61,6 +86,16 @@
       "description": "Over-constrained coordination by forcing one object argument; retired.",
       "ruleId": "STP-ARG-CARDINALITY-ONE",
       "status": "RETIRED"
+    },
+    {
+      "active": true,
+      "class": "HARD",
+      "description": "Explicitly incompatible coordinated readings are marked CONTRADICTION, not preserved as compatible alternatives.",
+      "overrides": [
+        "STP-HARD-COORDINATION-PRESERVE"
+      ],
+      "precedence": 110,
+      "ruleId": "STP-HARD-CONTRADICTION-DISPUTE"
     }
   ]
 }

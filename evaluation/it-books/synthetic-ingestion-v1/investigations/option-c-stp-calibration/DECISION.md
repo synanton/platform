@@ -12,9 +12,16 @@ Gold expects object `["Raft", "Paxos"]` with qualifier `["alternative"]`. C-base
 
 ## Calibration
 
-`STP-ARG-CARDINALITY-ONE` is retired. Explicit coordination now falls under the hard rule `STP-HARD-COORDINATION-PRESERVE`; singular and earlier-mention preferences remain soft and cannot delete alternatives.
+`STP-ARG-CARDINALITY-ONE` is retired. The calibrated contract now enforces:
 
-C-calibrated preserves the unresolved `Raft`/`Paxos` alternative and the second unresolved candidate `cand-6`.
+- contradiction dispute outranks coordination preservation;
+- coordination preservation outranks soft singular/earlier-mention preference;
+- soft rules cannot override hard rules;
+- coordination applies only to explicit, source-supported, compatible alternatives;
+- arbitrary lists do not create alternatives;
+- contradictory coordination becomes `CONTRADICTION`, not `UNRESOLVED` or a forced single reading.
+
+C-calibrated preserves `Raft`/`Paxos` and marks the contradictory `leader-based`/`leaderless` case as `CONTRADICTION`.
 
 ## Result
 
@@ -23,8 +30,8 @@ C-calibrated preserves the unresolved `Raft`/`Paxos` alternative and the second 
 - Improvements retained: modality, attribution, temporal, qualifiers.
 - No argument-role regression.
 - No unsupported-assertion increase, fidelity loss, or ontology bias.
-- Unresolved interpretation preserved.
+- Unresolved and contradictory interpretations preserved correctly.
 
 ## Decision
 
-The diagnosed over-constraint is removed on the fixture. An overall STP advantage remains **unproven** because the positive and negative controls are authored synthetic cases. No Stage 3, production change, Gold mutation, or model inference is authorized.
+The diagnosed over-constraint is removed on the fixture. An overall STP advantage remains **unproven** because the controls are authored synthetic cases. No Stage 3, production change, Gold mutation, or model inference is authorized.
