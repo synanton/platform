@@ -11,6 +11,16 @@ def occurrence(oid, surface, start, end, status='POSITIVE'):
 
 
 class SurfacePolicyTest(unittest.TestCase):
+    def test_boundary_semantics_for_punctuation_markdown_hyphen_and_unicode(self):
+        text = '(RPC) **Raft** node-a café'
+        self.assertTrue(is_full_token_span(text, 1, 4))
+        self.assertTrue(is_full_token_span(text, text.index('Raft'), text.index('Raft') + 4))
+        self.assertTrue(is_full_token_span(text, text.index('node'), text.index('node') + 4))
+        cafe = text.index('café')
+        self.assertEqual(validate_exact_surface(text, cafe, cafe + 4, 'café'), [])
+        self.assertIn('canonical slice does not equal exact surface',
+                      validate_exact_surface(text, cafe, cafe + 4, 'cafe'))
+
     def test_plural_and_singular_are_distinct_exact_surfaces(self):
         text = 'Several nodes run.'
         self.assertEqual(validate_exact_surface(text, 8, 13, 'nodes'), [])

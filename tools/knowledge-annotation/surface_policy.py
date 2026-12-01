@@ -1,6 +1,17 @@
 #!/usr/bin/env python3
-"""Exact-surface and combined-expression policy helpers for Gold v2 review."""
+"""Exact-surface and combined-expression policy helpers for Gold v2 review.
+
+Token boundary policy (v1):
+- Word characters are Unicode letters, numbers, and underscore.
+- Whitespace, punctuation, parentheses, hyphens, quotes, brackets, slashes, and
+  Markdown emphasis markers are boundaries.
+- Hyphens are boundaries, so `node` in `node-a` is a full token under this policy.
+- No Unicode normalization is applied; code points must match exactly.
+"""
+
 from __future__ import annotations
+
+POLICY_VERSION = 'gold-v2-exact-surface-v1'
 
 
 def _word_char(char: str) -> bool:

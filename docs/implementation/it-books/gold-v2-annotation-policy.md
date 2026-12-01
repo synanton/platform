@@ -62,6 +62,18 @@ source presents it as one expression. Do not create a separate overlapping posit
 occurrence for the embedded abbreviation. An independent `RPC` elsewhere is a separate
 occurrence.
 
+Token-boundary semantics (`gold-v2-exact-surface-v1`):
+
+- Word characters are Unicode letters, numbers, and underscore.
+- Whitespace, punctuation, parentheses, hyphens, quotes, brackets, slashes, and
+  Markdown emphasis markers are boundaries.
+- Hyphens are boundaries under v1; a compound-term policy would require a new
+  versioned decision.
+- No Unicode normalization is applied; code points must match exactly.
+- Combined-expression overlap is checked separately: a token-valid embedded
+  abbreviation is still rejected if it overlaps an accepted positive combined
+  expression.
+
 The deterministic helper is
 [`surface_policy.py`](../../../tools/knowledge-annotation/surface_policy.py).
 
