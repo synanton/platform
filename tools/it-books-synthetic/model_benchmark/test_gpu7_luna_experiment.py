@@ -6,8 +6,10 @@ from pathlib import Path
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 from gpu7_luna_experiment import (
-    ProtocolError, _output_text, _usage_and_cost, build_payload, input_upper_bound,
-    parse_context_result, precall_estimate,
+    CANONICAL, CHUNK_ID, GOLD, ProtocolError, _bind_and_evaluate, _manifest,
+    _output_text, _usage_and_cost, assert_generation_identity, build_payload,
+    input_upper_bound, load_gold_v2, parse_context_result, precall_estimate,
+    validate_dataset,
 )
 
 SCHEMA = json.loads((HERE / 'contracts' / 'lexical-mentions-context-v1.schema.json').read_text())
@@ -25,6 +27,36 @@ class LunaContractTest(unittest.TestCase):
         from gpu7_luna_experiment import PROMPT_V2, EXPECTED_PROMPT_V2_DIGEST
         self.assertEqual('sha256:' + hashlib.sha256(PROMPT_V2.read_bytes()).hexdigest(),
                          EXPECTED_PROMPT_V2_DIGEST)
+
+
+class GenerationIdentityTest(unittest.TestCase):
+    def test_matching_generation_passes(self):
+        assert_generation_identity('run-a', 'run-a', ['run-a', 'run-a'])
+
+    def test_run_generation_mismatch_fails(self):
+        with self.assertRaises(ProtocolError):
+            assert_generation_identity('run-a', 'run-b')
+
+    def test_candidate_generation_mismatch_fails(self):
+        with self.assertRaises(ProtocolError):
+            assert_generation_identity('run-a', 'run-a', ['run-a', 'run-b'])
+
+    def test_bind_uses_pinned_generation(self):
+        gold = load_gold_v2(GOLD)
+        canonical = CANONICAL.read_text()
+        result = {'chunk_id': CHUNK_ID, 'mentions': [{
+            'text': 'node', 'type': 'Concept', 'confidence': 0.9,
+            'evidence_quote': 'A **node** is an independent computing participant'}]}
+        candidates, _, _ = _bind_and_evaluate(gold, canonical, result, 'run-a')
+        self.assertTrue(candidates)
+        self.assertTrue(all(c.evidence['extractionGeneration'] == 'run-a' for c in candidates))
+
+    def test_manifest_records_generation(self):
+        gold = load_gold_v2(GOLD)
+        manifest = _manifest(gold, validate_dataset(gold), 'sha256:' + '1' * 64,
+                             'sha256:' + '2' * 64, 'auth', 'run-a', [], 0.0,
+                             'BLOCKED', gold['source']['canonicalProjection']['digest'])
+        self.assertEqual(manifest['extractionGeneration'], 'run-a')
 
 
 class LunaPayloadTest(unittest.TestCase):

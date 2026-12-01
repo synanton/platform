@@ -85,6 +85,18 @@ def _utc_now() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z')
 
 
+def assert_generation_identity(run_id: str, extraction_generation: str,
+                               candidate_generations=()) -> None:
+    if not extraction_generation:
+        raise ProtocolError('extractionGeneration is required')
+    if extraction_generation != run_id:
+        raise ProtocolError(f'extractionGeneration {extraction_generation} does not match runId {run_id}')
+    mismatched = sorted({generation for generation in candidate_generations
+                         if generation != extraction_generation})
+    if mismatched:
+        raise ProtocolError(f'candidate extractionGeneration mismatch: {mismatched}')
+
+
 def input_upper_bound(prompt: str, text: str) -> int:
     return len((prompt + '\n' + text).encode('utf-8')) + 128
 
@@ -219,10 +231,12 @@ def _write_artifacts(out_dir: Path, manifest: dict, raw: list, evaluated: dict) 
 
 
 def _manifest(gold, validation, prompt_digest, schema_digest, approval_id,
-              calls, cost, outcome, canonical_digest, created_at=None) -> dict:
+              extraction_generation, calls, cost, outcome, canonical_digest,
+              created_at=None) -> dict:
     return {
         'schemaVersion': 'model-experiment-manifest-v1',
         'runId': RUN_ID,
+        'extractionGeneration': extraction_generation,
         'profile': 'GPU7',
         'provider': PROVIDER,
         'modelId': MODEL,
@@ -286,7 +300,7 @@ def _manifest(gold, validation, prompt_digest, schema_digest, approval_id,
     }
 
 
-def _bind_and_evaluate(gold, canonical, result):
+def _bind_and_evaluate(gold, canonical, result, extraction_generation):
     chunk = Chunk(CHUNK_ID, 0, len(canonical.encode('utf-16-le')) // 2)
     mentions = [ModelMention(item['text'], item['type'], item['confidence'],
                              item['evidence_quote']) for item in result['mentions']]
@@ -301,7 +315,7 @@ def _bind_and_evaluate(gold, canonical, result):
             document_span=Span(item.canonical_start, item.canonical_end),
             evidence={
                 'sourceVersionId': gold['source']['sourceVersion'],
-                'extractionGeneration': 'gpu7-gpt-6-luna-context-v1',
+                'extractionGeneration': extraction_generation,
                 'projectionDigest': gold['source']['canonicalProjection']['digest'],
             }))
     evaluated = LexicalEvaluator().evaluate(
@@ -408,6 +422,8 @@ def run(out_dir: Path, approval_id: str, occurrence: bool = False,
         RUN_ID = CONTEXT_RUN_ID
         APPROVAL_RECORD = CONTEXT_APPROVAL_RECORD
         PROMPT_VARIANT = 'v1'
+    extraction_generation = RUN_ID
+    assert_generation_identity(RUN_ID, extraction_generation)
     if not approval_id:
         raise ValueError('approval-id is required for execution')
     out_dir = Path(out_dir)
@@ -449,7 +465,7 @@ def run(out_dir: Path, approval_id: str, occurrence: bool = False,
     except ProtocolError as error:
         out_dir.mkdir(parents=True, exist_ok=True)
         manifest = _manifest(gold, validation, prompt_digest, schema_digest, approval_id,
-                             [], 0.0, 'BLOCKED', canonical_digest)
+                             extraction_generation, [], 0.0, 'BLOCKED', canonical_digest)
         return _blocked(out_dir, manifest, [], f'input cap failed: {error}')
     estimate = precall_estimate()
     if estimate * MAX_CALLS > MAX_SPEND_USD:
@@ -466,7 +482,7 @@ def run(out_dir: Path, approval_id: str, occurrence: bool = False,
                   'inputTokens': 0, 'outputTokens': 0, 'reasoningTokens': 0, 'costUsd': 0.0}
         calls.append(record)
         manifest = _manifest(gold, validation, prompt_digest, schema_digest, approval_id,
-                             calls, 0.0, 'BLOCKED', canonical_digest)
+                             extraction_generation, calls, 0.0, 'BLOCKED', canonical_digest)
         return _blocked(out_dir, manifest, calls, f'probe provider error: {error}')
     probe_raw = out_dir / 'provider-call-01-probe.json'
     probe_raw.write_text(json.dumps(data, indent=2, sort_keys=True) + '\n')
@@ -479,7 +495,7 @@ def run(out_dir: Path, approval_id: str, occurrence: bool = False,
                   'costUsd': cost}
         calls.append(record)
         manifest = _manifest(gold, validation, prompt_digest, schema_digest, approval_id,
-                             calls, total_cost, 'BLOCKED', canonical_digest)
+                             extraction_generation, calls, total_cost, 'BLOCKED', canonical_digest)
         return _blocked(out_dir, manifest, calls, 'probe cap exceeded')
     record = {'callId': 'probe-01', 'requestId': data.get('id', ''), 'httpStatus': status,
               'model': data.get('model', MODEL), 'latencyS': latency,
@@ -498,7 +514,7 @@ def run(out_dir: Path, approval_id: str, occurrence: bool = False,
     except ProtocolError as error:
         record['error'] = str(error)
         manifest = _manifest(gold, validation, prompt_digest, schema_digest, approval_id,
-                             calls, total_cost, 'BLOCKED', canonical_digest)
+                             extraction_generation, calls, total_cost, 'BLOCKED', canonical_digest)
         return _blocked(out_dir, manifest, calls, f'probe failed: {error}')
 
     if total_cost + precall_estimate() > MAX_SPEND_USD:
@@ -507,7 +523,7 @@ def run(out_dir: Path, approval_id: str, occurrence: bool = False,
                   'reasoningTokens': 0, 'costUsd': 0.0}
         calls.append(record)
         manifest = _manifest(gold, validation, prompt_digest, schema_digest, approval_id,
-                             calls, total_cost, 'BLOCKED', canonical_digest)
+                             extraction_generation, calls, total_cost, 'BLOCKED', canonical_digest)
         return _blocked(out_dir, manifest, calls, 'pre-call spend estimate exceeds cap')
     extraction_payload = build_payload(prompt, schema, CHUNK_ID, canonical)
     try:
@@ -517,7 +533,7 @@ def run(out_dir: Path, approval_id: str, occurrence: bool = False,
                   'inputTokens': 0, 'outputTokens': 0, 'reasoningTokens': 0, 'costUsd': 0.0}
         calls.append(record)
         manifest = _manifest(gold, validation, prompt_digest, schema_digest, approval_id,
-                             calls, total_cost, 'BLOCKED', canonical_digest)
+                             extraction_generation, calls, total_cost, 'BLOCKED', canonical_digest)
         return _blocked(out_dir, manifest, calls, f'extraction provider error: {error}')
     extraction_raw = out_dir / 'provider-call-02-extraction.json'
     extraction_raw.write_text(json.dumps(data, indent=2, sort_keys=True) + '\n')
@@ -530,7 +546,7 @@ def run(out_dir: Path, approval_id: str, occurrence: bool = False,
                   'costUsd': cost}
         calls.append(record)
         manifest = _manifest(gold, validation, prompt_digest, schema_digest, approval_id,
-                             calls, total_cost, 'BLOCKED', canonical_digest)
+                             extraction_generation, calls, total_cost, 'BLOCKED', canonical_digest)
         return _blocked(out_dir, manifest, calls, 'extraction cap exceeded')
     record = {'callId': 'extraction-02', 'requestId': data.get('id', ''), 'httpStatus': status,
               'model': data.get('model', MODEL), 'latencyS': latency,
@@ -547,13 +563,17 @@ def run(out_dir: Path, approval_id: str, occurrence: bool = False,
     except ProtocolError as error:
         record['error'] = str(error)
         manifest = _manifest(gold, validation, prompt_digest, schema_digest, approval_id,
-                             calls, total_cost, 'BLOCKED', canonical_digest)
+                             extraction_generation, calls, total_cost, 'BLOCKED', canonical_digest)
         return _blocked(out_dir, manifest, calls, f'extraction failed: {error}')
 
-    candidates, evaluated, binder_summary = _bind_and_evaluate(gold, canonical, result)
+    candidates, evaluated, binder_summary = _bind_and_evaluate(
+        gold, canonical, result, extraction_generation)
+    assert_generation_identity(RUN_ID, extraction_generation,
+                               [c.evidence['extractionGeneration'] for c in candidates])
     evaluated['binder'] = binder_summary
     manifest = _manifest(gold, validation, prompt_digest, schema_digest, approval_id,
-                         calls, total_cost, evaluated['outcome'], canonical_digest)
+                         extraction_generation, calls, total_cost, evaluated['outcome'],
+                         canonical_digest)
     _write_artifacts(out_dir, manifest,
                      [{'candidateId': c.candidate_id, 'track': 'LEXICAL',
                        'surface': c.surface, 'proposedType': c.proposed_type,
