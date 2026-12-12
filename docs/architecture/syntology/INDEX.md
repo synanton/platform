@@ -14,7 +14,7 @@ last_reviewed: "2026-11-23"
 
 | Document | Status | Description |
 |---|---|---|
-| [ontology-governance.md](./ontology-governance.md) | Proposed | Model-assisted discovery, human review/editing, deterministic validation, immutable publication, and impact-aware evolution |
+| [ontology-governance.md](./ontology-governance.md) | Proposed | Model-assisted discovery, human review/editing, deterministic validation, immutable publication, and impact-aware evolution |\n| [ontology-pipeline-project-contract.md](./ontology-pipeline-project-contract.md) | Proposed (architecture contract) | Project manifest v1, internal artifact revisions, immutable project releases, project-aware ontology binding, dependency staleness and standards capability boundaries |
 | [ontology-management.md](./ontology-management.md) | Historical demo design | v1.17 standalone demo scope; not the production governance specification |
 | [../../../schemas/ontology/README.md](../../../schemas/ontology/README.md) | Schema contract | HCL schema-as-code (JSON IR → SHACL + OWL TBox), includes, Admin API load |
 | [../proposals/ontology-domain-mapping-v0.3.md](../proposals/ontology-domain-mapping-v0.3.md) | Approved baseline; specification open | Domain ownership, concept identity, contextual mapping, candidate/governed separation, and mapping governance |
