@@ -191,6 +191,24 @@ Rules:
 
 The minimum freshness key is the ordered set of input artifact digests plus the dependency contract version and validator/engine version. A match means the recorded computation has the same declared inputs; it is not a claim that the output is semantically correct.
 
+### 6.1 Illustrative dependency graph
+
+The graph below shows common semantic dependencies, not a mandatory linear workflow. A project profile declares the actual edges; a stage may be not applicable with rationale. The server validates the declared DAG and computes invalidation from its exact edges.
+
+```mermaid
+flowchart TD
+  V[Vocabulary] --> T[Taxonomy]
+  V --> H[Thesaurus]
+  M[Metadata application profile] --> O[Ontology module]
+  V --> O
+  T --> O
+  H --> O
+  O --> SG[Schema graph view]
+  O --> IG[Instance / evidence graph projection]
+  E[Source evidence and assertions] --> IG
+  SG -. separate representation .- IG
+```
+
 ## 7. Standards and capability matrix
 
 The platform must distinguish **implemented source/output behavior**, **declared semantic profile support**, **import/export round-trip support**, and **validation support**. A standards name alone is not a capability claim.
