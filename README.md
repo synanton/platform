@@ -11,6 +11,25 @@ The platform is developed through versioned designs, incremental implementations
 - **Implementation index:** [Architecture index](docs/architecture/INDEX.md) · [Documentation inventory](docs/DOCUMENTATION-INVENTORY.md)
 - **License:** [Apache 2.0](LICENSE)
 
+## Product focus and delivery status
+
+**Platform is Synanton's main product and integration boundary.** Ontony and GraphLab are independent research projects; neither is currently a production runtime dependency. Books records the engineering knowledge but does not define implementation status.
+
+The current delivery priority is to convert the architecture and existing component-level slices into a **reproducible, secure, end-to-end knowledge-processing vertical slice**. The intended path is:
+
+1. Register and version a source with stable identity.
+2. Extract structured content and validate canonical evidence coordinates.
+3. Produce semantic chunks and evidence-bearing extraction candidates.
+4. Validate ontology constraints and resolve entities/relations without silently discarding ambiguity.
+5. Persist governed knowledge and graph projections with provenance and recoverable lifecycle semantics.
+6. Expose authorized search/retrieval through the Platform API.
+7. Demonstrate recalculation, failure recovery, tenant isolation, and repeatable acceptance tests.
+
+This is the delivery target, not a claim that every step is complete. Existing demos and module implementations cover parts of this path; the architecture-level acceptance checklist still records cross-plane security, idempotency/recovery, compatibility CI, and a reproducible first vertical slice as open implementation criteria. Use the architecture status table and linked workstream evidence as the authority for each plane.
+
+The immediate tracked follow-ups include [#587 graph-storage contracts and adapter conformance](https://github.com/synanton/platform/issues/587), [#538 routing demo inference through the GPU gateway](https://github.com/synanton/platform/issues/538), and [#556 query-adaptive retrieval fusion](https://github.com/synanton/platform/issues/556). Their priority and scope are tracked in the issues; they should not be mistaken for a complete roadmap.
+
+
 ## Architecture
 
 Knowledge is treated as **derived state**. The platform separates ingestion, knowledge projections, query execution, and analytics behind explicit contracts.
@@ -227,7 +246,9 @@ and the [async extraction consumer design](docs/planning/extraction-consumer-pha
 - [Extraction engine architecture (ADR-022)](docs/architecture/decisions/adr-022-extraction-engine-architecture.md) · [Extraction baseline report](docs/research/extraction-baseline-report.md)
 - [Reverse-generated synthetic fixtures](docs/research/reverse-generated-synthetic-fixtures.md) — generate controlled source documents from independent expected semantic results.
 
-## Current implementation status (2026-11-08)
+## Detailed implementation baseline (2026-11-08)
+
+The bullets below preserve the last detailed README-level implementation snapshot; they are not a live status report. The current default-branch baseline was `e6eb8b3` (2026-12-12). For current implementation state, use [Architecture 1.0 §15](docs/architecture/synanton-platform-architecture-1.0.md#15-current-implementation-status) and the dated evidence linked from each implementation plan. Do not infer that the README's snapshot date advances when unrelated commits land.
 
 - **Hybrid search:** BM25 + Dense + RRF behind the decoupled
   [`SearchEngineAdapter`](java/synquest/src/main/java/org/synanton/synquest/search/SearchEngineAdapter.java)
@@ -271,13 +292,15 @@ and the [async extraction consumer design](docs/planning/extraction-consumer-pha
 - **GPU plane:** TEI still uses a direct NetworkPolicy exception in the demo
   (#538).
 
-## Next steps
+## Tracked follow-ups
 
-- **[RAKG epic #560](https://github.com/synanton/platform/issues/560):** add the
-  independent resolution consumer (4d.1), then Cassandra↔Neo4j reconciliation
-  (4d.2).
-- **#556:** query-adaptive RRF on the now-frozen retrieval corpus (deferred).
-- **#538:** route demo TEI through the gateway and drop the direct exception.
+The following open issues were checked against the repository on 2026-12-17. They are bounded work items, not an exhaustive roadmap:
+
+- **[#587 — Graph storage contracts](https://github.com/synanton/platform/issues/587):** implement graph storage contracts and adapter conformance.
+- **[#538 — GPU gateway boundary](https://github.com/synanton/platform/issues/538):** route demo TEI access through the gateway/Envoy and remove the direct NetworkPolicy exception.
+- **[#556 — Query-adaptive retrieval fusion](https://github.com/synanton/platform/issues/556):** evaluate and implement query-aware BM25/dense fusion; this remains a separately tracked retrieval improvement.
+
+The former RAKG epic [#560](https://github.com/synanton/platform/issues/560) is closed. Do not use its historical phase checklist as a current open-work list.
 
 ## Project status
 
@@ -285,6 +308,9 @@ Synanton is an active research and engineering project, not a finished enterpris
 
 ## Related projects
 
+- [**Ontony**](https://github.com/synanton/ontony) — ontology-specialized SLM and evidence-grounded extraction research; experimental, not a Platform runtime dependency.
+- [**GraphLab**](https://github.com/synanton/graphlab) — source-scoped graph, provenance, ontology-projection, and retrieval research; experimental, not the Platform graph runtime.
+- [**Books**](https://github.com/synanton/books) — engineering and research publications; documentation, not an implementation authority.
 - **Resolutor** — dependency-aware impact analysis and recalculation planning
 - **Equalix** — fair scheduling and resource-controlled execution
 - **GPU Execution Plane** — isolated inference infrastructure
