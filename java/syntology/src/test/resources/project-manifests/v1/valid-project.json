@@ -1,0 +1,62 @@
+{
+  "manifest_version": 1,
+  "project_id": "project:insurance-core",
+  "project_revision": 12,
+  "project_profile": "insurance-domain-v1",
+  "artifacts": [
+    {
+      "artifact_id": "vocabulary:policy-terms",
+      "artifact_kind": "controlled_vocabulary",
+      "artifact_revision": 4,
+      "content_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "media_type": "application/json",
+      "profile_id": "vocabulary-profile-v1",
+      "provenance_ref": "provenance:vocabulary:4"
+    },
+    {
+      "artifact_id": "taxonomy:policy-taxonomy",
+      "artifact_kind": "taxonomy",
+      "artifact_revision": 2,
+      "content_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "media_type": "application/json",
+      "provenance_ref": "provenance:taxonomy:2"
+    }
+  ],
+  "stages": [
+    {
+      "stage_id": "vocabulary",
+      "applicability": "required"
+    },
+    {
+      "stage_id": "metadata-profile",
+      "applicability": "not_applicable",
+      "rationale": "This project does not publish descriptive metadata."
+    },
+    {
+      "stage_id": "taxonomy",
+      "applicability": "optional"
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "vocabulary:policy-terms@4",
+      "to": "taxonomy:policy-taxonomy@2",
+      "relation": "semantic-input"
+    }
+  ],
+  "ontology_modules": [],
+  "validation_refs": [
+    {
+      "validation_run_id": "validation:project-insurance-core:12",
+      "validator_version": "syntology-manifest-v1",
+      "profile_version": "insurance-domain-v1",
+      "result_digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+    }
+  ],
+  "provenance": {
+    "created_by": "actor:ontology-editor",
+    "source_refs": ["source:change:123"],
+    "change_request": "change:123"
+  },
+  "manifest_digest": "sha256:3d421eeb849147c8fde95041415bbef4f14a739f8cac63b96641c911610fed1d"
+}

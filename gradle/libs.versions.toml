@@ -11,6 +11,8 @@ caffeine              = "3.1.8"
 nimbusJose            = "10.0.2"
 bcrypt                = "0.10.2"
 jackson               = "2.18.11"
+jsonCanonicalization  = "1.1"
+jspecify              = "1.0.0"
 slf4j                 = "2.0.16"
 logback               = "1.5.8"
 junit                 = "5.11.3"
@@ -74,6 +76,8 @@ jackson-annotations = { module = "com.fasterxml.jackson.core:jackson-annotations
 jackson-databind    = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson" }
 jackson-datatype-jdk8 = { module = "com.fasterxml.jackson.datatype:jackson-datatype-jdk8", version.ref = "jackson" }
 jackson-datatype-jsr310 = { module = "com.fasterxml.jackson.datatype:jackson-datatype-jsr310", version.ref = "jackson" }
+json-canonicalization = { module = "io.github.erdtman:java-json-canonicalization", version.ref = "jsonCanonicalization" }
+jspecify             = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
 
 # Logging
 slf4j-api           = { module = "org.slf4j:slf4j-api",                 version.ref = "slf4j" }

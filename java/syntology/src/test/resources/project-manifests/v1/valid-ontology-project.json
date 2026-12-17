@@ -1,0 +1,36 @@
+{
+  "manifest_version": 1,
+  "project_id": "project:insurance-ontology",
+  "project_revision": 3,
+  "project_profile": "insurance-domain-v1",
+  "artifacts": [
+    {
+      "artifact_id": "ontology:insurance-core",
+      "artifact_kind": "ontology_module",
+      "artifact_revision": 7,
+      "content_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "media_type": "text/turtle",
+      "provenance_ref": "provenance:ontology:7"
+    }
+  ],
+  "stages": [
+    {
+      "stage_id": "ontology",
+      "applicability": "required"
+    }
+  ],
+  "dependencies": [],
+  "ontology_modules": [
+    {
+      "ontology_definition_id": "insurance-core",
+      "ontology_release_id": "release:insurance-core:3.2.0",
+      "ontology_release_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "validation_refs": [],
+  "provenance": {
+    "created_by": "actor:ontology-editor",
+    "change_request": "change:456"
+  },
+  "manifest_digest": "sha256:6f468f13f551e3f9590bad11e89e594d4c70baa259a2a0c3a9eee53a8ee0124f"
+}
