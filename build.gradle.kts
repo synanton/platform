@@ -11,10 +11,6 @@ subprojects {
     apply(plugin = "java")
     extra["jackson-bom.version"] = "2.18.11"
 
-    repositories {
-        mavenCentral()
-    }
-
     extensions.configure<JavaPluginExtension> {
         toolchain {
             languageVersion.set(JavaLanguageVersion.of(21))
