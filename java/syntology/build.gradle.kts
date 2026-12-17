@@ -24,6 +24,8 @@ dependencies {
     implementation(libs.jena.tdb2)
     implementation(libs.jena.shacl)
     implementation(libs.hcl4j)
+    implementation(libs.json.canonicalization)
+    compileOnly(libs.jspecify)
 
     implementation(libs.caffeine)
     implementation(libs.logback.classic)
