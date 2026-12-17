@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HexFormat;
 import java.util.List;
+import java.util.function.Consumer;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -72,6 +73,24 @@ class ProjectManifestDigestTest {
         artifacts.add(first);
 
         assertThat(digest.calculate(changed)).isNotEqualTo(digest.calculate(original));
+    }
+
+    @Test
+    void calculate_changedProjectOrArtifactIdentityAndRevision_changesDigest() {
+        List<Consumer<ObjectNode>> mutations = List.of(
+                manifest -> manifest.put("project_id", "project:other"),
+                manifest -> manifest.put("project_revision", 13),
+                manifest -> ((ObjectNode) manifest.withArray("artifacts").get(0))
+                        .put("artifact_id", "vocabulary:other"),
+                manifest -> ((ObjectNode) manifest.withArray("artifacts").get(0))
+                        .put("artifact_revision", 5)
+        );
+        for (int index = 0; index < mutations.size(); index++) {
+            ObjectNode changed = ((ObjectNode) fixture()).deepCopy();
+            mutations.get(index).accept(changed);
+
+            assertThat(digest.calculate(changed)).as("identity mutation %s", index).isNotEqualTo(VALID_DIGEST);
+        }
     }
 
     @Test

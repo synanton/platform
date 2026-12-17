@@ -449,9 +449,245 @@ class ProjectManifestValidatorTest {
         }
     }
 
+    @Test
+    void generateDigest_invalidProjectRevisions_rejected() {
+        for (String revision : List.of("0", "-1", "1.5", "1e3", "9223372036854775808")) {
+            String malformed = fixture("valid-project.json").replace(
+                    "\"project_revision\": 12", "\"project_revision\": " + revision);
+
+            ProjectManifestValidationResult result = validator.generateDigest(TENANT, ACTOR, malformed);
+
+            assertOnlyCode(result, "invalid_revision", "/project_revision");
+            assertThat(result.computedDigest()).isNull();
+        }
+    }
+
+    @Test
+    void generateDigest_nonCanonicalDependencyRevisions_rejected() {
+        for (String reference : List.of(
+                "vocabulary:policy-terms",
+                "vocabulary:policy-terms@0",
+                "vocabulary:policy-terms@01",
+                "vocabulary:policy-terms@-1",
+                "vocabulary:policy-terms@+1",
+                "vocabulary:policy-terms@9223372036854775808")) {
+            ObjectNode manifest = validProject();
+            ((ObjectNode) manifest.withArray("dependencies").get(0)).put("from", reference);
+
+            ProjectManifestValidationResult result = generate(manifest);
+
+            assertOnlyCode(result, "malformed_dependency_reference", "/dependencies/0/from");
+        }
+    }
+
+    @Test
+    void generateDigest_dependencyMatchesIdentityButNotRevision_missingExactReference() {
+        ObjectNode manifest = validProject();
+        ((ObjectNode) manifest.withArray("artifacts").get(0)).put("artifact_revision", 5);
+
+        ProjectManifestValidationResult result = generate(manifest);
+
+        assertOnlyCode(result, "missing_dependency_reference", "/dependencies/0/from");
+    }
+
+    @Test
+    void generateDigest_duplicateArtifactAcrossRevisions_rejected() {
+        ObjectNode manifest = validProject();
+        ObjectNode duplicate = manifest.withArray("artifacts").get(0).deepCopy();
+        duplicate.put("artifact_revision", 5);
+        manifest.withArray("artifacts").add(duplicate);
+
+        ProjectManifestValidationResult result = generate(manifest);
+
+        assertOnlyCode(result, "duplicate_artifact_reference", "/artifacts/2/artifact_id");
+    }
+
+    @Test
+    void generateDigest_duplicateStageId_rejected() {
+        ObjectNode manifest = validProject();
+        manifest.withArray("stages").add(manifest.withArray("stages").get(0).deepCopy());
+
+        ProjectManifestValidationResult result = generate(manifest);
+
+        assertOnlyCode(result, "duplicate_stage_reference", "/stages/3/stage_id");
+    }
+
+    @Test
+    void generateDigest_duplicateValidationRunId_rejected() {
+        ObjectNode manifest = validProject();
+        manifest.withArray("validation_refs").add(manifest.withArray("validation_refs").get(0).deepCopy());
+
+        ProjectManifestValidationResult result = generate(manifest);
+
+        assertOnlyCode(result, "duplicate_validation_reference", "/validation_refs/1/validation_run_id");
+    }
+
+    @Test
+    void generateDigest_duplicateOntologyDefinitionAcrossReleases_rejected() {
+        ObjectNode manifest = validOntologyProject();
+        ObjectNode duplicate = manifest.withArray("ontology_modules").get(0).deepCopy();
+        duplicate.put("ontology_release_id", "release:insurance-core:3.2.1");
+        manifest.withArray("ontology_modules").add(duplicate);
+        when(metadataRepository.findByReleaseId(TENANT, RELEASE_ID))
+                .thenReturn(Optional.of(release(RELEASE_ID, "insurance-core", RELEASE_DIGEST, "ACTIVE")));
+        when(metadataRepository.findByReleaseId(TENANT, "release:insurance-core:3.2.1"))
+                .thenReturn(Optional.of(release(
+                        "release:insurance-core:3.2.1", "insurance-core", RELEASE_DIGEST, "ACTIVE")));
+
+        ProjectManifestValidationResult result = generate(manifest);
+
+        assertOnlyCode(result, "duplicate_ontology_module", "/ontology_modules/1/ontology_definition_id");
+    }
+
+    @Test
+    void generateDigest_sameReleaseUnderDifferentDefinitions_duplicateReleaseDiagnostic() {
+        ObjectNode manifest = validOntologyProject();
+        ObjectNode duplicate = manifest.withArray("ontology_modules").get(0).deepCopy();
+        duplicate.put("ontology_definition_id", "other-ontology");
+        manifest.withArray("ontology_modules").add(duplicate);
+        when(metadataRepository.findByReleaseId(TENANT, RELEASE_ID))
+                .thenReturn(Optional.of(release(RELEASE_ID, "insurance-core", RELEASE_DIGEST, "ACTIVE")));
+
+        ProjectManifestValidationResult result = generate(manifest);
+
+        assertThat(result.diagnostics())
+                .extracting(ProjectManifestValidationResult.Diagnostic::code)
+                .contains("duplicate_ontology_release_reference", "ontology_release_identity_mismatch");
+    }
+
+    @Test
+    void generateDigest_sameEndpointsWithDifferentRelations_valid() {
+        ObjectNode manifest = validProject();
+        manifest.withArray("dependencies").add(dependency(
+                "vocabulary:policy-terms@4", "taxonomy:policy-taxonomy@2", "mapping-input"));
+
+        ProjectManifestValidationResult result = generate(manifest);
+
+        assertThat(result.valid()).isTrue();
+        assertThat(result.diagnostics()).isEmpty();
+    }
+
+    @Test
+    void generateDigest_invalidValidationResultDigest_rejectedWithoutLookup() {
+        ObjectNode manifest = validProject();
+        ((ObjectNode) manifest.withArray("validation_refs").get(0)).put("result_digest", "md5:abc");
+
+        ProjectManifestValidationResult result = generate(manifest);
+
+        assertOnlyCode(result, "invalid_digest", "/validation_refs/0/result_digest");
+        verifyNoInteractions(metadataRepository);
+    }
+
+    @Test
+    void generateDigest_invalidOntologyReleaseDigest_rejectedBeforeLookup() {
+        ObjectNode manifest = validOntologyProject();
+        ((ObjectNode) manifest.withArray("ontology_modules").get(0)).put("ontology_release_digest", "sha256:ABC");
+
+        ProjectManifestValidationResult result = generate(manifest);
+
+        assertOnlyCode(result, "invalid_digest", "/ontology_modules/0/ontology_release_digest");
+        verifyNoInteractions(metadataRepository);
+    }
+
+    @Test
+    void validate_malformedDeclaredManifestDigest_invalidRatherThanMismatch() {
+        ObjectNode manifest = validProject();
+        manifest.put("manifest_digest", "sha256:ABC");
+
+        ProjectManifestValidationResult result = validator.validate(TENANT, ACTOR, write(manifest));
+
+        assertOnlyCode(result, "invalid_digest", "/manifest_digest");
+    }
+
+    @Test
+    void generateDigest_unsupportedArtifactKindAndApplicability_rejected() {
+        ObjectNode badKind = validProject();
+        ((ObjectNode) badKind.withArray("artifacts").get(0)).put("artifact_kind", "custom_rdf");
+        assertOnlyCode(generate(badKind), "unsupported_artifact_kind", "/artifacts/0/artifact_kind");
+
+        ObjectNode badApplicability = validProject();
+        ((ObjectNode) badApplicability.withArray("stages").get(0)).put("applicability", "sometimes");
+        assertOnlyCode(generate(badApplicability), "unsupported_applicability", "/stages/0/applicability");
+    }
+
+    @Test
+    void validate_malformedJsonVariants_rejected() {
+        List<String> malformedInputs = new java.util.ArrayList<>();
+        malformedInputs.add(null);
+        malformedInputs.add("{");
+        malformedInputs.add(fixture("valid-project.json") + " {}");
+        for (String malformed : malformedInputs) {
+            ProjectManifestValidationResult result = validator.validate(TENANT, ACTOR, malformed);
+
+            assertOnlyCode(result, "malformed_json", "");
+            assertThat(result.computedDigest()).isNull();
+        }
+    }
+
+    @Test
+    void generateDigest_clientSuppliedTenantField_rejected() {
+        ObjectNode manifest = validOntologyProject();
+        manifest.put("tenant_id", "tenant-b");
+
+        ProjectManifestValidationResult result = generate(manifest);
+
+        assertOnlyCode(result, "unsupported_field", "/tenant_id");
+        verifyNoInteractions(metadataRepository);
+    }
+
+    @Test
+    void generateDigest_missingVerifiedActor_rejected() {
+        for (String actor : java.util.Arrays.asList(null, "", " ")) {
+            ObjectNode manifest = validProject();
+
+            ProjectManifestValidationResult result = generate(TENANT, actor, manifest);
+
+            assertOnlyCode(result, "actor_required", "/provenance/created_by");
+            verifyNoInteractions(metadataRepository);
+        }
+    }
+
+    @Test
+    void generateDigest_missingVerifiedTenant_rejectedWithoutLookup() {
+        for (String tenant : java.util.Arrays.asList(null, "", " ")) {
+            ObjectNode manifest = validOntologyProject();
+
+            ProjectManifestValidationResult result = generate(tenant, ACTOR, manifest);
+
+            assertOnlyCode(result, "tenant_required", "");
+            verifyNoInteractions(metadataRepository);
+        }
+    }
+
+    @Test
+    void generateDigest_foreignTenantRelease_notFound() {
+        when(metadataRepository.findByReleaseId(TENANT, RELEASE_ID))
+                .thenReturn(Optional.of(releaseInTenant(
+                        "tenant-b", RELEASE_ID, "insurance-core", RELEASE_DIGEST, "ACTIVE")));
+
+        ProjectManifestValidationResult result = generate(validOntologyProject());
+
+        assertOnlyCode(result, "ontology_release_not_found", "/ontology_modules/0/ontology_release_id");
+    }
+
+    @Test
+    void generateDigest_invalidProvenanceSourceReferences_rejected() {
+        ObjectNode wrongType = validProject();
+        ((ObjectNode) wrongType.get("provenance")).put("source_refs", "source:not-an-array");
+        assertOnlyCode(generate(wrongType), "invalid_type", "/provenance/source_refs");
+
+        ObjectNode blankEntry = validProject();
+        ((ObjectNode) blankEntry.get("provenance")).withArray("source_refs").add(" ");
+        assertOnlyCode(generate(blankEntry), "invalid_reference", "/provenance/source_refs/1");
+    }
+
     private ProjectManifestValidationResult generate(ObjectNode manifest) {
+        return generate(TENANT, ACTOR, manifest);
+    }
+
+    private ProjectManifestValidationResult generate(String tenant, String actor, ObjectNode manifest) {
         manifest.remove("manifest_digest");
-        return validator.generateDigest(TENANT, ACTOR, write(manifest));
+        return validator.generateDigest(tenant, actor, write(manifest));
     }
 
     private ObjectNode validProject() {
@@ -510,9 +746,19 @@ class ProjectManifestValidatorTest {
     }
 
     private OntologyVersion release(String releaseId, String ontologyId, String digest, String status) {
+        return releaseInTenant(TENANT, releaseId, ontologyId, digest, status);
+    }
+
+    private OntologyVersion releaseInTenant(
+            String tenantId,
+            String releaseId,
+            String ontologyId,
+            String digest,
+            String status
+    ) {
         return new OntologyVersion(
                 UUID.nameUUIDFromBytes(releaseId.getBytes(StandardCharsets.UTF_8)),
-                TENANT,
+                tenantId,
                 "3.2.0",
                 "Insurance Core",
                 null,
@@ -523,6 +769,14 @@ class ProjectManifestValidatorTest {
                 digest,
                 ontologyId
         );
+    }
+
+    private void assertOnlyCode(ProjectManifestValidationResult result, String code, String path) {
+        assertThat(result.valid()).isFalse();
+        assertThat(result.diagnostics()).singleElement().satisfies(diagnostic -> {
+            assertThat(diagnostic.code()).isEqualTo(code);
+            assertThat(diagnostic.path()).isEqualTo(path);
+        });
     }
 
     private void assertOnlyDiagnostic(
