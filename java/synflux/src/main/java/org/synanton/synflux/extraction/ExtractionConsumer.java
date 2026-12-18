@@ -332,7 +332,9 @@ public class ExtractionConsumer {
                                 provenance.schemaDigest(), null, null, clock.instant(),
                                 request.eventId(),
                                 ontologyRelease == null ? null : ontologyRelease.releaseId(),
-                                ontologyRelease == null ? null : ontologyRelease.releaseDigest());
+                                ontologyRelease == null ? null : ontologyRelease.releaseDigest(),
+                                ontologyRelease == null ? null : ontologyRelease.projectReleaseId(),
+                                ontologyRelease == null ? null : ontologyRelease.projectReleaseDigest());
                         quarantineStore.createGeneration(generation);
                         quarantineStore.recordAudit(QuarantineAuditEvent.of(
                                 request.tenantId(), request.versionId(), extractionGeneration,
@@ -499,7 +501,9 @@ public class ExtractionConsumer {
         Optional<OntologyReleaseRef> persisted = cacheClient.readExtractionOntologyRelease(request);
         if (persisted.isPresent()) {
             return new OntologyRelease(persisted.get().releaseId(),
-                    persisted.get().releaseDigest());
+                    persisted.get().releaseDigest(),
+                    persisted.get().projectReleaseId(),
+                    persisted.get().projectReleaseDigest());
         }
         if (ontologyReleaseResolver == null) {
             return null;
@@ -508,7 +512,8 @@ public class ExtractionConsumer {
                 .orElseThrow(() -> new IllegalStateException(
                         "No active ontology release for tenant " + request.tenantId()));
         cacheClient.markExtractionOntologyRelease(request,
-                new OntologyReleaseRef(release.releaseId(), release.releaseDigest()));
+                new OntologyReleaseRef(release.releaseId(), release.releaseDigest(),
+                        release.projectReleaseId(), release.projectReleaseDigest()));
         return release;
     }
 

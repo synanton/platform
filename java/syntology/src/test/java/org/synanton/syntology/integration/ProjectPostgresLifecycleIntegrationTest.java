@@ -18,11 +18,13 @@ import org.synanton.common.tenant.TenantContext;
 import org.synanton.syntology.app.SyntologyApplication;
 import org.synanton.syntology.domain.model.project.ProjectArtifact;
 import org.synanton.syntology.domain.model.project.ProjectManifest;
+import org.synanton.syntology.domain.model.project.ProjectRelease;
 import org.synanton.syntology.domain.model.project.ProjectRevision;
 import org.synanton.syntology.domain.model.project.ProjectValidationRun;
 import org.synanton.syntology.domain.port.out.ProjectRepository;
 import org.synanton.syntology.domain.service.ProjectConflictException;
 import org.synanton.syntology.domain.service.ProjectManifestValidator;
+import org.synanton.syntology.domain.service.ProjectReleaseService;
 import org.synanton.syntology.domain.service.ProjectService;
 import org.synanton.syntology.domain.service.ProjectValidationService;
 
@@ -67,6 +69,8 @@ class ProjectPostgresLifecycleIntegrationTest {
     private ProjectRepository projectRepository;
     @Autowired
     private ProjectValidationService validationService;
+    @Autowired
+    private ProjectReleaseService releaseService;
 
     @DynamicPropertySource
     static void postgresProperties(DynamicPropertyRegistry registry) {
@@ -175,6 +179,44 @@ class ProjectPostgresLifecycleIntegrationTest {
             assertThat(validationService.evaluateEligibility(projectId, 2).eligible()).isTrue();
         } finally {
             executor.shutdownNow();
+        }
+    }
+
+    @Test
+    void postgres_concurrentIdenticalReleaseReplay_returnsSameImmutableRelease() throws Exception {
+        String projectId = "project:" + UUID.randomUUID();
+        actor();
+        projectService.createProject(projectId);
+        ProjectArtifact artifact = projectService.createArtifact(
+                projectId, "vocabulary:policy-terms", ProjectManifest.ArtifactKind.CONTROLLED_VOCABULARY,
+                4, "application/json", "vocabulary-profile-v1", "provenance:vocabulary:4", CONTENT);
+        ProjectRevision revision = projectService.createRevision(
+                projectId, 0, manifestJson(projectId, artifact, "profile-a"));
+        validationService.validate(projectId, 1);
+        ExecutorService executor = Executors.newFixedThreadPool(2);
+        CountDownLatch start = new CountDownLatch(1);
+        try {
+            List<Future<ProjectRelease>> attempts = List.of(
+                    executor.submit(() -> releaseConcurrently(projectId, revision.manifestDigest(), start)),
+                    executor.submit(() -> releaseConcurrently(projectId, revision.manifestDigest(), start)));
+            start.countDown();
+            ProjectRelease first = attempts.get(0).get();
+            ProjectRelease second = attempts.get(1).get();
+            assertThat(second).isEqualTo(first);
+            assertThat(releaseService.listReleases(projectId)).containsExactly(first);
+        } finally {
+            executor.shutdownNow();
+        }
+    }
+
+    private ProjectRelease releaseConcurrently(
+            String projectId, String manifestDigest, CountDownLatch start) throws Exception {
+        start.await();
+        actor();
+        try {
+            return releaseService.createRelease(projectId, 1, manifestDigest);
+        } finally {
+            TenantContext.clear();
         }
     }
 

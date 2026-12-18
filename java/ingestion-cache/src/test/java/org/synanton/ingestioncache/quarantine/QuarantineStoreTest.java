@@ -232,6 +232,35 @@ class QuarantineStoreTest {
     }
 
     @Test
+    void generationRoundTripsProjectReleaseProvenanceAndLegacyNulls() {
+        String tenant = tenant();
+        UUID version = UUID.randomUUID();
+        UUID generation = UUID.randomUUID();
+        UUID legacyGeneration = UUID.randomUUID();
+        store.createGeneration(QuarantineGeneration.staged(
+                tenant, version, generation, "doc", "extraction-v2", "a".repeat(64),
+                "b".repeat(64), "model", "rev", Instant.now(), UUID.randomUUID(),
+                "ontology-release-1", "c".repeat(64),
+                "project-release-1", "sha256:" + "e".repeat(64)));
+        store.createGeneration(staged(tenant, version, legacyGeneration));
+
+        assertThat(store.generations(tenant, version))
+                .filteredOn(candidate -> candidate.extractionGeneration().equals(generation))
+                .singleElement()
+                .satisfies(candidate -> {
+                    assertThat(candidate.projectReleaseId()).isEqualTo("project-release-1");
+                    assertThat(candidate.projectReleaseDigest()).isEqualTo("sha256:" + "e".repeat(64));
+                });
+        assertThat(store.generations(tenant, version))
+                .filteredOn(candidate -> candidate.extractionGeneration().equals(legacyGeneration))
+                .singleElement()
+                .satisfies(candidate -> {
+                    assertThat(candidate.projectReleaseId()).isNull();
+                    assertThat(candidate.projectReleaseDigest()).isNull();
+                });
+    }
+
+    @Test
     void deletionIsScopedToTenantAndSourceVersion() {
         String tenantA = tenant();
         String tenantB = tenant();

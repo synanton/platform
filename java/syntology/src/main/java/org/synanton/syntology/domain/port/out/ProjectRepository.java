@@ -2,6 +2,7 @@ package org.synanton.syntology.domain.port.out;
 
 import org.synanton.syntology.domain.model.project.OntologyPipelineProject;
 import org.synanton.syntology.domain.model.project.ProjectArtifact;
+import org.synanton.syntology.domain.model.project.ProjectRelease;
 import org.synanton.syntology.domain.model.project.ProjectRevision;
 import org.synanton.syntology.domain.model.project.ProjectValidationRun;
 
@@ -48,4 +49,14 @@ public interface ProjectRepository {
     );
 
     List<ProjectValidationRun> listValidationRuns(String tenantId, String projectId, long projectRevision);
+
+    void insertProjectRelease(ProjectRelease release);
+
+    Optional<ProjectRelease> findProjectReleaseById(String tenantId, String releaseId);
+
+    Optional<ProjectRelease> findProjectRelease(String tenantId, String projectId, String releaseId);
+
+    Optional<ProjectRelease> findProjectReleaseByRevision(String tenantId, String projectId, long projectRevision);
+
+    List<ProjectRelease> listProjectReleases(String tenantId, String projectId);
 }

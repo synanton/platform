@@ -26,8 +26,10 @@ class ProjectOpenApiContractTest {
                 .contains("validationRunId: { type: [string, 'null'] }")
                 .contains("artifactId: { type: [string, 'null'] }")
                 .contains("retryable: { type: boolean, enum: [false] }")
+                .contains("operationId: createProjectRelease")
+                .contains("operationId: getProjectRelease")
+                .contains("operationId: listProjectReleases")
                 .doesNotContain("AuthorizationError")
-                .doesNotContain("operationId: createProjectRelease")
                 .doesNotContain("activateProject")
                 .doesNotContain("setDefaultBinding");
     }

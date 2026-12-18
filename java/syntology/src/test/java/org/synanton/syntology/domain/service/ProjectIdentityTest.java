@@ -28,6 +28,24 @@ class ProjectIdentityTest {
         }
     }
 
+    @Test
+    void projectReleaseId_exactRevisionAndDigest_hasStableGoldenIdentity() {
+        assertThat(releaseIdentity("tenant-a", "project:insurance-core", 12, "sha256:manifest"))
+                .isEqualTo("1468550c-0961-5949-b8ac-44b7a327432b");
+        assertThat(releaseIdentity("tenant-b", "project:insurance-core", 12, "sha256:manifest"))
+                .isNotEqualTo("1468550c-0961-5949-b8ac-44b7a327432b");
+        assertThat(releaseIdentity("tenant-a", "project:other", 12, "sha256:manifest"))
+                .isNotEqualTo("1468550c-0961-5949-b8ac-44b7a327432b");
+        assertThat(releaseIdentity("tenant-a", "project:insurance-core", 13, "sha256:manifest"))
+                .isNotEqualTo("1468550c-0961-5949-b8ac-44b7a327432b");
+        assertThat(releaseIdentity("tenant-a", "project:insurance-core", 12, "sha256:other"))
+                .isNotEqualTo("1468550c-0961-5949-b8ac-44b7a327432b");
+    }
+
+    private String releaseIdentity(String tenantId, String projectId, long revision, String digest) {
+        return ProjectIdentity.projectReleaseId(tenantId, projectId, revision, digest).toString();
+    }
+
     private String identity(List<String> values) {
         return "validation:" + ProjectIdentity.validationRunId(
                 values.get(0), values.get(1), Long.parseLong(values.get(2)), values.get(3),

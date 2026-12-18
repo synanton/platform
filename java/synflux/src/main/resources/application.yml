@@ -80,6 +80,7 @@ synflux:
       relix-url: ${RELIX_BASE_URL:http://relix:8080}
       ontology-version: ${EXTRACTION_GRAPH_ONTOLOGY_VERSION:active}
       ontology-id: ${EXTRACTION_ONTOLOGY_ID:supply-chain}
+      project-release-id: ${EXTRACTION_PROJECT_RELEASE_ID:}
       retry-poll-delay-ms: ${EXTRACTION_GRAPH_RETRY_POLL_DELAY_MS:30000}
 
 synanton:

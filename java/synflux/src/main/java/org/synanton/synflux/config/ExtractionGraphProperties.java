@@ -1,6 +1,7 @@
 package org.synanton.synflux.config;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.context.properties.bind.ConstructorBinding;
 
 /** RAKG PR #3 graph-write configuration. Disabled by default. */
 @ConfigurationProperties(prefix = "synflux.extraction-engine.graph")
@@ -9,7 +10,17 @@ public record ExtractionGraphProperties(
         String syntologyUrl,
         String relixUrl,
         String ontologyVersion,
-        String ontologyId) {
+        String ontologyId,
+        String projectReleaseId) {
+
+    @ConstructorBinding
+    public ExtractionGraphProperties {
+    }
+
+    public ExtractionGraphProperties(
+            boolean enabled, String syntologyUrl, String relixUrl, String ontologyVersion, String ontologyId) {
+        this(enabled, syntologyUrl, relixUrl, ontologyVersion, ontologyId, null);
+    }
 
     public String syntologyUrlOrDefault() {
         return syntologyUrl == null || syntologyUrl.isBlank() ? "http://syntology:8080" : syntologyUrl;

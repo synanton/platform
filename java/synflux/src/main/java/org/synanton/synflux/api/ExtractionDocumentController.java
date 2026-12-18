@@ -92,7 +92,8 @@ public class ExtractionDocumentController {
         return new GenerationView(row.extractionGeneration(), row.generationStatus(),
                 row.ontologyReleaseId(), row.ontologyReleaseDigest(), row.promptVersion(),
                 row.promptDigest(), row.schemaDigest(), row.modelId(), row.modelRevision(),
-                row.extractionStartedAt(), row.extractionRunId());
+                row.extractionStartedAt(), row.extractionRunId(),
+                row.projectReleaseId(), row.projectReleaseDigest());
     }
 
     private ResultView result(ExtractionResultRow row) {
@@ -125,7 +126,18 @@ public class ExtractionDocumentController {
                                  String ontologyReleaseDigest, String promptVersion,
                                  String promptCompiledDigest, String schemaDigest,
                                  String modelId, String modelRevision, Instant startedAt,
-                                 UUID extractionRunId) {}
+                                 UUID extractionRunId, String projectReleaseId,
+                                 String projectReleaseDigest) {
+        public GenerationView(UUID generationId, String status, String ontologyReleaseId,
+                              String ontologyReleaseDigest, String promptVersion,
+                              String promptCompiledDigest, String schemaDigest,
+                              String modelId, String modelRevision, Instant startedAt,
+                              UUID extractionRunId) {
+            this(generationId, status, ontologyReleaseId, ontologyReleaseDigest, promptVersion,
+                    promptCompiledDigest, schemaDigest, modelId, modelRevision, startedAt,
+                    extractionRunId, null, null);
+        }
+    }
 
     public record ResultView(int chunkOrdinal, JsonNode entities, JsonNode relations,
                              String promptVersion, String promptCompiledDigest,

@@ -11,24 +11,32 @@ import java.time.Duration;
 import java.util.Map;
 import java.util.Optional;
 import org.synanton.common.jwt.ServiceTokenMinter;
+import org.springframework.web.util.UriUtils;
 
-/** Resolves the active Syntology release and its digest for extraction provenance. */
+/** Resolves the active or explicitly project-pinned Syntology ontology release for extraction. */
 public final class HttpSyntologyOntologyReleaseResolver implements OntologyReleaseResolver {
 
     private final HttpClient client;
     private final String baseUrl;
     private final String ontologyId;
+    private final String projectReleaseId;
     private final ObjectMapper mapper;
     private final ServiceTokenMinter tokenMinter;
 
     public HttpSyntologyOntologyReleaseResolver(String baseUrl, String ontologyId, ObjectMapper mapper) {
-        this(baseUrl, ontologyId, mapper, null);
+        this(baseUrl, ontologyId, null, mapper, null);
     }
 
     public HttpSyntologyOntologyReleaseResolver(String baseUrl, String ontologyId, ObjectMapper mapper,
                                                 ServiceTokenMinter tokenMinter) {
+        this(baseUrl, ontologyId, null, mapper, tokenMinter);
+    }
+
+    public HttpSyntologyOntologyReleaseResolver(String baseUrl, String ontologyId, String projectReleaseId,
+                                                ObjectMapper mapper, ServiceTokenMinter tokenMinter) {
         this.baseUrl = baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
         this.ontologyId = ontologyId == null || ontologyId.isBlank() ? "supply-chain" : ontologyId;
+        this.projectReleaseId = projectReleaseId == null || projectReleaseId.isBlank() ? null : projectReleaseId;
         this.mapper = mapper;
         this.tokenMinter = tokenMinter;
         this.client = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1)
@@ -38,9 +46,9 @@ public final class HttpSyntologyOntologyReleaseResolver implements OntologyRelea
     @Override
     public Optional<OntologyRelease> resolve(String tenantId) {
         try {
-            String path = "/v1/tenants/" + URLEncoder.encode(tenantId, StandardCharsets.UTF_8)
-                    + "/active-ontology-version?ontologyId="
-                    + URLEncoder.encode(ontologyId, StandardCharsets.UTF_8);
+            String path = projectReleaseId == null
+                    ? activePath(tenantId)
+                    : projectModulePath(tenantId);
             HttpRequest.Builder builder = HttpRequest.newBuilder(URI.create(baseUrl + path))
                     .timeout(Duration.ofSeconds(15))
                     .header("X-Tenant-ID", tenantId)
@@ -54,10 +62,13 @@ public final class HttpSyntologyOntologyReleaseResolver implements OntologyRelea
                 return Optional.empty();
             }
             if (response.statusCode() / 100 != 2) {
-                throw new IllegalStateException("Syntology active release returned HTTP "
+                throw new IllegalStateException("Syntology ontology release returned HTTP "
                         + response.statusCode() + ": " + response.body());
             }
             Map<?, ?> body = mapper.readValue(response.body(), Map.class);
+            if (projectReleaseId != null) {
+                return Optional.of(projectRelease(body));
+            }
             String releaseId = string(body.get("releaseId"));
             if (releaseId == null || releaseId.isBlank()) {
                 releaseId = string(body.get("versionRef"));
@@ -68,13 +79,42 @@ public final class HttpSyntologyOntologyReleaseResolver implements OntologyRelea
             return Optional.of(new OntologyRelease(releaseId, string(body.get("releaseDigest"))));
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            throw new IllegalStateException("Syntology active release lookup interrupted", e);
+            throw new IllegalStateException("Syntology ontology release lookup interrupted", e);
         } catch (Exception e) {
             if (e instanceof IllegalStateException state) {
                 throw state;
             }
-            throw new IllegalStateException("Syntology active release lookup failed: " + baseUrl, e);
+            throw new IllegalStateException("Syntology ontology release lookup failed: " + baseUrl, e);
         }
+    }
+
+    private OntologyRelease projectRelease(Map<?, ?> body) {
+        String releaseId = string(body.get("releaseId"));
+        String releaseDigest = string(body.get("releaseDigest"));
+        String projectId = string(body.get("projectReleaseId"));
+        String projectDigest = string(body.get("projectReleaseDigest"));
+        String resolvedOntology = string(body.get("ontologyId"));
+        if (releaseId == null || releaseId.isBlank() || releaseDigest == null || releaseDigest.isBlank()
+                || projectDigest == null || projectDigest.isBlank()
+                || !projectReleaseId.equals(projectId) || !ontologyId.equals(resolvedOntology)) {
+            throw new IllegalStateException("Syntology project release module response does not match the binding");
+        }
+        return new OntologyRelease(releaseId, releaseDigest, projectId, projectDigest);
+    }
+
+    private String activePath(String tenantId) {
+        return "/v1/tenants/" + URLEncoder.encode(tenantId, StandardCharsets.UTF_8)
+                + "/active-ontology-version?ontologyId=" + URLEncoder.encode(ontologyId, StandardCharsets.UTF_8);
+    }
+
+    private String projectModulePath(String tenantId) {
+        return "/v1/tenants/" + pathSegment(tenantId)
+                + "/project-releases/" + pathSegment(projectReleaseId)
+                + "/ontology-modules/" + pathSegment(ontologyId);
+    }
+
+    private static String pathSegment(String value) {
+        return UriUtils.encodePathSegment(value, StandardCharsets.UTF_8);
     }
 
     private static String string(Object value) {

@@ -6,6 +6,7 @@ import org.springframework.stereotype.Repository;
 import org.synanton.syntology.domain.model.project.OntologyPipelineProject;
 import org.synanton.syntology.domain.model.project.ProjectArtifact;
 import org.synanton.syntology.domain.model.project.ProjectManifest;
+import org.synanton.syntology.domain.model.project.ProjectRelease;
 import org.synanton.syntology.domain.model.project.ProjectRevision;
 import org.synanton.syntology.domain.model.project.ProjectValidationRun;
 import org.synanton.syntology.domain.port.out.ProjectRepository;
@@ -41,6 +42,16 @@ public class JdbcProjectRepository implements ProjectRepository {
             rs.getLong("project_revision"),
             rs.getString("manifest_digest"),
             rs.getString("manifest_json"),
+            rs.getString("created_by"),
+            rs.getTimestamp("created_at").toInstant());
+    private static final RowMapper<ProjectRelease> RELEASE_MAPPER = (rs, rowNum) -> new ProjectRelease(
+            rs.getString("tenant_id"),
+            rs.getString("release_id"),
+            rs.getString("project_id"),
+            rs.getLong("project_revision"),
+            rs.getString("manifest_digest"),
+            rs.getString("manifest_json"),
+            rs.getString("validation_run_id"),
             rs.getString("created_by"),
             rs.getTimestamp("created_at").toInstant());
     private static final RowMapper<ProjectValidationRun> VALIDATION_MAPPER = (rs, rowNum) ->
@@ -204,5 +215,47 @@ public class JdbcProjectRepository implements ProjectRepository {
                 "SELECT * FROM syntology.project_validation_runs WHERE tenant_id = ? AND project_id = ? "
                         + "AND project_revision = ? ORDER BY created_at DESC, validation_run_id",
                 VALIDATION_MAPPER, tenantId, projectId, projectRevision);
+    }
+
+    @Override
+    public void insertProjectRelease(ProjectRelease release) {
+        jdbcTemplate.update(
+                "INSERT INTO syntology.project_releases (tenant_id, release_id, project_id, project_revision, "
+                        + "manifest_digest, manifest_json, validation_run_id, created_by, created_at) "
+                        + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING",
+                release.tenantId(), release.releaseId(), release.projectId(), release.projectRevision(),
+                release.manifestDigest(), release.manifestJson(), release.validationRunId(), release.createdBy(),
+                Timestamp.from(release.createdAt()));
+    }
+
+    @Override
+    public Optional<ProjectRelease> findProjectReleaseById(String tenantId, String releaseId) {
+        return jdbcTemplate.query(
+                "SELECT * FROM syntology.project_releases WHERE tenant_id = ? AND release_id = ?",
+                RELEASE_MAPPER, tenantId, releaseId).stream().findFirst();
+    }
+
+    @Override
+    public Optional<ProjectRelease> findProjectRelease(String tenantId, String projectId, String releaseId) {
+        return jdbcTemplate.query(
+                "SELECT * FROM syntology.project_releases WHERE tenant_id = ? AND project_id = ? AND release_id = ?",
+                RELEASE_MAPPER, tenantId, projectId, releaseId).stream().findFirst();
+    }
+
+    @Override
+    public Optional<ProjectRelease> findProjectReleaseByRevision(
+            String tenantId, String projectId, long projectRevision) {
+        return jdbcTemplate.query(
+                "SELECT * FROM syntology.project_releases WHERE tenant_id = ? AND project_id = ? "
+                        + "AND project_revision = ?",
+                RELEASE_MAPPER, tenantId, projectId, projectRevision).stream().findFirst();
+    }
+
+    @Override
+    public List<ProjectRelease> listProjectReleases(String tenantId, String projectId) {
+        return jdbcTemplate.query(
+                "SELECT * FROM syntology.project_releases WHERE tenant_id = ? AND project_id = ? "
+                        + "ORDER BY project_revision DESC, release_id",
+                RELEASE_MAPPER, tenantId, projectId);
     }
 }

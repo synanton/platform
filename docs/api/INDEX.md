@@ -22,7 +22,7 @@ last_reviewed: "2026-12-18"
 | [`source-model.md`](./source-model.md) | Configured Source vs per-resource SourceIdentity, SourceVersion, and IngestionRun model (#248) — projection of Design 1.28 + 1.32 §29–§32 |
 | [`rest/components/Problem.yaml`](./rest/components/Problem.yaml) | Problem-detail component, `$ref`'d by W3/W4 specs (single source) |
 | [`rest/openapi-auth.yaml`](./rest/openapi-auth.yaml) | Authentication API (W4) — AS-facade shape per ADR-018 |
-| [`rest/openapi-syntology.yaml`](./rest/openapi-syntology.yaml) | Syntology project revisions, artifacts, validation evidence, and eligibility — hand-maintained source |
+| [`rest/openapi-syntology.yaml`](./rest/openapi-syntology.yaml) | Syntology project revisions, artifacts, validation, eligibility, and immutable ProjectReleases — hand-maintained source |
 | [`cli/synctl-helper.md`](./cli/synctl-helper.md) | `synctl helper` CLI reference |
 | [`cli/synctl-wizard.md`](./cli/synctl-wizard.md) | `synctl wizard` CLI reference |
 | [`grpc/spi-guide.md`](./grpc/spi-guide.md) | gRPC SPI implementation guide |

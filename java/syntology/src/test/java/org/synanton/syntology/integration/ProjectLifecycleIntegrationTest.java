@@ -25,6 +25,8 @@ import org.synanton.syntology.domain.model.project.ProjectArtifact;
 import org.synanton.syntology.domain.model.project.ProjectEligibility;
 import org.synanton.syntology.domain.model.project.ProjectManifest;
 import org.synanton.syntology.domain.model.project.ProjectManifestValidationResult;
+import org.synanton.syntology.domain.model.project.ProjectRelease;
+import org.synanton.syntology.domain.model.project.ProjectReleaseModule;
 import org.synanton.syntology.domain.model.project.ProjectRevision;
 import org.synanton.syntology.domain.model.project.ProjectValidationRun;
 import org.synanton.syntology.domain.port.out.MetadataRepository;
@@ -33,6 +35,7 @@ import org.synanton.syntology.domain.service.ProjectConflictException;
 import org.synanton.syntology.domain.service.ProjectManifestDigest;
 import org.synanton.syntology.domain.service.ProjectManifestValidator;
 import org.synanton.syntology.domain.service.ProjectNotFoundException;
+import org.synanton.syntology.domain.service.ProjectReleaseService;
 import org.synanton.syntology.domain.service.ProjectService;
 import org.synanton.syntology.domain.service.ProjectValidationException;
 import org.synanton.syntology.domain.service.ProjectValidationService;
@@ -69,6 +72,8 @@ class ProjectLifecycleIntegrationTest {
     private ProjectService projectService;
     @Autowired
     private ProjectValidationService validationService;
+    @Autowired
+    private ProjectReleaseService releaseService;
     @Autowired
     private ProjectManifestValidator manifestValidator;
     @Autowired
@@ -263,6 +268,121 @@ class ProjectLifecycleIntegrationTest {
     }
 
     @Test
+    void projectRelease_requiresEligibility_isIdempotentAndDoesNotChangeActiveOntology() {
+        actor(TENANT, ACTOR);
+        String projectId = newProjectId();
+        ProjectArtifact artifact = projectAndArtifact(projectId);
+        ProjectRevision revision = projectService.createRevision(
+                projectId, 0, manifestJson(projectId, 1, artifact));
+        int activeBefore = metadataRepository.findAll("demo").size();
+
+        assertThatThrownBy(() -> releaseService.createRelease(projectId, 1, revision.manifestDigest()))
+                .isInstanceOf(ProjectValidationException.class);
+        assertThat(releaseService.listReleases(projectId)).isEmpty();
+
+        ProjectValidationRun run = validationService.validate(projectId, 1);
+        ProjectRelease release = releaseService.createRelease(projectId, 1, revision.manifestDigest());
+        ProjectRelease replay = releaseService.createRelease(projectId, 1, revision.manifestDigest());
+
+        assertThat(release.releaseId()).isNotBlank();
+        assertThat(release.projectId()).isEqualTo(projectId);
+        assertThat(release.projectRevision()).isEqualTo(1);
+        assertThat(release.manifestDigest()).isEqualTo(revision.manifestDigest());
+        assertThat(release.validationRunId()).isEqualTo(run.validationRunId());
+        assertThat(replay).isEqualTo(release);
+        assertThat(releaseService.getRelease(projectId, release.releaseId())).isEqualTo(release);
+        assertThat(releaseService.listReleases(projectId)).containsExactly(release);
+        assertThat(metadataRepository.findAll("demo")).hasSize(activeBefore);
+    }
+
+    @Test
+    void projectRelease_newerDraftRejectsFirstPublicationOfStaleRevision() {
+        actor(TENANT, ACTOR);
+        String projectId = newProjectId();
+        ProjectArtifact artifact = projectAndArtifact(projectId);
+        ProjectRevision first = projectService.createRevision(projectId, 0, manifestJson(projectId, 1, artifact));
+        validationService.validate(projectId, 1);
+        ObjectNode second = manifest(projectId, 2, artifact);
+        second.put("project_profile", "profile-v2");
+        second.put("manifest_digest",
+                manifestValidator.generateDigest(TENANT, ACTOR, write(second)).computedDigest());
+        projectService.createRevision(projectId, 1, write(second));
+
+        assertThatThrownBy(() -> releaseService.createRelease(projectId, 1, first.manifestDigest()))
+                .isInstanceOf(ProjectConflictException.class);
+        assertThat(releaseService.listReleases(projectId)).isEmpty();
+    }
+
+    @Test
+    void projectRelease_ontologyModuleResolution_pinsExactContainedModule() throws Exception {
+        actor(TENANT, ACTOR);
+        String projectId = newProjectId();
+        String releaseId = "release:insurance-core:" + UUID.randomUUID();
+        projectService.createProject(projectId);
+        ProjectArtifact artifact = projectService.createArtifact(projectId, "ontology:insurance-core",
+                ProjectManifest.ArtifactKind.ONTOLOGY_MODULE, 7, "text/turtle", null,
+                "provenance:ontology:7", CONTENT);
+        metadataRepository.insert(new OntologyVersion(
+                UUID.randomUUID(), TENANT, "3.2.0-" + UUID.randomUUID().toString().substring(0, 8),
+                "Insurance Core", null, "/graph", "DEPRECATED", Instant.EPOCH, releaseId, RELEASE_DIGEST,
+                "insurance-core"));
+        ProjectRevision revision = projectService.createRevision(
+                projectId, 0, ontologyManifestJson(projectId, artifact, 1, releaseId));
+        validationService.validate(projectId, 1);
+        ProjectRelease release = releaseService.createRelease(projectId, 1, revision.manifestDigest());
+
+        ProjectReleaseModule module = releaseService.resolveModule(
+                TENANT, ACTOR, release.releaseId(), "insurance-core");
+
+        assertThat(module).isEqualTo(new ProjectReleaseModule(
+                release.releaseId(), release.manifestDigest(), "insurance-core", releaseId,
+                "sha256:" + RELEASE_DIGEST));
+        assertThatThrownBy(() -> releaseService.resolveModule(
+                TENANT, ACTOR, release.releaseId(), "other"))
+                .isInstanceOf(ProjectNotFoundException.class);
+        assertThatThrownBy(() -> releaseService.resolveModule(
+                "tenant-b", ACTOR, release.releaseId(), "insurance-core"))
+                .isInstanceOf(ProjectNotFoundException.class);
+        assertThatThrownBy(() -> releaseService.resolveModule(
+                TENANT, "actor:other", release.releaseId(), "insurance-core"))
+                .isInstanceOf(ProjectNotFoundException.class);
+        assertThat(releaseService.resolveModule(
+                TENANT, "synflux-extraction", release.releaseId(), "insurance-core")).isEqualTo(module);
+        mockMvc.perform(get("/v1/tenants/{tenantId}/project-releases/{releaseId}/ontology-modules/insurance-core",
+                        TENANT, release.releaseId())
+                        .header("Authorization", "Bearer " + token(TENANT, "synflux-extraction")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.projectReleaseId").value(release.releaseId()))
+                .andExpect(jsonPath("$.projectReleaseDigest").value(release.manifestDigest()))
+                .andExpect(jsonPath("$.releaseId").value(releaseId))
+                .andExpect(jsonPath("$.releaseDigest").value(RELEASE_DIGEST));
+    }
+
+    @Test
+    void projectRelease_otherOwnerAndTenant_cannotInspectOrReplay() {
+        actor(TENANT, ACTOR);
+        String projectId = newProjectId();
+        ProjectArtifact artifact = projectAndArtifact(projectId);
+        ProjectRevision revision = projectService.createRevision(
+                projectId, 0, manifestJson(projectId, 1, artifact));
+        validationService.validate(projectId, 1);
+        ProjectRelease release = releaseService.createRelease(projectId, 1, revision.manifestDigest());
+
+        actor(TENANT, "actor:other");
+        assertThatThrownBy(() -> releaseService.getRelease(projectId, release.releaseId()))
+                .isInstanceOf(ProjectNotFoundException.class);
+        assertThatThrownBy(() -> releaseService.listReleases(projectId))
+                .isInstanceOf(ProjectNotFoundException.class);
+        assertThatThrownBy(() -> releaseService.createRelease(projectId, 1, revision.manifestDigest()))
+                .isInstanceOf(ProjectNotFoundException.class);
+
+        actor("tenant-b", ACTOR);
+        assertThatThrownBy(() -> releaseService.getRelease(projectId, release.releaseId()))
+                .isInstanceOf(ProjectNotFoundException.class);
+        assertThat(metadataRepository.findAll("demo")).isNotEmpty();
+    }
+
+    @Test
     void artifactRegistration_contentAddressedAndImmutable() {
         actor(TENANT, ACTOR);
         String projectId = newProjectId();
@@ -423,6 +543,28 @@ class ProjectLifecycleIntegrationTest {
                 .andExpect(jsonPath("$.eligible").value(true))
                 .andExpect(jsonPath("$.validationRunId").isNotEmpty());
         mockMvc.perform(get("/api/v1/projects/{projectId}/revisions", projectId)
+                        .header("Authorization", "Bearer " + token(TENANT, ACTOR)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1));
+        String releaseDigest = manifestDigest(artifact, projectId, 1);
+        var releaseResult = mockMvc.perform(
+                        post("/api/v1/projects/{projectId}/revisions/1/releases", projectId)
+                                .header("Authorization", "Bearer " + token(TENANT, ACTOR))
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content("{\"expectedManifestDigest\":\"" + releaseDigest + "\"}"))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.projectRevision").value(1))
+                .andExpect(jsonPath("$.manifestDigest").value(releaseDigest))
+                .andExpect(jsonPath("$.ontologyModules").isArray())
+                .andReturn();
+        String releaseId = MAPPER.readTree(releaseResult.getResponse().getContentAsString())
+                .get("releaseId").asText();
+        mockMvc.perform(get("/api/v1/projects/{projectId}/releases/{releaseId}", projectId, releaseId)
+                        .header("Authorization", "Bearer " + token(TENANT, ACTOR)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.releaseId").value(releaseId))
+                .andExpect(jsonPath("$.validationRunId").isNotEmpty());
+        mockMvc.perform(get("/api/v1/projects/{projectId}/releases", projectId)
                         .header("Authorization", "Bearer " + token(TENANT, ACTOR)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(1));
