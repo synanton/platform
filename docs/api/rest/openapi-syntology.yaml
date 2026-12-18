@@ -1,0 +1,459 @@
+openapi: 3.1.0
+info:
+  title: Syntology Project Revision and Eligibility API
+  version: 0.1.0
+  description: |
+    Hand-maintained source of truth for authoritative project revisions,
+    content-addressed artifacts, validation evidence, and eligibility.
+    This document does not describe ProjectRelease or active/default binding operations.
+servers:
+  - url: /api/v1
+security:
+  - bearerAuth: []
+paths:
+  /projects:
+    post:
+      operationId: createProject
+      summary: Create or replay a tenant-owned project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateProjectRequest' }
+      responses:
+        '201': { $ref: '#/components/responses/Project' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+        '409': { $ref: '#/components/responses/ConflictError' }
+    get:
+      operationId: listProjects
+      summary: List projects owned by the authenticated actor
+      responses:
+        '200':
+          description: Projects owned by the actor
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Project' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+  /projects/{projectId}:
+    get:
+      operationId: getProject
+      summary: Inspect an owned project and its current revision head
+      parameters:
+        - $ref: '#/components/parameters/ProjectId'
+      responses:
+        '200': { $ref: '#/components/responses/Project' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+        '404': { $ref: '#/components/responses/NotFoundError' }
+  /projects/{projectId}/artifacts:
+    post:
+      operationId: createArtifactRevision
+      summary: Register immutable content-addressed artifact bytes
+      parameters:
+        - $ref: '#/components/parameters/ProjectId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateArtifactRequest' }
+      responses:
+        '201': { $ref: '#/components/responses/Artifact' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+        '404': { $ref: '#/components/responses/NotFoundError' }
+        '409': { $ref: '#/components/responses/ConflictError' }
+  /projects/{projectId}/artifacts/{artifactId}/{artifactRevision}:
+    get:
+      operationId: getArtifactRevision
+      summary: Inspect immutable artifact bytes and digest
+      parameters:
+        - $ref: '#/components/parameters/ProjectId'
+        - $ref: '#/components/parameters/ArtifactId'
+        - $ref: '#/components/parameters/ArtifactRevision'
+      responses:
+        '200': { $ref: '#/components/responses/Artifact' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+        '404': { $ref: '#/components/responses/NotFoundError' }
+  /projects/{projectId}/revisions:
+    post:
+      operationId: createProjectRevision
+      summary: Create an immutable manifest revision using current-head CAS
+      parameters:
+        - $ref: '#/components/parameters/ProjectId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateRevisionRequest' }
+      responses:
+        '201': { $ref: '#/components/responses/Revision' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+        '404': { $ref: '#/components/responses/NotFoundError' }
+        '409': { $ref: '#/components/responses/ConflictError' }
+    get:
+      operationId: listProjectRevisions
+      summary: List immutable revisions newest first
+      parameters:
+        - $ref: '#/components/parameters/ProjectId'
+      responses:
+        '200':
+          description: Immutable project revisions
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Revision' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+        '404': { $ref: '#/components/responses/NotFoundError' }
+  /projects/{projectId}/revisions/{projectRevision}:
+    get:
+      operationId: getProjectRevision
+      summary: Inspect one exact immutable manifest snapshot
+      parameters:
+        - $ref: '#/components/parameters/ProjectId'
+        - $ref: '#/components/parameters/ProjectRevision'
+      responses:
+        '200': { $ref: '#/components/responses/Revision' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+        '404': { $ref: '#/components/responses/NotFoundError' }
+  /projects/{projectId}/revisions/{projectRevision}/validations:
+    post:
+      operationId: validateProjectRevision
+      summary: Record validation against an exact revision, digest, and input fingerprint
+      parameters:
+        - $ref: '#/components/parameters/ProjectId'
+        - $ref: '#/components/parameters/ProjectRevision'
+      responses:
+        '201': { $ref: '#/components/responses/ValidationRun' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+        '404': { $ref: '#/components/responses/NotFoundError' }
+        '409': { $ref: '#/components/responses/ConflictError' }
+    get:
+      operationId: listProjectValidationRuns
+      summary: List immutable validation evidence for a revision
+      parameters:
+        - $ref: '#/components/parameters/ProjectId'
+        - $ref: '#/components/parameters/ProjectRevision'
+      responses:
+        '200':
+          description: Revision-specific validation evidence
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/ValidationRun' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+        '404': { $ref: '#/components/responses/NotFoundError' }
+  /projects/{projectId}/revisions/{projectRevision}/validations/{validationRunId}:
+    get:
+      operationId: getProjectValidationRun
+      summary: Inspect immutable validation evidence
+      parameters:
+        - $ref: '#/components/parameters/ProjectId'
+        - $ref: '#/components/parameters/ProjectRevision'
+        - $ref: '#/components/parameters/ValidationRunId'
+      responses:
+        '200': { $ref: '#/components/responses/ValidationRun' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+        '404': { $ref: '#/components/responses/NotFoundError' }
+  /projects/{projectId}/revisions/{projectRevision}/eligibility:
+    get:
+      operationId: evaluateProjectReleaseEligibility
+      summary: Reproduce release eligibility for one exact snapshot and input fingerprint
+      parameters:
+        - $ref: '#/components/parameters/ProjectId'
+        - $ref: '#/components/parameters/ProjectRevision'
+      responses:
+        '200': { $ref: '#/components/responses/Eligibility' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+        '404': { $ref: '#/components/responses/NotFoundError' }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    ProjectId:
+      name: projectId
+      in: path
+      required: true
+      schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$' }
+    ArtifactId:
+      name: artifactId
+      in: path
+      required: true
+      schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$' }
+    ArtifactRevision:
+      name: artifactRevision
+      in: path
+      required: true
+      schema: { type: integer, format: int64, minimum: 1 }
+    ProjectRevision:
+      name: projectRevision
+      in: path
+      required: true
+      schema: { type: integer, format: int64, minimum: 1 }
+    ValidationRunId:
+      name: validationRunId
+      in: path
+      required: true
+      schema: { type: string, minLength: 1 }
+  responses:
+    Project:
+      description: Project response
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Project' }
+    Artifact:
+      description: Immutable artifact response
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Artifact' }
+    Revision:
+      description: Immutable revision response
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Revision' }
+    ValidationRun:
+      description: Immutable validation evidence
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ValidationRun' }
+    Eligibility:
+      description: Reproducible eligibility evaluation
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Eligibility' }
+    ValidationError:
+      description: Invalid manifest, artifact, or validation evidence
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    AuthenticationError:
+      description: Missing or invalid bearer token
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/AuthenticationProblem' }
+    NotFoundError:
+      description: Resource absent or not visible
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    ConflictError:
+      description: CAS or immutable-content conflict
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+  schemas:
+    CreateProjectRequest:
+      type: object
+      additionalProperties: false
+      required: [projectId]
+      properties:
+        projectId: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$' }
+    CreateArtifactRequest:
+      type: object
+      additionalProperties: false
+      required: [artifactId, artifactKind, artifactRevision, mediaType, provenanceRef, contentBase64]
+      properties:
+        artifactId: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$' }
+        artifactKind:
+          type: string
+          enum: [controlled_vocabulary, metadata_profile, concept_scheme, taxonomy, thesaurus, ontology_module, graph_context]
+        artifactRevision: { type: integer, format: int64, minimum: 1 }
+        mediaType: { type: string, minLength: 1 }
+        profileId: { type: string, minLength: 1 }
+        provenanceRef: { type: string, minLength: 1 }
+        contentBase64: { type: string, contentEncoding: base64 }
+    CreateRevisionRequest:
+      type: object
+      additionalProperties: false
+      required: [expectedProjectRevision, manifest]
+      properties:
+        expectedProjectRevision: { type: integer, format: int64, minimum: 0 }
+        manifest: { $ref: '#/components/schemas/ProjectManifest' }
+    Project:
+      type: object
+      required: [projectId, ownerActorId, currentRevision, createdAt]
+      properties:
+        projectId: { type: string }
+        ownerActorId: { type: string }
+        currentRevision: { type: integer, format: int64, minimum: 0 }
+        createdAt: { type: string, format: date-time }
+    Artifact:
+      type: object
+      required: [artifactId, artifactKind, artifactRevision, contentDigest, mediaType, provenanceRef, contentBase64, createdAt]
+      properties:
+        artifactId: { type: string }
+        artifactKind: { type: string }
+        artifactRevision: { type: integer, format: int64 }
+        contentDigest: { $ref: '#/components/schemas/Sha256Digest' }
+        mediaType: { type: string }
+        profileId: { type: [string, 'null'] }
+        provenanceRef: { type: string }
+        contentBase64: { type: string, contentEncoding: base64 }
+        createdAt: { type: string, format: date-time }
+    Revision:
+      type: object
+      required: [projectId, projectRevision, manifestDigest, manifest, createdBy, createdAt]
+      properties:
+        projectId: { type: string }
+        projectRevision: { type: integer, format: int64 }
+        manifestDigest: { $ref: '#/components/schemas/Sha256Digest' }
+        manifest: { $ref: '#/components/schemas/ProjectManifest' }
+        createdBy: { type: string }
+        createdAt: { type: string, format: date-time }
+    ValidationRun:
+      type: object
+      required: [validationRunId, projectId, projectRevision, manifestDigest, validatorVersion, profileVersion, rulesetVersion, inputFingerprint, outcome, resultDigest, validationResult, createdBy, createdAt]
+      properties:
+        validationRunId: { type: string }
+        projectId: { type: string }
+        projectRevision: { type: integer, format: int64 }
+        manifestDigest: { $ref: '#/components/schemas/Sha256Digest' }
+        validatorVersion: { type: string }
+        profileVersion: { type: string }
+        rulesetVersion: { type: string }
+        inputFingerprint: { $ref: '#/components/schemas/Sha256Digest' }
+        outcome: { type: string, enum: [SUCCESS, FAILED] }
+        resultDigest: { $ref: '#/components/schemas/Sha256Digest' }
+        validationResult: { type: object }
+        createdBy: { type: string }
+        createdAt: { type: string, format: date-time }
+    Eligibility:
+      type: object
+      required: [eligible, projectId, projectRevision, manifestDigest, inputFingerprint, diagnostics]
+      properties:
+        eligible: { type: boolean }
+        projectId: { type: string }
+        projectRevision: { type: integer, format: int64 }
+        manifestDigest: { $ref: '#/components/schemas/Sha256Digest' }
+        inputFingerprint: { $ref: '#/components/schemas/Sha256Digest' }
+        validationRunId: { type: [string, 'null'] }
+        diagnostics:
+          type: array
+          items: { $ref: '#/components/schemas/Diagnostic' }
+    ProjectManifest:
+      type: object
+      additionalProperties: false
+      required: [manifest_version, project_id, project_revision, project_profile, artifacts, stages, dependencies, ontology_modules, validation_refs, provenance, manifest_digest]
+      properties:
+        manifest_version: { type: integer, enum: [1] }
+        project_id: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$' }
+        project_revision: { type: integer, format: int64, minimum: 1 }
+        project_profile: { type: string, minLength: 1 }
+        artifacts:
+          type: array
+          items: { $ref: '#/components/schemas/ManifestArtifact' }
+        stages:
+          type: array
+          items: { $ref: '#/components/schemas/ManifestStage' }
+        dependencies:
+          type: array
+          items: { $ref: '#/components/schemas/ManifestDependency' }
+        ontology_modules:
+          type: array
+          items: { $ref: '#/components/schemas/OntologyModule' }
+        validation_refs:
+          type: array
+          items: { $ref: '#/components/schemas/ValidationRef' }
+        provenance: { $ref: '#/components/schemas/Provenance' }
+        manifest_digest: { $ref: '#/components/schemas/Sha256Digest' }
+    ManifestArtifact:
+      type: object
+      additionalProperties: false
+      required: [artifact_id, artifact_kind, artifact_revision, content_digest, media_type, provenance_ref]
+      properties:
+        artifact_id: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$' }
+        artifact_kind:
+          type: string
+          enum: [controlled_vocabulary, metadata_profile, concept_scheme, taxonomy, thesaurus, ontology_module, graph_context]
+        artifact_revision: { type: integer, format: int64, minimum: 1 }
+        content_digest: { $ref: '#/components/schemas/Sha256Digest' }
+        media_type: { type: string, minLength: 1 }
+        profile_id: { type: string, minLength: 1 }
+        provenance_ref: { type: string, minLength: 1 }
+    ManifestStage:
+      type: object
+      additionalProperties: false
+      required: [stage_id, applicability]
+      properties:
+        stage_id: { type: string, minLength: 1 }
+        applicability: { type: string, enum: [required, optional, not_applicable] }
+        rationale: { type: string }
+    ManifestDependency:
+      type: object
+      additionalProperties: false
+      required: [from, to, relation]
+      properties:
+        from: { type: string, pattern: '^.+@[1-9][0-9]*$' }
+        to: { type: string, pattern: '^.+@[1-9][0-9]*$' }
+        relation: { type: string, enum: [semantic-input, constraint-input, mapping-input, validation-input, projection-input] }
+    OntologyModule:
+      type: object
+      additionalProperties: false
+      required: [ontology_definition_id, ontology_release_id, ontology_release_digest]
+      properties:
+        ontology_definition_id: { type: string, minLength: 1 }
+        ontology_release_id: { type: string, minLength: 1 }
+        ontology_release_digest: { $ref: '#/components/schemas/Sha256Digest' }
+    ValidationRef:
+      type: object
+      additionalProperties: false
+      required: [validation_run_id, validator_version, profile_version, result_digest]
+      properties:
+        validation_run_id: { type: string, minLength: 1 }
+        validator_version: { type: string, minLength: 1 }
+        profile_version: { type: string, minLength: 1 }
+        result_digest: { $ref: '#/components/schemas/Sha256Digest' }
+    Provenance:
+      type: object
+      additionalProperties: false
+      required: [created_by]
+      properties:
+        created_by: { type: string, minLength: 1 }
+        source_refs:
+          type: array
+          items: { type: string, minLength: 1 }
+        change_request: { type: string, minLength: 1 }
+    Diagnostic:
+      type: object
+      required: [code, severity, path, message, remediation]
+      properties:
+        code: { type: string }
+        severity: { type: string, enum: [ERROR] }
+        path: { type: string }
+        artifactId: { type: [string, 'null'] }
+        message: { type: string }
+        remediation: { type: string }
+    Sha256Digest:
+      type: string
+      pattern: '^sha256:[0-9a-f]{64}$'
+    Problem:
+      type: object
+      required: [type, title, status, detail, instance, code, retryable, request_id, details]
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        instance: { type: string }
+        code: { type: string }
+        retryable: { type: boolean }
+        request_id: { type: string }
+        details: { type: object }
+    AuthenticationProblem:
+      type: object
+      required: [status, code, detail, retryable, request_id]
+      properties:
+        status: { type: integer, enum: [401] }
+        code: { type: string }
+        detail: { type: string }
+        retryable: { type: boolean, enum: [false] }
+        request_id: { type: string }

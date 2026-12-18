@@ -38,8 +38,16 @@ public class ProjectManifestDigest {
         }
         ObjectNode digestInput = ((ObjectNode) manifest).deepCopy();
         digestInput.remove(DIGEST_FIELD);
+        return canonicalizeDocument(digestInput);
+    }
+
+    /** Canonicalize a complete JSON document without removing any fields. */
+    String canonicalizeDocument(JsonNode document) {
+        if (document == null) {
+            throw new IllegalArgumentException("JSON document is required");
+        }
         try {
-            return new JsonCanonicalizer(digestInput.toString()).getEncodedString();
+            return new JsonCanonicalizer(document.toString()).getEncodedString();
         } catch (IOException ex) {
             throw new IllegalArgumentException("Manifest cannot be canonicalized using RFC 8785", ex);
         }

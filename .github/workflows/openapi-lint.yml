@@ -32,3 +32,6 @@ jobs:
 
       - name: Lint auth spec
         run: /tmp/vacuum lint docs/api/rest/openapi-auth.yaml --fail-severity=error
+
+      - name: Lint Syntology spec
+        run: /tmp/vacuum lint docs/api/rest/openapi-syntology.yaml --fail-severity=error

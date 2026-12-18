@@ -115,7 +115,9 @@ public class TenantContextFilter extends org.springframework.web.filter.OncePerR
     private static void reject(HttpServletResponse response, String code, String detail) throws IOException {
         response.setStatus(401);
         response.setContentType("application/json");
-        response.getWriter().write("{\"status\":401,\"code\":\"" + code + "\",\"detail\":\"" + detail + "\"}");
+        String requestId = UUID.randomUUID().toString();
+        response.getWriter().write("{\"status\":401,\"code\":\"" + code + "\",\"detail\":\"" + detail
+                + "\",\"retryable\":false,\"request_id\":\"" + requestId + "\"}");
     }
 
     private String resolveTraceId(HttpServletRequest request) {

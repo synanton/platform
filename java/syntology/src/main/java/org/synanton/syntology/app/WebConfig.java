@@ -1,5 +1,8 @@
 package org.synanton.syntology.app;
 
+import com.fasterxml.jackson.core.JsonParser;
+import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
@@ -12,6 +15,11 @@ import java.io.IOException;
 
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
+
+    @Bean
+    Jackson2ObjectMapperBuilderCustomizer strictDuplicateKeyCustomizer() {
+        return builder -> builder.featuresToEnable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION);
+    }
 
     @Override
     public void addViewControllers(ViewControllerRegistry registry) {
