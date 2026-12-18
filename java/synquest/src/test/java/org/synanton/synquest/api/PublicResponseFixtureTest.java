@@ -23,6 +23,8 @@ class PublicResponseFixtureTest {
     private static final UUID NESTED_REF = UUID.fromString("44444444-4444-4444-4444-444444444444");
     private static final UUID NESTED_VERSION = UUID.fromString("55555555-5555-5555-5555-555555555555");
     private static final UUID NESTED_RUN = UUID.fromString("66666666-6666-6666-6666-666666666666");
+    private static final UUID EXTRACTION_GENERATION =
+            UUID.fromString("77777777-7777-7777-7777-777777777777");
 
     private final ObjectMapper mapper = new ObjectMapper();
 
@@ -38,6 +40,21 @@ class PublicResponseFixtureTest {
                 List.of("APPENDIX A: DATA SOURCE DESCRIPTIONS"));
         JsonNode actual = mapper.valueToTree(hit);
         assertThat(actual).isEqualTo(fixture("search-hit-v1.json"));
+    }
+
+    @Test
+    void searchHitContextFixtureMatchesPublicAdditiveShape() throws Exception {
+        var hit = new KnowledgeSearchController.SearchHitResource(
+                CONTENT_REF + ":0", 0.42,
+                "APPENDIX A: DATA SOURCE DESCRIPTIONS",
+                "The supply-chain policy governs logistics.",
+                "/v1/knowledge/" + CONTENT_REF + ":0/provenance",
+                List.of(VERSION), 2, 2,
+                "APPENDIX A: DATA SOURCE DESCRIPTIONS",
+                List.of("APPENDIX A: DATA SOURCE DESCRIPTIONS"),
+                VERSION, EXTRACTION_GENERATION, "ACTIVE");
+        JsonNode actual = mapper.valueToTree(hit);
+        assertThat(actual).isEqualTo(fixture("search-hit-context-v1.json"));
     }
 
     @Test
@@ -109,6 +126,8 @@ class PublicResponseFixtureTest {
                 .isEqualTo("34849229b9f1b830f34eb77e256e1c02a8de21839343811fe699d947c7928955");
         assertThat(sha256("provenance-v1.json"))
                 .isEqualTo("b151f479463faae27047c35889a7c75f9a8404a8074d1266b7e3d15f1be501c1");
+        assertThat(sha256("search-hit-context-v1.json"))
+                .isEqualTo("3cbc867890ec9bf5b34a12e288d10d54bd1dd05ff59699b891347c291b61047e");
     }
 
     private JsonNode fixture(String name) throws Exception {

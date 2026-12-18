@@ -1,6 +1,7 @@
 package org.synanton.synquest.api;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import org.synanton.common.tenant.TenantContext;
 import org.synanton.storage.contract.TenantScope;
@@ -86,7 +87,10 @@ public class KnowledgeSearchController {
                             candidate.pageStart(),
                             candidate.pageEnd(),
                             candidate.section(),
-                            candidate.sectionPath()))
+                            candidate.sectionPath(),
+                            candidate.documentId(),
+                            candidate.generationId(),
+                            candidate.promotionState()))
                     .toList();
             return ResponseEntity.ok(new SearchPage(results, new SearchPageMetadata(
                     backend.strategy(), searchService.stats(tenant.tenantId()).indexGeneration())));
@@ -193,7 +197,21 @@ public class KnowledgeSearchController {
             @JsonProperty("page_start") Integer pageStart,
             @JsonProperty("page_end") Integer pageEnd,
             @JsonProperty("section") String section,
-            @JsonProperty("section_path") List<String> sectionPath) {}
+            @JsonProperty("section_path") List<String> sectionPath,
+            @JsonProperty("document_id")
+            @JsonInclude(JsonInclude.Include.NON_NULL) UUID documentId,
+            @JsonProperty("generation_id")
+            @JsonInclude(JsonInclude.Include.NON_NULL) UUID generationId,
+            @JsonProperty("promotion_state")
+            @JsonInclude(JsonInclude.Include.NON_NULL) String promotionState) {
+        public SearchHitResource(
+                String objectId, double score, String title, String snippet, String provenanceRef,
+                List<UUID> sourceVersionIds, Integer pageStart, Integer pageEnd,
+                String section, List<String> sectionPath) {
+            this(objectId, score, title, snippet, provenanceRef, sourceVersionIds,
+                    pageStart, pageEnd, section, sectionPath, null, null, null);
+        }
+    }
 
     public record SearchPage(
             @JsonProperty("results") List<SearchHitResource> results,

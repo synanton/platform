@@ -43,7 +43,10 @@ Gen-A ships `{query}` only; every other field is a reserved additive property
       "score": 0.92,
       "title": "Distributed Tracing",
       "snippet": "...",
-      "provenance_ref": "/v1/knowledge/chunk_01.../provenance"
+      "provenance_ref": "/v1/knowledge/chunk_01.../provenance",
+      "document_id": "22222222-2222-2222-2222-222222222222",
+      "generation_id": "77777777-7777-7777-7777-777777777777",
+      "promotion_state": "ACTIVE"
     }
   ],
   "metadata": {
@@ -66,6 +69,9 @@ Gen-A ships `{query}` only; every other field is a reserved additive property
 | `results[].page_end` | integer/null | additive #338; last page, null for non-paginated formats |
 | `results[].section` | string/null | **deprecated** joined alias; null when absent; removal #431 |
 | `results[].section_path` | array[string]/null | canonical ordered hierarchy; null when absent |
+| `results[].document_id` | UUID/null | additive #886; immutable supporting source-version id (the same document identity as `GET /v1/documents/{documentId}/graph`) |
+| `results[].generation_id` | UUID/null | additive #886; latest extraction generation linked to this chunk and document |
+| `results[].promotion_state` | string/null | additive #886; `ACTIVE` when the generation is the source version's current generation, otherwise `STAGED`; null when no generation exists |
 | `metadata.strategy` | string | retrieval strategy (e.g. `hybrid`) |
 | `metadata.configuration_generation` | integer | index/config generation |
 | `next_page_token` | string | opaque continuation token (§45); **Gen-B** — absent in Gen-A (single page) |
@@ -107,6 +113,18 @@ Pagination is Gen-B: the request-side `page_token` and the response-side
 `next_page_token` land together, so a token is never emitted that a Gen-A
 client cannot present. This keeps the request and response sides consistent —
 a continuation token without a request-side counterpart is unusable.
+
+## Document, generation, and promotion context (additive, #886)
+
+`document_id`, `generation_id`, and `promotion_state` extend each public hit without changing ranking, score, filters, source-version references, or backend selection. Values are resolved from the chunk's live supporting source versions:
+
+- `document_id` is the immutable source-version document identity used by the Phase 4 document-graph endpoint.
+- `generation_id` is selected from the latest `extracted_at` extraction result matching the chunk ordinal and a live supporting source version (ties broken by source-version id and generation id). If no extraction result exists, `generation_id` and `promotion_state` are null and `document_id` is the lexicographically smallest live source-version id.
+- `promotion_state` is `ACTIVE` only when `generation_id` equals the source version's authoritative current-generation pointer; an extracted but unpromoted generation is `STAGED`.
+
+Null additive fields are omitted from JSON, so existing fixture shapes and legacy consumers remain valid. The frozen `search-hit-v1.json` fixture is unchanged; `search-hit-context-v1.json` pins the extended response.
+
+Legacy `POST /search`, `POST /reindex`, and `GET /index/stats` retain their explicit tenant parameter for compatibility, but it must equal the tenant in the verified Bearer JWT. A mismatch returns 403 before service execution. Canonical `/v1/search` continues to reject tenant input entirely and derives scope only from verified context.
 
 ## Naming
 

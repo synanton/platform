@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.synanton.ingestioncache.client.IngestionCacheClient;
 import org.synanton.ingestioncache.domain.ChunkRow;
+import org.synanton.ingestioncache.domain.ExtractionResultRow;
 import org.synanton.ingestioncache.domain.ManifestRow;
 import org.synanton.synquest.config.SynquestProperties;
 
@@ -78,7 +79,14 @@ class LuceneKnowledgeSearchBackendTest {
         String tenant = "tenant-search-" + UUID.randomUUID();
         UUID contentRefId = UUID.randomUUID();
         UUID versionId = UUID.randomUUID();
+        UUID generationId = UUID.randomUUID();
         seedCanonical(tenant, contentRefId, "doc.md", TEXT, versionId);
+        when(cache.listExtractionResults(tenant, contentRefId)).thenReturn(List.of(
+                new ExtractionResultRow(tenant, contentRefId, 0, versionId, "[]", "[]",
+                        Instant.now(), "extraction-v2", "a".repeat(64), "b".repeat(64),
+                        "schema-v1", "c".repeat(64), generationId)));
+        when(cache.readCurrentExtractionGeneration(tenant, versionId))
+                .thenReturn(Optional.of(generationId));
 
         int projected = backend.project(tenant);
         assertThat(projected).isEqualTo(1);
@@ -94,6 +102,44 @@ class LuceneKnowledgeSearchBackendTest {
                 .isEqualTo("/v1/knowledge/" + candidate.objectId() + "/provenance");
         assertThat(candidate.title()).isNotBlank();
         assertThat(candidate.snippet()).isNotBlank();
+        assertThat(candidate.documentId()).isEqualTo(versionId);
+        assertThat(candidate.generationId()).isEqualTo(generationId);
+        assertThat(candidate.promotionState()).isEqualTo("ACTIVE");
+    }
+
+    @Test
+    void unlinkedDocumentReturnsDocumentIdWithoutGenerationContext() throws Exception {
+        String tenant = "tenant-search-unlinked-" + UUID.randomUUID();
+        UUID contentRefId = UUID.randomUUID();
+        UUID versionId = UUID.randomUUID();
+        seedCanonical(tenant, contentRefId, "doc.md", TEXT, versionId);
+
+        backend.project(tenant);
+
+        var candidate = backend.candidates(tenant, TERM, 10).getFirst();
+        assertThat(candidate.documentId()).isEqualTo(versionId);
+        assertThat(candidate.generationId()).isNull();
+        assertThat(candidate.promotionState()).isNull();
+    }
+
+    @Test
+    void stagedGenerationReportsStagedPromotionState() throws Exception {
+        String tenant = "tenant-search-staged-" + UUID.randomUUID();
+        UUID contentRefId = UUID.randomUUID();
+        UUID versionId = UUID.randomUUID();
+        UUID generationId = UUID.randomUUID();
+        seedCanonical(tenant, contentRefId, "doc.md", TEXT, versionId);
+        when(cache.listExtractionResults(tenant, contentRefId)).thenReturn(List.of(
+                new ExtractionResultRow(tenant, contentRefId, 0, versionId, "[]", "[]",
+                        Instant.now(), "extraction-v2", "a".repeat(64), "b".repeat(64),
+                        "schema-v1", "c".repeat(64), generationId)));
+
+        backend.project(tenant);
+
+        var candidate = backend.candidates(tenant, TERM, 10).getFirst();
+        assertThat(candidate.documentId()).isEqualTo(versionId);
+        assertThat(candidate.generationId()).isEqualTo(generationId);
+        assertThat(candidate.promotionState()).isEqualTo("STAGED");
     }
 
     @Test

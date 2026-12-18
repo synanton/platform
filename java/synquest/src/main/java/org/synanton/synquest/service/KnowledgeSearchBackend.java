@@ -65,8 +65,19 @@ public interface KnowledgeSearchBackend {
         Integer pageStart,
         Integer pageEnd,
         String section,
-        List<String> sectionPath
+        List<String> sectionPath,
+        UUID documentId,
+        UUID generationId,
+        String promotionState
     ) {
+        public KnowledgeCandidate(
+                String objectId, UUID contentRefId, int chunkOrdinal, double score,
+                String title, String snippet, String sourceUri, Set<UUID> sourceVersionIds,
+                Integer pageStart, Integer pageEnd, String section, List<String> sectionPath) {
+            this(objectId, contentRefId, chunkOrdinal, score, title, snippet, sourceUri,
+                    sourceVersionIds, pageStart, pageEnd, section, sectionPath, null, null, null);
+        }
+
         public String provenanceRef() {
             return "/v1/knowledge/" + objectId + "/provenance";
         }

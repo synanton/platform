@@ -4,6 +4,7 @@ import org.synanton.ingestioncache.CassandraTestSupport;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.datastax.oss.driver.api.core.CqlSession;
+import com.datastax.oss.driver.api.core.cql.SimpleStatement;
 import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
@@ -107,6 +108,24 @@ class ExtractionProvenancePersistenceTest {
             assertThat(rows.getFirst().promptCompiledDigest()).isEqualTo("a".repeat(64));
             assertThat(rows.getFirst().promptRenderedDigest()).isEqualTo("b".repeat(64));
         }
+    }
+
+    @Test
+    void readsCurrentExtractionGenerationPerTenant() {
+        String tenant = tenant();
+        UUID sourceVersion = UUID.randomUUID();
+        UUID generation = UUID.randomUUID();
+        assertThat(cache.readCurrentExtractionGeneration(tenant, sourceVersion)).isEmpty();
+
+        session.execute(SimpleStatement.newInstance(
+                "INSERT INTO ingestion_cache.quarantine_current_generation " +
+                        "(tenant_id, source_version_id, current_generation, generation_version, updated_at) " +
+                        "VALUES (?, ?, ?, ?, ?)",
+                tenant, sourceVersion, generation, 1L, Instant.now()));
+
+        assertThat(cache.readCurrentExtractionGeneration(tenant, sourceVersion))
+                .contains(generation);
+        assertThat(cache.readCurrentExtractionGeneration("other-" + tenant, sourceVersion)).isEmpty();
     }
 
     private static ExtractionResultRow onlyRow(String tenant, UUID contentRef) {

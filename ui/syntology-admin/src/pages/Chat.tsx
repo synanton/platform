@@ -7,6 +7,9 @@ interface SearchHit {
   title: string;
   snippet: string;
   provenance_ref?: string;
+  document_id?: string;
+  generation_id?: string;
+  promotion_state?: string;
 }
 
 export function Chat() {
@@ -81,6 +84,9 @@ export function Chat() {
             <p className="mt-1 text-sm text-slate-600">{hit.snippet}</p>
             <div className="mt-2 flex flex-wrap gap-3 text-xs text-slate-400">
               <span className="font-mono">{hit.object_id}</span>
+              {hit.document_id && <span className="font-mono">document {hit.document_id}</span>}
+              {hit.generation_id && <span className="font-mono">generation {hit.generation_id}</span>}
+              {hit.promotion_state && <span>promotion {hit.promotion_state}</span>}
               {hit.provenance_ref && <span className="font-mono">{hit.provenance_ref}</span>}
             </div>
           </article>

@@ -5,7 +5,8 @@
     "test": "playwright test",
     "test:report": "playwright show-report",
     "test:entity-graph": "playwright test -c playwright.entity-graph.config.ts",
-    "test:entity-graph-live": "playwright test -c playwright.entity-graph.live.config.ts"
+    "test:entity-graph-live": "playwright test -c playwright.entity-graph.live.config.ts",
+    "test:search-chat-live": "playwright test tests/search-chat.live.spec.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.48.0"
