@@ -47,4 +47,44 @@ class ShaclRuntimeMapperTest {
         bob.addProperty(RDF.type, invalid.createResource("http://example.org/ont#Person"));
         assertThat(ShaclValidator.get().validate(shapes, invalid.getGraph()).conforms()).isFalse();
     }
+
+    @Test
+    void shouldValidateAllowedValuesConstraint() {
+        OntologySchemaIr ir = new OntologySchemaIr(
+                new OntologyMeta("demo", "http://example.org/ont#", "ex", "Demo", null),
+                List.of(new ClassSchema(
+                        "Person",
+                        "Person",
+                        List.of(),
+                        List.of(new PropertySchema("name", "ex:name", "xsd:string", null, null,
+                                List.of("Alice", "Bob")))
+                )),
+                List.of()
+        );
+        Shapes shapes = Shapes.parse(mapper.toModel(ir));
+
+        Model valid = ModelFactory.createDefaultModel();
+        Resource alice = valid.createResource("http://example.org/alice");
+        alice.addProperty(RDF.type, valid.createResource("http://example.org/ont#Person"));
+        alice.addProperty(valid.createProperty("http://example.org/ont#name"), "Alice");
+        assertThat(ShaclValidator.get().validate(shapes, valid.getGraph()).conforms()).isTrue();
+
+        Model invalid = ModelFactory.createDefaultModel();
+        Resource carol = invalid.createResource("http://example.org/carol");
+        carol.addProperty(RDF.type, invalid.createResource("http://example.org/ont#Person"));
+        carol.addProperty(invalid.createProperty("http://example.org/ont#name"), "Carol");
+        assertThat(ShaclValidator.get().validate(shapes, invalid.getGraph()).conforms()).isFalse();
+    }
+
+    @Test
+    void emptyAllowedValuesAreOmittedFromSchemaIrJsonForBackwardCompatibleDigests() throws Exception {
+        var objectMapper = new com.fasterxml.jackson.databind.ObjectMapper();
+        String withoutValues = objectMapper.writeValueAsString(
+                new PropertySchema("name", "ex:name", "xsd:string", 1, 1));
+        String withValues = objectMapper.writeValueAsString(
+                new PropertySchema("name", "ex:name", "xsd:string", 1, 1, List.of("Alice")));
+
+        assertThat(withoutValues).doesNotContain("allowedValues");
+        assertThat(withValues).contains("\"allowedValues\":[\"Alice\"]");
+    }
 }

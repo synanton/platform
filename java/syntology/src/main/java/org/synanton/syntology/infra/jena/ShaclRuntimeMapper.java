@@ -34,7 +34,8 @@ public class ShaclRuntimeMapper {
                         SchemaUris.expand(meta, path),
                         SchemaUris.expand(meta, property.datatype()),
                         property.minCount(),
-                        property.maxCount()
+                        property.maxCount(),
+                        property.allowedValues()
                 ));
             }
             shapes.add(new NodeShape(classIri + "Shape", classIri, constraints));
@@ -58,6 +59,7 @@ public class ShaclRuntimeMapper {
         Property shDatatype = model.createProperty(SchemaUris.SHACL + "datatype");
         Property shMinCount = model.createProperty(SchemaUris.SHACL + "minCount");
         Property shMaxCount = model.createProperty(SchemaUris.SHACL + "maxCount");
+        Property shIn = model.createProperty(SchemaUris.SHACL + "in");
         for (NodeShape shape : shapes) {
             Resource node = model.createResource(shape.iri());
             node.addProperty(RDF.type, shNodeShape);
@@ -76,10 +78,24 @@ public class ShaclRuntimeMapper {
                 if (constraint.maxCount() != null) {
                     property.addLiteral(shMaxCount, constraint.maxCount());
                 }
+                if (!constraint.allowedValues().isEmpty()) {
+                    org.apache.jena.rdf.model.RDFNode[] values = constraint.allowedValues().stream()
+                            .map(value -> typedLiteral(model, value, constraint.datatypeIri()))
+                            .toArray(org.apache.jena.rdf.model.RDFNode[]::new);
+                    property.addProperty(shIn, model.createList(values));
+                }
                 node.addProperty(shProperty, property);
             }
         }
         return model;
+    }
+
+    private static org.apache.jena.rdf.model.RDFNode typedLiteral(
+            Model model, String value, String datatypeIri) {
+        if (datatypeIri == null || datatypeIri.isBlank()) {
+            return model.createLiteral(value);
+        }
+        return model.createTypedLiteral(value, datatypeIri);
     }
 
     public byte[] toTurtle(OntologySchemaIr ir) {

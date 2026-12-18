@@ -27,6 +27,18 @@ final class ProjectIdentity {
                 manifestDigest, validatorVersion, rulesetVersion, inputFingerprint, resultDigest);
     }
 
+    static UUID ontologyDraftValidationRunId(
+            String tenantId,
+            String ontologyId,
+            long draftRevision,
+            String contentDigest,
+            String validatorVersion,
+            String rulesetVersion
+    ) {
+        return uuidV5("ontology-draft-validation-v1", tenantId, ontologyId,
+                Long.toString(draftRevision), contentDigest, validatorVersion, rulesetVersion);
+    }
+
     static UUID projectReleaseId(
             String tenantId,
             String projectId,

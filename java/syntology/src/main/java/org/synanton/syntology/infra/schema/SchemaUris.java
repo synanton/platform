@@ -32,7 +32,9 @@ public final class SchemaUris {
         if (qname == null || qname.isBlank()) {
             return null;
         }
-        if (qname.startsWith("http://") || qname.startsWith("https://")) {
+        String lower = qname.toLowerCase(java.util.Locale.ROOT);
+        if (lower.startsWith("http://") || lower.startsWith("https://")
+                || lower.startsWith("urn:")) {
             return qname;
         }
         int colon = qname.indexOf(':');
