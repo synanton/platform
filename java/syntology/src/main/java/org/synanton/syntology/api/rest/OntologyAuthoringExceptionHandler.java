@@ -1,0 +1,87 @@
+package org.synanton.syntology.api.rest;
+
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
+import org.springframework.dao.DataAccessException;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.synanton.syntology.domain.service.OntologyAuthoringConflictException;
+import org.synanton.syntology.domain.service.OntologyDraftNotFoundException;
+import org.synanton.syntology.domain.service.OntologyDraftValidationException;
+import org.synanton.syntology.domain.service.ProjectAuthenticationException;
+
+import java.util.Map;
+import java.util.UUID;
+
+/** Canonical RFC 9457 responses for ontology catalog/draft authoring. */
+@Order(Ordered.HIGHEST_PRECEDENCE)
+@RestControllerAdvice(assignableTypes = OntologyCatalogController.class)
+public class OntologyAuthoringExceptionHandler {
+
+    @ExceptionHandler(OntologyDraftValidationException.class)
+    ResponseEntity<ProjectExceptionHandler.ApiProblem> validation(
+            OntologyDraftValidationException ex, HttpServletRequest request) {
+        return problem(400, "ONTOLOGY_DRAFT_INVALID", "Ontology Draft Invalid",
+                ex.getMessage(), request, Map.of("diagnostics", ex.diagnostics()), false);
+    }
+
+    @ExceptionHandler({IllegalArgumentException.class, HttpMessageNotReadableException.class,
+            MethodArgumentTypeMismatchException.class})
+    ResponseEntity<ProjectExceptionHandler.ApiProblem> badRequest(
+            Exception ex, HttpServletRequest request) {
+        return problem(400, "VALIDATION_ERROR", "Validation Failed",
+                ex instanceof IllegalArgumentException ? ex.getMessage() : "Malformed request input",
+                request, Map.of(), false);
+    }
+
+    @ExceptionHandler(ProjectAuthenticationException.class)
+    ResponseEntity<Map<String, Object>> authentication(ProjectAuthenticationException ex) {
+        return ResponseEntity.status(401).contentType(MediaType.APPLICATION_JSON).body(Map.of(
+                "status", 401,
+                "code", "AUTHENTICATION_REQUIRED",
+                "detail", ex.getMessage(),
+                "retryable", false,
+                "request_id", UUID.randomUUID().toString()));
+    }
+
+    @ExceptionHandler(OntologyDraftNotFoundException.class)
+    ResponseEntity<ProjectExceptionHandler.ApiProblem> notFound(
+            OntologyDraftNotFoundException ex, HttpServletRequest request) {
+        return problem(404, "RESOURCE_NOT_FOUND", "Resource Not Found",
+                ex.getMessage(), request, Map.of(), false);
+    }
+
+    @ExceptionHandler(OntologyAuthoringConflictException.class)
+    ResponseEntity<ProjectExceptionHandler.ApiProblem> conflict(
+            OntologyAuthoringConflictException ex, HttpServletRequest request) {
+        return problem(409, "RESOURCE_CONFLICT", "Resource Conflict",
+                ex.getMessage(), request, Map.of(), false);
+    }
+
+    @ExceptionHandler(DataAccessException.class)
+    ResponseEntity<ProjectExceptionHandler.ApiProblem> unavailable(
+            DataAccessException ex, HttpServletRequest request) {
+        return problem(503, "DEPENDENCY_UNAVAILABLE", "Dependency Unavailable",
+                "Ontology authoring persistence is unavailable", request, Map.of(), true);
+    }
+
+    private static ResponseEntity<ProjectExceptionHandler.ApiProblem> problem(
+            int status,
+            String code,
+            String title,
+            String detail,
+            HttpServletRequest request,
+            Map<String, Object> details,
+            boolean retryable
+    ) {
+        ProjectExceptionHandler.ApiProblem body = new ProjectExceptionHandler.ApiProblem(
+                "about:blank", title, status, detail, request.getRequestURI(), code, retryable,
+                UUID.randomUUID().toString(), details);
+        return ResponseEntity.status(status).contentType(MediaType.APPLICATION_PROBLEM_JSON).body(body);
+    }
+}
