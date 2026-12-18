@@ -17,10 +17,36 @@ subprojects {
         }
     }
 
+    val liveServiceTestProjects = setOf(
+        ":java:content-cache-postgres",
+        ":java:eventing-outbox",
+        ":java:ingestion-cache",
+        ":java:relix",
+        ":java:synflux",
+        ":java:synquest",
+        ":java:synquest-cassandra",
+        ":java:synquest-lucene",
+        ":java:synquest-milvus",
+        ":java:synquest-postgres",
+        ":java:synquest-qdrant",
+        ":java:synquest-ydb",
+        ":java:synvault-cassandra",
+        ":java:synvault-migrate",
+        ":java:synvault-postgres",
+        ":java:synvault-ydb",
+        ":java:syntology",
+        ":java:synanton-bench-emitter",
+        ":java:topology",
+    )
     tasks.withType<Test>().configureEach {
         useJUnitPlatform()
         testLogging {
             events("passed", "skipped", "failed")
+        }
+        if (project.path in liveServiceTestProjects) {
+            // Gradle's build cache must not hide live-service integration coverage.
+            outputs.cacheIf("live-service tests always execute") { false }
+            outputs.upToDateWhen { false }
         }
     }
 
@@ -49,28 +75,11 @@ tasks.register<Exec>("checkBaseImages") {
     isIgnoreExitValue = false
 }
 
-tasks.register("checkNoPlatformDocumentExtraction") {
+tasks.register<Exec>("checkNoPlatformDocumentExtraction") {
     group = "verification"
     description = "Fail when platform modules add direct document extraction providers such as Tika"
-    doLast {
-        val sourceOffenders = fileTree("java") {
-            include("**/src/main/**/*.java")
-        }.files.filter { file ->
-            file.readText().contains("import org.apache.tika")
-        }
-        val dependencyOffenders = fileTree("java") {
-            include("**/build.gradle.kts")
-        }.files.filter { file ->
-            val text = file.readText()
-            text.contains("org.apache.tika") || text.contains("libs.tika")
-        }
-        val offenders = (sourceOffenders + dependencyOffenders).distinct()
-        check(offenders.isEmpty()) {
-            "Document extraction must stay behind the Content Extractor contract. " +
-                "Direct platform extraction dependencies found: " +
-                offenders.joinToString { it.relativeTo(rootDir).path }
-        }
-    }
+    commandLine("bash", "scripts/ci/check-no-platform-document-extraction.sh")
+    isIgnoreExitValue = false
 }
 
 tasks.register("buildAll") {
