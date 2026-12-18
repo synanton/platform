@@ -326,6 +326,7 @@ public class OntologyService {
         features.put("ONTOLOGY_DRAFT_SUPPORTED_CONSTRAINTS",
                 "datatype,minCount,maxCount,allowedValue");
         features.put("ONTOLOGY_DRAFT_IMPORT", "turtle,hcl");
+        features.put("ONTOLOGY_DRAFT_VALIDATION", "NATIVE");
         features.put("ONTOLOGY_DRAFT_PUBLICATION", "UNSUPPORTED");
         features.put("SKOS_SKOSXL", "UNSUPPORTED");
         return Map.of(

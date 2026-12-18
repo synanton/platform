@@ -5,9 +5,10 @@ info:
   description: |
     Hand-maintained source of truth for authoritative project revisions,
     content-addressed artifacts, validation evidence, eligibility, immutable
-    ProjectReleases, and tenant-scoped ontology catalog/draft authoring/import.
-    This document does not describe activation, default binding, draft
-    publication/export, or project-aware processing-run management operations.
+    ProjectReleases, tenant-scoped ontology catalog/draft authoring/import, and
+    persisted exact-snapshot draft validation runs. This document does not
+    describe activation, default binding, draft publication/export, or
+    project-aware processing-run management operations.
 servers:
   - url: /api/v1
 security:
@@ -301,6 +302,56 @@ paths:
         '401': { $ref: '#/components/responses/AuthenticationError' }
         '404': { $ref: '#/components/responses/NotFoundError' }
         '409': { $ref: '#/components/responses/ConflictError' }
+  /ontologies/{ontologyId}/draft/validations:
+    post:
+      operationId: submitOntologyDraftValidation
+      summary: Queue validation for an exact current draft revision
+      parameters:
+        - $ref: '#/components/parameters/OntologyId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SubmitOntologyDraftValidationRequest' }
+      responses:
+        '202':
+          description: Queued or replayed immutable draft-snapshot validation run
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OntologyDraftValidationRun' }
+        '400': { $ref: '#/components/responses/OntologyValidationError' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+        '404': { $ref: '#/components/responses/NotFoundError' }
+        '409': { $ref: '#/components/responses/ConflictError' }
+    get:
+      operationId: listOntologyDraftValidationRuns
+      summary: List historical validation runs owned by the authenticated actor
+      parameters:
+        - $ref: '#/components/parameters/OntologyId'
+      responses:
+        '200':
+          description: Validation runs newest first
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/OntologyDraftValidationRun' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+  /ontologies/{ontologyId}/draft/validations/{validationRunId}:
+    get:
+      operationId: getOntologyDraftValidationRun
+      summary: Inspect immutable snapshot and current outcome of a validation run
+      parameters:
+        - $ref: '#/components/parameters/OntologyId'
+        - $ref: '#/components/parameters/ValidationRunId'
+      responses:
+        '200':
+          description: Persisted validation run
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OntologyDraftValidationRun' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+        '404': { $ref: '#/components/responses/NotFoundError' }
   /ontologies/{ontologyId}/draft/import:
     post:
       operationId: importOntologyDraft
@@ -639,6 +690,61 @@ components:
                 diagnostics:
                   type: array
                   items: { $ref: '#/components/schemas/OntologyDiagnostic' }
+    SubmitOntologyDraftValidationRequest:
+      type: object
+      additionalProperties: false
+      required: [draftRevision]
+      properties:
+        draftRevision: { type: integer, format: int64, minimum: 1 }
+    OntologyDraftSnapshot:
+      type: object
+      required: [ontologyId, draftRevision, name, description, namespaces, classes, properties]
+      properties:
+        ontologyId: { type: string }
+        draftRevision: { type: integer, format: int64, minimum: 1 }
+        name: { type: string }
+        description: { type: string }
+        namespaces:
+          type: array
+          items: { type: string, format: uri }
+        classes:
+          type: array
+          items: { $ref: '#/components/schemas/OntologyDraftClass' }
+        properties:
+          type: array
+          items: { $ref: '#/components/schemas/OntologyDraftProperty' }
+    OntologyDraftValidationRun:
+      type: object
+      required: [tenantId, validationRunId, ontologyId, draftRevision, draftOwnerActorId, contentDigest, snapshot, validatorVersion, rulesetVersion, outcome, diagnostics, createdBy, createdAt, attemptCount]
+      properties:
+        tenantId: { type: string }
+        validationRunId: { type: string }
+        ontologyId: { type: string }
+        draftRevision: { type: integer, format: int64, minimum: 1 }
+        draftOwnerActorId: { type: string }
+        contentDigest: { type: string, pattern: '^sha256:[0-9a-f]{64}$' }
+        snapshot: { $ref: '#/components/schemas/OntologyDraftSnapshot' }
+        validatorVersion: { type: string }
+        rulesetVersion: { type: string }
+        outcome: { type: string, enum: [QUEUED, RUNNING, SUCCEEDED, FAILED] }
+        resultDigest:
+          oneOf:
+            - { type: string, pattern: '^sha256:[0-9a-f]{64}$' }
+            - type: 'null'
+        diagnostics:
+          type: array
+          items: { $ref: '#/components/schemas/OntologyDiagnostic' }
+        createdBy: { type: string }
+        createdAt: { type: string, format: date-time }
+        startedAt:
+          oneOf:
+            - { type: string, format: date-time }
+            - type: 'null'
+        completedAt:
+          oneOf:
+            - { type: string, format: date-time }
+            - type: 'null'
+        attemptCount: { type: integer, minimum: 0 }
     OntologyImportResult:
       type: object
       required: [format, sourceSha256, draft]

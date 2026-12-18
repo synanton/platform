@@ -58,6 +58,11 @@ Draft updates run in one transaction, lock the draft row (`FOR UPDATE`), verify 
 
 ## Capabilities and deferred scope
 
-`GET /api/v1/ontology/capabilities` advertises `ONTOLOGY_DRAFT_AUTHORING=NATIVE`, `ONTOLOGY_DRAFT_IMPORT=turtle,hcl`, the four supported constraint types, and explicitly marks draft publication and SKOS/SKOS-XL as `UNSUPPORTED`.
+`GET /api/v1/ontology/capabilities` advertises `ONTOLOGY_DRAFT_AUTHORING=NATIVE`, `ONTOLOGY_DRAFT_IMPORT=turtle,hcl`, `ONTOLOGY_DRAFT_VALIDATION=NATIVE`, the four supported constraint types, and explicitly marks draft publication and SKOS/SKOS-XL as `UNSUPPORTED`.
 
-This slice intentionally does **not** implement explicit draft validation jobs, immutable release publication from a draft, export/download, SKOS/SKOS-XL/SSSOM/JSON-LD/CSV semantics, metadata-profile validation, model-generated authoring, or UI. Those remain later #895/#1079 slices and must not be inferred from this API.
+Persisted asynchronous draft validation runs are documented in
+[ontology-draft-validation.md](./ontology-draft-validation.md). This slice does
+**not** implement immutable release publication from a draft, export/download,
+SKOS/SKOS-XL/SSSOM/JSON-LD/CSV semantics, metadata-profile validation,
+model-generated authoring, or UI. Those remain later #895/#1079 slices and must
+not be inferred from this API.

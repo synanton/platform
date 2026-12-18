@@ -177,6 +177,12 @@ public class OntologyDraftValidator {
                     "unknown_domain_class", diagnostics);
             validateClassReference(entry.range(), base + "/range", entry.uri(), classUris,
                     "unknown_range_class", diagnostics);
+            if (!entry.constraints().isEmpty()
+                    && (entry.domain() == null || entry.domain().isBlank())) {
+                diagnostics.add(error("constraint_requires_domain", base + "/domain", entry.uri(),
+                        "Constrained property must declare a domain class",
+                        "Set domain to a declared class URI so constraints compile into a SHACL shape."));
+            }
             validateConstraints(entry, base, diagnostics);
         }
     }

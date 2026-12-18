@@ -21,3 +21,6 @@ syntology:
     git-root: ${java.io.tmpdir}/syntology-test/git-root
   auth:
     enabled: false
+  ontology:
+    validation:
+      scheduler-enabled: false

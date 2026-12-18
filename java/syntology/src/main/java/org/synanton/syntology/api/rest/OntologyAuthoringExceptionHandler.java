@@ -14,6 +14,7 @@ import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.synanton.syntology.domain.service.OntologyAuthoringConflictException;
 import org.synanton.syntology.domain.service.OntologyDraftNotFoundException;
 import org.synanton.syntology.domain.service.OntologyDraftValidationException;
+import org.synanton.syntology.domain.service.OntologyDraftValidationRunNotFoundException;
 import org.synanton.syntology.domain.service.OntologyImportException;
 import org.synanton.syntology.domain.service.OntologyImportFormatException;
 import org.synanton.syntology.domain.service.ProjectAuthenticationException;
@@ -23,7 +24,10 @@ import java.util.UUID;
 
 /** Canonical RFC 9457 responses for ontology catalog/draft authoring. */
 @Order(Ordered.HIGHEST_PRECEDENCE)
-@RestControllerAdvice(assignableTypes = OntologyCatalogController.class)
+@RestControllerAdvice(assignableTypes = {
+        OntologyCatalogController.class,
+        OntologyDraftValidationController.class
+})
 public class OntologyAuthoringExceptionHandler {
 
     @ExceptionHandler(OntologyDraftValidationException.class)
@@ -85,6 +89,13 @@ public class OntologyAuthoringExceptionHandler {
     @ExceptionHandler(OntologyDraftNotFoundException.class)
     ResponseEntity<ProjectExceptionHandler.ApiProblem> notFound(
             OntologyDraftNotFoundException ex, HttpServletRequest request) {
+        return problem(404, "RESOURCE_NOT_FOUND", "Resource Not Found",
+                ex.getMessage(), request, Map.of(), false);
+    }
+
+    @ExceptionHandler(OntologyDraftValidationRunNotFoundException.class)
+    ResponseEntity<ProjectExceptionHandler.ApiProblem> validationRunNotFound(
+            OntologyDraftValidationRunNotFoundException ex, HttpServletRequest request) {
         return problem(404, "RESOURCE_NOT_FOUND", "Resource Not Found",
                 ex.getMessage(), request, Map.of(), false);
     }
