@@ -1,14 +1,14 @@
 ---
 title: "Syntology Architecture"
 status: "current"
-last_reviewed: "2026-12-17"
+last_reviewed: "2026-12-18"
 ---
 
 # Syntology — Ontology Management and Governance
 
 **Purpose:** Architecture and design for the Syntology ontology management, governance, and semantic-evolution domain.  
 **Audience:** Architects, Syntology module owners, platform engineers, and UI/API owners  
-**Last Updated:** 2026-12-17
+**Last Updated:** 2026-12-18
 
 ## Architecture documents
 
@@ -16,6 +16,7 @@ last_reviewed: "2026-12-17"
 |---|---|---|
 | [ontology-governance.md](./ontology-governance.md) | Proposed | Model-assisted discovery, human review/editing, deterministic validation, immutable publication, and impact-aware evolution |\n| [ontology-pipeline-project-contract.md](./ontology-pipeline-project-contract.md) | Proposed (architecture contract) | Project manifest v1, internal artifact revisions, immutable project releases, project-aware ontology binding, dependency staleness and standards capability boundaries |
 | [project-manifest-compatibility.md](./project-manifest-compatibility.md) | Current assessment | Verified current-main manifest/release compatibility, contract evidence, and ordered ProjectRelease/binding roadmap |
+| [project-revision-eligibility.md](./project-revision-eligibility.md) | Implemented prerequisite | Tenant-owned artifacts, immutable revisions, CAS, validation freshness, authorization, and OpenAPI source |
 | [ontology-management.md](./ontology-management.md) | Historical demo design | v1.17 standalone demo scope; not the production governance specification |
 | [../../../schemas/ontology/README.md](../../../schemas/ontology/README.md) | Schema contract | HCL schema-as-code (JSON IR → SHACL + OWL TBox), includes, Admin API load |
 | [../proposals/ontology-domain-mapping-v0.3.md](../proposals/ontology-domain-mapping-v0.3.md) | Approved baseline; specification open | Domain ownership, concept identity, contextual mapping, candidate/governed separation, and mapping governance |

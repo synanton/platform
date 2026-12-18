@@ -1,0 +1,44 @@
+package org.synanton.syntology.api.rest;
+
+import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+class ProjectOpenApiContractTest {
+
+    @Test
+    void openapiSource_matchesPrerequisiteRoutesAndManifestContract() throws IOException {
+        String document = readContract();
+
+        assertThat(document)
+                .contains("operationId: createProject")
+                .contains("operationId: createArtifactRevision")
+                .contains("operationId: createProjectRevision")
+                .contains("operationId: validateProjectRevision")
+                .contains("operationId: evaluateProjectReleaseEligibility")
+                .contains("manifest_version: { type: integer, enum: [1] }")
+                .contains("pattern: '^sha256:[0-9a-f]{64}$'")
+                .contains("additionalProperties: false")
+                .contains("validationRunId: { type: [string, 'null'] }")
+                .contains("artifactId: { type: [string, 'null'] }")
+                .contains("retryable: { type: boolean, enum: [false] }")
+                .doesNotContain("AuthorizationError")
+                .doesNotContain("operationId: createProjectRelease")
+                .doesNotContain("activateProject")
+                .doesNotContain("setDefaultBinding");
+    }
+
+    private String readContract() throws IOException {
+        Path root = Path.of(System.getProperty("user.dir"));
+        Path document = root.resolve("docs/api/rest/openapi-syntology.yaml").normalize();
+        if (!Files.exists(document)) {
+            document = root.resolve("../../docs/api/rest/openapi-syntology.yaml").normalize();
+        }
+        assertThat(document).exists();
+        return Files.readString(document);
+    }
+}
