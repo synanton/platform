@@ -35,9 +35,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .gradle/configuration-cache
-          key: gradle-config-${{ runner.os }}-full-${{ hashFiles('gradle.properties', 'settings.gradle.kts', 'build.gradle.kts', 'gradle/libs.versions.toml', 'java/**/build.gradle.kts') }}
+          key: gradle-config-v2-${{ runner.os }}-full-${{ github.sha }}
           restore-keys: |
-            gradle-config-${{ runner.os }}-full-
+            gradle-config-v2-${{ runner.os }}-full-
 
       - name: Restore Gradle build cache
         uses: actions/cache@v4
