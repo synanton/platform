@@ -322,6 +322,12 @@ public class OntologyService {
         features.put("SESSION_PINNING", "NATIVE");
         features.put("MULTI_TENANT_VERSIONING", "NATIVE");
         features.put("CROSS_TENANT_INHERITANCE", "NOT_SUPPORTED");
+        features.put("ONTOLOGY_DRAFT_AUTHORING", "NATIVE");
+        features.put("ONTOLOGY_DRAFT_SUPPORTED_CONSTRAINTS",
+                "datatype,minCount,maxCount,allowedValue");
+        features.put("ONTOLOGY_DRAFT_IMPORT", "UNSUPPORTED");
+        features.put("ONTOLOGY_DRAFT_PUBLICATION", "UNSUPPORTED");
+        features.put("SKOS_SKOSXL", "UNSUPPORTED");
         return Map.of(
                 "module_id", "syntology",
                 "module_version", "0.1.0",

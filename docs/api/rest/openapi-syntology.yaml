@@ -1,12 +1,13 @@
 openapi: 3.1.0
 info:
-  title: Syntology Project Revision and Eligibility API
+  title: Syntology Project and Ontology Authoring API
   version: 0.1.0
   description: |
     Hand-maintained source of truth for authoritative project revisions,
-    content-addressed artifacts, validation evidence, eligibility, and immutable
-    ProjectReleases. This document does not describe activation, default binding,
-    or project-aware processing-run management operations.
+    content-addressed artifacts, validation evidence, eligibility, immutable
+    ProjectReleases, and tenant-scoped ontology catalog/draft authoring.
+    This document does not describe activation, default binding, draft
+    import/publication/export, or project-aware processing-run management operations.
 servers:
   - url: /api/v1
 security:
@@ -218,6 +219,88 @@ paths:
         '200': { $ref: '#/components/responses/ProjectRelease' }
         '401': { $ref: '#/components/responses/AuthenticationError' }
         '404': { $ref: '#/components/responses/NotFoundError' }
+  /ontologies:
+    get:
+      operationId: listOntologies
+      summary: List tenant-visible ontology releases and owned drafts
+      responses:
+        '200':
+          description: Ontology catalog ordered by ontologyId
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/OntologyCatalogEntry' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+    post:
+      operationId: createOntology
+      summary: Create a tenant/owner-scoped ontology draft identity
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateOntologyRequest' }
+      responses:
+        '201': { $ref: '#/components/responses/OntologyDraft' }
+        '400': { $ref: '#/components/responses/OntologyValidationError' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+        '409': { $ref: '#/components/responses/ConflictError' }
+  /ontologies/{ontologyId}:
+    get:
+      operationId: getOntology
+      summary: Inspect one tenant-visible ontology catalog entry
+      parameters:
+        - $ref: '#/components/parameters/OntologyId'
+      responses:
+        '200':
+          description: Ontology catalog entry
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OntologyCatalogEntry' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+        '404': { $ref: '#/components/responses/NotFoundError' }
+  /ontologies/{ontologyId}/draft:
+    post:
+      operationId: createOntologyDraftForExisting
+      summary: Create a new mutable draft without changing existing releases
+      parameters:
+        - $ref: '#/components/parameters/OntologyId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateOntologyDraftRequest' }
+      responses:
+        '201': { $ref: '#/components/responses/OntologyDraft' }
+        '400': { $ref: '#/components/responses/OntologyValidationError' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+        '404': { $ref: '#/components/responses/NotFoundError' }
+        '409': { $ref: '#/components/responses/ConflictError' }
+    get:
+      operationId: getOntologyDraft
+      summary: Retrieve the authenticated owner's mutable draft
+      parameters:
+        - $ref: '#/components/parameters/OntologyId'
+      responses:
+        '200': { $ref: '#/components/responses/OntologyDraft' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+        '404': { $ref: '#/components/responses/NotFoundError' }
+    put:
+      operationId: updateOntologyDraft
+      summary: Replace validated draft content using optimistic concurrency
+      parameters:
+        - $ref: '#/components/parameters/OntologyId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateOntologyDraftRequest' }
+      responses:
+        '200': { $ref: '#/components/responses/OntologyDraft' }
+        '400': { $ref: '#/components/responses/OntologyValidationError' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+        '404': { $ref: '#/components/responses/NotFoundError' }
+        '409': { $ref: '#/components/responses/ConflictError' }
 components:
   securitySchemes:
     bearerAuth:
@@ -255,6 +338,11 @@ components:
       in: path
       required: true
       schema: { type: string, minLength: 1 }
+    OntologyId:
+      name: ontologyId
+      in: path
+      required: true
+      schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$' }
   responses:
     Project:
       description: Project response
@@ -306,7 +394,207 @@ components:
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
+    OntologyDraft:
+      description: Mutable tenant/owner-scoped ontology draft
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/OntologyDraft' }
+    OntologyValidationError:
+      description: Invalid ontology draft with stable diagnostics
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/OntologyProblem' }
   schemas:
+    CreateOntologyRequest:
+      type: object
+      additionalProperties: false
+      required: [ontologyId, name]
+      properties:
+        ontologyId: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$' }
+        name: { type: string, minLength: 1, maxLength: 255 }
+        description: { type: string, maxLength: 4000 }
+        namespaces:
+          type: array
+          maxItems: 32
+          items: { type: string, format: uri }
+        classes:
+          type: array
+          maxItems: 500
+          items: { $ref: '#/components/schemas/OntologyDraftClass' }
+        properties:
+          type: array
+          maxItems: 500
+          items: { $ref: '#/components/schemas/OntologyDraftProperty' }
+    CreateOntologyDraftRequest:
+      type: object
+      additionalProperties: false
+      required: [name]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 255 }
+        description: { type: string, maxLength: 4000 }
+        namespaces:
+          type: array
+          maxItems: 32
+          items: { type: string, format: uri }
+        classes:
+          type: array
+          maxItems: 500
+          items: { $ref: '#/components/schemas/OntologyDraftClass' }
+        properties:
+          type: array
+          maxItems: 500
+          items: { $ref: '#/components/schemas/OntologyDraftProperty' }
+    UpdateOntologyDraftRequest:
+      type: object
+      additionalProperties: false
+      required: [expectedRevision, name]
+      properties:
+        expectedRevision: { type: integer, format: int64, minimum: 1 }
+        name: { type: string, minLength: 1, maxLength: 255 }
+        description: { type: string, maxLength: 4000 }
+        namespaces:
+          type: array
+          maxItems: 32
+          items: { type: string, format: uri }
+        classes:
+          type: array
+          maxItems: 500
+          items: { $ref: '#/components/schemas/OntologyDraftClass' }
+        properties:
+          type: array
+          maxItems: 500
+          items: { $ref: '#/components/schemas/OntologyDraftProperty' }
+    OntologyDraft:
+      type: object
+      required: [tenantId, ontologyId, ownerActorId, revision, name, description, namespaces, classes, properties, createdBy, updatedBy, createdAt, updatedAt]
+      properties:
+        tenantId: { type: string }
+        ontologyId: { type: string }
+        ownerActorId: { type: string }
+        revision: { type: integer, format: int64, minimum: 1 }
+        name: { type: string }
+        description: { type: string }
+        namespaces:
+          type: array
+          items: { type: string, format: uri }
+        classes:
+          type: array
+          items: { $ref: '#/components/schemas/OntologyDraftClass' }
+        properties:
+          type: array
+          items: { $ref: '#/components/schemas/OntologyDraftProperty' }
+        createdBy: { type: string }
+        updatedBy: { type: string }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    OntologyDraftClass:
+      type: object
+      additionalProperties: false
+      required: [uri, label]
+      properties:
+        uri: { type: string, format: uri }
+        label: { type: string, minLength: 1, maxLength: 255 }
+        aliases:
+          type: array
+          maxItems: 32
+          items: { type: string, minLength: 1, maxLength: 255 }
+        superTypes:
+          type: array
+          maxItems: 32
+          items: { type: string, format: uri }
+        annotations:
+          type: object
+          additionalProperties: { type: string }
+    OntologyDraftProperty:
+      type: object
+      additionalProperties: false
+      required: [uri, label]
+      properties:
+        uri: { type: string, format: uri }
+        label: { type: string, minLength: 1, maxLength: 255 }
+        aliases:
+          type: array
+          maxItems: 32
+          items: { type: string, minLength: 1, maxLength: 255 }
+        domain: { type: [string, 'null'], format: uri }
+        range: { type: [string, 'null'], format: uri }
+        annotations:
+          type: object
+          additionalProperties: { type: string }
+        constraints:
+          type: array
+          maxItems: 16
+          items: { $ref: '#/components/schemas/OntologyDraftConstraint' }
+    OntologyDraftConstraint:
+      type: object
+      additionalProperties: false
+      required: [type, value]
+      properties:
+        type: { type: string, enum: [datatype, minCount, maxCount, allowedValue] }
+        value: { type: string }
+    OntologyCatalogEntry:
+      type: object
+      required: [ontologyId, name, description, status, namespaces, createdAt, updatedAt]
+      properties:
+        ontologyId: { type: string }
+        name: { type: string }
+        description: { type: string }
+        status: { type: string, enum: [DRAFT, ACTIVE, PUBLISHED] }
+        namespaces:
+          type: array
+          items: { type: string, format: uri }
+        activeRelease:
+          oneOf:
+            - $ref: '#/components/schemas/OntologyReleaseSummary'
+            - type: 'null'
+        latestRelease:
+          oneOf:
+            - $ref: '#/components/schemas/OntologyReleaseSummary'
+            - type: 'null'
+        draft:
+          oneOf:
+            - $ref: '#/components/schemas/OntologyDraftSummary'
+            - type: 'null'
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    OntologyReleaseSummary:
+      type: object
+      required: [releaseId, version, status, createdAt]
+      properties:
+        releaseId: { type: string }
+        version: { type: string }
+        status: { type: string }
+        releaseDigest: { type: [string, 'null'] }
+        createdAt: { type: string, format: date-time }
+    OntologyDraftSummary:
+      type: object
+      required: [revision, ownerActorId, updatedBy, createdAt, updatedAt]
+      properties:
+        revision: { type: integer, format: int64 }
+        ownerActorId: { type: string }
+        updatedBy: { type: string }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    OntologyDiagnostic:
+      type: object
+      required: [code, path, message, remediation]
+      properties:
+        code: { type: string }
+        path: { type: string }
+        term: { type: [string, 'null'] }
+        message: { type: string }
+        remediation: { type: string }
+    OntologyProblem:
+      allOf:
+        - $ref: '#/components/schemas/Problem'
+        - type: object
+          properties:
+            details:
+              type: object
+              properties:
+                diagnostics:
+                  type: array
+                  items: { $ref: '#/components/schemas/OntologyDiagnostic' }
     CreateProjectRequest:
       type: object
       additionalProperties: false

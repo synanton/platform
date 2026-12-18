@@ -1,0 +1,143 @@
+package org.synanton.syntology.api.rest;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.synanton.syntology.domain.model.ontology.OntologyCatalogEntry;
+import org.synanton.syntology.domain.model.ontology.OntologyDraft;
+import org.synanton.syntology.domain.model.ontology.OntologyDraftClass;
+import org.synanton.syntology.domain.model.ontology.OntologyDraftContent;
+import org.synanton.syntology.domain.model.ontology.OntologyDraftProperty;
+import org.synanton.syntology.domain.service.OntologyCatalogService;
+import org.synanton.syntology.domain.service.OntologyDraftService;
+
+import java.net.URI;
+import java.util.List;
+
+/** Tenant-scoped ontology catalog and optimistic-concurrency draft authoring API. */
+@RestController
+@RequestMapping("/api/v1/ontologies")
+public class OntologyCatalogController {
+    private final OntologyCatalogService catalogService;
+    private final OntologyDraftService draftService;
+    private final ObjectMapper strictMapper;
+
+    public OntologyCatalogController(
+            OntologyCatalogService catalogService,
+            OntologyDraftService draftService,
+            ObjectMapper objectMapper
+    ) {
+        this.catalogService = catalogService;
+        this.draftService = draftService;
+        this.strictMapper = objectMapper.copy()
+                .enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
+    }
+
+    @GetMapping
+    public List<OntologyCatalogEntry> listOntologies() {
+        return catalogService.listOntologies();
+    }
+
+    @GetMapping("/{ontologyId}")
+    public OntologyCatalogEntry getOntology(@PathVariable String ontologyId) {
+        return catalogService.getOntology(ontologyId);
+    }
+
+    @PostMapping
+    public ResponseEntity<OntologyDraft> createOntology(
+            @RequestBody JsonNode body) {
+        CreateOntologyRequest request = convert(body, CreateOntologyRequest.class);
+        OntologyDraft draft = draftService.createOntologyDraft(
+                request.ontologyId(), request.content());
+        return ResponseEntity.created(URI.create(
+                "/api/v1/ontologies/" + draft.ontologyId() + "/draft")).body(draft);
+    }
+
+    @PostMapping("/{ontologyId}/draft")
+    public ResponseEntity<OntologyDraft> createDraft(
+            @PathVariable String ontologyId,
+            @RequestBody JsonNode body) {
+        CreateDraftRequest request = convert(body, CreateDraftRequest.class);
+        OntologyDraft draft = draftService.createDraftForExisting(
+                ontologyId, new OntologyDraftContent(
+                        request.name(), request.description(), request.namespaces(),
+                        request.classes(), request.properties()));
+        return ResponseEntity.created(URI.create(
+                "/api/v1/ontologies/" + ontologyId + "/draft")).body(draft);
+    }
+
+    @GetMapping("/{ontologyId}/draft")
+    public OntologyDraft getDraft(@PathVariable String ontologyId) {
+        return draftService.getDraft(ontologyId);
+    }
+
+    @PutMapping("/{ontologyId}/draft")
+    public OntologyDraft updateDraft(
+            @PathVariable String ontologyId,
+            @RequestBody JsonNode body) {
+        UpdateDraftRequest request = convert(body, UpdateDraftRequest.class);
+        if (request.expectedRevision() == null || request.expectedRevision() < 1) {
+            throw new IllegalArgumentException("expectedRevision must be at least 1");
+        }
+        return draftService.updateDraft(
+                ontologyId, request.expectedRevision(), new OntologyDraftContent(
+                        request.name(), request.description(), request.namespaces(),
+                        request.classes(), request.properties()));
+    }
+
+    private <T> T convert(JsonNode body, Class<T> type) {
+        if (body == null || !body.isObject()) {
+            throw new IllegalArgumentException("Malformed request input");
+        }
+        try {
+            return strictMapper.treeToValue(body, type);
+        } catch (Exception malformed) {
+            throw new IllegalArgumentException("Malformed request input");
+        }
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = false)
+    public record CreateOntologyRequest(
+            String ontologyId,
+            String name,
+            String description,
+            List<String> namespaces,
+            List<OntologyDraftClass> classes,
+            List<OntologyDraftProperty> properties
+    ) {
+        OntologyDraftContent content() {
+            return new OntologyDraftContent(
+                    name, description, namespaces, classes, properties);
+        }
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = false)
+    public record CreateDraftRequest(
+            String name,
+            String description,
+            List<String> namespaces,
+            List<OntologyDraftClass> classes,
+            List<OntologyDraftProperty> properties
+    ) {
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = false)
+    public record UpdateDraftRequest(
+            Long expectedRevision,
+            String name,
+            String description,
+            List<String> namespaces,
+            List<OntologyDraftClass> classes,
+            List<OntologyDraftProperty> properties
+    ) {
+    }
+}

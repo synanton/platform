@@ -64,7 +64,12 @@ class SyntologyIntegrationTest {
         mockMvc.perform(get("/api/v1/ontology/capabilities"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.module_id").value("syntology"))
-                .andExpect(jsonPath("$.features.SHACL_VALIDATION").value("NATIVE"));
+                .andExpect(jsonPath("$.features.SHACL_VALIDATION").value("NATIVE"))
+                .andExpect(jsonPath("$.features.ONTOLOGY_DRAFT_AUTHORING").value("NATIVE"))
+                .andExpect(jsonPath("$.features.ONTOLOGY_DRAFT_SUPPORTED_CONSTRAINTS")
+                        .value("datatype,minCount,maxCount,allowedValue"))
+                .andExpect(jsonPath("$.features.ONTOLOGY_DRAFT_IMPORT").value("UNSUPPORTED"))
+                .andExpect(jsonPath("$.features.ONTOLOGY_DRAFT_PUBLICATION").value("UNSUPPORTED"));
     }
 
     @Test
