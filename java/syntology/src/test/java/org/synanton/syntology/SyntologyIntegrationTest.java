@@ -68,7 +68,7 @@ class SyntologyIntegrationTest {
                 .andExpect(jsonPath("$.features.ONTOLOGY_DRAFT_AUTHORING").value("NATIVE"))
                 .andExpect(jsonPath("$.features.ONTOLOGY_DRAFT_SUPPORTED_CONSTRAINTS")
                         .value("datatype,minCount,maxCount,allowedValue"))
-                .andExpect(jsonPath("$.features.ONTOLOGY_DRAFT_IMPORT").value("UNSUPPORTED"))
+                .andExpect(jsonPath("$.features.ONTOLOGY_DRAFT_IMPORT").value("turtle,hcl"))
                 .andExpect(jsonPath("$.features.ONTOLOGY_DRAFT_VALIDATION").value("NATIVE"))
                 .andExpect(jsonPath("$.features.ONTOLOGY_DRAFT_PUBLICATION").value("UNSUPPORTED"));
     }

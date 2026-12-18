@@ -5,9 +5,9 @@ info:
   description: |
     Hand-maintained source of truth for authoritative project revisions,
     content-addressed artifacts, validation evidence, eligibility, immutable
-    ProjectReleases, tenant-scoped ontology catalog/draft authoring, and
+    ProjectReleases, tenant-scoped ontology catalog/draft authoring/import, and
     persisted exact-snapshot draft validation runs. This document does not
-    describe activation, default binding, draft import/publication/export, or
+    describe activation, default binding, draft publication/export, or
     project-aware processing-run management operations.
 servers:
   - url: /api/v1
@@ -352,6 +352,45 @@ paths:
               schema: { $ref: '#/components/schemas/OntologyDraftValidationRun' }
         '401': { $ref: '#/components/responses/AuthenticationError' }
         '404': { $ref: '#/components/responses/NotFoundError' }
+  /ontologies/{ontologyId}/draft/import:
+    post:
+      operationId: importOntologyDraft
+      summary: Import a supported artifact into a new or existing owned draft
+      parameters:
+        - $ref: '#/components/parameters/OntologyId'
+        - name: format
+          in: query
+          required: true
+          schema: { type: string, enum: [turtle, hcl] }
+        - name: expectedRevision
+          in: query
+          required: false
+          schema: { type: integer, format: int64, minimum: 1 }
+        - name: entry
+          in: query
+          required: false
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [file]
+              properties:
+                file: { type: string, format: binary }
+      responses:
+        '200':
+          description: Imported draft with artifact format and SHA-256
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OntologyImportResult' }
+        '400': { $ref: '#/components/responses/OntologyImportError' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+        '404': { $ref: '#/components/responses/NotFoundError' }
+        '409': { $ref: '#/components/responses/ConflictError' }
+        '415': { $ref: '#/components/responses/OntologyImportError' }
 components:
   securitySchemes:
     bearerAuth:
@@ -455,6 +494,11 @@ components:
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/OntologyProblem' }
+    OntologyImportError:
+      description: Structured import parse/validation failure or unsupported format
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/OntologyImportProblem' }
   schemas:
     CreateOntologyRequest:
       type: object
@@ -701,6 +745,28 @@ components:
             - { type: string, format: date-time }
             - type: 'null'
         attemptCount: { type: integer, minimum: 0 }
+    OntologyImportResult:
+      type: object
+      required: [format, sourceSha256, draft]
+      properties:
+        format: { type: string, enum: [turtle, hcl] }
+        sourceSha256: { type: string, pattern: '^[0-9a-f]{64}$' }
+        draft: { $ref: '#/components/schemas/OntologyDraft' }
+    OntologyImportProblem:
+      allOf:
+        - $ref: '#/components/schemas/Problem'
+        - type: object
+          properties:
+            details:
+              type: object
+              properties:
+                diagnostics:
+                  type: array
+                  items: { $ref: '#/components/schemas/OntologyDiagnostic' }
+                requestedFormat: { type: string }
+                supportedFormats:
+                  type: array
+                  items: { type: string }
     CreateProjectRequest:
       type: object
       additionalProperties: false

@@ -10,10 +10,13 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.synanton.syntology.domain.service.OntologyAuthoringConflictException;
 import org.synanton.syntology.domain.service.OntologyDraftNotFoundException;
 import org.synanton.syntology.domain.service.OntologyDraftValidationException;
 import org.synanton.syntology.domain.service.OntologyDraftValidationRunNotFoundException;
+import org.synanton.syntology.domain.service.OntologyImportException;
+import org.synanton.syntology.domain.service.OntologyImportFormatException;
 import org.synanton.syntology.domain.service.ProjectAuthenticationException;
 
 import java.util.Map;
@@ -32,6 +35,36 @@ public class OntologyAuthoringExceptionHandler {
             OntologyDraftValidationException ex, HttpServletRequest request) {
         return problem(400, "ONTOLOGY_DRAFT_INVALID", "Ontology Draft Invalid",
                 ex.getMessage(), request, Map.of("diagnostics", ex.diagnostics()), false);
+    }
+
+    @ExceptionHandler(OntologyImportException.class)
+    ResponseEntity<ProjectExceptionHandler.ApiProblem> importInvalid(
+            OntologyImportException ex, HttpServletRequest request) {
+        return problem(400, "ONTOLOGY_IMPORT_INVALID", "Ontology Import Invalid",
+                ex.getMessage(), request, Map.of("diagnostics", ex.diagnostics()), false);
+    }
+
+    @ExceptionHandler(OntologyImportFormatException.class)
+    ResponseEntity<ProjectExceptionHandler.ApiProblem> unsupportedFormat(
+            OntologyImportFormatException ex, HttpServletRequest request) {
+        return problem(415, "UNSUPPORTED_IMPORT_FORMAT", "Unsupported Import Format",
+                ex.getMessage(), request,
+                Map.of("requestedFormat", ex.requestedFormat() == null ? "" : ex.requestedFormat(),
+                        "supportedFormats", ex.supportedFormats()),
+                false);
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    ResponseEntity<ProjectExceptionHandler.ApiProblem> uploadTooLarge(
+            MaxUploadSizeExceededException ex, HttpServletRequest request) {
+        return problem(400, "ONTOLOGY_IMPORT_INVALID", "Ontology Import Invalid",
+                "Ontology import exceeds the upload limit", request,
+                Map.of("diagnostics", java.util.List.of(
+                        new org.synanton.syntology.domain.model.ontology.OntologyDraftDiagnostic(
+                                "import_too_large", "/file", null,
+                                "Upload exceeds the configured multipart limit",
+                                "Reduce the artifact size or split the ontology into modules."))),
+                false);
     }
 
     @ExceptionHandler({IllegalArgumentException.class, HttpMessageNotReadableException.class,
