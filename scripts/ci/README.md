@@ -1,5 +1,18 @@
 # CI scripts
 
+## Gradle CI acceleration
+
+- `build-lanes.txt` is the source of truth for the seven module lanes; all 51 modules
+  must appear exactly once.
+- `verify-build-lanes.sh` validates coverage/uniqueness.
+- `run-build-lane.sh <lane>` runs one lane with bounded workers, configuration cache,
+  and logging; `summarize-gradle-log.sh` reports executed/from-cache/up-to-date counts.
+- `start-ydb.sh` / `stop-ydb.sh` launch the pinned `ydb-local-config.yaml` fixture for
+  YDB-backed lanes without a post-start restart.
+- `check-no-platform-document-extraction.sh` is the configuration-cache-safe version of
+  the root Tika boundary check.
+- Measurements and dominant-cost analysis: [docs/ci/performance.md](../../docs/ci/performance.md).
+
 ## Docker leak check
 
 - **Workflow/job:** `Docker Leak Check` → `Run-scoped Docker leak detection` (`.github/workflows/docker-leak-check.yml`).

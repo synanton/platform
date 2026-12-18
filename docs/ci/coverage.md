@@ -6,7 +6,8 @@ This is the test matrix enforced by the repository workflows.
 
 | Workflow | What it covers | Notes |
 |---|---|---|
-| `gradle-build.yml` / Build All Modules | `./gradlew buildAll` across active Java modules, including contract, storage, resolution, and extraction tests | Excludes the three Postgres Testcontainers suites below because the GitHub runner runs out of memory (exit 137). |
+| `gradle-build.yml` / Build All Modules | Seven parallel lanes collectively run every active Java module's `build` (51 modules, verified by `scripts/ci/verify-build-lanes.sh`); aggregate gate requires all lanes | Excludes the three Postgres Testcontainers suites below because the GitHub runner runs out of memory (exit 137); live-service test tasks always execute and are not build-cacheable. |
+| `gradle-full.yml` / Full Repository Verification | Scheduled/manual single-job `./gradlew buildAll` fallback covering all active modules | Same three Postgres exclusions and `-PskipUi`; rollback/full-verification path. |
 | `gradle-build.yml` / Replica Read Parity | `content-cache-postgres` replica-read parity against a primary + streaming replica | Runs separately with the Postgres replica script. |
 | `local-real-demo.yml` | Isolated Compose acceptance: upload → search → provenance and RAKG plumbing | Uses the local-real-demo profile; not a K8s gate. |
 | `extraction-contract-mirror.yml` | Mirrored `synanton.extraction.v1` protos match the sibling extractor repository | Skips when the peer checkout is absent. |
