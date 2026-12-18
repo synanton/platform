@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -11,15 +12,22 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 import org.synanton.syntology.domain.model.ontology.OntologyCatalogEntry;
 import org.synanton.syntology.domain.model.ontology.OntologyDraft;
 import org.synanton.syntology.domain.model.ontology.OntologyDraftClass;
 import org.synanton.syntology.domain.model.ontology.OntologyDraftContent;
 import org.synanton.syntology.domain.model.ontology.OntologyDraftProperty;
+import org.synanton.syntology.domain.model.ontology.OntologyImportResult;
 import org.synanton.syntology.domain.service.OntologyCatalogService;
 import org.synanton.syntology.domain.service.OntologyDraftService;
+import org.synanton.syntology.domain.service.OntologyImportException;
+import org.synanton.syntology.domain.service.OntologyImportService;
 
+import java.io.IOException;
 import java.net.URI;
 import java.util.List;
 
@@ -29,15 +37,18 @@ import java.util.List;
 public class OntologyCatalogController {
     private final OntologyCatalogService catalogService;
     private final OntologyDraftService draftService;
+    private final OntologyImportService importService;
     private final ObjectMapper strictMapper;
 
     public OntologyCatalogController(
             OntologyCatalogService catalogService,
             OntologyDraftService draftService,
+            OntologyImportService importService,
             ObjectMapper objectMapper
     ) {
         this.catalogService = catalogService;
         this.draftService = draftService;
+        this.importService = importService;
         this.strictMapper = objectMapper.copy()
                 .enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
     }
@@ -78,6 +89,41 @@ public class OntologyCatalogController {
     @GetMapping("/{ontologyId}/draft")
     public OntologyDraft getDraft(@PathVariable String ontologyId) {
         return draftService.getDraft(ontologyId);
+    }
+
+    @PostMapping(value = "/{ontologyId}/draft/import", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public OntologyImportResult importDraft(
+            @PathVariable String ontologyId,
+            @RequestParam(required = false) String format,
+            @RequestParam(required = false) Long expectedRevision,
+            @RequestParam(required = false) String entry,
+            @RequestPart("file") MultipartFile file
+    ) {
+        if (format == null || format.isBlank()) {
+            throw new IllegalArgumentException("format is required (turtle or hcl)");
+        }
+        if (expectedRevision != null && expectedRevision < 1) {
+            throw new IllegalArgumentException("expectedRevision must be at least 1");
+        }
+        if (file.getSize() > OntologyImportService.MAX_IMPORT_BYTES) {
+            throw new OntologyImportException(List.of(
+                    new org.synanton.syntology.domain.model.ontology.OntologyDraftDiagnostic(
+                            "import_too_large", "/file", file.getOriginalFilename(),
+                            "Import exceeds the " + OntologyImportService.MAX_IMPORT_BYTES
+                                    + " byte limit",
+                            "Reduce the artifact size or split the ontology into modules.")));
+        }
+        try {
+            return importService.importDraft(
+                    ontologyId, format, file.getOriginalFilename(), entry, expectedRevision,
+                    file.getBytes());
+        } catch (IOException unreadable) {
+            throw new OntologyImportException(List.of(
+                    new org.synanton.syntology.domain.model.ontology.OntologyDraftDiagnostic(
+                            "import_unreadable", "/file", file.getOriginalFilename(),
+                            "Uploaded file could not be read",
+                            "Retry the upload with a complete artifact.")));
+        }
     }
 
     @PutMapping("/{ontologyId}/draft")
