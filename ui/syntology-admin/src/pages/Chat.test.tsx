@@ -20,6 +20,9 @@ describe("Chat", () => {
         results: [{
           object_id: "ref:0", score: 1.25, title: "Halcyon-7",
           snippet: "Halcyon-7 requires a helium leak check.",
+          document_id: "22222222-2222-2222-2222-222222222222",
+          generation_id: "77777777-7777-7777-7777-777777777777",
+          promotion_state: "ACTIVE",
         }],
         metadata: { strategy: "bm25", configuration_generation: 1 },
       }),
@@ -38,5 +41,8 @@ describe("Chat", () => {
       headers: expect.objectContaining({ Authorization: "Bearer jwt-token" }),
     }));
     await waitFor(() => expect(screen.getByText(/ref:0/)).toBeInTheDocument());
+    expect(screen.getByText("document 22222222-2222-2222-2222-222222222222")).toBeInTheDocument();
+    expect(screen.getByText("generation 77777777-7777-7777-7777-777777777777")).toBeInTheDocument();
+    expect(screen.getByText("promotion ACTIVE")).toBeInTheDocument();
   });
 });

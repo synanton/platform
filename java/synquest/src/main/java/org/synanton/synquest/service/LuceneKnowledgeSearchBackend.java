@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.synanton.ingestioncache.client.IngestionCacheClient;
 import org.synanton.ingestioncache.domain.ChunkRow;
+import org.synanton.ingestioncache.domain.ExtractionResultRow;
 import org.synanton.ingestioncache.domain.SourceIdentityRow;
 import org.synanton.ingestioncache.domain.SourceRow;
 import org.synanton.ingestioncache.domain.SourceVersionRow;
@@ -18,6 +19,7 @@ import org.synanton.synquest.api.dto.SearchResponse;
 import org.synanton.synquest.config.SynquestProperties;
 
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -149,6 +151,8 @@ public class LuceneKnowledgeSearchBackend implements KnowledgeSearchBackend {
             Map<UUID, SourceVersionRow> versionsById,
             Map<String, Optional<UUID>> currentRevisionBySource, int limit) {
         Map<UUID, List<ChunkRow>> chunksByRef = new HashMap<>();
+        Map<UUID, List<ExtractionResultRow>> resultsByRef = new HashMap<>();
+        Map<UUID, Optional<UUID>> currentGenerationByVersion = new HashMap<>();
         List<KnowledgeCandidate> candidates = new java.util.ArrayList<>();
         for (var hit : hits) {
             List<ChunkRow> rows = chunksByRef.computeIfAbsent(
@@ -198,18 +202,68 @@ public class LuceneKnowledgeSearchBackend implements KnowledgeSearchBackend {
             }
             String title = hit.heading() == null || hit.heading().isBlank()
                 ? hit.sourceUri() : hit.heading();
+            HitContext context = hitContext(
+                    tenantId, hit, liveVersions, resultsByRef, currentGenerationByVersion);
             candidates.add(new KnowledgeCandidate(
                 hit.chunkId(), hit.contentRefId(), hit.chunkOrdinal(), hit.score(),
                 title, hit.snippet(), hit.sourceUri(), Set.copyOf(liveVersions),
                 matched.pageStart() > 0 ? matched.pageStart() : null,
                 matched.pageEnd() > 0 ? matched.pageEnd() : null,
                 matched.sectionPath() == null || matched.sectionPath().isBlank() ? null : matched.sectionPath(),
-                sectionPath(matched.sectionPath())));
+                sectionPath(matched.sectionPath()),
+                context.documentId(), context.generationId(), context.promotionState()));
             if (candidates.size() >= limit) {
                 break;
             }
         }
         return candidates;
+    }
+
+    private HitContext hitContext(
+            String tenantId,
+            org.synanton.synquest.api.dto.Hit hit,
+            Set<UUID> liveVersions,
+            Map<UUID, List<ExtractionResultRow>> resultsByRef,
+            Map<UUID, Optional<UUID>> currentGenerationByVersion) {
+        UUID documentId = liveVersions.stream()
+                .min(Comparator.comparing(UUID::toString))
+                .orElse(null);
+        List<ExtractionResultRow> results = resultsByRef.computeIfAbsent(
+                hit.contentRefId(), ref -> {
+                    List<ExtractionResultRow> loaded = cacheClient.listExtractionResults(tenantId, ref);
+                    return loaded == null ? List.of() : loaded;
+                });
+        Optional<ExtractionResultRow> latest = results.stream()
+                .filter(row -> row.chunkOrdinal() == hit.chunkOrdinal())
+                .filter(row -> row.sourceVersionId() != null
+                        && liveVersions.contains(row.sourceVersionId()))
+                .filter(row -> row.extractionGeneration() != null)
+                .sorted(Comparator.comparing(
+                                ExtractionResultRow::extractedAt,
+                                Comparator.nullsLast(Comparator.reverseOrder()))
+                        .thenComparing(row -> row.sourceVersionId().toString())
+                        .thenComparing(row -> row.extractionGeneration().toString()))
+                .findFirst();
+        UUID generationId = null;
+        if (latest.isPresent()) {
+            documentId = latest.get().sourceVersionId();
+            generationId = latest.get().extractionGeneration();
+        }
+        String promotionState = null;
+        if (generationId != null) {
+            UUID resolvedDocumentId = documentId;
+            Optional<UUID> current = currentGenerationByVersion.computeIfAbsent(
+                    resolvedDocumentId, versionId -> {
+                        Optional<UUID> loaded =
+                                cacheClient.readCurrentExtractionGeneration(tenantId, versionId);
+                        return loaded == null ? Optional.empty() : loaded;
+                    });
+            promotionState = current.filter(generationId::equals).isPresent() ? "ACTIVE" : "STAGED";
+        }
+        return new HitContext(documentId, generationId, promotionState);
+    }
+
+    private record HitContext(UUID documentId, UUID generationId, String promotionState) {
     }
 
     /**

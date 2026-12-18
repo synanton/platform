@@ -1721,6 +1721,18 @@ public class IngestionCacheClient {
         return rows.stream().sorted(Comparator.comparingInt(ExtractionResultRow::chunkOrdinal)).toList();
     }
 
+    public Optional<UUID> readCurrentExtractionGeneration(String tenantId, UUID sourceVersionId) {
+        Row row = session.execute(SimpleStatement.newInstance(
+            "SELECT current_generation FROM ingestion_cache.quarantine_current_generation " +
+            "WHERE tenant_id=? AND source_version_id=?",
+            tenantId, sourceVersionId
+        )).one();
+        if (row == null || row.isNull("current_generation")) {
+            return Optional.empty();
+        }
+        return Optional.ofNullable(row.getUuid("current_generation"));
+    }
+
     public int deleteExtractionResultsForVersion(
             String tenantId, UUID contentRefId, UUID sourceVersionId) {
         int deleted = 0;

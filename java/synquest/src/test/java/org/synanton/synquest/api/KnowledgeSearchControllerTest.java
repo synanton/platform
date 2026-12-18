@@ -69,12 +69,16 @@ class KnowledgeSearchControllerTest {
     private static KnowledgeSearchBackend.KnowledgeCandidate candidate(String tenantId) {
         UUID contentRefId = UUID.nameUUIDFromBytes(("chunk:" + tenantId).getBytes(
                 java.nio.charset.StandardCharsets.UTF_8));
+        UUID documentId = UUID.nameUUIDFromBytes(("version:" + tenantId).getBytes(
+                java.nio.charset.StandardCharsets.UTF_8));
+        UUID generationId = UUID.nameUUIDFromBytes(("generation:" + tenantId).getBytes(
+                java.nio.charset.StandardCharsets.UTF_8));
         return new KnowledgeCandidate(contentRefId + ":0", contentRefId, 0, 0.42,
                 "Supply chain", "The supply-chain policy governs logistics.", "file:///doc.md",
-                Set.of(UUID.nameUUIDFromBytes(("version:" + tenantId).getBytes(
-                        java.nio.charset.StandardCharsets.UTF_8))),
+                Set.of(documentId),
                 2, 2, "APPENDIX A: DATA SOURCE DESCRIPTIONS",
-                List.of("APPENDIX A: DATA SOURCE DESCRIPTIONS"));
+                List.of("APPENDIX A: DATA SOURCE DESCRIPTIONS"),
+                documentId, generationId, "ACTIVE");
     }
 
     @Test
@@ -104,7 +108,10 @@ class KnowledgeSearchControllerTest {
                             .contains("\"page_start\":2")
                             .contains("\"page_end\":2")
                             .contains("\"section\":\"APPENDIX A: DATA SOURCE DESCRIPTIONS\"")
-                            .contains("\"section_path\":[\"APPENDIX A: DATA SOURCE DESCRIPTIONS\"]");
+                            .contains("\"section_path\":[\"APPENDIX A: DATA SOURCE DESCRIPTIONS\"]")
+                            .contains("\"document_id\":\"" + candidate.documentId() + "\"")
+                            .contains("\"generation_id\":\"" + candidate.generationId() + "\"")
+                            .contains("\"promotion_state\":\"ACTIVE\"");
                     // Backend topology must not leak into the public contract.
                     org.assertj.core.api.Assertions.assertThat(json)
                             .doesNotContain("score_dense", "rank_dense", "structured_content", "ingest_usage");
