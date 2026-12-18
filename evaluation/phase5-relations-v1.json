@@ -1,0 +1,35 @@
+{
+  "fixture_id": "phase5-relations-v1",
+  "fixture_file": "evaluation/corpus/phase5-relations-v1.txt",
+  "fixture_sha256": "a1f4863805f6eb2eff5a5ec0453485e367fdcf6953f61476957dd60e538c2f6c",
+  "ontology": {
+    "release_id": "release-phase5-supply-chain-v1",
+    "ontology_id": "supply-chain",
+    "version": "1.0.0",
+    "turtle_file": "java/syntology/src/main/resources/sample-ontology.ttl",
+    "turtle_sha256": "14475ccbfbdea2d810dcc738c8b20dd78a5f068c7fa0d7c377d6e9f6a4aab23a",
+    "release_digest": "e3b325b454f77d6d7ec863f56fdb0e1a37e56209b3987efa440af013367e2af5"
+  },
+  "mentions": [
+    {"id": "m1", "surface_form": "Zephyr-9 platform", "proposed_type": "MaintenanceSystem", "char_start": 33, "char_end": 50},
+    {"id": "m2", "surface_form": "auxiliary coolant manifold", "proposed_type": "Component", "char_start": 64, "char_end": 90},
+    {"id": "m3", "surface_form": "fifth audit cycle", "proposed_type": "Time", "char_start": 139, "char_end": 156},
+    {"id": "m4", "surface_form": "relief valve", "proposed_type": "Component", "char_start": 162, "char_end": 174},
+    {"id": "m5", "surface_form": "two hundred seventy days", "proposed_type": "Time", "char_start": 193, "char_end": 217},
+    {"id": "m6", "surface_form": "maintenance protocol", "proposed_type": "Concept", "char_start": 223, "char_end": 243},
+    {"id": "m7", "surface_form": "manifold pressure drift", "proposed_type": "Measurement", "char_start": 252, "char_end": 275},
+    {"id": "m8", "surface_form": "Technicians", "proposed_type": "Concept", "char_start": 277, "char_end": 288},
+    {"id": "m9", "surface_form": "titanium retaining fasteners", "proposed_type": "Component", "char_start": 300, "char_end": 328}
+  ],
+  "positive_candidates": [
+    {"id": "p1", "subject": "m1", "predicate": "requires", "object": "m2", "evidence_char_start": 29, "evidence_char_end": 91},
+    {"id": "p2", "subject": "m2", "predicate": "tested_every", "object": "m3", "evidence_char_start": 92, "evidence_char_end": 157},
+    {"id": "p3", "subject": "m4", "predicate": "replaced_every", "object": "m5", "evidence_char_start": 158, "evidence_char_end": 218},
+    {"id": "p4", "subject": "m6", "predicate": "records", "object": "m7", "evidence_char_start": 219, "evidence_char_end": 276}
+  ],
+  "negative_candidates": [
+    {"id": "n1", "subject": "m1", "predicate": "has_component", "object": "m2", "expected_code": "unknown_predicate", "evidence_char_start": 29, "evidence_char_end": 91},
+    {"id": "n2", "subject": "m7", "predicate": "tested_every", "object": "m3", "expected_code": "domain_mismatch", "evidence_char_start": 92, "evidence_char_end": 157},
+    {"id": "n3", "subject": "m2", "predicate": "tested_every", "object": "m7", "expected_code": "range_mismatch", "evidence_char_start": 92, "evidence_char_end": 157}
+  ]
+}

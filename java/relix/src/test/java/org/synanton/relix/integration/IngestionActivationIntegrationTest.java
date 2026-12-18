@@ -1,16 +1,20 @@
 package org.synanton.relix.integration;
 
-import org.synanton.relix.RelixCassandraTestSupport;
 import com.datastax.oss.driver.api.core.CqlSession;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.synanton.relix.RelixCassandraTestSupport;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -47,7 +51,10 @@ import org.synanton.extraction.client.ExtractionClientProperties;
 import org.synanton.extraction.client.ExtractionPlaneClient;
 import org.synanton.extraction.engine.ExtractionContext;
 import org.synanton.extraction.engine.ExtractionEngineAdapter;
+import org.synanton.extraction.engine.ExtractionIntegrity;
 import org.synanton.extraction.engine.ExtractionResult;
+import org.synanton.extraction.engine.LlmProvenance;
+import org.synanton.extraction.engine.LlmUsage;
 import org.synanton.extraction.v1.DocumentPayload;
 import org.synanton.extraction.v1.PriorityClass;
 import org.synanton.extraction.v1.StructuredPayload;
@@ -67,12 +74,16 @@ import org.synanton.ingestioncache.domain.RelationPromotionResultRow;
 import org.synanton.ingestioncache.domain.SourceOutboxRow;
 import org.synanton.ingestioncache.domain.SourceRow;
 import org.synanton.ingestioncache.domain.SourceVersionRow;
+import org.synanton.ingestioncache.quarantine.QuarantineGeneration;
+import org.synanton.ingestioncache.quarantine.QuarantineStore;
 import org.synanton.relix.adapter.out.graph.neo4j.DriverCypherExecutor;
 import org.synanton.relix.adapter.out.graph.neo4j.Neo4jGraphConnector;
 import org.synanton.relix.adapter.out.metadata.CassandraSourceGenerationAuthority;
 import org.synanton.relix.adapter.out.metadata.Neo4jSourceFenceStore;
 import org.synanton.relix.config.ActivationRecoveryProperties;
 import org.synanton.relix.config.PromotionCompletionProperties;
+import org.synanton.relix.api.DocumentGraphController;
+import org.synanton.relix.api.dto.DocumentGraphResponse;
 import org.synanton.relix.config.PromotionConsumerProperties;
 import org.synanton.relix.consumer.ActivationDriftMonitor;
 import org.synanton.relix.consumer.ActivationRecoverySweep;
@@ -103,6 +114,9 @@ import org.synanton.synflux.extraction.graph.GraphWriteClient;
 import org.synanton.synflux.extraction.graph.GraphWriter;
 import org.synanton.synflux.extraction.graph.RelationValidation;
 import org.synanton.synflux.extraction.graph.RelationValidator;
+import org.synanton.synflux.extraction.ontology.OntologyRelease;
+import org.synanton.synflux.extraction.ontology.OntologyReleaseResolver;
+import org.synanton.synflux.resolution.DefaultCanonicalRelationValidator;
 import org.synanton.synflux.lifecycle.FilesystemFixturePolicy;
 import org.synanton.synflux.lifecycle.FixtureSourceWorkflow;
 import org.synanton.synflux.lifecycle.OperationService;
@@ -253,6 +267,274 @@ class IngestionActivationIntegrationTest {
         ActivationRecord staged = activations.read(tenant, source, version.generation()).orElseThrow();
         assertThat(staged.state()).isEqualTo(ActivationState.REVISION_ACCEPTED);
         assertThat(staged.revisionId()).isEqualTo(version.versionId());
+    }
+
+    @Test
+    void phase5FixtureRelationPromotionAndDocumentGraphEvidence() throws Exception {
+        ObjectMapper mapper = new ObjectMapper();
+        Path repositoryRoot = Path.of("../..").toAbsolutePath().normalize();
+        JsonNode manifest = mapper.readTree(Files.readString(
+                repositoryRoot.resolve("evaluation/phase5-relations-v1.json")));
+        String fixtureText = Files.readString(
+                repositoryRoot.resolve(manifest.get("fixture_file").asText()));
+        Map<String, JsonNode> mentions = new HashMap<>();
+        List<PreEntity> preEntities = new java.util.ArrayList<>();
+        for (JsonNode mention : manifest.get("mentions")) {
+            mentions.put(mention.get("id").asText(), mention);
+            preEntities.add(new PreEntity(
+                    mention.get("id").asText(),
+                    mention.get("surface_form").asText(),
+                    mention.get("proposed_type").asText(),
+                    mention.get("char_start").asInt(),
+                    mention.get("char_end").asInt(),
+                    mention.get("surface_form").asText()));
+        }
+        Map<String, String> negativeCodes = new HashMap<>();
+        List<RelationCandidate> candidates = new java.util.ArrayList<>();
+        List<JsonNode> positiveNodes = new java.util.ArrayList<>();
+        List<JsonNode> negativeNodes = new java.util.ArrayList<>();
+        for (JsonNode candidate : manifest.get("positive_candidates")) {
+            positiveNodes.add(candidate);
+            candidates.add(fixtureCandidate(candidate));
+        }
+        for (JsonNode candidate : manifest.get("negative_candidates")) {
+            negativeNodes.add(candidate);
+            candidates.add(fixtureCandidate(candidate));
+            negativeCodes.put(fixtureCandidateKey(candidate, mentions),
+                    candidate.get("expected_code").asText());
+        }
+        Map<String, Boolean> positiveKeys = new HashMap<>();
+        for (JsonNode candidate : positiveNodes) {
+            positiveKeys.put(fixtureCandidateKey(candidate, mentions), true);
+        }
+        RelationValidator fixtureValidator = (tenantId, subjectType, predicate, objectType, version) -> {
+            String key = subjectType + "|" + predicate + "|" + objectType;
+            if (positiveKeys.containsKey(key)) {
+                return new RelationValidation(true, List.of());
+            }
+            String code = negativeCodes.getOrDefault(key, "unknown_predicate");
+            return new RelationValidation(false, List.of(
+                    new RelationValidation.Violation(code, "fixture negative control", predicate)));
+        };
+
+        String tenant = "tenant-1092-phase5";
+        String source = "source-1092-phase5";
+        String resource = "phase5-relations-v1.txt";
+        SourceVersionRow version = ingest(tenant, source, resource,
+                ref(resource, fixtureText), fixtureText.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        markSearchProjected(tenant, source, resource, version);
+
+        QuarantineStore quarantine = new QuarantineStore(session);
+        Neo4jGraphConnector graph = new Neo4jGraphConnector(null, executor);
+        GraphWriter graphWriter = new GraphWriter(cache, fixtureValidator,
+                new Neo4jGraphWriteClient(graph),
+                new ExtractionGraphProperties(true, null, null, "active", null),
+                Clock.systemUTC(), activations);
+        String releaseId = manifest.get("ontology").get("release_id").asText();
+        String releaseDigest = manifest.get("ontology").get("release_digest").asText();
+        OntologyReleaseResolver resolver = ignored -> Optional.of(
+                new OntologyRelease(releaseId, releaseDigest));
+        ExtractionConsumer extraction = new ExtractionConsumer(cache,
+                new FixtureExtractionAdapter(preEntities, candidates),
+                new ExtractionConsumerProperties(true, tenant, 10, 5, 1, 1000L),
+                graphWriter, Clock.systemUTC(), quarantine, null, resolver);
+        await("fixture extraction to PARTIAL graph commit", extraction::poll,
+                () -> "PARTIAL".equals(cache.readGraphStatus(
+                        tenant, version.connectorId(), source, resource,
+                        version.versionId()).orElse(null)),
+                () -> chainDiagnostics(tenant, source, resource, version));
+
+        var stagedRows = cache.listExtractionResults(tenant, version.contentRefId());
+        assertThat(stagedRows).hasSize(1);
+        JsonNode stagedRelations = mapper.readTree(stagedRows.getFirst().relationsJson());
+        assertThat(stagedRelations).hasSize(positiveNodes.size() + negativeNodes.size());
+        assertThat(stagedRelations).extracting(node -> node.get("predicate").asText())
+                .contains("requires", "tested_every", "replaced_every", "records",
+                        "has_component");
+        List<QuarantineGeneration> generations =
+                quarantine.generations(tenant, version.versionId());
+        assertThat(generations).singleElement().satisfies(generation -> {
+            assertThat(generation.ontologyReleaseId()).isEqualTo(releaseId);
+            assertThat(generation.ontologyReleaseDigest()).isEqualTo(releaseDigest);
+            assertThat(generation.generationStatus()).isEqualTo("STAGED");
+        });
+        UUID extractionGeneration = generations.getFirst().extractionGeneration();
+        var firstPromotion = quarantine.promote(
+                tenant, version.versionId(), extractionGeneration,
+                "fixture-test", "explicit demo readiness promotion");
+        assertThat(firstPromotion.applied()).isTrue();
+        assertThat(firstPromotion.currentGeneration()).isEqualTo(extractionGeneration);
+        var replayedPromotion = quarantine.promote(
+                tenant, version.versionId(), extractionGeneration,
+                "fixture-test", "explicit demo readiness promotion");
+        assertThat(replayedPromotion.applied()).isTrue();
+        assertThat(replayedPromotion.currentGeneration()).isEqualTo(extractionGeneration);
+        assertThat(cache.readCurrentExtractionGeneration(tenant, version.versionId()))
+                .contains(extractionGeneration);
+
+        Map<String, String> canonicalIds = new HashMap<>();
+        for (JsonNode mention : manifest.get("mentions")) {
+            String surface = mention.get("surface_form").asText();
+            String entityId = "entity-phase5-" + surface.toLowerCase(Locale.ROOT)
+                    .replaceAll("[^a-z0-9]+", "-");
+            canonicalIds.put(surface, entityId);
+            executor.write("MERGE (e:Entity {tenant: $tenant, id: $id}) "
+                            + "SET e.label = $label, e.type = $type",
+                    Map.of("tenant", tenant, "id", entityId, "label", surface,
+                            "type", mention.get("proposed_type").asText()));
+        }
+        ResolutionCandidateProvider candidatesProvider = context -> List.of(
+                new ResolutionCandidate(canonicalIds.get(context.surfaceForm()),
+                        context.surfaceForm(), context.proposedType(), 0.99,
+                        "label", "RRF", "generation-" + context.sourceVersionId()));
+        ResolutionConsumer resolution = new ResolutionConsumer(new ClaimService(cache),
+                candidatesProvider,
+                new DefaultResolutionPolicy("v1", 0.02, 0.001, new ExactTypeCompatibility()),
+                graph::upsertResolution,
+                new ResolutionConsumerProperties(true, tenant, 20, 5, 1, 60, 1000L, "active"),
+                new SimpleMeterRegistry());
+        await("fixture resolution completion", resolution::poll,
+                () -> {
+                    var rows = cache.listResolutionWorkRows(tenant, version.versionId());
+                    return rows.size() == preEntities.size()
+                            && rows.stream().allMatch(row -> "COMPLETED".equals(row.claimStatus()));
+                },
+                () -> "resolution_work=" + cache.listResolutionWorkRows(tenant, version.versionId()));
+
+        DefaultCanonicalRelationValidator canonicalValidator = new DefaultCanonicalRelationValidator(
+                new ResolutionGraphLookup() {
+                    @Override
+                    public List<ActiveResolution> getActiveResolutions(
+                            String tenantId, List<String> mentionIds) {
+                        return graph.getActiveResolutions(tenantId, mentionIds);
+                    }
+                },
+                graph, fixtureValidator, cache);
+        RelationPromotionProducer producer = new RelationPromotionProducer(
+                new ResolutionGraphLookup() {
+                    @Override
+                    public List<ActiveResolution> getActiveResolutions(
+                            String tenantId, List<String> mentionIds) {
+                        return graph.getActiveResolutions(tenantId, mentionIds);
+                    }
+                },
+                graph, canonicalValidator, cache, ownership, Clock.systemUTC(),
+                true, tenant, "active");
+        fences.advance(new SourceFenceKey(tenant, source), version.generation());
+        await("fixture promotion row production", producer::poll,
+                () -> ownership.isClosed(tenant, version.versionId())
+                        && cache.listRelationPromotionResults(tenant, version.versionId()).size()
+                        == positiveNodes.size(),
+                () -> chainDiagnostics(tenant, source, resource, version));
+        var promotionRows = cache.listRelationPromotionResults(tenant, version.versionId());
+        assertThat(promotionRows).hasSize(positiveNodes.size())
+                .allSatisfy(row -> {
+                    assertThat(row.promotionStatus()).isEqualTo("VALID");
+                    assertThat(row.ontologyVersion()).isEqualTo("active");
+                    assertThat(row.evidenceJson()).contains(row.relationId());
+                });
+        assertThat(promotionRows).extracting(RelationPromotionResultRow::predicate)
+                .containsExactlyInAnyOrder("requires", "tested_every", "replaced_every", "records");
+
+        CanonicalGraphCompletion completion = new CanonicalGraphCompletion(
+                cache, activations, ownership, Clock.systemUTC());
+        RelixCanonicalRelationPromoter promoter = new RelixCanonicalRelationPromoter(
+                cache, graph, tenantId -> GraphIdentity.canonical(tenantId, "v1"),
+                new CassandraSourceGenerationAuthority(cache));
+        PromotionConsumer canonicalPromotion = new PromotionConsumer(new ClaimService(cache),
+                promoter,
+                new PromotionConsumerProperties(true, tenant, 20, 5, 1, 120, 1000L),
+                new SimpleMeterRegistry(), completion, ownership);
+        await("fixture canonical promotion", canonicalPromotion::poll,
+                () -> "GRAPH_COMMITTED".equals(cache.readGraphStatus(
+                        tenant, version.connectorId(), source, resource,
+                        version.versionId()).orElse(null)),
+                () -> chainDiagnostics(tenant, source, resource, version));
+
+        TenantContext.set(new SubjectAssertion("fixture-test", 1, List.of(), tenant,
+                Instant.now().plusSeconds(300)));
+        try {
+            DocumentGraphResponse documentGraph = new DocumentGraphController(graph)
+                    .graph(version.versionId().toString()).getBody();
+            assertThat(documentGraph).isNotNull();
+            assertThat(documentGraph.documentId()).isEqualTo(version.versionId().toString());
+            assertThat(documentGraph.sourceVersionId()).isEqualTo(version.versionId().toString());
+            assertThat(documentGraph.nodes()).hasSize(preEntities.size());
+            assertThat(documentGraph.edges()).hasSize(positiveNodes.size());
+            assertThat(documentGraph.edges()).extracting(DocumentGraphResponse.Edge::predicate)
+                    .containsExactlyInAnyOrder("requires", "tested_every", "replaced_every", "records");
+            Map<String, String> mentionIds = new HashMap<>();
+            for (var node : documentGraph.nodes()) {
+                mentionIds.put(node.surfaceForm(), node.mentionId());
+                assertThat(node.extractionGeneration()).isEqualTo(extractionGeneration.toString());
+            }
+            Map<String, JsonNode> positiveByPredicate = new HashMap<>();
+            for (JsonNode positive : positiveNodes) {
+                positiveByPredicate.put(positive.get("predicate").asText(), positive);
+            }
+            for (var edge : documentGraph.edges()) {
+                JsonNode expected = positiveByPredicate.get(edge.predicate());
+                assertThat(edge.promotionState()).isEqualTo("CURRENT");
+                assertThat(edge.canonicalRelationId()).isNotBlank();
+                assertThat(edge.extractionGeneration()).isEqualTo(extractionGeneration.toString());
+                assertThat(edge.sourceGeneration()).isEqualTo(version.generation());
+                assertThat(edge.evidenceChunkId()).isEqualTo(version.contentRefId() + ":0");
+                assertThat(edge.evidenceChunkOffsetStart())
+                        .isEqualTo(expected.get("evidence_char_start").asInt());
+                assertThat(edge.evidenceChunkOffsetEnd())
+                        .isEqualTo(expected.get("evidence_char_end").asInt());
+                assertThat(mentionIds).containsValue(edge.subjectMentionId())
+                        .containsValue(edge.objectMentionId());
+                String subjectId = expected.get("subject").asText();
+                String objectId = expected.get("object").asText();
+                assertThat(edge.subjectMentionId()).isEqualTo(
+                        mentionIds.get(mentions.get(subjectId).get("surface_form").asText()));
+                assertThat(edge.objectMentionId()).isEqualTo(
+                        mentionIds.get(mentions.get(objectId).get("surface_form").asText()));
+            }
+            assertThat(documentGraph.edges()).extracting(DocumentGraphResponse.Edge::predicate)
+                    .doesNotContain("has_component");
+
+            TenantContext.set(new SubjectAssertion("other-tenant", 2, List.of(), "tenant-1092-other",
+                    Instant.now().plusSeconds(300)));
+            DocumentGraphResponse isolated = new DocumentGraphController(graph)
+                    .graph(version.versionId().toString()).getBody();
+            assertThat(isolated).isNotNull();
+            assertThat(isolated.nodes()).isEmpty();
+            assertThat(isolated.edges()).isEmpty();
+        } finally {
+            TenantContext.clear();
+        }
+        assertThat(evidenceCount(tenant, version.versionId().toString(), source))
+                .isEqualTo(positiveNodes.size());
+        assertThat(evidenceCount("tenant-1092-other", version.versionId().toString(), source))
+                .isZero();
+
+        extraction.poll();
+        producer.poll();
+        canonicalPromotion.poll();
+        DocumentGraphResponse replay = graph.documentGraph(tenant, version.versionId().toString());
+        assertThat(replay.edges()).hasSize(positiveNodes.size());
+        assertThat(cache.listRelationPromotionResults(tenant, version.versionId()))
+                .hasSize(positiveNodes.size());
+        assertThat(evidenceCount(tenant, version.versionId().toString(), source))
+                .isEqualTo(positiveNodes.size());
+    }
+
+    private static RelationCandidate fixtureCandidate(JsonNode candidate) {
+        return new RelationCandidate(
+                candidate.get("subject").asText(),
+                candidate.get("predicate").asText(),
+                candidate.get("object").asText(),
+                "fixture-chunk",
+                candidate.get("evidence_char_start").asInt(),
+                candidate.get("evidence_char_end").asInt());
+    }
+
+    private static String fixtureCandidateKey(JsonNode candidate, Map<String, JsonNode> mentions) {
+        return mentions.get(candidate.get("subject").asText()).get("proposed_type").asText()
+                + "|" + candidate.get("predicate").asText()
+                + "|" + mentions.get(candidate.get("object").asText()).get("proposed_type").asText();
     }
 
     @Test
@@ -1240,6 +1522,25 @@ class IngestionActivationIntegrationTest {
                 + diagnostics.get());
     }
 
+    private static final class FixtureExtractionAdapter implements ExtractionEngineAdapter {
+        private final List<PreEntity> preEntities;
+        private final List<RelationCandidate> relations;
+
+        private FixtureExtractionAdapter(List<PreEntity> preEntities,
+                                         List<RelationCandidate> relations) {
+            this.preEntities = preEntities;
+            this.relations = relations;
+        }
+
+        @Override
+        public ExtractionResult extract(TextSegment segment, ExtractionContext context) {
+            return new ExtractionResult(preEntities, relations, LlmUsage.NONE, List.of(),
+                    ExtractionIntegrity.CLEAN,
+                    new LlmProvenance("extraction-v2", "a".repeat(64), "b".repeat(64),
+                            "schema-v1", "c".repeat(64)));
+        }
+    }
+
     private static final class TwoMentionExtractionAdapter implements ExtractionEngineAdapter {
         @Override
         public ExtractionResult extract(TextSegment segment, ExtractionContext context) {
@@ -1269,7 +1570,7 @@ class IngestionActivationIntegrationTest {
                             mention.chunkOffsetStart(), mention.chunkOffsetEnd(),
                             mention.documentOffsetStart(), mention.documentOffsetEnd(),
                             mention.surfaceForm(), mention.proposedType(),
-                            mention.extractedAt()))
+                            mention.extractedAt(), mention.extractionGeneration()))
                     .toList());
         }
 
@@ -1286,7 +1587,7 @@ class IngestionActivationIntegrationTest {
                             relation.evidenceDocumentOffsetEnd(),
                             relation.validatedAt(), relation.sourceId(),
                             relation.revisionId(), relation.generation(),
-                            relation.extractionRunId()))
+                            relation.extractionRunId(), relation.extractionGeneration()))
                     .toList());
         }
     }

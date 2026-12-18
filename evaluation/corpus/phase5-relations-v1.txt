@@ -1,0 +1,7 @@
+Phase 5 Relation Fixture v1
+
+The Zephyr-9 platform requires the auxiliary coolant manifold.
+The auxiliary coolant manifold is tested every fifth audit cycle.
+The relief valve is replaced every two hundred seventy days.
+The maintenance protocol records manifold pressure drift.
+Technicians verify the titanium retaining fasteners.
