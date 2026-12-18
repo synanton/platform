@@ -42,4 +42,71 @@ class HttpSyntologyOntologyReleaseResolverTest {
             server.stop(0);
         }
     }
+
+    @Test
+    void resolvesExactProjectReleaseModuleWithoutUsingActiveAlias() throws Exception {
+        AtomicReference<String> requestedPath = new AtomicReference<>();
+        AtomicReference<String> activePath = new AtomicReference<>();
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/v1/tenants/tenant-a/project-releases/", exchange -> {
+            requestedPath.set(exchange.getRequestURI().getPath());
+            byte[] body = ("{\"projectReleaseId\":\"project-release-1\","
+                    + "\"projectReleaseDigest\":\"sha256:" + "1".repeat(64) + "\","
+                    + "\"ontologyId\":\"it-books\",\"releaseId\":\"release-project-module\","
+                    + "\"releaseDigest\":\"" + "a".repeat(64) + "\"}")
+                    .getBytes(StandardCharsets.UTF_8);
+            exchange.sendResponseHeaders(200, body.length);
+            exchange.getResponseBody().write(body);
+            exchange.close();
+        });
+        server.createContext("/v1/tenants/tenant-a/active-ontology-version", exchange -> {
+            activePath.set(exchange.getRequestURI().getPath());
+            exchange.sendResponseHeaders(500, -1);
+            exchange.close();
+        });
+        server.start();
+        try {
+            var resolver = new HttpSyntologyOntologyReleaseResolver(
+                    "http://127.0.0.1:" + server.getAddress().getPort(),
+                    "it-books", "project-release-1", new ObjectMapper(), null);
+
+            Optional<OntologyRelease> release = resolver.resolve("tenant-a");
+
+            assertThat(release).contains(new OntologyRelease(
+                    "release-project-module", "a".repeat(64),
+                    "project-release-1", "sha256:" + "1".repeat(64)));
+            assertThat(requestedPath.get()).isEqualTo(
+                    "/v1/tenants/tenant-a/project-releases/project-release-1/ontology-modules/it-books");
+            assertThat(activePath.get()).isNull();
+        } finally {
+            server.stop(0);
+        }
+    }
+
+    @Test
+    void rejectsProjectModuleResponseThatDoesNotMatchBinding() throws Exception {
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/v1/tenants/tenant-a/project-releases/", exchange -> {
+            byte[] body = ("{\"projectReleaseId\":\"other-release\","
+                    + "\"projectReleaseDigest\":\"sha256:" + "1".repeat(64) + "\","
+                    + "\"ontologyId\":\"it-books\",\"releaseId\":\"release-project-module\","
+                    + "\"releaseDigest\":\"" + "a".repeat(64) + "\"}")
+                    .getBytes(StandardCharsets.UTF_8);
+            exchange.sendResponseHeaders(200, body.length);
+            exchange.getResponseBody().write(body);
+            exchange.close();
+        });
+        server.start();
+        try {
+            var resolver = new HttpSyntologyOntologyReleaseResolver(
+                    "http://127.0.0.1:" + server.getAddress().getPort(),
+                    "it-books", "project-release-1", new ObjectMapper(), null);
+
+            org.assertj.core.api.Assertions.assertThatThrownBy(() -> resolver.resolve("tenant-a"))
+                    .isInstanceOf(IllegalStateException.class)
+                    .hasMessageContaining("does not match");
+        } finally {
+            server.stop(0);
+        }
+    }
 }

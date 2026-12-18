@@ -4,8 +4,9 @@ info:
   version: 0.1.0
   description: |
     Hand-maintained source of truth for authoritative project revisions,
-    content-addressed artifacts, validation evidence, and eligibility.
-    This document does not describe ProjectRelease or active/default binding operations.
+    content-addressed artifacts, validation evidence, eligibility, and immutable
+    ProjectReleases. This document does not describe activation, default binding,
+    or project-aware processing-run management operations.
 servers:
   - url: /api/v1
 security:
@@ -172,6 +173,51 @@ paths:
         '400': { $ref: '#/components/responses/ValidationError' }
         '401': { $ref: '#/components/responses/AuthenticationError' }
         '404': { $ref: '#/components/responses/NotFoundError' }
+  /projects/{projectId}/revisions/{projectRevision}/releases:
+    post:
+      operationId: createProjectRelease
+      summary: Create or idempotently replay an immutable eligible ProjectRelease
+      parameters:
+        - $ref: '#/components/parameters/ProjectId'
+        - $ref: '#/components/parameters/ProjectRevision'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateProjectReleaseRequest' }
+      responses:
+        '201': { $ref: '#/components/responses/ProjectRelease' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+        '404': { $ref: '#/components/responses/NotFoundError' }
+        '409': { $ref: '#/components/responses/ConflictError' }
+  /projects/{projectId}/releases:
+    get:
+      operationId: listProjectReleases
+      summary: List immutable ProjectReleases for an owned project
+      parameters:
+        - $ref: '#/components/parameters/ProjectId'
+      responses:
+        '200':
+          description: Immutable project releases newest first
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/ProjectRelease' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+        '404': { $ref: '#/components/responses/NotFoundError' }
+  /projects/{projectId}/releases/{releaseId}:
+    get:
+      operationId: getProjectRelease
+      summary: Inspect an immutable ProjectRelease snapshot
+      parameters:
+        - $ref: '#/components/parameters/ProjectId'
+        - $ref: '#/components/parameters/ReleaseId'
+      responses:
+        '200': { $ref: '#/components/responses/ProjectRelease' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+        '404': { $ref: '#/components/responses/NotFoundError' }
 components:
   securitySchemes:
     bearerAuth:
@@ -204,6 +250,11 @@ components:
       in: path
       required: true
       schema: { type: string, minLength: 1 }
+    ReleaseId:
+      name: releaseId
+      in: path
+      required: true
+      schema: { type: string, minLength: 1 }
   responses:
     Project:
       description: Project response
@@ -230,6 +281,11 @@ components:
       content:
         application/json:
           schema: { $ref: '#/components/schemas/Eligibility' }
+    ProjectRelease:
+      description: Immutable ProjectRelease snapshot
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ProjectRelease' }
     ValidationError:
       description: Invalid manifest, artifact, or validation evidence
       content:
@@ -278,6 +334,30 @@ components:
       properties:
         expectedProjectRevision: { type: integer, format: int64, minimum: 0 }
         manifest: { $ref: '#/components/schemas/ProjectManifest' }
+    CreateProjectReleaseRequest:
+      type: object
+      additionalProperties: false
+      required: [expectedManifestDigest]
+      properties:
+        expectedManifestDigest: { $ref: '#/components/schemas/Sha256Digest' }
+    ProjectRelease:
+      type: object
+      required: [releaseId, projectId, projectRevision, manifestDigest, validationRunId, createdBy, createdAt, manifest, ontologyModules, validationRefs]
+      properties:
+        releaseId: { type: string }
+        projectId: { type: string }
+        projectRevision: { type: integer, format: int64 }
+        manifestDigest: { $ref: '#/components/schemas/Sha256Digest' }
+        validationRunId: { type: string }
+        createdBy: { type: string }
+        createdAt: { type: string, format: date-time }
+        manifest: { $ref: '#/components/schemas/ProjectManifest' }
+        ontologyModules:
+          type: array
+          items: { $ref: '#/components/schemas/OntologyModule' }
+        validationRefs:
+          type: array
+          items: { $ref: '#/components/schemas/ValidationRef' }
     Project:
       type: object
       required: [projectId, ownerActorId, currentRevision, createdAt]

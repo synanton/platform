@@ -27,7 +27,9 @@ public record QuarantineGeneration(
         Instant deletedAt,
         String deletedReason,
         String ontologyReleaseId,
-        String ontologyReleaseDigest) {
+        String ontologyReleaseDigest,
+        String projectReleaseId,
+        String projectReleaseDigest) {
 
     public QuarantineGeneration(String tenantId, UUID sourceVersionId, UUID extractionGeneration,
                                 String sourceDocumentId, String promptVersion, String promptDigest,
@@ -40,7 +42,7 @@ public record QuarantineGeneration(
                 promptDigest, schemaDigest, modelId, modelRevision, extractionStartedAt,
                 extractionRunId, generationStatus, supersededBy, promotedAt, promotedBy,
                 promotionReason, previousGeneration, deletionMode, deletedAt, deletedReason,
-                null, null);
+                null, null, null, null);
     }
 
     public static QuarantineGeneration staged(
@@ -48,13 +50,9 @@ public record QuarantineGeneration(
             String sourceDocumentId, String promptVersion, String promptDigest,
             String schemaDigest, String modelId, String modelRevision,
             Instant extractionStartedAt, UUID extractionRunId) {
-        Objects.requireNonNull(tenantId, "tenantId");
-        Objects.requireNonNull(sourceVersionId, "sourceVersionId");
-        Objects.requireNonNull(extractionGeneration, "extractionGeneration");
-        Objects.requireNonNull(extractionStartedAt, "extractionStartedAt");
         return staged(tenantId, sourceVersionId, extractionGeneration, sourceDocumentId,
                 promptVersion, promptDigest, schemaDigest, modelId, modelRevision,
-                extractionStartedAt, extractionRunId, null, null);
+                extractionStartedAt, extractionRunId, null, null, null, null);
     }
 
     public static QuarantineGeneration staged(
@@ -63,6 +61,18 @@ public record QuarantineGeneration(
             String schemaDigest, String modelId, String modelRevision,
             Instant extractionStartedAt, UUID extractionRunId,
             String ontologyReleaseId, String ontologyReleaseDigest) {
+        return staged(tenantId, sourceVersionId, extractionGeneration, sourceDocumentId,
+                promptVersion, promptDigest, schemaDigest, modelId, modelRevision,
+                extractionStartedAt, extractionRunId, ontologyReleaseId, ontologyReleaseDigest, null, null);
+    }
+
+    public static QuarantineGeneration staged(
+            String tenantId, UUID sourceVersionId, UUID extractionGeneration,
+            String sourceDocumentId, String promptVersion, String promptDigest,
+            String schemaDigest, String modelId, String modelRevision,
+            Instant extractionStartedAt, UUID extractionRunId,
+            String ontologyReleaseId, String ontologyReleaseDigest,
+            String projectReleaseId, String projectReleaseDigest) {
         Objects.requireNonNull(tenantId, "tenantId");
         Objects.requireNonNull(sourceVersionId, "sourceVersionId");
         Objects.requireNonNull(extractionGeneration, "extractionGeneration");
@@ -71,6 +81,6 @@ public record QuarantineGeneration(
                 sourceDocumentId, promptVersion, promptDigest, schemaDigest, modelId,
                 modelRevision, extractionStartedAt, extractionRunId, "STAGED",
                 null, null, null, null, null, null, null, null,
-                ontologyReleaseId, ontologyReleaseDigest);
+                ontologyReleaseId, ontologyReleaseDigest, projectReleaseId, projectReleaseDigest);
     }
 }

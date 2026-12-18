@@ -65,7 +65,8 @@ class ExtractionDocumentControllerTest {
         when(quarantine.generations(TENANT, VERSION)).thenReturn(List.of(
                 QuarantineGeneration.staged(TENANT, VERSION, GENERATION, "doc",
                         "extraction-v2", "a".repeat(64), "b".repeat(64), "model", "rev", now,
-                        UUID.randomUUID(), "release-1", "c".repeat(64))));
+                        UUID.randomUUID(), "release-1", "c".repeat(64),
+                        "project-release-1", "sha256:" + "e".repeat(64))));
         when(quarantine.records(TENANT, VERSION)).thenReturn(List.of(
                 QuarantineRecord.open(TENANT, VERSION, GENERATION, 0, 1, "SCHEMA",
                         "STRUCTURAL", "bad line", "d".repeat(64), "{bad}", now)));
@@ -82,6 +83,8 @@ class ExtractionDocumentControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.currentGeneration").value(GENERATION.toString()))
                 .andExpect(jsonPath("$.generations[0].ontologyReleaseId").value("release-1"))
+                .andExpect(jsonPath("$.generations[0].projectReleaseId").value("project-release-1"))
+                .andExpect(jsonPath("$.generations[0].projectReleaseDigest").value("sha256:" + "e".repeat(64)))
                 .andExpect(jsonPath("$.results[0].entities[0].surfaceForm").value("Acme"))
                 .andExpect(jsonPath("$.results[0].extractionGeneration").value(GENERATION.toString()))
                 .andExpect(jsonPath("$.quarantine[0].reasonCode").value("SCHEMA"));

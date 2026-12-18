@@ -27,6 +27,15 @@ final class ProjectIdentity {
                 manifestDigest, validatorVersion, rulesetVersion, inputFingerprint, resultDigest);
     }
 
+    static UUID projectReleaseId(
+            String tenantId,
+            String projectId,
+            long projectRevision,
+            String manifestDigest
+    ) {
+        return uuidV5("project-release-v1", tenantId, projectId, Long.toString(projectRevision), manifestDigest);
+    }
+
     private static UUID uuidV5(String kind, String... parts) {
         try {
             MessageDigest digest = MessageDigest.getInstance("SHA-1");

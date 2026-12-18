@@ -13,8 +13,10 @@ import org.synanton.syntology.domain.model.project.OntologyPipelineProject;
 import org.synanton.syntology.domain.model.project.ProjectArtifact;
 import org.synanton.syntology.domain.model.project.ProjectEligibility;
 import org.synanton.syntology.domain.model.project.ProjectManifest;
+import org.synanton.syntology.domain.model.project.ProjectRelease;
 import org.synanton.syntology.domain.model.project.ProjectRevision;
 import org.synanton.syntology.domain.model.project.ProjectValidationRun;
+import org.synanton.syntology.domain.service.ProjectReleaseService;
 import org.synanton.syntology.domain.service.ProjectService;
 import org.synanton.syntology.domain.service.ProjectValidationService;
 
@@ -31,10 +33,16 @@ public class ProjectController {
 
     private final ProjectService projectService;
     private final ProjectValidationService validationService;
+    private final ProjectReleaseService releaseService;
 
-    public ProjectController(ProjectService projectService, ProjectValidationService validationService) {
+    public ProjectController(
+            ProjectService projectService,
+            ProjectValidationService validationService,
+            ProjectReleaseService releaseService
+    ) {
         this.projectService = projectService;
         this.validationService = validationService;
+        this.releaseService = releaseService;
     }
 
     @PostMapping("/projects")
@@ -141,6 +149,39 @@ public class ProjectController {
                 eligibility.diagnostics());
     }
 
+    @PostMapping("/projects/{projectId}/revisions/{projectRevision}/releases")
+    public ResponseEntity<ProjectReleaseResponse> createRelease(
+            @PathVariable String projectId,
+            @PathVariable long projectRevision,
+            @RequestBody CreateProjectReleaseRequest request
+    ) {
+        ProjectRelease release = releaseService.createRelease(
+                projectId, projectRevision, request.expectedManifestDigest());
+        return ResponseEntity.created(URI.create("/api/v1/projects/" + projectId + "/releases/"
+                + release.releaseId())).body(release(release));
+    }
+
+    @GetMapping("/projects/{projectId}/releases")
+    public List<ProjectReleaseResponse> listReleases(@PathVariable String projectId) {
+        return releaseService.listReleases(projectId).stream().map(ProjectController::release).toList();
+    }
+
+    @GetMapping("/projects/{projectId}/releases/{releaseId}")
+    public ProjectReleaseResponse getRelease(@PathVariable String projectId, @PathVariable String releaseId) {
+        return release(releaseService.getRelease(projectId, releaseId));
+    }
+
+    private static ProjectReleaseResponse release(ProjectRelease release) {
+        try {
+            JsonNode manifest = MAPPER.readTree(release.manifestJson());
+            return new ProjectReleaseResponse(release.releaseId(), release.projectId(), release.projectRevision(),
+                    release.manifestDigest(), release.validationRunId(), release.createdBy(), release.createdAt(),
+                    manifest, manifest.withArray("ontology_modules"), manifest.withArray("validation_refs"));
+        } catch (java.io.IOException ex) {
+            throw new IllegalStateException("Stored project release is not valid JSON", ex);
+        }
+    }
+
     private static ProjectResponse project(OntologyPipelineProject project) {
         return new ProjectResponse(project.projectId(), project.ownerActorId(), project.currentRevision(),
                 project.createdAt());
@@ -187,6 +228,23 @@ public class ProjectController {
     }
 
     public record CreateRevisionRequest(Long expectedProjectRevision, JsonNode manifest) {
+    }
+
+    public record CreateProjectReleaseRequest(String expectedManifestDigest) {
+    }
+
+    public record ProjectReleaseResponse(
+            String releaseId,
+            String projectId,
+            long projectRevision,
+            String manifestDigest,
+            String validationRunId,
+            String createdBy,
+            Instant createdAt,
+            JsonNode manifest,
+            JsonNode ontologyModules,
+            JsonNode validationRefs
+    ) {
     }
 
     public record ProjectResponse(String projectId, String ownerActorId, long currentRevision, Instant createdAt) {

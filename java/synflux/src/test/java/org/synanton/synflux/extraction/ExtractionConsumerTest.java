@@ -595,7 +595,8 @@ class ExtractionConsumerTest {
         Fixture fixture = seed(tenant, "Halcyon-7 requires a helium leak check.");
         QuarantineStore quarantine = new QuarantineStore(session);
         OntologyReleaseResolver resolver = tenantId -> Optional.of(
-                new OntologyRelease("release-1", "d".repeat(64)));
+                new OntologyRelease("release-1", "d".repeat(64),
+                        "project-release-1", "sha256:" + "e".repeat(64)));
         ExtractionEngineAdapter adapter = mock(ExtractionEngineAdapter.class);
         when(adapter.extract(any(), any())).thenReturn(new ExtractionResult(
                 List.of(new PreEntity("m1", "Halcyon-7", "MaintenanceSystem", 0, 9, "Halcyon-7")),
@@ -609,6 +610,8 @@ class ExtractionConsumerTest {
         var generation = quarantine.generations(tenant, fixture.versionId()).getFirst();
         assertThat(generation.ontologyReleaseId()).isEqualTo("release-1");
         assertThat(generation.ontologyReleaseDigest()).isEqualTo("d".repeat(64));
+        assertThat(generation.projectReleaseId()).isEqualTo("project-release-1");
+        assertThat(generation.projectReleaseDigest()).isEqualTo("sha256:" + "e".repeat(64));
         assertThat(cache.listExtractionResults(tenant, fixture.contentRefId()))
                 .singleElement()
                 .satisfies(result -> assertThat(result.extractionGeneration())
@@ -671,6 +674,8 @@ class ExtractionConsumerTest {
                 .getFirst();
         assertThat(generation.sourceVersionId()).isEqualTo(fixture.versionId());
         assertThat(generation.ontologyReleaseId()).isEqualTo("release-1");
+        assertThat(generation.projectReleaseId()).isNull();
+        assertThat(generation.projectReleaseDigest()).isNull();
         assertThat(cache.listExtractionResults(tenant, fixture.contentRefId()))
                 .singleElement()
                 .satisfies(result -> {
@@ -690,9 +695,11 @@ class ExtractionConsumerTest {
                 fixture.contentRefId(), "{}", Instant.now(), Instant.now(), "PENDING", 0,
                 null, null, false);
         cache.markExtractionOntologyRelease(request,
-                new OntologyReleaseRef("release-A", "a".repeat(64)));
+                new OntologyReleaseRef("release-A", "a".repeat(64),
+                        "project-release-A", "sha256:" + "c".repeat(64)));
         OntologyReleaseResolver changedResolver = tenantId -> Optional.of(
-                new OntologyRelease("release-B", "b".repeat(64)));
+                new OntologyRelease("release-B", "b".repeat(64),
+                        "project-release-B", "sha256:" + "f".repeat(64)));
         ExtractionEngineAdapter adapter = mock(ExtractionEngineAdapter.class);
         when(adapter.extract(any(), any())).thenReturn(new ExtractionResult(
                 List.of(), List.of(), LlmUsage.NONE, List.of(), ExtractionIntegrity.CLEAN,
@@ -707,6 +714,8 @@ class ExtractionConsumerTest {
                 .satisfies(generation -> {
                     assertThat(generation.ontologyReleaseId()).isEqualTo("release-A");
                     assertThat(generation.ontologyReleaseDigest()).isEqualTo("a".repeat(64));
+                    assertThat(generation.projectReleaseId()).isEqualTo("project-release-A");
+                    assertThat(generation.projectReleaseDigest()).isEqualTo("sha256:" + "c".repeat(64));
                 });
     }
 
