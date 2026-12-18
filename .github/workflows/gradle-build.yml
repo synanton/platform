@@ -15,9 +15,21 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  build:
-    name: Build All Modules
+  build-lanes:
+    name: Build Lane (${{ matrix.lane }})
     runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        lane:
+          - synflux
+          - relix
+          - synquest
+          - ingestion
+          - storage-cassandra
+          - ydb
+          - core
 
     steps:
       - name: Checkout sources
@@ -32,44 +44,56 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Make gradlew executable
+      - name: Restore Gradle configuration cache
+        uses: actions/cache@v4
+        with:
+          path: .gradle/configuration-cache
+          key: gradle-config-v2-${{ runner.os }}-${{ matrix.lane }}-${{ github.sha }}
+          restore-keys: |
+            gradle-config-v2-${{ runner.os }}-${{ matrix.lane }}-
+
+      - name: Restore Gradle build cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.gradle/caches/build-cache-1
+          key: gradle-build-cache-v1-${{ runner.os }}-${{ matrix.lane }}-${{ github.sha }}
+          restore-keys: |
+            gradle-build-cache-v1-${{ runner.os }}-${{ matrix.lane }}-
+
+      - name: Make Gradle wrappers executable
         run: chmod +x gradlew
 
-      - name: Start YDB PoC instance (live-test suites)
-        run: |
-          docker run -d --name ydb-poc -h localhost \
-            -p 2135:2135 -p 2136:2136 -p 8765:8765 \
-            ydbplatform/local-ydb:26.3.1.16
-          wait_healthy() {
-            for i in $(seq 1 36); do
-              s=$(docker inspect --format '{{.State.Health.Status}}' ydb-poc 2>/dev/null || echo starting)
-              if [ "$s" = "healthy" ]; then return 0; fi
-              sleep 5
-            done
-            echo "ydb-poc never became healthy"; docker logs ydb-poc | tail -20; return 1
-          }
-          wait_healthy
-          docker cp ydb-poc:/ydb_certs/ca.pem /tmp/ydb-ca.pem
-          docker exec ydb-poc sed -i \
-            -e 's/^table_service_config:/table_service_config:\n  enable_hybrid_search: true/' \
-            -e 's/^feature_flags:/feature_flags:\n  enable_fulltext_index_row_id: true\n  enable_fulltext_index_prefix: true\n  enable_add_unique_index: true\n  enable_online_add_unique_index: true/' \
-            /ydb_data/cluster/kikimr_configs/config.yaml
-          docker restart ydb-poc
-          wait_healthy
+      - name: Start YDB PoC instance (YDB-backed lanes)
+        if: matrix.lane == 'ydb' || matrix.lane == 'storage-cassandra'
+        run: ./scripts/ci/start-ydb.sh
 
-      - name: Run buildAll task
-        # -PskipUi: the syntology-admin SPA needs pnpm/npm egress, unavailable
-        # on CI runners; the UI ships via its own docker build (which runs
-        # pnpm inside the image). Java contract comes from buildAll regardless.
-        # Postgres Testcontainers exceed the runner's available memory under
-        # buildAll (containers were killed with exit code 137). The live suites
-        # remain available in their database-enabled environment. Runner OOM
-        # (exit 137) can surface as a downstream startup timeout; check memory first (#287).
-        run: >-
-          ./gradlew clean buildAll --no-build-cache -PskipUi
-          -x :java:content-cache-postgres:test
-          -x :java:synvault-postgres:test
-          -x :java:synquest-postgres:test
+      - name: Run build lane
+        env:
+          LANE: ${{ matrix.lane }}
+        run: ./scripts/ci/run-build-lane.sh "$LANE"
+
+      - name: Stop YDB PoC instance
+        if: always() && (matrix.lane == 'ydb' || matrix.lane == 'storage-cassandra')
+        run: ./scripts/ci/stop-ydb.sh
+
+  build-gate:
+    name: Build All Modules
+    needs: build-lanes
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v4
+
+      - name: Verify build lanes cover every module
+        run: ./scripts/ci/verify-build-lanes.sh
+
+      - name: Require every build lane
+        if: needs.build-lanes.result != 'success'
+        run: |
+          echo "One or more build lanes failed (result=${{ needs.build-lanes.result }})." >&2
+          exit 1
 
   replica-parity:
     name: Replica Read Parity
@@ -106,7 +130,7 @@ jobs:
         run: >-
           ./gradlew :java:content-cache-postgres:test
           --tests org.synanton.contentcache.postgres.ReplicaReadParityTest
-          --no-build-cache
+          --configuration-cache
 
       - name: Stop replica pair
         if: always()

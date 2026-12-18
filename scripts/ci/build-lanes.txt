@@ -1,0 +1,8 @@
+# lane|max_workers|module:build tasks (every included subproject exactly once)
+synflux|2|:java:synflux:build
+relix|2|:java:relix:build
+synquest|2|:java:synquest:build :java:synquest-api:build :java:synquest-inmemory:build :java:synquest-postgres:build
+ingestion|2|:java:ingestion-cache:build
+storage-cassandra|2|:java:synvault-cassandra:build :java:synvault-migrate:build :java:synquest-cassandra:build :java:synquest-lucene:build :java:synquest-milvus:build :java:synquest-qdrant:build
+ydb|2|:java:synquest-ydb:build :java:synvault-ydb:build :java:synanton-bench-emitter:build :java:synanton-bench-baseline:build
+core|3|:java:content-cache-api:build :java:content-cache-grpc:build :java:content-cache-postgres:build :java:control-plane:build :java:eventing-contract:build :java:eventing-outbox:build :java:eventing-publisher:build :java:extraction-client:build :java:extraction-compiler:build :java:extraction-contract:build :java:extraction-engine:build :java:gateway:build :java:gpu-client:build :java:gpu-contract:build :java:gpu-gateway:build :java:planner:build :java:security:build :java:shared:common:build :java:storage-contract:build :java:storage-provider:build :java:storage-testkit:build :java:synanton-bench-convergence:build :java:synanton-bench-corpus:build :java:synanton-llm-client:build :java:synanton-mcp:build :java:synapt:build :java:synflux-router:build :java:syntology:build :java:synvault:build :java:synvault-api:build :java:synvault-inmemory:build :java:synvault-postgres:build :java:topology:build :java:annotations:build
