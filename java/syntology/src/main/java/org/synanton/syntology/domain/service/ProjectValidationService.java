@@ -73,7 +73,9 @@ public class ProjectValidationService {
         }
         try {
             projectRepository.insertValidationRun(candidate);
-            return candidate;
+            return projectRepository.findValidationRunById(actor.tenantId(), validationRunId)
+                    .orElseThrow(() -> new IllegalStateException(
+                            "Persisted validation run could not be read: " + validationRunId));
         } catch (DuplicateKeyException ex) {
             ProjectValidationRun stored = projectRepository.findValidationRunById(actor.tenantId(), validationRunId)
                     .orElseThrow(() -> new ProjectConflictException("Validation run identity collision"));

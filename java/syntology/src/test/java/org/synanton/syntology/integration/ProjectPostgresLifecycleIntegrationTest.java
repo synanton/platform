@@ -129,14 +129,16 @@ class ProjectPostgresLifecycleIntegrationTest {
         ExecutorService executor = Executors.newFixedThreadPool(2);
         CountDownLatch start = new CountDownLatch(1);
         try {
-            List<Future<String>> attempts = List.of(
+            List<Future<ProjectValidationRun>> attempts = List.of(
                     executor.submit(() -> validateConcurrently(projectId, 1, start)),
                     executor.submit(() -> validateConcurrently(projectId, 1, start)));
             start.countDown();
-            String firstRun = attempts.get(0).get();
-            String secondRun = attempts.get(1).get();
+            ProjectValidationRun firstRun = attempts.get(0).get();
+            ProjectValidationRun secondRun = attempts.get(1).get();
             assertThat(secondRun).isEqualTo(firstRun);
-            assertThat(projectRepository.listValidationRuns(TENANT, projectId, 1)).hasSize(1);
+            assertThat(projectRepository.listValidationRuns(TENANT, projectId, 1))
+                    .singleElement()
+                    .isEqualTo(firstRun);
         } finally {
             executor.shutdownNow();
         }
@@ -155,20 +157,18 @@ class ProjectPostgresLifecycleIntegrationTest {
         ExecutorService executor = Executors.newFixedThreadPool(2);
         CountDownLatch start = new CountDownLatch(1);
         try {
-            List<Future<String>> attempts = List.of(
+            List<Future<ProjectValidationRun>> attempts = List.of(
                     executor.submit(() -> validateConcurrently(projectId, 1, start)),
                     executor.submit(() -> validateConcurrently(projectId, 2, start)));
             start.countDown();
-            String firstRun = attempts.get(0).get();
-            String secondRun = attempts.get(1).get();
-            assertThat(firstRun).isNotEqualTo(secondRun);
+            ProjectValidationRun firstRun = attempts.get(0).get();
+            ProjectValidationRun secondRun = attempts.get(1).get();
+            assertThat(firstRun.validationRunId()).isNotEqualTo(secondRun.validationRunId());
             assertThat(projectRepository.listValidationRuns(TENANT, projectId, 1))
                     .singleElement()
-                    .extracting(ProjectValidationRun::validationRunId)
                     .isEqualTo(firstRun);
             assertThat(projectRepository.listValidationRuns(TENANT, projectId, 2))
                     .singleElement()
-                    .extracting(ProjectValidationRun::validationRunId)
                     .isEqualTo(secondRun);
             actor();
             assertThat(validationService.evaluateEligibility(projectId, 1).eligible()).isTrue();
@@ -178,11 +178,12 @@ class ProjectPostgresLifecycleIntegrationTest {
         }
     }
 
-    private String validateConcurrently(String projectId, long revision, CountDownLatch start) throws Exception {
+    private ProjectValidationRun validateConcurrently(
+            String projectId, long revision, CountDownLatch start) throws Exception {
         start.await();
         actor();
         try {
-            return validationService.validate(projectId, revision).validationRunId();
+            return validationService.validate(projectId, revision);
         } finally {
             TenantContext.clear();
         }

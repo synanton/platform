@@ -14,7 +14,7 @@ class ProjectIdentityTest {
     @Test
     void validationRunId_sameExactEvidence_hasStableGoldenIdentity() {
         assertThat(identity(BASELINE))
-                .isEqualTo("validation:6722c699-9031-573c-bf01-b8ea61c232f3")
+                .isEqualTo("validation:76132a76-98be-5334-b662-3e0ba219e1cc")
                 .isEqualTo(identity(BASELINE));
     }
 

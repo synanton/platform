@@ -98,7 +98,7 @@ class ProjectLifecycleIntegrationTest {
         assertThat(run.outcome()).isEqualTo(ProjectValidationRun.SUCCESS);
         assertThat(run.manifestDigest()).isEqualTo(first.manifestDigest());
         assertThat(run.inputFingerprint()).startsWith("sha256:");
-        assertThat(validationService.validate(projectId, 1).validationRunId()).isEqualTo(run.validationRunId());
+        assertThat(validationService.validate(projectId, 1)).isEqualTo(run);
         assertThat(projectRepository.listValidationRuns(TENANT, projectId, 1)).hasSize(1);
         assertThat(validationService.evaluateEligibility(projectId, 1).eligible()).isTrue();
 

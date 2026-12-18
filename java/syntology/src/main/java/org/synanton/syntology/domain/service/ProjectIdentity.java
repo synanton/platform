@@ -30,7 +30,10 @@ final class ProjectIdentity {
     private static UUID uuidV5(String kind, String... parts) {
         try {
             MessageDigest digest = MessageDigest.getInstance("SHA-1");
-            digest.update(SYNANTON_NAMESPACE.toString().getBytes(StandardCharsets.US_ASCII));
+            digest.update(ByteBuffer.allocate(16)
+                    .putLong(SYNANTON_NAMESPACE.getMostSignificantBits())
+                    .putLong(SYNANTON_NAMESPACE.getLeastSignificantBits())
+                    .array());
             digest.update(kind.getBytes(StandardCharsets.UTF_8));
             for (String part : parts) {
                 byte[] bytes = part.getBytes(StandardCharsets.UTF_8);
