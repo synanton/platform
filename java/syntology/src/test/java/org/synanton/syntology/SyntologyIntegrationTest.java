@@ -1,6 +1,9 @@
 package org.synanton.syntology;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
+import org.synanton.syntology.domain.service.OntologyDigest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -12,7 +15,13 @@ import org.synanton.syntology.app.SyntologyApplication;
 import org.synanton.syntology.domain.port.out.MetadataRepository;
 
 import java.io.ByteArrayOutputStream;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.util.HashMap;
+import java.util.HexFormat;
+import java.util.List;
+import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
@@ -106,6 +115,113 @@ class SyntologyIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.conformant").value(false))
                 .andExpect(jsonPath("$.violations[0].code").value("domain_mismatch"));
+    }
+
+    @Test
+    void phase5RelationFixtureMatchesPinnedOntologyAndValidationContract() throws Exception {
+        ObjectMapper mapper = new ObjectMapper();
+        Path repoRoot = Path.of("../..").toAbsolutePath().normalize();
+        JsonNode manifest = mapper.readTree(Files.readString(
+                repoRoot.resolve("evaluation/phase5-relations-v1.json")));
+        Path fixturePath = repoRoot.resolve(manifest.get("fixture_file").asText());
+        String fixtureText = Files.readString(fixturePath);
+        assertThat(sha256(Files.readAllBytes(fixturePath)))
+                .isEqualTo(manifest.get("fixture_sha256").asText());
+        JsonNode ontology = manifest.get("ontology");
+        byte[] turtle = Files.readAllBytes(repoRoot.resolve(ontology.get("turtle_file").asText()));
+        assertThat(sha256(turtle)).isEqualTo(ontology.get("turtle_sha256").asText());
+        assertThat(OntologyDigest.releaseDigest("turtle", Map.of("content", turtle)))
+                .isEqualTo(ontology.get("release_digest").asText());
+
+        var seeded = metadataRepository.findByVersion("demo", ontology.get("version").asText()).orElseThrow();
+        assertThat(seeded.ontologyId()).isEqualTo(ontology.get("ontology_id").asText());
+        assertThat(seeded.releaseDigest()).isEqualTo(ontology.get("release_digest").asText());
+        assertThat(seeded.releaseId()).isNotBlank();
+
+        Map<String, JsonNode> mentions = new HashMap<>();
+        for (JsonNode mention : manifest.get("mentions")) {
+            mentions.put(mention.get("id").asText(), mention);
+            String surface = mention.get("surface_form").asText();
+            int start = mention.get("char_start").asInt();
+            int end = mention.get("char_end").asInt();
+            assertThat(fixtureText.substring(start, end)).isEqualTo(surface);
+        }
+        for (JsonNode candidate : manifest.get("positive_candidates")) {
+            mockMvc.perform(post("/api/v1/ontology/validate-relation")
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content(validationBody(mapper, candidate, mentions, ontology.get("version").asText())))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.conformant").value(true))
+                    .andExpect(jsonPath("$.violations").isEmpty());
+        }
+        for (JsonNode candidate : manifest.get("negative_candidates")) {
+            var response = mockMvc.perform(post("/api/v1/ontology/validate-relation")
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content(validationBody(mapper, candidate, mentions, ontology.get("version").asText())))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.conformant").value(false))
+                    .andReturn().getResponse().getContentAsString();
+            JsonNode body = mapper.readTree(response);
+            List<String> codes = new java.util.ArrayList<>();
+            body.get("violations").forEach(violation -> codes.add(violation.get("code").asText()));
+            assertThat(codes).contains(candidate.get("expected_code").asText());
+        }
+    }
+
+    @Test
+    void priorFiveE650PredictionCandidatesReplayAgainstPinnedOntology() throws Exception {
+        ObjectMapper mapper = new ObjectMapper();
+        Path repositoryRoot = Path.of("../..").toAbsolutePath().normalize();
+        JsonNode prediction = mapper.readTree(Files.readString(
+                        repositoryRoot.resolve("evaluation/llm-predictions.json")))
+                .get("e650-live-dense-v2");
+        Map<String, JsonNode> mentions = new HashMap<>();
+        for (JsonNode mention : prediction.get("preEntities")) {
+            mentions.put(mention.get("mentionId").asText(), mention);
+        }
+        Map<String, String> expectedByPredicate = Map.of(
+                "has_component", "unknown_predicate",
+                "performs_on", "unknown_predicate",
+                "verifies", "unknown_predicate",
+                "replaces", "unknown_predicate",
+                "tested_every", "domain_mismatch");
+        assertThat(prediction.get("relations")).hasSize(expectedByPredicate.size());
+        for (JsonNode relation : prediction.get("relations")) {
+            JsonNode subject = mentions.get(relation.get("subjectMentionId").asText());
+            JsonNode object = mentions.get(relation.get("objectMentionId").asText());
+            String predicate = relation.get("predicate").asText();
+            String response = mockMvc.perform(post("/api/v1/ontology/validate-relation")
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content(mapper.writeValueAsString(Map.of(
+                                    "subjectType", subject.get("proposedType").asText(),
+                                    "predicate", predicate,
+                                    "objectType", object.get("proposedType").asText(),
+                                    "ontologyVersion", "1.0.0"))))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.conformant").value(false))
+                    .andReturn().getResponse().getContentAsString();
+            List<String> codes = new java.util.ArrayList<>();
+            mapper.readTree(response).get("violations")
+                    .forEach(violation -> codes.add(violation.get("code").asText()));
+            assertThat(codes)
+                    .as("prior e650 candidate %s", predicate)
+                    .contains(expectedByPredicate.get(predicate));
+        }
+    }
+
+    private static String validationBody(ObjectMapper mapper, JsonNode candidate,
+                                         Map<String, JsonNode> mentions, String version) throws Exception {
+        JsonNode subject = mentions.get(candidate.get("subject").asText());
+        JsonNode object = mentions.get(candidate.get("object").asText());
+        return mapper.writeValueAsString(Map.of(
+                "subjectType", subject.get("proposed_type").asText(),
+                "predicate", candidate.get("predicate").asText(),
+                "objectType", object.get("proposed_type").asText(),
+                "ontologyVersion", version));
+    }
+
+    private static String sha256(byte[] bytes) throws Exception {
+        return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
     }
 
     @Test

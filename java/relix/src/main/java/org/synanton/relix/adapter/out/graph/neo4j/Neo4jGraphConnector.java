@@ -896,9 +896,9 @@ public class Neo4jGraphConnector implements GraphConnector, GraphReadPort, Graph
                 WHERE r.source_version_id = $version
                 OPTIONAL MATCH (xr:ExtractedRelation {tenant_id: $tenant, relation_id: r.relation_id})
                       -[:SUPPORTS]->(ev:RelationEvidence {tenant_id: $tenant})
-                WITH r, head(collect(ev)) AS ev
-                RETURN r.relation_id AS relation_id, r.subject_mention_id AS subject_mention_id,
-                       r.object_mention_id AS object_mention_id, r.predicate AS predicate,
+                WITH r, s, o, head(collect(ev)) AS ev
+                RETURN r.relation_id AS relation_id, s.mention_id AS subject_mention_id,
+                       o.mention_id AS object_mention_id, r.predicate AS predicate,
                        r.evidence_chunk_id AS evidence_chunk_id,
                        r.evidence_chunk_offset_start AS offset_start,
                        r.evidence_chunk_offset_end AS offset_end,

@@ -122,6 +122,25 @@ tags until the activation runbook pins digests.
 - `verify-demo.sh` requires UI routes `/synflux/`, `/api/v1/documents/`, and
   `/topology/`, plus the Workflow bundle. A stale UI image fails the check.
 
+## Relation-bearing Phase 5 fixture (#1092)
+
+Use `evaluation/corpus/phase5-relations-v1.txt` (SHA-256
+`a1f4863805f6eb2eff5a5ec0453485e367fdcf6953f61476957dd60e538c2f6c`) for the
+relation-bearing demo journey. It pins the `supply-chain` `1.0.0` ontology
+release contract from `evaluation/phase5-relations-v1.json`: TTL SHA-256
+`14475ccbfbdea2d810dcc738c8b20dd78a5f068c7fa0d7c377d6e9f6a4aab23a` and release
+digest `e3b325b454f77d6d7ec863f56fdb0e1a37e56209b3987efa440af013367e2af5`.
+Before recording a demo run, capture the deployment's immutable active release
+ID and confirm it has the same ontology ID/version/digest:
+
+```bash
+curl -fsS -H "Authorization: Bearer $TOKEN" \
+  "$SYNTOLOGY_URL/v1/tenants/$TENANT/active-ontology-version?ontologyId=supply-chain"
+```
+
+See [docs/acceptance/phase5-relation-fixture-1092.md](../../docs/acceptance/phase5-relation-fixture-1092.md)
+for the prior rejection diagnosis and validation/promotion/graph evidence.
+
 ## Next steps & roadmap
 See [docs/planning/vertical-slice-execution.md](../../docs/planning/vertical-slice-execution.md)
 for the P0–P3 priorities, the Demo / Architecture / Operationally-Complete status
