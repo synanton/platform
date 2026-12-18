@@ -35,9 +35,10 @@ class ProjectOpenApiContractTest {
                 .contains("operationId: createOntologyDraftForExisting")
                 .contains("operationId: getOntologyDraft")
                 .contains("operationId: updateOntologyDraft")
+                .contains("operationId: importOntologyDraft")
                 .contains("enum: [datatype, minCount, maxCount, allowedValue]")
+                .contains("enum: [turtle, hcl]")
                 .doesNotContain("operationId: publishOntologyDraft")
-                .doesNotContain("operationId: importOntologyDraft")
                 .doesNotContain("AuthorizationError")
                 .doesNotContain("activateProject")
                 .doesNotContain("setDefaultBinding");
