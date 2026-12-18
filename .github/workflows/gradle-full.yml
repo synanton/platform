@@ -60,7 +60,7 @@ jobs:
           set -o pipefail
           LOG="${RUNNER_TEMP:-/tmp}/gradle-full.log"
           set +e
-          ./gradlew clean buildAll \
+          ./gradlew buildAll \
             -PskipUi \
             --configuration-cache \
             -x :java:content-cache-postgres:test \

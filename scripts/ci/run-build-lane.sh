@@ -14,7 +14,7 @@ LOG="${RUNNER_TEMP:-/tmp}/gradle-${LANE}.log"
 cd "$ROOT"
 
 set +e
-./gradlew clean $tasks \
+./gradlew $tasks \
   -PskipUi \
   --configuration-cache \
   --max-workers="$workers" \
