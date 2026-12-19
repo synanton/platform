@@ -10,13 +10,18 @@ import org.synanton.synflux.config.ExtractionEngineProperties;
 class ExtractionEnginesTest {
 
     private static ExtractionEngineProperties props(String captureDir, Boolean enabled) {
-        return props(captureDir, enabled, null);
+        return props(captureDir, enabled, null, null);
     }
 
     private static ExtractionEngineProperties props(String captureDir, Boolean enabled,
                                                     String environment) {
+        return props(captureDir, enabled, environment, "synthetic");
+    }
+
+    private static ExtractionEngineProperties props(String captureDir, Boolean enabled,
+                                                    String environment, String dataClass) {
         return new ExtractionEngineProperties("llm", "http://localhost:8000/v1",
-                "qwen3-extraction", 120, 2048, captureDir, enabled, environment);
+                "qwen3-extraction", 120, 2048, captureDir, enabled, environment, dataClass);
     }
 
     @Test
@@ -40,13 +45,14 @@ class ExtractionEnginesTest {
         org.assertj.core.api.Assertions.assertThatThrownBy(() -> ExtractionEngines.create(
                         ExtractionProvider.LLM, props("/tmp/capture", true, "production")))
                 .isInstanceOf(IllegalStateException.class)
-                .hasMessageContaining("disabled in production");
+                .hasMessageContaining("capture disabled")
+                .hasMessageContaining("PRODUCTION");
     }
 
     @Test
-    void enabledCaptureWithAPathIsExposed() {
+    void enabledCaptureWithAPathIsExposedOnlyUnderSyntheticDevPolicy() {
         LlmExtractionAdapter adapter = (LlmExtractionAdapter) ExtractionEngines.create(
-                ExtractionProvider.LLM, props("/tmp/capture", true));
+                ExtractionProvider.LLM, props("/tmp/capture", true, "development", "synthetic"));
 
         assertThat(adapter.captureDirectory()).contains(Path.of("/tmp/capture"));
     }
