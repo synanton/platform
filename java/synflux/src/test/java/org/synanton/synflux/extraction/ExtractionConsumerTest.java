@@ -1,5 +1,7 @@
 package org.synanton.synflux.extraction;
 
+import org.junit.jupiter.api.parallel.ResourceLock;
+
 import org.synanton.synflux.SynfluxCassandraTestSupport;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
@@ -72,6 +74,7 @@ import org.synanton.synflux.extraction.provider.ResolvedExtractionAdapter;
 import org.testcontainers.cassandra.CassandraContainer;
 import org.testcontainers.utility.DockerImageName;
 
+@ResourceLock("shared-test-databases")
 class ExtractionConsumerTest {
 
     private static final String CONNECTOR = "upload";

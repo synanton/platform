@@ -1,5 +1,7 @@
 package org.synanton.synflux.resolution;
 
+import org.junit.jupiter.api.parallel.ResourceLock;
+
 import org.synanton.synflux.SynfluxCassandraTestSupport;
 import com.datastax.oss.driver.api.core.CqlSession;
 import com.datastax.oss.driver.api.core.cql.Row;
@@ -42,6 +44,7 @@ import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+@ResourceLock("shared-test-databases")
 class RelationPromotionProducerTest {
 
     private static final String TENANT = "tenant-producer-ownership";

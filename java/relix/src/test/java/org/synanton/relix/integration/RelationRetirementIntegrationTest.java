@@ -1,5 +1,7 @@
 package org.synanton.relix.integration;
 
+import org.junit.jupiter.api.parallel.ResourceLock;
+
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -10,12 +12,9 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.neo4j.driver.AuthTokens;
-import org.neo4j.driver.Driver;
-import org.neo4j.driver.GraphDatabase;
+import org.synanton.relix.RelixNeo4jTestSupport;
 import org.synanton.common.resolution.CanonicalRelation;
 import org.synanton.common.resolution.GraphIdentity;
 import org.synanton.common.resolution.PromotionResult;
@@ -27,8 +26,6 @@ import org.synanton.relix.graph.PromotionIds;
 import org.synanton.relix.graph.RelixCanonicalRelationPromoter;
 import org.synanton.relix.identity.GraphIdentityResolver;
 import org.synanton.relix.identity.SourceGenerationAuthority;
-import org.testcontainers.containers.Neo4jContainer;
-import org.testcontainers.utility.DockerImageName;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
@@ -37,30 +34,17 @@ import static org.mockito.Mockito.when;
 /**
  * #655 acceptance matrix for evidence retirement and derived assertion state.
  */
+@ResourceLock("shared-test-databases")
 class RelationRetirementIntegrationTest {
 
-    private static Neo4jContainer<?> neo4j;
-    private static Driver driver;
     private static DriverCypherExecutor cypher;
     private static Neo4jGraphConnector graph;
 
     @BeforeAll
     static void startNeo4j() {
-        neo4j = new Neo4jContainer<>(DockerImageName.parse("neo4j:5.26.32")).withoutAuthentication();
-        neo4j.start();
-        driver = GraphDatabase.driver(neo4j.getBoltUrl(), AuthTokens.none());
-        cypher = new DriverCypherExecutor(driver, "neo4j");
+        cypher = RelixNeo4jTestSupport.cypher();
+        RelixNeo4jTestSupport.reset();
         graph = new Neo4jGraphConnector(null, cypher);
-    }
-
-    @AfterAll
-    static void stopNeo4j() {
-        if (driver != null) {
-            driver.close();
-        }
-        if (neo4j != null) {
-            neo4j.stop();
-        }
     }
 
     @Test

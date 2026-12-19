@@ -12,6 +12,9 @@
 - `check-no-platform-document-extraction.sh` is the configuration-cache-safe version of
   the root Tika boundary check.
 - Measurements and dominant-cost analysis: [docs/ci/performance.md](../../docs/ci/performance.md).
+- Testcontainers lifecycle reuse evidence and the fixture guard:
+  [docs/ci/testcontainers-lifecycle.md](../../docs/ci/testcontainers-lifecycle.md) and
+  `check-testcontainer-fixtures.sh`.
 
 ## Docker leak check
 

@@ -1,14 +1,15 @@
 package org.synanton.synflux;
 
+import org.junit.jupiter.api.parallel.ResourceLock;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.ApplicationContext;
 import org.synanton.common.tenant.TenantContextFilter;
-import org.testcontainers.containers.CassandraContainer;
-import org.testcontainers.utility.DockerImageName;
 
+import java.net.InetSocketAddress;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -40,13 +41,11 @@ import static org.assertj.core.api.Assertions.assertThat;
         "SYNFLUX_CONTENT_CACHE_ROOT=/tmp/synflux-filter-test-cc",
         "EXTRACTION_CLIENT_ENABLED=false",
 })
+@ResourceLock("shared-test-databases")
 class TenantFilterRegistrationTest {
 
     static final String FIXTURE_ROOT = "/tmp/synflux-filter-test-fixtures";
     static final String CONTENT_CACHE_ROOT = "/tmp/synflux-filter-test-cc";
-
-    static final CassandraContainer CASSANDRA =
-            new CassandraContainer(DockerImageName.parse("cassandra:4.1"));
 
     static {
         // Static init runs before the Spring test context loads: the boot's
@@ -57,9 +56,9 @@ class TenantFilterRegistrationTest {
         } catch (Exception e) {
             throw new IllegalStateException("could not prepare test directories", e);
         }
-        CASSANDRA.start();
-        System.setProperty("CASSANDRA_CONTACT_POINTS", CASSANDRA.getHost());
-        System.setProperty("CASSANDRA_PORT", String.valueOf(CASSANDRA.getMappedPort(9042)));
+        InetSocketAddress contact = SynfluxCassandraTestSupport.contactPoint();
+        System.setProperty("CASSANDRA_CONTACT_POINTS", contact.getHostString());
+        System.setProperty("CASSANDRA_PORT", String.valueOf(contact.getPort()));
         System.setProperty("CASSANDRA_LOCAL_DC", "datacenter1");
     }
 

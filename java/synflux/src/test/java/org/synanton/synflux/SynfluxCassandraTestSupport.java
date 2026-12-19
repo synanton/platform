@@ -14,9 +14,7 @@ import java.util.List;
  * <p>One container and one migration install per test task. Data is truncated
  * before each migrated class. This requires sequential class execution; the
  * synflux test task pins one fork and disables JUnit parallel execution.
- *
- * <p>{@code TenantFilterRegistrationTest} intentionally remains on its own
- * Spring-specific Cassandra lifecycle.
+ * Spring context tests share the same container through {@link #contactPoint()}.
  */
 public final class SynfluxCassandraTestSupport {
 
@@ -31,28 +29,43 @@ public final class SynfluxCassandraTestSupport {
 
     public static synchronized CqlSession session() {
         if (session == null) {
-            CASSANDRA.start();
-            contact = new InetSocketAddress(CASSANDRA.getHost(), CASSANDRA.getMappedPort(9042));
-            try (CqlSession admin = CqlSession.builder()
+            try {
+                CASSANDRA.start();
+                contact = new InetSocketAddress(CASSANDRA.getHost(), CASSANDRA.getMappedPort(9042));
+                try (CqlSession admin = CqlSession.builder()
+                        .addContactPoint(contact)
+                        .withLocalDatacenter("datacenter1")
+                        .build()) {
+                    admin.execute("CREATE KEYSPACE IF NOT EXISTS ingestion_cache WITH replication = "
+                        + "{'class':'SimpleStrategy','replication_factor':1}");
+                }
+                CqlSession initialised = CqlSession.builder()
                     .addContactPoint(contact)
                     .withLocalDatacenter("datacenter1")
-                    .build()) {
-                admin.execute("CREATE KEYSPACE IF NOT EXISTS ingestion_cache WITH replication = "
-                    + "{'class':'SimpleStrategy','replication_factor':1}");
+                    .withKeyspace("ingestion_cache")
+                    .build();
+                try {
+                    SchemaInstaller.install(initialised);
+                } catch (RuntimeException e) {
+                    initialised.close();
+                    throw e;
+                }
+                session = initialised;
+                installShutdownHook();
+            } catch (RuntimeException failure) {
+                if (session != null) {
+                    session.close();
+                    session = null;
+                }
+                try {
+                    if (CASSANDRA.isRunning()) {
+                        CASSANDRA.stop();
+                    }
+                } catch (RuntimeException ignored) {
+                    // Preserve the original startup failure for diagnostics.
+                }
+                throw failure;
             }
-            CqlSession initialised = CqlSession.builder()
-                .addContactPoint(contact)
-                .withLocalDatacenter("datacenter1")
-                .withKeyspace("ingestion_cache")
-                .build();
-            try {
-                SchemaInstaller.install(initialised);
-            } catch (RuntimeException e) {
-                initialised.close();
-                throw e;
-            }
-            session = initialised;
-            installShutdownHook();
         }
         return session;
     }
@@ -64,6 +77,12 @@ public final class SynfluxCassandraTestSupport {
             .withLocalDatacenter("datacenter1")
             .withKeyspace("ingestion_cache")
             .build();
+    }
+
+    /** Contact point of the shared Cassandra container, starting it if needed. */
+    public static synchronized InetSocketAddress contactPoint() {
+        session();
+        return contact;
     }
 
     public static synchronized void reset() {

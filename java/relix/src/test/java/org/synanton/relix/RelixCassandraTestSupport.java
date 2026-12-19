@@ -28,28 +28,43 @@ public final class RelixCassandraTestSupport {
 
     public static synchronized CqlSession session() {
         if (session == null) {
-            CASSANDRA.start();
-            contact = new InetSocketAddress(CASSANDRA.getHost(), CASSANDRA.getMappedPort(9042));
-            try (CqlSession admin = CqlSession.builder()
+            try {
+                CASSANDRA.start();
+                contact = new InetSocketAddress(CASSANDRA.getHost(), CASSANDRA.getMappedPort(9042));
+                try (CqlSession admin = CqlSession.builder()
+                        .addContactPoint(contact)
+                        .withLocalDatacenter("datacenter1")
+                        .build()) {
+                    admin.execute("CREATE KEYSPACE IF NOT EXISTS ingestion_cache WITH replication = "
+                        + "{'class':'SimpleStrategy','replication_factor':1}");
+                }
+                CqlSession initialised = CqlSession.builder()
                     .addContactPoint(contact)
                     .withLocalDatacenter("datacenter1")
-                    .build()) {
-                admin.execute("CREATE KEYSPACE IF NOT EXISTS ingestion_cache WITH replication = "
-                    + "{'class':'SimpleStrategy','replication_factor':1}");
+                    .withKeyspace("ingestion_cache")
+                    .build();
+                try {
+                    SchemaInstaller.install(initialised);
+                } catch (RuntimeException e) {
+                    initialised.close();
+                    throw e;
+                }
+                session = initialised;
+                installShutdownHook();
+            } catch (RuntimeException failure) {
+                if (session != null) {
+                    session.close();
+                    session = null;
+                }
+                try {
+                    if (CASSANDRA.isRunning()) {
+                        CASSANDRA.stop();
+                    }
+                } catch (RuntimeException ignored) {
+                    // Preserve the original startup failure for diagnostics.
+                }
+                throw failure;
             }
-            CqlSession initialised = CqlSession.builder()
-                .addContactPoint(contact)
-                .withLocalDatacenter("datacenter1")
-                .withKeyspace("ingestion_cache")
-                .build();
-            try {
-                SchemaInstaller.install(initialised);
-            } catch (RuntimeException e) {
-                initialised.close();
-                throw e;
-            }
-            session = initialised;
-            installShutdownHook();
         }
         return session;
     }

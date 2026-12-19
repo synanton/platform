@@ -1,5 +1,7 @@
 package org.synanton.synflux.extraction.cache;
 
+import org.junit.jupiter.api.parallel.ResourceLock;
+
 import org.synanton.synflux.SynfluxCassandraTestSupport;
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -26,6 +28,7 @@ import org.synanton.ingestioncache.quarantine.QuarantineStore;
 import org.testcontainers.cassandra.CassandraContainer;
 import org.testcontainers.utility.DockerImageName;
 
+@ResourceLock("shared-test-databases")
 class ExtractionCacheServiceTest {
 
     private static CqlSession session;

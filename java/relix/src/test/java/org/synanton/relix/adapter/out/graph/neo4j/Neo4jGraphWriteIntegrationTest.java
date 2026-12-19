@@ -1,5 +1,7 @@
 package org.synanton.relix.adapter.out.graph.neo4j;
 
+import org.junit.jupiter.api.parallel.ResourceLock;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
@@ -16,13 +18,11 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.function.IntFunction;
 import org.jgrapht.graph.DirectedMultigraph;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.neo4j.driver.AuthTokens;
 import org.neo4j.driver.Driver;
-import org.neo4j.driver.GraphDatabase;
 import org.neo4j.driver.Session;
+import org.synanton.relix.RelixNeo4jTestSupport;
 import org.synanton.relix.graph.ExtractedMention;
 import org.synanton.relix.graph.ExtractedRelation;
 import org.synanton.relix.index.EntityIndex;
@@ -36,35 +36,22 @@ import org.synanton.common.resolution.PromotionResult;
 import org.synanton.common.resolution.ResolutionDecision;
 import org.synanton.common.resolution.ResolutionOutcome;
 import org.synanton.common.resolution.ResolutionKey;
-import org.testcontainers.containers.Neo4jContainer;
-import org.testcontainers.utility.DockerImageName;
 
 /** Real Neo4j persistence/idempotency test for the isolated extracted-mention graph. */
+@ResourceLock("shared-test-databases")
 class Neo4jGraphWriteIntegrationTest {
 
     private static final String TENANT = "tenant-graph-write";
-    private static Neo4jContainer<?> neo4j;
     private static Driver driver;
     private static CypherExecutor cypher;
     private static Neo4jGraphConnector connector;
 
     @BeforeAll
     static void startNeo4j() {
-        neo4j = new Neo4jContainer<>(DockerImageName.parse("neo4j:5.26")).withoutAuthentication();
-        neo4j.start();
-        driver = GraphDatabase.driver(neo4j.getBoltUrl(), AuthTokens.none());
+        driver = RelixNeo4jTestSupport.driver();
+        RelixNeo4jTestSupport.reset();
         cypher = new SessionCypher(driver);
         connector = new Neo4jGraphConnector(mock(GraphLoader.class), cypher);
-    }
-
-    @AfterAll
-    static void stopNeo4j() {
-        if (driver != null) {
-            driver.close();
-        }
-        if (neo4j != null) {
-            neo4j.stop();
-        }
     }
 
     @Test

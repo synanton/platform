@@ -1,12 +1,11 @@
 package org.synanton.relix.adapter.out.metadata;
 
-import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.parallel.ResourceLock;
+
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.neo4j.driver.AuthTokens;
-import org.neo4j.driver.Driver;
-import org.neo4j.driver.GraphDatabase;
 import org.synanton.common.resolution.GraphIdentity;
+import org.synanton.relix.RelixNeo4jTestSupport;
 import org.synanton.relix.adapter.out.graph.neo4j.DriverCypherExecutor;
 import org.synanton.relix.identity.CanonicalGraphMetadata;
 import org.synanton.relix.identity.CanonicalGraphMetadataBootstrap;
@@ -18,8 +17,6 @@ import org.synanton.relix.identity.SourceFenceAdvance;
 import org.synanton.relix.identity.SourceFenceKey;
 import org.synanton.relix.syntology.ActiveOntologyVersion;
 import org.synanton.relix.syntology.SyntologyActiveVersionClient;
-import org.testcontainers.containers.Neo4jContainer;
-import org.testcontainers.utility.DockerImageName;
 
 import java.time.Clock;
 import java.time.Instant;
@@ -36,31 +33,18 @@ import java.util.concurrent.TimeUnit;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+@ResourceLock("shared-test-databases")
 class Neo4jCanonicalGraphMetadataIntegrationTest {
 
     private static final Instant NOW = Instant.parse("2026-11-12T00:00:00Z");
-    private static Neo4jContainer<?> neo4j;
-    private static Driver driver;
     private static DriverCypherExecutor cypher;
     private static Neo4jCanonicalGraphMetadataStore store;
 
     @BeforeAll
     static void startNeo4j() {
-        neo4j = new Neo4jContainer<>(DockerImageName.parse("neo4j:5.26")).withoutAuthentication();
-        neo4j.start();
-        driver = GraphDatabase.driver(neo4j.getBoltUrl(), AuthTokens.none());
-        cypher = new DriverCypherExecutor(driver, "neo4j");
+        cypher = RelixNeo4jTestSupport.cypher();
+        RelixNeo4jTestSupport.reset();
         store = new Neo4jCanonicalGraphMetadataStore(cypher);
-    }
-
-    @AfterAll
-    static void stopNeo4j() {
-        if (driver != null) {
-            driver.close();
-        }
-        if (neo4j != null) {
-            neo4j.stop();
-        }
     }
 
     @Test
