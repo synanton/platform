@@ -32,10 +32,10 @@ dispositions below for the completed items.
 | Issue | Current status | Evidence |
 |---|---|---|
 | [#947](https://github.com/synanton/platform/issues/947) | **Completed; closed** | PR #1103 (`2bd8fdcb`) migrates P1/A2/A4 evidence consumers to pinned canonical SCEP payloads (`content_extractor` `c58a097`) with a canonical/legacy compatibility mapper and frozen comparison reference. P1 digest, A2 mappings, and A4 baseline/A4.1 inspection outputs remain verified; see [`p1a2a4-canonical-evidence-migration.md`](../content-extraction-plane/p1a2a4-canonical-evidence-migration.md). |
-| [#948](https://github.com/synanton/platform/issues/948) | **Open — residual test-helper cleanup** | Production sources now contain no parser implementation; PDFBox is `testImplementation` only. Legacy parser/evidence helpers moved to test scope under #947; remaining work is final helper disposition/removal and boundary documentation. |
-| [#949](https://github.com/synanton/platform/issues/949) | **Open** | Final guardrail still needs to cover PDFBox/Markdown as well as Tika across production source sets and maintain an explicit shrinking allowlist. |
+| [#948](https://github.com/synanton/platform/issues/948) | **Completed; closes with PR #1105** | Removed the unused test-scoped legacy parser/adapters and the final PDFBox dependency; `EvidenceBinder`/digest/resolver remain test-only evaluation helpers. Boundary docs and `checkNoPlatformDocumentExtraction` updated. |
+| [#949](https://github.com/synanton/platform/issues/949) | **Completed; closes with PR #1105** | `checkNoPlatformDocumentExtraction` now rejects production Tika/PDFBox/OpenDataLoader imports and dependencies, legacy parser classes/imports, and production `document/adapter` implementations. The grandfathered allowlist is empty and documented. |
 
-Merged-main verification: full `:java:synflux:test` passes, `scripts/ci/check-no-platform-document-extraction.sh` passes, and production grep finds no legacy parser/evidence helper or PDFBox reference. Frozen evaluation artifacts were not changed.
+Merged-main verification (updated through PR #1105): full `:java:synflux:test` passes, the strengthened `scripts/ci/check-no-platform-document-extraction.sh` passes, A4 baseline/A4.1 frozen outputs remain byte-identical, and production grep finds no legacy parser/evidence helper or PDFBox/Tika/OpenDataLoader dependency. Frozen evaluation artifacts were not changed.
 
 ## Baseline evidence
 

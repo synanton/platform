@@ -9,8 +9,11 @@
   and logging; `summarize-gradle-log.sh` reports executed/from-cache/up-to-date counts.
 - `start-ydb.sh` / `stop-ydb.sh` launch the pinned `ydb-local-config.yaml` fixture for
   YDB-backed lanes without a post-start restart.
-- `check-no-platform-document-extraction.sh` is the configuration-cache-safe version of
-  the root Tika boundary check.
+- `check-no-platform-document-extraction.sh` is the configuration-cache-safe production
+  parser boundary check: it rejects Tika/PDFBox/OpenDataLoader dependencies, legacy source
+  adapter/parser classes, and production `document/adapter` implementations. The legacy
+  parser allowlist is empty after #948; test/evaluation compatibility code stays outside
+  `src/main`.
 - Measurements and dominant-cost analysis: [docs/ci/performance.md](../../docs/ci/performance.md).
 - Testcontainers lifecycle reuse evidence and the fixture guard:
   [docs/ci/testcontainers-lifecycle.md](../../docs/ci/testcontainers-lifecycle.md) and
