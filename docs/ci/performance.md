@@ -237,3 +237,74 @@ a new five-run median after merge). Lane times: `relix` 3m30s, `core` 3m04s,
 `synflux` 2m57s, `synquest` 2m31s, `storage-cassandra` 2m29s, `ydb` 2m24s,
 `ingestion` 2m14s; aggregate gate 8s; `Replica Read Parity` 59s. Relix remains the
 longest lane, but the lanes are now clustered within roughly 2m14s-3m30s.
+
+## Post-schema-install baseline (#1101)
+
+Five comparable runs of `gradle-build.yml` on merged `main` commit
+`2b0ffa00dc5fea263b774ae99392bb1e12affddb` (run `50462971419`, attempts 1-5, all
+green):
+
+| Attempt | Workflow total (s) | Critical lane | Critical lane (s) |
+|---|---:|---|---:|
+| [1](https://github.com/synanton/platform/actions/runs/50462971419/attempts/1) | 268 | relix | 246 |
+| [2](https://github.com/synanton/platform/actions/runs/50462971419/attempts/2) | 213 | synquest / relix tied | 193 |
+| [3](https://github.com/synanton/platform/actions/runs/50462971419/attempts/3) | 247 | relix | 226 |
+| [4](https://github.com/synanton/platform/actions/runs/50462971419/attempts/4) | 240 | relix | 219 |
+| [5](https://github.com/synanton/platform/actions/runs/50462971419/attempts/5) | 242 | core | 212 |
+| **Median** | **242** | **distributed** | — |
+| **P90 (nearest-rank)** | **268** | — | — |
+| **Mean** | **242** | — | — |
+
+Workflow median improved from **371s to 242s (-34.8%)** versus the post-#1098
+baseline; P90 improved from **381s to 268s (-29.7%)**.
+
+Lane durations (seconds, overlapping jobs):
+
+| Lane | Median | P90 | Runs at critical path |
+|---|---:|---:|---:|
+| `relix` | 219 | 246 | 3 |
+| `ydb` | 192 | 204 | 0 |
+| `core` | 189 | 234 | 1 |
+| `synquest` | 189 | 213 | 1 |
+| `synflux` | 183 | 224 | 0 |
+| `storage-cassandra` | 158 | 172 | 0 |
+| `ingestion` | 149 | 166 | 0 |
+
+The critical path is now distributed across `relix`, `synquest`, and `core`,
+with a 22-30s gap between the longest lane and workflow completion (runner
+scheduling + aggregate gate). All five runs passed every lane and every
+live-service integration test; schema-inventory and full module suites from the
+optimization verification remain green. Attempt 5 task totals: 900 invocations,
+436 executed, 200 from build cache, 138 up-to-date, 115 no-source, 11 skipped,
+0 failed.
+
+### Scheduler verification
+
+The `SchemaInstaller` change was reviewed against the operational failure modes
+requested by #1101:
+
+- **Cross-table dependencies:** the migration set has one non-table prerequisite,
+  `CREATE KEYSPACE` (executed synchronously before table chains). Every remaining
+  statement touches exactly one table; `CREATE TABLE`/`ALTER TABLE` order is
+  preserved within that table's chain, and independent tables have no ordering
+  dependency. No cross-table dependency defect was found.
+- **DDL warnings/failures:** per-statement failures retain the prior
+  `executeLogged` warn-and-continue behavior; unexpected runtime failures are
+  propagated after worker join. On the five fresh CI runs, the inspected Relix
+  job emitted **0** `CQL statement failed` warnings, all schema-inventory
+  assertions passed, and no missing tables/columns were found.
+- **Worker shutdown and hangs:** the executor is shut down in `finally`
+  (`shutdownNow()`), an interrupted caller restores the interrupt flag and
+  throws, and all five CI runs completed without hung schema workers or failed
+  tasks.
+- **Coverage:** all five runs executed the existing live Cassandra/Neo4j/YDB
+  integration suites; no tests, assertions, or service dependencies were removed.
+
+### Recommendation
+
+No single lane dominates enough to justify another immediate speculative
+optimization. The common remaining overhead is configuration-cache cold
+calculation (~41s observed per lane, with cache entries stored but not reused by
+Gradle in CI); that is the next candidate to investigate only with a focused
+reproducible experiment. Keep the distributed ~2.5-4.5 minute baseline and all
+live-service tests intact until that experiment has evidence.
