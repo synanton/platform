@@ -62,6 +62,26 @@ each, sequential class execution unchanged):
 - Test execution excluding infrastructure remains responsible for only seconds of
   method time; startup/readiness still dominates the remaining lane duration.
 
+### CI evidence (PR #1098 run `50454557278`)
+
+All checks passed. The `Java CI with Gradle` workflow completed in **5m31s (331s)**,
+compared with the PR #1097 post-CI-run samples of 508-619s and the main baseline
+median of 982s.
+
+| Lane | PR #1097 CI range | PR #1098 CI |
+|---|---:|---:|
+| `synflux` | 8m12-8m36 | **4m48s** |
+| `relix` | 6m34-7m29 | **5m05s** |
+| `synquest` | 5m12-5m47 | 5m08s |
+| `storage-cassandra` | 4m30-4m55 | 5m02s |
+| `ingestion` | 4m18-4m48 | 4m57s |
+| `core` | 3m22-3m25 | 3m41s |
+| `ydb` | 2m48-3m20 | 2m44s |
+| `Build All Modules` gate | 6-8s | 7s |
+
+The former critical-path lanes (`synflux`, `relix`) are no longer the sole
+bottleneck; the remaining lanes are now clustered around ~5 minutes on fresh runners.
+
 ## Compatibility and cleanup
 
 - No assertions were removed or weakened; live Cassandra/Neo4j integration tests
