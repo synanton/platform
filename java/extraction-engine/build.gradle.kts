@@ -11,6 +11,7 @@ dependencies {
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)
     testImplementation(libs.assertj.core)
+    testImplementation(project(":java:extraction-compiler"))
 }
 
 tasks.test {

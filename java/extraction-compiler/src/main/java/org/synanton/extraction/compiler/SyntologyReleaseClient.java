@@ -17,7 +17,7 @@ import java.util.Objects;
  * Read-only production API client. The compiler never reads Syntology's database or Jena store
  * directly.
  */
-public final class SyntologyReleaseClient {
+public final class SyntologyReleaseClient implements SchemaCompiler.ReleaseResolver {
     private final URI baseUri;
     private final String tenantId;
     private final String token;
@@ -37,6 +37,7 @@ public final class SyntologyReleaseClient {
     }
 
     /** Immutable lookup by releaseId; never consults the active-ontology alias. */
+    @Override
     public ReleaseIdentity resolveRelease(String releaseId) {
         JsonNode body = get("/v1/tenants/" + path(tenantId)
             + "/ontology-releases/" + path(require(releaseId, "releaseId")));

@@ -31,6 +31,7 @@ import org.synanton.extraction.engine.capture.CaptureStore;
 import org.synanton.extraction.engine.capture.FileSystemCaptureStore;
 import org.synanton.extraction.engine.ExtractionEngineAdapter;
 import org.synanton.extraction.engine.contract.CompiledExtractionContract;
+import org.synanton.extraction.engine.contract.ExtractionSchemaArtifact;
 import org.synanton.llm.CompletionRequest;
 import org.synanton.llm.CompletionResponse;
 import org.synanton.llm.LlmClient;
@@ -109,6 +110,7 @@ public final class LlmExtractionAdapter implements ExtractionEngineAdapter {
     private final String endpoint;
     private final LlmClient llmClient;
     private final CompiledExtractionContract contract;
+    private final ExtractionSchemaArtifact schemaArtifact;
     private final String model;
     private final Duration timeout;
     private final int maxTokens;
@@ -174,7 +176,8 @@ public final class LlmExtractionAdapter implements ExtractionEngineAdapter {
      */
     public LlmExtractionAdapter(LlmClient llmClient, String model, int maxTokens,
                                 CaptureStore captureStore, String promptVersion) {
-        this(llmClient, model, maxTokens, captureStore, promptVersion, null);
+        this(llmClient, model, maxTokens, captureStore, promptVersion,
+                (CompiledExtractionContract) null);
     }
 
     public LlmExtractionAdapter(LlmClient llmClient, String model, int maxTokens,
@@ -187,6 +190,33 @@ public final class LlmExtractionAdapter implements ExtractionEngineAdapter {
         this.endpoint = null;
         this.llmClient = llmClient;
         this.contract = contract;
+        this.schemaArtifact = null;
+        this.model = model == null || model.isBlank() ? "qwen3-extraction" : model;
+        this.timeout = Duration.ofSeconds(120);
+        this.maxTokens = Math.max(1, maxTokens);
+        this.captureStore = captureStore;
+        this.promptVersion = normalizePromptVersion(promptVersion);
+        this.promptTemplate = loadPrompt(this.promptVersion);
+    }
+
+    /**
+     * Gateway-backed constructor using a verified compiled schema artifact. The artifact is the
+     * only vocabulary source for this adapter; no unversioned fallback is available on this path.
+     */
+    public LlmExtractionAdapter(LlmClient llmClient, String model, int maxTokens,
+                                CaptureStore captureStore, String promptVersion,
+                                ExtractionSchemaArtifact schemaArtifact) {
+        if (llmClient == null) {
+            throw new IllegalArgumentException("LLM client is required");
+        }
+        if (schemaArtifact == null) {
+            throw new IllegalArgumentException("compiled schema artifact is required");
+        }
+        this.client = null;
+        this.endpoint = null;
+        this.llmClient = llmClient;
+        this.contract = null;
+        this.schemaArtifact = schemaArtifact;
         this.model = model == null || model.isBlank() ? "qwen3-extraction" : model;
         this.timeout = Duration.ofSeconds(120);
         this.maxTokens = Math.max(1, maxTokens);
@@ -205,6 +235,7 @@ public final class LlmExtractionAdapter implements ExtractionEngineAdapter {
         this.endpoint = endpoint.endsWith("/") ? endpoint.substring(0, endpoint.length() - 1) : endpoint;
         this.llmClient = null;
         this.contract = null;
+        this.schemaArtifact = null;
         this.model = model == null || model.isBlank() ? "qwen3-extraction" : model;
         this.timeout = timeout == null ? Duration.ofSeconds(120) : timeout;
         this.maxTokens = Math.max(1, maxTokens);
@@ -238,7 +269,7 @@ public final class LlmExtractionAdapter implements ExtractionEngineAdapter {
         String compiled = buildPrompt(context);
         return java.util.Optional.of(ExtractionCacheKey.forRequest(
                 context.tenantId(), sourceVersion, segment.text(),
-                PromptDigest.digest(compiled), null, model, null, 0.0, 1.0, null));
+                PromptDigest.digest(compiled), schemaDigest(), model, null, 0.0, 1.0, null));
     }
 
     @Override
@@ -262,7 +293,7 @@ public final class LlmExtractionAdapter implements ExtractionEngineAdapter {
             }
         }
         LlmProvenance provenance = new LlmProvenance(
-                PROMPT_VERSION, compiledDigest, renderedDigest, null, null,
+                PROMPT_VERSION, compiledDigest, renderedDigest, schemaVersion(), schemaDigest(),
                 call.usage().finishReason(), call.requestId(), call.executionId());
         String content = call.content();
         JsonlParseResult parsed = JSONL_PARSER.parse(content, call.usage().finishReason());
@@ -363,8 +394,14 @@ public final class LlmExtractionAdapter implements ExtractionEngineAdapter {
         if (type.isEmpty()) {
             type = "Concept";
         }
-        java.util.Set<String> allowedEntityTypes = contract == null
-                ? context.allowedEntityTypes() : contract.entityIds();
+        java.util.Set<String> allowedEntityTypes;
+        if (schemaArtifact != null) {
+            allowedEntityTypes = schemaArtifact.entityTypes();
+        } else if (contract != null) {
+            allowedEntityTypes = contract.entityIds();
+        } else {
+            allowedEntityTypes = context.allowedEntityTypes();
+        }
         if (!allowedEntityTypes.isEmpty() && !allowedEntityTypes.contains(type)) {
             quarantine(quarantined, lineNumber, raw, JsonlFailureReason.UNKNOWN_ENTITY_TYPE, type);
             return;
@@ -386,7 +423,15 @@ public final class LlmExtractionAdapter implements ExtractionEngineAdapter {
             return;
         }
         CompiledExtractionContract.RelationType definition = null;
-        if (contract != null) {
+        ExtractionSchemaArtifact.PropertyDefinition schemaDefinition = null;
+        if (schemaArtifact != null) {
+            schemaDefinition = schemaArtifact.properties().get(rawPredicate);
+            if (schemaDefinition == null || !"object".equals(schemaDefinition.kind())) {
+                quarantine(quarantined, lineNumber, raw,
+                    JsonlFailureReason.UNKNOWN_PREDICATE, rawPredicate);
+                return;
+            }
+        } else if (contract != null) {
             definition = contract.relations().stream()
                 .filter(r -> r.id().equalsIgnoreCase(rawPredicate))
                 .findFirst().orElse(null);
@@ -399,8 +444,9 @@ public final class LlmExtractionAdapter implements ExtractionEngineAdapter {
             quarantine(quarantined, lineNumber, raw, JsonlFailureReason.UNKNOWN_PREDICATE, rawPredicate);
             return;
         }
-        String predicate = definition == null
-            ? normalizePredicate(rawPredicate) : definition.id();
+        String predicate = schemaDefinition != null
+            ? schemaDefinition.id()
+            : definition == null ? normalizePredicate(rawPredicate) : definition.id();
         if (subjectForm.equalsIgnoreCase(objectForm)) {
             quarantine(quarantined, lineNumber, raw, JsonlFailureReason.SELF_RELATION, subjectForm);
             return;
@@ -416,6 +462,13 @@ public final class LlmExtractionAdapter implements ExtractionEngineAdapter {
         }
         if (subject.mentionId().equals(object.mentionId())) {
             quarantine(quarantined, lineNumber, raw, JsonlFailureReason.SELF_RELATION, subjectForm);
+            return;
+        }
+        if (schemaDefinition != null
+            && (!schemaDefinition.domain().contains(subject.proposedType())
+                || !schemaDefinition.range().equals(object.proposedType()))) {
+            quarantine(quarantined, lineNumber, raw, JsonlFailureReason.DOMAIN_RANGE,
+                predicate + " " + subject.proposedType() + "->" + object.proposedType());
             return;
         }
         if (definition != null
@@ -742,23 +795,74 @@ public final class LlmExtractionAdapter implements ExtractionEngineAdapter {
     }
 
     private String buildPrompt(ExtractionContext context) {
-        String types = contract != null
-                ? contract.allowedTypes()
-                : context != null && !context.allowedEntityTypes().isEmpty()
-                    ? String.join(", ", context.allowedEntityTypes())
-                    : DEFAULT_TYPES;
-        String predicates = contract != null ? contract.allowedPredicates() : DEFAULT_PREDICATES;
-        String relationContract = contract != null ? contract.relationContract() : RELATION_CONTRACT;
-        String contractContext = contract == null ? "" : "\n\nCompiled ontology contract:\n"
+        String types;
+        String predicates;
+        String relationContract;
+        String contractContext;
+        if (schemaArtifact != null) {
+            types = schemaArtifact.allowedTypes();
+            predicates = schemaArtifact.predicateIds();
+            relationContract = relationContract(schemaArtifact);
+            contractContext = "\n\nCompiled ontology schema:\n"
+                + "releaseId=" + schemaArtifact.releaseId() + "\n"
+                + "releaseDigest=" + schemaArtifact.releaseDigest() + "\n"
+                + "compilerVersion=" + schemaArtifact.compilerVersion() + "\n"
+                + "schemaFormatVersion=" + schemaArtifact.schemaFormatVersion() + "\n"
+                + "schemaDigest=" + schemaArtifact.schemaDigest();
+        } else if (contract != null) {
+            types = contract.allowedTypes();
+            predicates = contract.allowedPredicates();
+            relationContract = contract.relationContract();
+            contractContext = "\n\nCompiled ontology contract:\n"
                 + "releaseId=" + contract.releaseId() + "\n"
                 + "releaseDigest=" + contract.releaseDigest() + "\n"
                 + "compilerVersion=" + contract.compilerVersion() + "\n"
                 + "schemaVersion=" + contract.schemaVersion() + "\n"
                 + "contractDigest=" + contract.contractDigest();
-        return promptTemplate.replace("{allowed_types}", types)
+        } else {
+            types = context != null && !context.allowedEntityTypes().isEmpty()
+                    ? String.join(", ", context.allowedEntityTypes())
+                    : DEFAULT_TYPES;
+            predicates = DEFAULT_PREDICATES;
+            relationContract = RELATION_CONTRACT;
+            contractContext = "";
+        }
+        String prompt = promptTemplate.replace("{allowed_types}", types)
                 .replace("{allowed_predicates}", predicates)
-                .replace("{relation_contract}", relationContract)
-                + contractContext;
+                .replace("{relation_contract}", relationContract);
+        if (schemaArtifact != null) {
+            prompt = prompt.replace(
+                "Use Concept for a clearly named entity that does not fit another allowed type. ",
+                "");
+        }
+        return prompt + contractContext;
+    }
+
+    private String schemaVersion() {
+        return schemaArtifact == null ? null : schemaArtifact.schemaFormatVersion();
+    }
+
+    private String schemaDigest() {
+        return schemaArtifact == null ? null : schemaArtifact.schemaDigest();
+    }
+
+    private static String relationContract(ExtractionSchemaArtifact schemaArtifact) {
+        StringBuilder out = new StringBuilder();
+        schemaArtifact.properties().values().stream()
+            .filter(property -> "object".equals(property.kind()))
+            .sorted(Comparator.comparing(ExtractionSchemaArtifact.PropertyDefinition::id))
+            .forEach(property -> {
+                List<String> domains = new ArrayList<>(property.domain());
+                domains.sort(String::compareTo);
+                for (String subject : domains) {
+                    if (out.length() > 0) {
+                        out.append('\n');
+                    }
+                    out.append(subject).append(" --").append(property.id())
+                        .append("--> ").append(property.range());
+                }
+            });
+        return out.toString();
     }
 
     private static String normalizePredicate(String predicate) {
