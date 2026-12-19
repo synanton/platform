@@ -26,7 +26,7 @@ The project uses these status labels: **Proposed**, **Approved (design)**, **Con
 | [`demo/README.md`](./demo/README.md) | Current Phase 1 BM25 demo scope and limitations |
 | [`demo/demo-script.md`](./demo/demo-script.md) | UI upload → BM25 search → provenance walkthrough |
 | [`security/security-model.md`](./security/security-model.md) | Shared security contract and dated enforcement scope |
-| [`implementation/`](./implementation/) | Implementation plans and evidence; check each plan's current status header |
+| [`implementation/`](./implementation/) | Implementation plans and evidence; check each plan's current status header. Current priority order: [Next-Cycle Priority Roadmap](./implementation/next-cycle-roadmap.md) |
 | [`api/INDEX.md`](./api/INDEX.md) | REST, gRPC, and CLI reference |
 | [`operations/INDEX.md`](./operations/INDEX.md) | Operations guides and runbooks |
 | [`research/INDEX.md`](./research/INDEX.md) | Research plans and benchmark records |

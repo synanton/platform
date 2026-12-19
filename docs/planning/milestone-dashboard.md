@@ -1,5 +1,8 @@
 # Milestone dashboard
 
+> Historical Phase 2b status snapshot. For current Platform priorities see
+> [Next-Cycle Priority Roadmap](../implementation/next-cycle-roadmap.md).
+
 **Status:** Phase 2a complete (live K8s gate passed). Phase 2b in progress: write-safety abort/retry gate (#666) is closed; activation core is implemented but not wired into ingestion; read visibility is not implemented. Estimate is revised to ~55–60% (12–26 engineering days), assuming #654 wiring stays within its named scope and does not reveal ingestion-pipeline rework; if it does, revert to ~50–55% (15–29 days).
 
 This is the PR-backed view of what is implemented and what is still open. It is

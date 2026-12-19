@@ -18,6 +18,7 @@ last_reviewed: "2026-10-23"
 | [P0 acceptance record](../acceptance/p0-ingestion-search-2026-10-21.md) | Detailed run evidence; the five-check result and vector scope are explicit |
 | [`synanton-phases-plan.md`](./synanton-phases-plan.md) | **Historical (July 2026)** - module-phase roadmap; its Phase 1/2 labels are not current delivery milestones |
 | [`content-extraction-plane/INDEX.md`](./content-extraction-plane/INDEX.md) | Structured Content Extraction Plane (v1.21) — canonical evidence + parser boundary closed; next gaps are PDF parity/typed provenance (#20/#22) and offline validation (#1008) |
+| [`next-cycle-roadmap.md`](./next-cycle-roadmap.md) | **Authoritative next-cycle priority order (P0–P5)** with dependencies and exit criteria |
 | [`semantic-chunking/INDEX.md`](./semantic-chunking/INDEX.md) | Semantic Content Structuring / Chunking (v1.22) |
 | [`classification-aware-search/INDEX.md`](./classification-aware-search/INDEX.md) | Classification-Aware Semantic Search (v1.23) |
 | [`annotations-analytics-plane/INDEX.md`](./annotations-analytics-plane/INDEX.md) | Annotation, Derived Knowledge, Recalculation, Analytics & Reporting Plane (v1.24/1.25) |
