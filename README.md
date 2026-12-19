@@ -152,6 +152,12 @@ Extraction success and canonical-evidence binding are separate outcomes. A
 valid extraction payload does not imply that its evidence has been accepted or
 that chunks have verified canonical offsets.
 
+Platform production source sets are canonical-SCEP-only: Tika, PDFBox, and
+Markdown document parsers are absent, PDFBox is removed from Platform
+dependencies, and `checkNoPlatformDocumentExtraction` enforces the boundary.
+The next SCEP gaps are PDF adapter parity and typed PDF source-location
+provenance in the Content Extractor, plus offline PDF evidence validation.
+
 ```mermaid
 flowchart LR
   A[Source registration] --> B[Platform extraction request]
