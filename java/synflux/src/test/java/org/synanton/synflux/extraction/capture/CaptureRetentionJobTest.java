@@ -35,7 +35,7 @@ class CaptureRetentionJobTest {
         Files.setLastModifiedTime(files.get(0), FileTime.from(NOW.minusSeconds(31L * 86400)));
         Files.setLastModifiedTime(files.get(1), FileTime.from(NOW.minusSeconds(29L * 86400)));
 
-        job(root, true, null).run();
+        job(root, true, "development", "synthetic").run();
 
         assertThat(files.get(0)).doesNotExist();
         assertThat(files.get(1)).exists();
@@ -51,16 +51,17 @@ class CaptureRetentionJobTest {
         }
         Files.setLastModifiedTime(file, FileTime.from(NOW.minusSeconds(31L * 86400)));
 
-        job(root, false, null).run();
-        job(root, true, "production").run();
+        job(root, false, null, null).run();
+        job(root, true, "production", "synthetic").run();
 
         assertThat(file).exists();
     }
 
-    private static CaptureRetentionJob job(Path root, boolean enabled, String environment) {
+    private static CaptureRetentionJob job(Path root, boolean enabled, String environment,
+                                           String dataClass) {
         ExtractionEngineProperties properties = new ExtractionEngineProperties(
                 "llm", "http://localhost:8000/v1", "qwen3-extraction", 120, 2048,
-                root.toString(), enabled, environment);
+                root.toString(), enabled, environment, dataClass);
         return new CaptureRetentionJob(properties, Clock.fixed(NOW, ZoneOffset.UTC));
     }
 

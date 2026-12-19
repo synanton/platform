@@ -1,6 +1,5 @@
 package org.synanton.synflux.extraction.capture;
 
-import java.nio.file.Path;
 import java.time.Clock;
 import java.time.Duration;
 import org.slf4j.Logger;
@@ -32,17 +31,14 @@ public class CaptureRetentionJob {
 
     @Scheduled(cron = "${synflux.extraction-engine.capture-retention-cron:0 0 3 * * *}")
     public void run() {
-        if (!Boolean.TRUE.equals(properties.captureEnabled())) {
+        CaptureGovernanceGate.Decision decision = CaptureGovernanceGate.evaluate(properties);
+        if (!decision.requested() || !decision.allowed() || decision.capturePath() == null) {
+            if (decision.requested() && !decision.allowed()) {
+                log.warn("Diagnostic capture retention skipped: {}", decision.reason());
+            }
             return;
         }
-        if (properties.captureEnvironment() != null
-                && "production".equalsIgnoreCase(properties.captureEnvironment().trim())) {
-            return;
-        }
-        if (properties.captureDir() == null || properties.captureDir().isBlank()) {
-            return;
-        }
-        FileSystemCaptureStore store = new FileSystemCaptureStore(Path.of(properties.captureDir()));
+        FileSystemCaptureStore store = new FileSystemCaptureStore(decision.capturePath());
         int expired = store.expireOlderThan(clock.instant().minus(DEFAULT_RETENTION));
         if (expired > 0) {
             log.info("Expired {} diagnostic capture file(s) older than {} days",
