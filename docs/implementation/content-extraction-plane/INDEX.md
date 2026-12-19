@@ -8,13 +8,16 @@ last_reviewed: "2026-08-26"
 
 **Purpose:** Implementation plan for the v1.21 Structured Content Extraction Plane. Introduces a deployment-neutral extraction boundary between raw content storage and Synanton knowledge processing, connected to the primary platform through the versioned `synanton.extraction.v1` gRPC contract.
 
-> **Evidence status (2026-11-27):** The approved #22 schema is implemented in
+> **Evidence status (2026-12-19):** The approved #22 schema is implemented in
 > `java/extraction-contract` and mirrored byte-identically in Content Extractor.
-> The Markdown adapter is exercised for source identity and verified
-> original-byte source spans. PDF and other adapters remain unverified; typed
-> canonical identity, execution provenance, and projections remain unpopulated
-> in the current Markdown payload. See the
-> [consumer compatibility assessment](consumer-compatibility-assessment.md).
+> Markdown canonical payloads now carry typed canonical identity/ranges,
+> execution provenance, projections, and verified original-byte source spans.
+> P1/A2/A4 evidence compatibility migrated to pinned canonical payloads in
+> PR #1103 (#947); legacy Platform parsers and PDFBox are test-only, and frozen
+> P1/A2/A4 references remain verified. PDF typed source-location parity
+> (#20/#22) remains incomplete. See the
+> [consumer compatibility assessment](consumer-compatibility-assessment.md) and
+> [P1/A2/A4 migration record](p1a2a4-canonical-evidence-migration.md).
 **Architecture reference:** `docs/proposals/v1.21/Synanton_v1.21_Structured_content_extraction_plane.md` (contract), `docs/proposals/v1.21/Synanton_v1.21_Structured_content_extraction_plane_draft.md` (multimodal design)
 **Target repositories:** `synanton/platform` (this repo - client side), `synanton/content_extractor` (new repo - extraction plane)
 **Audience:** Architects, module owners, extraction engineers, SREs
