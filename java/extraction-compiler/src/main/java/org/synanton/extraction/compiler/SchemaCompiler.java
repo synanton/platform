@@ -6,8 +6,10 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -50,12 +52,34 @@ public final class SchemaCompiler {
     private static final Set<String> RELATION_KEYS = Set.of(
         "id", "label", "description", "aliases", "domain", "range", "inverseOf", "inverse_of");
 
+    /**
+     * Trusted read-only release lookup used by the compiler. Production wiring must be backed by
+     * the immutable release-by-ID repository API (for example
+     * {@code SyntologyReleaseClient::resolveRelease}), never by an alias or caller-authored
+     * identity that merely agrees with the request.
+     */
+    @FunctionalInterface
+    public interface ReleaseResolver {
+        ReleaseIdentity resolveRelease(String releaseId);
+    }
+
     public record CompileResult(JsonNode artifact, String schemaDigest) {
         public void writeTo(Path outputDir) {
             try {
                 Files.createDirectories(outputDir);
-                Files.writeString(outputDir.resolve(SCHEMA_FILENAME),
-                    CanonicalJson.pretty(artifact), StandardCharsets.UTF_8);
+                Path target = outputDir.resolve(SCHEMA_FILENAME);
+                Path temp = Files.createTempFile(outputDir, SCHEMA_FILENAME + ".", ".tmp");
+                try {
+                    Files.writeString(temp, CanonicalJson.pretty(artifact), StandardCharsets.UTF_8);
+                    try {
+                        Files.move(temp, target, StandardCopyOption.ATOMIC_MOVE,
+                            StandardCopyOption.REPLACE_EXISTING);
+                    } catch (AtomicMoveNotSupportedException unsupported) {
+                        Files.move(temp, target, StandardCopyOption.REPLACE_EXISTING);
+                    }
+                } finally {
+                    Files.deleteIfExists(temp);
+                }
             } catch (IOException error) {
                 throw new IllegalStateException(
                     "Could not write extraction schema artifact to " + outputDir, error);
@@ -100,10 +124,17 @@ public final class SchemaCompiler {
         String sourcePath
     ) {}
 
-    public CompileResult compile(SchemaCompileRequest request, ReleaseIdentity resolvedRelease) {
+    public CompileResult compile(SchemaCompileRequest request, ReleaseResolver releaseResolver) {
         Objects.requireNonNull(request, "request");
-        Objects.requireNonNull(resolvedRelease, "resolvedRelease");
+        Objects.requireNonNull(releaseResolver, "releaseResolver");
         validateRequest(request);
+        ReleaseIdentity resolvedRelease = releaseResolver.resolveRelease(request.releaseId());
+        if (resolvedRelease == null) {
+            throw new SchemaCompileException(
+                "ONTOLOGY_RELEASE_NOT_FOUND",
+                "pinned release could not be resolved by release id",
+                "ontology_release.release_id", null, request.releaseId());
+        }
         verifyResolvedRelease(request, resolvedRelease);
         JsonNode ir = request.ontologyIr();
         if (!ir.isObject()) {

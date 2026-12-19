@@ -13,6 +13,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -23,9 +24,10 @@ class SchemaCompilerTest {
     @Test
     void compilesPinnedReleaseDeterministicallyWithGoldenDigest(@TempDir Path tempDir) throws Exception {
         SchemaCompileRequest request = request(resource("it-books-v1-ir.json"));
+        ReleaseIdentity activeRelease = release(resource("it-books-v1-active.json"));
         SchemaCompiler compiler = new SchemaCompiler();
-        SchemaCompiler.CompileResult first = compiler.compile(request, release(resource("it-books-v1-active.json")));
-        SchemaCompiler.CompileResult second = compiler.compile(request, release(resource("it-books-v1-active.json")));
+        SchemaCompiler.CompileResult first = compiler.compile(request, releaseId -> activeRelease);
+        SchemaCompiler.CompileResult second = compiler.compile(request, releaseId -> activeRelease);
 
         assertThat(first.schemaDigest()).hasSize(64).isEqualTo(second.schemaDigest());
         assertThat(first.schemaDigest()).isEqualTo("ba9273832d7f4420852a0d7ae7eb2813c81387035a4fc84afc97e303fa277043");
@@ -90,6 +92,25 @@ class SchemaCompilerTest {
     }
 
     @Test
+    void resolvesPinnedReleaseIdThroughResolverAndFailsClosedWhenAbsent() throws Exception {
+        SchemaCompileRequest baseline = request(resource("it-books-v1-ir.json"));
+        ReleaseIdentity resolved = resolvedFor(baseline);
+        AtomicReference<String> requestedId = new AtomicReference<>();
+        SchemaCompiler.CompileResult result = new SchemaCompiler().compile(baseline, releaseId -> {
+            requestedId.set(releaseId);
+            return resolved;
+        });
+        assertThat(requestedId).hasValue(baseline.releaseId());
+        assertThat(result.schemaDigest())
+            .isEqualTo("ba9273832d7f4420852a0d7ae7eb2813c81387035a4fc84afc97e303fa277043");
+        assertThatThrownBy(() -> new SchemaCompiler().compile(baseline, releaseId -> null))
+            .isInstanceOfSatisfying(SchemaCompileException.class, error -> {
+                assertThat(error.code()).isEqualTo("ONTOLOGY_RELEASE_NOT_FOUND");
+                assertThat(error.field()).isEqualTo("ontology_release.release_id");
+            });
+    }
+
+    @Test
     void canonicalDigestIsStableAcrossUnicodeEscapingAndInputKeyOrder() throws Exception {
         JsonNode ir = resource("it-books-v1-ir.json");
         ObjectNode withUnicode = ((ObjectNode) ir).deepCopy();
@@ -99,7 +120,7 @@ class SchemaCompilerTest {
         book.putArray("aliases").add("π").add("beta");
         SchemaCompileRequest requestA = request(withUnicode);
         SchemaCompiler.CompileResult resultA =
-            new SchemaCompiler().compile(requestA, resolvedFor(requestA));
+            new SchemaCompiler().compile(requestA, releaseId -> resolvedFor(requestA));
 
         ObjectNode reordered = mapper.createObjectNode();
         reordered.set("relations", withUnicode.path("relations").deepCopy());
@@ -107,7 +128,7 @@ class SchemaCompilerTest {
         reordered.set("classes", withUnicode.path("classes").deepCopy());
         SchemaCompileRequest requestB = request(reordered);
         SchemaCompiler.CompileResult resultB =
-            new SchemaCompiler().compile(requestB, resolvedFor(requestB));
+            new SchemaCompiler().compile(requestB, releaseId -> resolvedFor(requestB));
 
         assertThat(resultA.schemaDigest()).isEqualTo(resultB.schemaDigest());
         assertThat(resultA.canonicalJson()).isEqualTo(resultB.canonicalJson());
@@ -123,7 +144,7 @@ class SchemaCompilerTest {
         SchemaCompileRequest baseline = request(ir);
         SchemaCompiler compiler = new SchemaCompiler();
         ReleaseIdentity baseRelease = release(resource("it-books-v1-active.json"));
-        SchemaCompiler.CompileResult base = compiler.compile(baseline, baseRelease);
+        SchemaCompiler.CompileResult base = compiler.compile(baseline, releaseId -> baseRelease);
 
         SchemaCompileRequest changedReleaseId = new SchemaCompileRequest(
             baseline.schemaFormatVersion(), baseline.compilerVersion(), baseline.ontologyId(),
@@ -141,10 +162,10 @@ class SchemaCompilerTest {
             "demo", "it-books", "it-books-v1", "release-other", baseRelease.releaseDigest());
         ReleaseIdentity changedDigestRelease = new ReleaseIdentity(
             "demo", "it-books", "it-books-v1", baseRelease.releaseId(), "b".repeat(64));
-        SchemaCompiler.CompileResult byReleaseId = compiler.compile(changedReleaseId, changedIdRelease);
+        SchemaCompiler.CompileResult byReleaseId = compiler.compile(changedReleaseId, releaseId -> changedIdRelease);
         SchemaCompiler.CompileResult byReleaseDigest =
-            compiler.compile(changedReleaseDigest, changedDigestRelease);
-        SchemaCompiler.CompileResult byIr = compiler.compile(changedIrRequest, baseRelease);
+            compiler.compile(changedReleaseDigest, releaseId -> changedDigestRelease);
+        SchemaCompiler.CompileResult byIr = compiler.compile(changedIrRequest, releaseId -> baseRelease);
 
         assertThat(byReleaseId.schemaDigest()).isNotEqualTo(base.schemaDigest());
         assertThat(byReleaseDigest.schemaDigest()).isNotEqualTo(base.schemaDigest());
@@ -258,7 +279,8 @@ class SchemaCompilerTest {
         book.put("description", "A book.");
         book.putArray("aliases").add("  volume ").add("tome").add("volume");
         SchemaCompileRequest aliasedRequest = request(aliasesAndDescription);
-        SchemaCompiler.CompileResult compiled = compiler.compile(aliasedRequest, resolvedFor(aliasedRequest));
+        SchemaCompiler.CompileResult compiled =
+            compiler.compile(aliasedRequest, releaseId -> resolvedFor(aliasedRequest));
         JsonNode bookArtifact = nodeById(compiled.artifact().path("classes"), "Book");
         assertThat(bookArtifact).isNotNull();
         assertThat(bookArtifact.path("id").asText()).isEqualTo("Book");
@@ -268,7 +290,7 @@ class SchemaCompilerTest {
 
     private void assertCodeResolved(SchemaCompileRequest request, ReleaseIdentity resolvedRelease,
                                     String code, String field) {
-        assertThatThrownBy(() -> new SchemaCompiler().compile(request, resolvedRelease))
+        assertThatThrownBy(() -> new SchemaCompiler().compile(request, releaseId -> resolvedRelease))
             .isInstanceOfSatisfying(SchemaCompileException.class, error -> {
                 assertThat(error.code()).isEqualTo(code);
                 assertThat(error.field()).isEqualTo(field);

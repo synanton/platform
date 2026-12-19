@@ -34,7 +34,7 @@ class ExtractionSchemaArtifactLoaderTest {
     @Test
     void loadsVerifiedArtifactAndExposesOnlyItsDeclaredVocabulary(@TempDir Path tempDir)
             throws Exception {
-        SchemaCompiler.CompileResult compiled = new SchemaCompiler().compile(request(), release());
+        SchemaCompiler.CompileResult compiled = new SchemaCompiler().compile(request(), releaseId -> release());
         compiled.writeTo(tempDir);
         ExtractionSchemaArtifact artifact =
             new ExtractionSchemaArtifactLoader().load(tempDir.resolve("extraction-schema.json"));
@@ -76,7 +76,7 @@ class ExtractionSchemaArtifactLoaderTest {
 
     @Test
     void failsClosedOnMissingTamperedAndUnsupportedArtifacts() throws Exception {
-        SchemaCompiler.CompileResult compiled = new SchemaCompiler().compile(request(), release());
+        SchemaCompiler.CompileResult compiled = new SchemaCompiler().compile(request(), releaseId -> release());
         ExtractionSchemaArtifactLoader loader = new ExtractionSchemaArtifactLoader();
 
         ObjectNode missingDigest = ((ObjectNode) compiled.artifact()).deepCopy();
@@ -120,7 +120,7 @@ class ExtractionSchemaArtifactLoaderTest {
     @Test
     void llmAdapterConsumesVerifiedArtifactAndPinsDigestWithoutFallback(@TempDir Path tempDir)
             throws Exception {
-        SchemaCompiler.CompileResult compiled = new SchemaCompiler().compile(request(), release());
+        SchemaCompiler.CompileResult compiled = new SchemaCompiler().compile(request(), releaseId -> release());
         compiled.writeTo(tempDir);
         ExtractionSchemaArtifact artifact =
             new ExtractionSchemaArtifactLoader().load(tempDir.resolve("extraction-schema.json"));
@@ -172,7 +172,7 @@ class ExtractionSchemaArtifactLoaderTest {
     @Test
     void artifactAdapterRefusesLegacyVocabularyEvenWhenContextDeclaresIt(@TempDir Path tempDir)
             throws Exception {
-        SchemaCompiler.CompileResult compiled = new SchemaCompiler().compile(request(), release());
+        SchemaCompiler.CompileResult compiled = new SchemaCompiler().compile(request(), releaseId -> release());
         compiled.writeTo(tempDir);
         ExtractionSchemaArtifact artifact =
             new ExtractionSchemaArtifactLoader().load(tempDir.resolve("extraction-schema.json"));
@@ -206,6 +206,42 @@ class ExtractionSchemaArtifactLoaderTest {
         assertThat(result.quarantined()).extracting(line -> line.reasonCode())
             .containsExactly("UNKNOWN_ENTITY_TYPE", "UNKNOWN_PREDICATE");
         assertThat(result.provenance().schemaDigest()).isEqualTo(artifact.schemaDigest());
+    }
+
+    @Test
+    void artifactAdapterRefusesLegacyShapedOutputVocabulary(@TempDir Path tempDir)
+            throws Exception {
+        SchemaCompiler.CompileResult compiled = new SchemaCompiler().compile(request(), releaseId -> release());
+        compiled.writeTo(tempDir);
+        ExtractionSchemaArtifact artifact =
+            new ExtractionSchemaArtifactLoader().load(tempDir.resolve("extraction-schema.json"));
+        LlmClient client = new LlmClient() {
+            @Override
+            public CompletionResponse complete(CompletionRequest request) {
+                String content = "{\"preEntities\":[{\"surfaceForm\":\"Acme\","
+                    + "\"proposedType\":\"Organization\"},{\"surfaceForm\":\"Alice\","
+                    + "\"proposedType\":\"Person\"}],\"relations\":[{\"subjectForm\":\"Alice\","
+                    + "\"predicate\":\"hasSupplier\",\"objectForm\":\"Acme\","
+                    + "\"evidenceQuote\":\"Alice Acme\"}]}";
+                return new CompletionResponse(content, 10, 10, "stop", "req", "exec");
+            }
+
+            @Override
+            public EmbedResponse embed(EmbedRequest request) {
+                throw new UnsupportedOperationException();
+            }
+        };
+        LlmExtractionAdapter adapter = new LlmExtractionAdapter(
+            client, "artifact-model", 512, null, "extraction-v2", artifact);
+        ExtractionResult result = adapter.extract(
+            new TextSegment("chunk-b", "Alice Acme", 0),
+            new ExtractionContext(
+                "demo", "doc-b", Set.of("Organization"), "22222222-2222-2222-2222-222222222222"));
+        assertThat(result.preEntities()).extracting(PreEntity::surfaceForm)
+            .containsExactly("Alice");
+        assertThat(result.relations()).isEmpty();
+        assertThat(result.quarantined()).extracting(line -> line.reasonCode())
+            .containsExactly("UNKNOWN_ENTITY_TYPE", "UNKNOWN_PREDICATE");
     }
 
     private void assertCode(ThrowingRunnable action, String code) {
