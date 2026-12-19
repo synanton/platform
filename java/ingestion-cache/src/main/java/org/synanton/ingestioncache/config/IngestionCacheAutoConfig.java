@@ -8,6 +8,7 @@ import org.synanton.ingestioncache.cache.ExtractionCacheStore;
 import org.synanton.ingestioncache.claim.PromotionOwnershipStore;
 import org.synanton.ingestioncache.quarantine.QuarantineStore;
 import org.synanton.ingestioncache.client.IngestionCacheClient;
+import org.synanton.ingestioncache.compliance.ComplianceDeletionAuditStore;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -60,5 +61,11 @@ public class IngestionCacheAutoConfig {
     @ConditionalOnMissingBean
     public ExtractionCacheStore extractionCacheStore(CqlSession session) {
         return new ExtractionCacheStore(session);
+    }
+
+    @Bean
+    @ConditionalOnMissingBean
+    public ComplianceDeletionAuditStore complianceDeletionAuditStore(CqlSession session) {
+        return new ComplianceDeletionAuditStore(session);
     }
 }

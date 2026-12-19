@@ -32,6 +32,9 @@ public final class QuarantineStore {
 
     public record PromotionResult(UUID currentGeneration, boolean applied) {}
 
+    public record DeletionCounts(int generations, int quarantineRecords,
+                                 boolean currentPointerRemoved) {}
+
     private final CqlSession session;
 
     public QuarantineStore(CqlSession session) {
@@ -176,9 +179,17 @@ public final class QuarantineStore {
 
     /** Applies the deletion mode and returns the number of generations affected. */
     public int deleteSource(String tenantId, UUID sourceVersionId, DeletionMode mode, String reason) {
+        return deleteSourceWithCounts(tenantId, sourceVersionId, mode, reason).generations();
+    }
+
+    /** Applies the deletion mode with explicit row counts for compliance orchestration. */
+    public DeletionCounts deleteSourceWithCounts(String tenantId, UUID sourceVersionId,
+                                                 DeletionMode mode, String reason) {
         requireKey(tenantId, sourceVersionId);
         Objects.requireNonNull(mode, "mode");
         List<QuarantineGeneration> generations = generations(tenantId, sourceVersionId);
+        List<QuarantineRecord> records = records(tenantId, sourceVersionId);
+        boolean currentPointerRemoved = currentGeneration(tenantId, sourceVersionId).isPresent();
         Instant now = Instant.now();
         if (mode == DeletionMode.TOMBSTONE) {
             for (QuarantineGeneration generation : generations) {
@@ -206,12 +217,16 @@ public final class QuarantineStore {
                 """, tenantId, sourceVersionId));
         if (!generations.isEmpty()) {
             QuarantineGeneration first = generations.getFirst();
+            int deletedQuarantine = mode == DeletionMode.HARD_DELETE ? records.size() : 0;
             recordAudit(QuarantineAuditEvent.of(tenantId, sourceVersionId,
                     first.extractionGeneration(),
                     mode == DeletionMode.TOMBSTONE ? "TOMBSTONE_APPLIED" : "HARD_DELETE_APPLIED",
-                    "system", reason, "generations=" + generations.size(), now));
+                    "system", reason,
+                    "generations=" + generations.size()
+                        + ",quarantineRecords=" + deletedQuarantine, now));
         }
-        return generations.size();
+        return new DeletionCounts(generations.size(),
+                mode == DeletionMode.HARD_DELETE ? records.size() : 0, currentPointerRemoved);
     }
 
     public void recordAudit(QuarantineAuditEvent event) {

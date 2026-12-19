@@ -21,6 +21,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.synanton.common.tenant.TenantContext;
 import org.synanton.ingestioncache.client.IngestionCacheClient;
+import org.synanton.ingestioncache.compliance.ComplianceDeletionException;
+import org.synanton.ingestioncache.compliance.ComplianceDeletionStore;
 import org.synanton.ingestioncache.domain.ExtractionResultRow;
 import org.synanton.ingestioncache.domain.SourceVersionRow;
 import org.synanton.ingestioncache.quarantine.QuarantineGeneration;
@@ -39,14 +41,16 @@ class ExtractionDocumentControllerTest {
 
     private IngestionCacheClient cache;
     private QuarantineStore quarantine;
+    private ComplianceDeletionStore complianceDeletion;
     private MockMvc mvc;
 
     @BeforeEach
     void setUp() {
         cache = mock(IngestionCacheClient.class);
         quarantine = mock(QuarantineStore.class);
+        complianceDeletion = mock(ComplianceDeletionStore.class);
         mvc = MockMvcBuilders.standaloneSetup(
-                new ExtractionDocumentController(cache, quarantine)).build();
+                new ExtractionDocumentController(cache, quarantine, complianceDeletion)).build();
         TenantContext.setAnonymous(TENANT);
     }
 
@@ -109,5 +113,57 @@ class ExtractionDocumentControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.currentGeneration").value(GENERATION.toString()))
                 .andExpect(jsonPath("$.applied").value(true));
+    }
+
+    @Test
+    void exposesTenantScopedComplianceHardDeleteCascade() throws Exception {
+        when(cache.readSourceVersion(TENANT, CONNECTOR, SOURCE, RESOURCE, VERSION))
+                .thenReturn(Optional.of(new SourceVersionRow(TENANT, CONNECTOR, SOURCE, RESOURCE,
+                        VERSION, "digest", "rev", Instant.now(), CONTENT, UUID.randomUUID(), "ref")));
+        List<ComplianceDeletionStore.StepOutcome> steps = List.of(
+                new ComplianceDeletionStore.StepOutcome(
+                        ComplianceDeletionStore.RecordType.GENERATION_ROWS,
+                        ComplianceDeletionStore.StepStatus.COMPLETED, 1, "removed"),
+                new ComplianceDeletionStore.StepOutcome(
+                        ComplianceDeletionStore.RecordType.DEV_TOUCHED_PROVENANCE,
+                        ComplianceDeletionStore.StepStatus.RETAINED_BY_D5_EXCEPTION, 0,
+                        "metadata retained"));
+        when(complianceDeletion.hardDeleteSource(TENANT, VERSION, CONTENT, "user", "dsar"))
+                .thenReturn(new ComplianceDeletionStore.DeletionResult(
+                        1, 2, 3, 4, 5, true, true, false, steps));
+
+        mvc.perform(post("/v1/extraction/documents/compliance-delete")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"connectorId\":\"upload\",\"sourceId\":\"source-a\","
+                                + "\"resourceId\":\"doc.txt\",\"versionId\":\"" + VERSION
+                                + "\",\"reason\":\"dsar\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("APPLIED"))
+                .andExpect(jsonPath("$.generations").value(1))
+                .andExpect(jsonPath("$.quarantineRecords").value(2))
+                .andExpect(jsonPath("$.acceptedCandidates").value(3))
+                .andExpect(jsonPath("$.extractionCacheEntries").value(4))
+                .andExpect(jsonPath("$.diagnosticArtifacts").value(5))
+                .andExpect(jsonPath("$.captureDirectoryRemoved").value(true))
+                .andExpect(jsonPath("$.devTouchedRetained").value(true))
+                .andExpect(jsonPath("$.steps[0].recordType").value("GENERATION_ROWS"))
+                .andExpect(jsonPath("$.steps[1].status").value("RETAINED_BY_D5_EXCEPTION"));
+    }
+
+    @Test
+    void reportsPartialComplianceDeletionAsRetryableConflict() throws Exception {
+        when(cache.readSourceVersion(TENANT, CONNECTOR, SOURCE, RESOURCE, VERSION))
+                .thenReturn(Optional.of(new SourceVersionRow(TENANT, CONNECTOR, SOURCE, RESOURCE,
+                        VERSION, "digest", "rev", Instant.now(), CONTENT, UUID.randomUUID(), "ref")));
+        when(complianceDeletion.hardDeleteSource(TENANT, VERSION, CONTENT, "user", "dsar"))
+                .thenThrow(new ComplianceDeletionException("partial", new ComplianceDeletionStore.DeletionResult(
+                        1, 0, 0, 0, 0, false, true, false, List.of())));
+
+        mvc.perform(post("/v1/extraction/documents/compliance-delete")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"connectorId\":\"upload\",\"sourceId\":\"source-a\","
+                                + "\"resourceId\":\"doc.txt\",\"versionId\":\"" + VERSION
+                                + "\",\"reason\":\"dsar\"}"))
+                .andExpect(status().isConflict());
     }
 }

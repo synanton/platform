@@ -9,7 +9,13 @@ import org.synanton.common.kafka.KafkaClientConfig;
 import org.synanton.extraction.client.ExtractionClientMetrics;
 import org.synanton.extraction.client.ExtractionClientProperties;
 import org.synanton.extraction.client.ExtractionPlaneClient;
+import org.synanton.ingestioncache.cache.ExtractionCacheStore;
 import org.synanton.ingestioncache.client.IngestionCacheClient;
+import org.synanton.ingestioncache.compliance.CaptureCleanup;
+import org.synanton.ingestioncache.compliance.ComplianceDeletionAuditStore;
+import org.synanton.ingestioncache.compliance.ComplianceDeletionStore;
+import org.synanton.ingestioncache.quarantine.QuarantineStore;
+import org.synanton.synflux.extraction.capture.FileSystemCaptureCleanup;
 import org.synanton.gpu.client.GpuPlaneEmbedClient;
 import org.synanton.llm.HttpLlmClient;
 import org.synanton.llm.LlmClient;
@@ -243,6 +249,23 @@ public class SynfluxConfig {
             org.synanton.ingestioncache.cache.ExtractionCacheStore store) {
         return new org.synanton.synflux.extraction.cache.ExtractionCacheService(
                 store, new com.fasterxml.jackson.databind.ObjectMapper());
+    }
+
+    @Bean
+    public CaptureCleanup captureCleanup(ExtractionEngineProperties properties) {
+        if (properties.captureDir() == null || properties.captureDir().isBlank()) {
+            return (tenantId, sourceVersionId) -> new CaptureCleanup.Result(0, false);
+        }
+        return new FileSystemCaptureCleanup(Path.of(properties.captureDir()));
+    }
+
+    @Bean
+    public ComplianceDeletionStore complianceDeletionStore(
+            QuarantineStore quarantineStore, IngestionCacheClient cacheClient,
+            ExtractionCacheStore extractionCacheStore, CaptureCleanup captureCleanup,
+            ComplianceDeletionAuditStore auditStore) {
+        return new ComplianceDeletionStore(quarantineStore, cacheClient,
+                extractionCacheStore, captureCleanup, auditStore);
     }
 
     @Bean
