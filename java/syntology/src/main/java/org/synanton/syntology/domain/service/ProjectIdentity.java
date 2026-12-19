@@ -49,6 +49,24 @@ final class ProjectIdentity {
                 contentDigest, releaseDigest);
     }
 
+    static UUID ontologyBindingId(
+            String tenantId,
+            String scopeType,
+            String scopeKey
+    ) {
+        return uuidV5("ontology-binding-v1", tenantId, scopeType, scopeKey);
+    }
+
+    static UUID ontologyBindingAuditEventId(
+            String tenantId,
+            String bindingId,
+            long revision,
+            String operation
+    ) {
+        return uuidV5("ontology-binding-audit-v1", tenantId, bindingId,
+                Long.toString(revision), operation);
+    }
+
     static UUID projectReleaseId(
             String tenantId,
             String projectId,
