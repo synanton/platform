@@ -1,21 +1,15 @@
 package org.synanton.relix.identity;
 
 import org.synanton.relix.RelixCassandraTestSupport;
+import org.synanton.relix.RelixNeo4jTestSupport;
 import com.datastax.oss.driver.api.core.CqlSession;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.neo4j.driver.AuthTokens;
-import org.neo4j.driver.Driver;
-import org.neo4j.driver.GraphDatabase;
 import org.synanton.ingestioncache.activation.ActivationRecord;
 import org.synanton.ingestioncache.activation.ActivationState;
 import org.synanton.ingestioncache.activation.CassandraSourceActivationStore;
 import org.synanton.ingestioncache.activation.SourceActivationStore;
-import org.synanton.relix.adapter.out.graph.neo4j.DriverCypherExecutor;
 import org.synanton.relix.adapter.out.metadata.Neo4jSourceFenceStore;
-import org.testcontainers.containers.Neo4jContainer;
-import org.testcontainers.utility.DockerImageName;
 
 import java.time.Instant;
 import java.util.Optional;
@@ -25,9 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class ActivateRevisionIntegrationTest {
 
-    private static Neo4jContainer<?> neo4j;
     private static CqlSession session;
-    private static Driver driver;
     private static CassandraSourceActivationStore activations;
     private static Neo4jSourceFenceStore fences;
 
@@ -37,20 +29,8 @@ class ActivateRevisionIntegrationTest {
         RelixCassandraTestSupport.reset();
         activations = new CassandraSourceActivationStore(session);
 
-        neo4j = new Neo4jContainer<>(DockerImageName.parse("neo4j:5.26")).withoutAuthentication();
-        neo4j.start();
-        driver = GraphDatabase.driver(neo4j.getBoltUrl(), AuthTokens.none());
-        fences = new Neo4jSourceFenceStore(new DriverCypherExecutor(driver, "neo4j"));
-    }
-
-    @AfterAll
-    static void stopStores() {
-        if (driver != null) {
-            driver.close();
-        }
-        if (neo4j != null) {
-            neo4j.stop();
-        }
+        RelixNeo4jTestSupport.reset();
+        fences = new Neo4jSourceFenceStore(RelixNeo4jTestSupport.cypher());
     }
 
     @Test

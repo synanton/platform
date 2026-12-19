@@ -14,9 +14,7 @@ import java.util.List;
  * <p>One container and one migration install per test task. Data is truncated
  * before each migrated class. This requires sequential class execution; the
  * synflux test task pins one fork and disables JUnit parallel execution.
- *
- * <p>{@code TenantFilterRegistrationTest} intentionally remains on its own
- * Spring-specific Cassandra lifecycle.
+ * Spring context tests share the same container through {@link #contactPoint()}.
  */
 public final class SynfluxCassandraTestSupport {
 
@@ -64,6 +62,12 @@ public final class SynfluxCassandraTestSupport {
             .withLocalDatacenter("datacenter1")
             .withKeyspace("ingestion_cache")
             .build();
+    }
+
+    /** Contact point of the shared Cassandra container, starting it if needed. */
+    public static synchronized InetSocketAddress contactPoint() {
+        session();
+        return contact;
     }
 
     public static synchronized void reset() {

@@ -17,13 +17,11 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.neo4j.driver.AuthTokens;
 import org.neo4j.driver.Driver;
-import org.neo4j.driver.GraphDatabase;
 import org.neo4j.driver.Session;
+import org.synanton.relix.RelixNeo4jTestSupport;
 import org.synanton.common.resolution.CanonicalRelation;
 import org.synanton.common.resolution.GraphIdentity;
 import org.synanton.common.resolution.PromotionResult;
@@ -53,9 +51,6 @@ import org.synanton.relix.reconciliation.ResolutionReconciler;
 import org.synanton.synquest.config.ResolutionConsumerProperties;
 import org.synanton.synquest.resolution.ResolutionConsumer;
 import org.synanton.synquest.resolution.ResolutionWriteClient;
-import org.testcontainers.containers.Neo4jContainer;
-import org.testcontainers.utility.DockerImageName;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
@@ -70,7 +65,6 @@ class ConsumerFaultInjectionIntegrationTest {
     private static final UUID VERSION = UUID.fromString("11111111-5890-5890-5890-111111111111");
     private static final UUID CONTENT_REF = UUID.fromString("22222222-5890-5890-5890-222222222222");
 
-    private static Neo4jContainer<?> neo4j;
     private static CqlSession session;
     private static IngestionCacheClient cache;
     private static ClaimService claims;
@@ -88,25 +82,14 @@ class ConsumerFaultInjectionIntegrationTest {
         ownership = new PromotionOwnershipStore(session);
         seedSource();
 
-        neo4j = new Neo4jContainer<>(DockerImageName.parse("neo4j:5.26")).withoutAuthentication();
-        neo4j.start();
-        driver = GraphDatabase.driver(neo4j.getBoltUrl(), AuthTokens.none());
+        driver = RelixNeo4jTestSupport.driver();
+        RelixNeo4jTestSupport.reset();
         cypher = new SessionCypher(driver);
         graph = new Neo4jGraphConnector(mock(GraphLoader.class), cypher);
         cypher.write("""
                 MERGE (f:SourceRevisionFence {tenant_id: $tenant, source_id: $sourceId})
                 SET f.accepted_generation = 1
                 """, Map.of("tenant", TENANT, "sourceId", "source-589"));
-    }
-
-    @AfterAll
-    static void stop() {
-        if (driver != null) {
-            driver.close();
-        }
-        if (neo4j != null) {
-            neo4j.stop();
-        }
     }
 
     @Test

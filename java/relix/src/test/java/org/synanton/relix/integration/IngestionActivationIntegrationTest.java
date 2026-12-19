@@ -28,10 +28,8 @@ import java.util.function.Supplier;
 import org.springframework.mock.web.MockMultipartFile;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
+import org.synanton.relix.RelixNeo4jTestSupport;
 import org.junit.jupiter.api.Test;
-import org.neo4j.driver.AuthTokens;
-import org.neo4j.driver.Driver;
-import org.neo4j.driver.GraphDatabase;
 import org.synanton.common.jwt.SubjectAssertion;
 import org.synanton.common.resolution.ActiveResolution;
 import org.synanton.common.resolution.CanonicalRelation;
@@ -135,8 +133,6 @@ import org.synanton.synquest.resolution.DefaultResolutionPolicy;
 import org.synanton.synquest.resolution.ResolutionConsumer;
 import org.synanton.synvault.domain.ContentRef;
 import org.synanton.synvault.port.ContentPullPort;
-import org.testcontainers.containers.Neo4jContainer;
-import org.testcontainers.utility.DockerImageName;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
@@ -151,9 +147,7 @@ import static org.mockito.Mockito.when;
  */
 class IngestionActivationIntegrationTest {
 
-    private static Neo4jContainer<?> neo4j;
     private static CqlSession session;
-    private static Driver driver;
     private static IngestionCacheClient cache;
     private static CassandraSourceActivationStore activations;
     private static PromotionOwnershipStore ownership;
@@ -183,10 +177,8 @@ class IngestionActivationIntegrationTest {
                 new FilesystemFixturePolicy(fixtureRoot));
         ingestionRuns = new IngestionRunController(workflow, cache, contentStore);
 
-        neo4j = new Neo4jContainer<>(DockerImageName.parse("neo4j:5.26.32")).withoutAuthentication();
-        neo4j.start();
-        driver = GraphDatabase.driver(neo4j.getBoltUrl(), AuthTokens.none());
-        executor = new DriverCypherExecutor(driver, "neo4j");
+        RelixNeo4jTestSupport.reset();
+        executor = RelixNeo4jTestSupport.cypher();
         fences = new Neo4jSourceFenceStore(executor);
     }
 
@@ -234,12 +226,6 @@ class IngestionActivationIntegrationTest {
     static void stopStores() {
         if (workflow != null) {
             workflow.stopLeaseRenewer();
-        }
-        if (driver != null) {
-            driver.close();
-        }
-        if (neo4j != null) {
-            neo4j.stop();
         }
     }
 
