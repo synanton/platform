@@ -56,6 +56,7 @@ last_reviewed: "2026-11-22"
 | Document | Status | Scope |
 |---|---|---|
 | [Ontology-Grounded, Budget-Bounded LLM Extraction (OGCE)](./proposals/v1.36/ontology-grounded-chunk-extraction.md) | **Accepted (design) — ADR-044; implementation pending** | JSONL/per-line schema output, ontology-compiled extraction schemas, smaller extraction segments, fan-out budgets, and explicit partial-coverage semantics; numerical gates remain provisional. |
+| [OGCE Schema Compiler Contract](./ogce-schema-compiler-contract.md) | **Contract for implementation (#827); #832 implementation separate** | Pinned ontology release -> canonical extraction schema artifact + digest, line schema, adapter seam, structured errors, test plan. |
 
 ## Research Architecture Baselines
 
