@@ -3,9 +3,9 @@ package org.synanton.synflux.document.evidence;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
+import org.synanton.synflux.document.CanonicalDocumentStructureMapper;
+import org.synanton.synflux.document.CanonicalEvaluationFixtures;
 import org.synanton.synflux.document.DocumentStructure;
-import org.synanton.synflux.document.DocumentStructureService;
-import org.synanton.synflux.document.SourceDocument;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -63,6 +63,7 @@ class A2FixtureValidationTest {
         assertThat(annotations.path("fixtureVersion").asText()).isEqualTo("it-books-a2-v1");
 
         Map<String, DocumentStructure> structures = new HashMap<>();
+        Map<String, CanonicalDocumentStructureMapper.Mapping> mappings = new HashMap<>();
         Map<String, JsonNode> sourceById = new HashMap<>();
         for (JsonNode source : manifest.path("sources")) {
             String sourceId = source.path("sourceId").asText();
@@ -76,9 +77,10 @@ class A2FixtureValidationTest {
             assertThat(source.path("rightsBasis").asText()).isNotBlank();
             assertThat(Files.size(excerpt)).isLessThan(4096);
 
-            structures.put(sourceId, DocumentStructureService.defaults().process(new SourceDocument(
-                "a2-tenant", sourceId, "it-books-a2-v1", "a2-" + sourceId, "text/markdown",
-                Files.readAllBytes(excerpt))));
+            CanonicalDocumentStructureMapper.Mapping mapping = CanonicalEvaluationFixtures.map(
+                sourceId, "a2-tenant", sourceId);
+            mappings.put(sourceId, mapping);
+            structures.put(sourceId, mapping.legacyCompatibility());
         }
 
         assertThat(structures.get("think-python-2e").text())
@@ -89,6 +91,7 @@ class A2FixtureValidationTest {
         for (JsonNode mention : annotations.path("mentions")) {
             String sourceId = mention.path("sourceId").asText();
             DocumentStructure structure = structures.get(sourceId);
+            CanonicalDocumentStructureMapper.Mapping mapping = mappings.get(sourceId);
             assertThat(structure).as("source " + sourceId).isNotNull();
             assertThat(EXTRACTION_TYPES).contains(mention.path("type").asText());
             assertThat(mention.path("space").asText()).isEqualTo("STRUCTURAL_DOCUMENT");
@@ -107,6 +110,25 @@ class A2FixtureValidationTest {
             assertThat(mention.path("boundingBox").isNull()).isTrue();
             assertThat(mention.path("sourcePage").asInt()).isPositive();
             assertThat(surface.length()).isLessThan(200);
+            String canonicalElementId = mapping.compatibilityToCanonicalElementIds()
+                .get(mention.path("elementId").asText());
+            if (canonicalElementId == null) {
+                // Frozen annotation references a legacy preamble paragraph (metadata comment);
+                // canonical Markdown keeps that preamble in canonical text but isolates it from
+                // structural elements.
+                assertThat(mapping.differences()).anyMatch(d -> d.code().equals("LEGACY_PREAMBLE_ELEMENTS"));
+                assertThat(mapping.canonical().text().substring(start, end)).isEqualTo(surface);
+                assertThat(mapping.canonical().elements()).noneMatch(candidate ->
+                    candidate.documentStartOffset() <= start
+                        && candidate.documentEndOffset() >= end);
+            } else {
+                DocumentStructure.Element canonicalElement = mapping.canonical().elements().stream()
+                    .filter(candidate -> candidate.elementId().equals(canonicalElementId))
+                    .findFirst().orElseThrow();
+                assertThat(canonicalElement.text()).contains(surface);
+                assertThat(canonicalElement.documentStartOffset()).isLessThanOrEqualTo(start);
+                assertThat(canonicalElement.documentEndOffset()).isGreaterThanOrEqualTo(end);
+            }
             mentions.put(mention.path("id").asText(), mention);
         }
 

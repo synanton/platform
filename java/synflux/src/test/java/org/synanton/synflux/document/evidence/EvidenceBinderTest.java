@@ -1,9 +1,10 @@
 package org.synanton.synflux.document.evidence;
 
 import org.junit.jupiter.api.Test;
+import org.synanton.extraction.v1.DocumentElementType;
+import org.synanton.synflux.document.CanonicalDocumentStructureMapper;
+import org.synanton.synflux.document.CanonicalPayloadTestSupport;
 import org.synanton.synflux.document.DocumentStructure;
-import org.synanton.synflux.document.DocumentStructureService;
-import org.synanton.synflux.document.SourceDocument;
 import org.synanton.synflux.document.StructuralArtifactDigest;
 
 import java.nio.charset.StandardCharsets;
@@ -277,9 +278,19 @@ class EvidenceBinderTest {
     }
 
     private static DocumentStructure markdown(String text) {
-        return DocumentStructureService.defaults().process(new SourceDocument(
-            "tenant", "source", "version", "doc-md", "text/markdown",
-            text.getBytes(StandardCharsets.UTF_8)));
+        String canonicalText = "Title\nBody text here.";
+        return CanonicalDocumentStructureMapper.map(
+            CanonicalPayloadTestSupport.payload(
+                "doc-md", "version", "text/markdown", "markdown", canonicalText,
+                List.of(
+                    CanonicalPayloadTestSupport.ElementSpec
+                        .element("e1", DocumentElementType.ELEMENT_HEADING, "Title", 0, 5).level(1),
+                    CanonicalPayloadTestSupport.ElementSpec
+                        .element("e2", DocumentElementType.ELEMENT_PARAGRAPH,
+                            "Body text here.", 6, 21)),
+                java.util.Map.of()),
+            new CanonicalDocumentStructureMapper.Context("tenant", "source", "text-adapter", "1.0"))
+            .canonical();
     }
 
     private static EvidenceBinder.Mapping mapping(DocumentStructure structure, String extractionText,

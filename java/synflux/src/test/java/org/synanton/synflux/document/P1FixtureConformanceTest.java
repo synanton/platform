@@ -3,35 +3,38 @@ package org.synanton.synflux.document;
 import org.junit.jupiter.api.Test;
 
 import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.HexFormat;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Structural conformance for the synthetic CC0 IT Books excerpt. This is not the A2 evaluation
- * fixture and makes no quality/entity judgments.
+ * Structural conformance for the synthetic CC0 IT Books excerpt using its canonical SCEP payload.
+ * This is not the A2 evaluation fixture and makes no quality/entity judgments.
  */
 class P1FixtureConformanceTest {
 
     private static final String FIXTURE = "fixtures/p1-cc0-it-books.md";
 
     @Test
-    void fixtureConformsAcrossTwoRuns() throws Exception {
+    void fixtureConformsAcrossTwoCanonicalMappings() throws Exception {
         byte[] bytes = fixture();
-        DocumentStructureService service = DocumentStructureService.defaults();
-        SourceDocument source = new SourceDocument(
-            "tenant-a", "source-p1", "version-p1", "doc-p1", "text/markdown", bytes);
+        CompatibilityReference.Fixture reference = CompatibilityReference.fixture("p1-cc0");
+        assertThat(sha256(bytes)).isEqualTo(reference.sourceSha256());
+        CanonicalDocumentStructureMapper.Mapping mapping = CanonicalEvaluationFixtures.map(
+            "p1-cc0", "tenant-a", "source-p1");
+        DocumentStructure first = mapping.canonical();
+        DocumentStructure second = CanonicalEvaluationFixtures.map(
+            "p1-cc0", "tenant-a", "source-p1").canonical();
 
-        DocumentStructure first = service.process(source);
-        DocumentStructure second = service.process(source);
-
-        assertThat(first.parserName()).isEqualTo("Synanton Markdown Adapter");
-        assertThat(first.parserVersion()).isNotBlank();
-        assertThat(first.normalizationVersion()).isEqualTo("NFC_UTF16_V1");
-        assertThat(first.chunkingConfig()).isEqualTo("markdown-heading-v1");
+        assertThat(mapping.legacyCompatibility().text()).isEqualTo(first.text());
+        assertThat(first.parserName()).isEqualTo("text-adapter");
+        assertThat(first.parserVersion()).isEqualTo("1.0");
+        assertThat(first.normalizationVersion()).isEqualTo("scep-markdown-structural:1");
+        assertThat(first.chunkingConfig()).isEqualTo("scep-structural-sections-v1");
         assertThat(first.sourceId()).isEqualTo("source-p1");
-        assertThat(first.sourceVersionId()).isEqualTo("version-p1");
+        assertThat(first.sourceVersionId()).isEqualTo("version-1");
 
         assertThat(ids(first)).containsExactlyElementsOf(ids(second));
         assertThat(chunkIds(first)).containsExactlyElementsOf(chunkIds(second));
@@ -75,5 +78,9 @@ class P1FixtureConformanceTest {
             assertThat(input).as("fixture resource " + FIXTURE).isNotNull();
             return input.readAllBytes();
         }
+    }
+
+    private static String sha256(byte[] bytes) throws Exception {
+        return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
     }
 }

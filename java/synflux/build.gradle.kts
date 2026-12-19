@@ -33,7 +33,6 @@ dependencies {
     implementation(libs.micrometer.prometheus)
     implementation(libs.mustache.compiler)
     implementation(libs.caffeine)
-    implementation(libs.pdfbox)
     implementation(libs.logback.classic)
     implementation(libs.kafka.clients)
 
@@ -43,6 +42,7 @@ dependencies {
     testImplementation(platform(libs.testcontainers.bom))
     testImplementation(libs.testcontainers.junit)
     testImplementation(libs.testcontainers.cassandra)
+    testImplementation(libs.pdfbox)
 }
 
 tasks.test {

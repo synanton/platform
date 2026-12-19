@@ -1,0 +1,48 @@
+{
+  "schema": "scep-fixture-manifest-v1",
+  "generatedFrom": {
+    "repository": "synanton/content_extractor",
+    "commit": "c58a097c3a6bb0744b3ea929a5a8a5512375d72e",
+    "processor": "text-adapter/1.0",
+    "format": "SERIALIZATION_PROTOBUF",
+    "pipeline": "TextModalityAdapter -> ResultMapper.toDocumentPayload(document, documentId, executionId)"
+  },
+  "fixtures": [
+    {
+      "fixture": "p1-cc0",
+      "payload": "fixtures/scep/p1-cc0.pb",
+      "payloadSha256": "20b588327bbd9292ea3815d91a13b2dd05a2ce3dc6ed352dfec1100f58ca7a11",
+      "sourcePath": "java/synflux/src/test/resources/fixtures/p1-cc0-it-books.md",
+      "sourceSha256": "10f4e5e0515ca8591b06b1d52dbcaf5405a24a0e0cb576b3058e5159a6aba2f6",
+      "documentId": "11111111-1111-1111-1111-111111111111",
+      "sourceVersion": "version-1"
+    },
+    {
+      "fixture": "think-python-2e",
+      "payload": "fixtures/scep/think-python-2e.pb",
+      "payloadSha256": "f1b9719aa20ab2fb89b080d08e8765b922b93a7c1cd34cd8c929771e233c015a",
+      "sourcePath": "evaluation/it-books/a2-v1/sources/think-python-2e-excerpt.md",
+      "sourceSha256": "21d4546c11aab5ba28ccb1c678b957886e99bcc34ed7ac85bc6477d860d4b8cd",
+      "documentId": "a2-think-python-2e",
+      "sourceVersion": "it-books-a2-v1"
+    },
+    {
+      "fixture": "computer-networks-6.1",
+      "payload": "fixtures/scep/computer-networks-6.1.pb",
+      "payloadSha256": "fc5852c2811bfe7540804a478c4fd3cd829020cca304c61d9f54ae2393807a1f",
+      "sourcePath": "evaluation/it-books/a2-v1/sources/computer-networks-6.1-excerpt.md",
+      "sourceSha256": "a2b96db2a3664d6bfb215840da831033dab14f458434591be633b0e34c2f778e",
+      "documentId": "a2-computer-networks-6.1",
+      "sourceVersion": "it-books-a2-v1"
+    },
+    {
+      "fixture": "synthetic",
+      "payload": "fixtures/scep/synthetic.pb",
+      "payloadSha256": "6b26af7161ba5851583a4f593850f747c5d23b1b5d302d195c60078be734d94a",
+      "sourcePath": "evaluation/it-books/synthetic-ingestion-v1/source/distributed-systems-primer.md",
+      "sourceSha256": "db4f2e992df82deb62578b0245eed4e99c04cb6bc16c88674820fbcb73add063",
+      "documentId": "synthetic-distributed-systems-primer-v1",
+      "sourceVersion": "synthetic-ingestion-v1"
+    }
+  ]
+}

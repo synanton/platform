@@ -1,0 +1,101 @@
+{
+  "schema": "scep-p1a2a4-compatibility-reference-v1",
+  "contentExtractorCommit": "c58a097c3a6bb0744b3ea929a5a8a5512375d72e",
+  "note": "Frozen old-vs-canonical structural artifact comparison. Legacy reference digests were captured from the pre-migration Platform parser; legacyCompatibilityDigest is reproduced from canonical payloads by CanonicalDocumentStructureMapper. Intentional differences are listed per fixture.",
+  "fixtures": [
+    {
+      "fixture": "p1-cc0",
+      "sourcePath": "java/synflux/src/test/resources/fixtures/p1-cc0-it-books.md",
+      "sourceSha256": "10f4e5e0515ca8591b06b1d52dbcaf5405a24a0e0cb576b3058e5159a6aba2f6",
+      "tenantId": "tenant-p1",
+      "sourceId": "p1-cc0",
+      "sourceVersionId": "version-1",
+      "documentId": "11111111-1111-1111-1111-111111111111",
+      "legacyReferenceDigest": "f6137a158d6a4f5fd45bca4b75033e675435fe6bd00098f478d6cada6cb63147",
+      "legacyCompatibilityDigest": "f6137a158d6a4f5fd45bca4b75033e675435fe6bd00098f478d6cada6cb63147",
+      "canonicalDigest": "2a6fad9f53aa740d9bc0ffd0b1a63b9135d0f3d8a82e9ffb310401c018422d31",
+      "textEqual": true,
+      "legacyElementsEqual": true,
+      "legacyChunksEqual": true,
+      "tableOffsetDelta": 0,
+      "differences": [
+        {"code": "CANONICAL_ELEMENT_IDENTITY", "detail": "canonical payload ids replace legacy ordinal UUIDs"},
+        {"code": "CANONICAL_HIERARCHY_EXPANSION", "detail": "8 canonical elements vs 9 compatibility elements"},
+        {"code": "CANONICAL_PROVENANCE", "detail": "text-adapter/1.0/scep-markdown-structural:1/scep-structural-sections-v1"},
+        {"code": "LEGACY_PREAMBLE_ELEMENT", "detail": "0..41"},
+        {"code": "LEGACY_PREAMBLE_ELEMENTS", "detail": "1 non-structural preamble segment(s) exist only in legacy view"}
+      ]
+    },
+    {
+      "fixture": "think-python-2e",
+      "sourcePath": "evaluation/it-books/a2-v1/sources/think-python-2e-excerpt.md",
+      "sourceSha256": "21d4546c11aab5ba28ccb1c678b957886e99bcc34ed7ac85bc6477d860d4b8cd",
+      "tenantId": "a2-tenant",
+      "sourceId": "think-python-2e",
+      "sourceVersionId": "it-books-a2-v1",
+      "documentId": "a2-think-python-2e",
+      "legacyReferenceDigest": "e4a8e98af9fee76528e53921685b1da459d060072f79a200c235cb4332417894",
+      "legacyCompatibilityDigest": "e4a8e98af9fee76528e53921685b1da459d060072f79a200c235cb4332417894",
+      "canonicalDigest": "a657b42e7104e7bc0eb7f56f001502b095f8f1e35a4333e0ff29a0aa0cca49b4",
+      "textEqual": true,
+      "legacyElementsEqual": true,
+      "legacyChunksEqual": true,
+      "tableOffsetDelta": 0,
+      "differences": [
+        {"code": "CANONICAL_ELEMENT_IDENTITY", "detail": "canonical payload ids replace legacy ordinal UUIDs"},
+        {"code": "CANONICAL_HIERARCHY_EXPANSION", "detail": "10 canonical elements vs 11 compatibility elements"},
+        {"code": "CANONICAL_PROVENANCE", "detail": "text-adapter/1.0/scep-markdown-structural:1/scep-structural-sections-v1"},
+        {"code": "LEGACY_PREAMBLE_ELEMENT", "detail": "0..243"},
+        {"code": "LEGACY_PREAMBLE_ELEMENTS", "detail": "1 non-structural preamble segment(s) exist only in legacy view"}
+      ]
+    },
+    {
+      "fixture": "computer-networks-6.1",
+      "sourcePath": "evaluation/it-books/a2-v1/sources/computer-networks-6.1-excerpt.md",
+      "sourceSha256": "a2b96db2a3664d6bfb215840da831033dab14f458434591be633b0e34c2f778e",
+      "tenantId": "a2-tenant",
+      "sourceId": "computer-networks-6.1",
+      "sourceVersionId": "it-books-a2-v1",
+      "documentId": "a2-computer-networks-6.1",
+      "legacyReferenceDigest": "9d91e23f1d1f27b3b4c74af7e085c99e8d95cf79f028d098d01bc35754050eda",
+      "legacyCompatibilityDigest": "9d91e23f1d1f27b3b4c74af7e085c99e8d95cf79f028d098d01bc35754050eda",
+      "canonicalDigest": "be739791aeeac90d0d611b2ee6f5616732c9c43766f0253d1002468d6045d638",
+      "textEqual": true,
+      "legacyElementsEqual": true,
+      "legacyChunksEqual": true,
+      "tableOffsetDelta": 0,
+      "differences": [
+        {"code": "CANONICAL_ELEMENT_IDENTITY", "detail": "canonical payload ids replace legacy ordinal UUIDs"},
+        {"code": "CANONICAL_HIERARCHY_EXPANSION", "detail": "8 canonical elements vs 9 compatibility elements"},
+        {"code": "CANONICAL_PROVENANCE", "detail": "text-adapter/1.0/scep-markdown-structural:1/scep-structural-sections-v1"},
+        {"code": "LEGACY_PREAMBLE_ELEMENT", "detail": "0..251"},
+        {"code": "LEGACY_PREAMBLE_ELEMENTS", "detail": "1 non-structural preamble segment(s) exist only in legacy view"}
+      ]
+    },
+    {
+      "fixture": "synthetic",
+      "sourcePath": "evaluation/it-books/synthetic-ingestion-v1/source/distributed-systems-primer.md",
+      "sourceSha256": "db4f2e992df82deb62578b0245eed4e99c04cb6bc16c88674820fbcb73add063",
+      "tenantId": "synthetic",
+      "sourceId": "synthetic-distributed-systems-primer-v1",
+      "sourceVersionId": "synthetic-ingestion-v1",
+      "documentId": "synthetic-distributed-systems-primer-v1",
+      "legacyReferenceDigest": "25379a858519a1b56de30a16a631bd792fd1d7133572fccb8a784b24835764e8",
+      "legacyCompatibilityDigest": "fb5554b499c4611266e659b5f1df701fa350c70ab9b59cc46c0df8d7987c27a9",
+      "canonicalDigest": "42350be208c8a346ff71be2b9cbec09296feb1cc654552a82e35fde3479eb285",
+      "textEqual": false,
+      "legacyElementsEqual": false,
+      "legacyChunksEqual": false,
+      "tableOffsetDelta": -42,
+      "differences": [
+        {"code": "CANONICAL_ELEMENT_IDENTITY", "detail": "canonical payload ids replace legacy ordinal UUIDs"},
+        {"code": "CANONICAL_HIERARCHY_EXPANSION", "detail": "51 canonical elements vs 29 compatibility elements"},
+        {"code": "CANONICAL_PROVENANCE", "detail": "text-adapter/1.0/scep-markdown-structural:1/scep-structural-sections-v1"},
+        {"code": "CONDITIONAL_TABLE_REPRESENTATION", "detail": "e24 uses canonical table text without raw pipe/separator syntax"},
+        {"code": "LEGACY_PREAMBLE_ELEMENT", "detail": "142..308"},
+        {"code": "LEGACY_PREAMBLE_ELEMENT", "detail": "46..141"},
+        {"code": "LEGACY_PREAMBLE_ELEMENTS", "detail": "2 non-structural preamble segment(s) exist only in legacy view"}
+      ]
+    }
+  ]
+}

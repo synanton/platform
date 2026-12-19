@@ -11,9 +11,8 @@ import org.synanton.extraction.engine.PreEntity;
 import org.synanton.extraction.engine.RelationCandidate;
 import org.synanton.extraction.engine.TextSegment;
 import org.synanton.extraction.engine.regex.RegexExtractorAdapter;
+import org.synanton.synflux.document.CanonicalEvaluationFixtures;
 import org.synanton.synflux.document.DocumentStructure;
-import org.synanton.synflux.document.DocumentStructureService;
-import org.synanton.synflux.document.SourceDocument;
 import org.synanton.synflux.document.StructuralArtifactDigest;
 import org.synanton.synflux.document.evidence.EvidenceBinder;
 
@@ -84,8 +83,8 @@ public final class RegexBaselineSmoke {
             Path excerpt = root.resolve(source.path("excerptPath").asText());
             byte[] bytes = Files.readAllBytes(excerpt);
             inputBytes += bytes.length;
-            DocumentStructure structure = DocumentStructureService.defaults().process(new SourceDocument(
-                "it-books-smoke", sourceId, A2_VERSION, "a2-" + sourceId, "text/markdown", bytes));
+            DocumentStructure structure = CanonicalEvaluationFixtures.map(
+                sourceId, "it-books-smoke", sourceId).legacyCompatibility();
             String structureDigest = StructuralArtifactDigest.sha256(structure);
             String textHash = sha256(structure.text());
             EvidenceBinder.Mapping mapping = new EvidenceBinder.Mapping(
