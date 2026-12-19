@@ -121,6 +121,10 @@ public final class CanonicalTextEvidence {
         return text != null;
     }
 
+    public String text() {
+        return text;
+    }
+
     public String reason() {
         return reason;
     }

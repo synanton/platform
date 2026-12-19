@@ -20,7 +20,6 @@ import org.synanton.synvault.domain.ContentRef;
 import org.synanton.synvault.port.ObjectStorePort;
 
 import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
@@ -32,7 +31,7 @@ import static org.mockito.Mockito.when;
 
 /**
  * Formal P1 exit conformance run on the synthetic CC0 fixture. This is not the independent A2
- * evaluation fixture; it verifies the structural boundary and its evidence resolution.
+ * evaluation fixture; it verifies the canonical-payload mapping and its evidence resolution.
  */
 class P1ExitConformanceTest {
 
@@ -42,21 +41,29 @@ class P1ExitConformanceTest {
     void rightsClearedFixturePassesStructuralAndExtractionBoundaryConformance() throws Exception {
         byte[] markdown = resource("fixtures/p1-cc0-it-books.md");
         JsonNode annotations = mapper.readTree(resource("fixtures/p1-cc0-conformance.json"));
+        CompatibilityReference.Fixture reference = CompatibilityReference.fixture("p1-cc0");
+        assertThat(CanonicalEvaluationFixtures.payload("p1-cc0")).isNotNull();
         AcquiredDocument acquired = acquired(markdown);
-        SourceDocument source = new SourceDocument(
-            "tenant-p1", "p1-cc0", "version-1", acquired.contentRefId().toString(),
-            "text/markdown", markdown);
 
-        DocumentStructure first = DocumentStructureService.defaults().process(source);
-        DocumentStructure second = DocumentStructureService.defaults().process(source);
+        CanonicalDocumentStructureMapper.Mapping mapping = CanonicalEvaluationFixtures.map(
+            "p1-cc0", "tenant-p1", "p1-cc0");
+        DocumentStructure first = mapping.canonical();
+        DocumentStructure second = CanonicalEvaluationFixtures.map(
+            "p1-cc0", "tenant-p1", "p1-cc0").canonical();
         assertThat(ids(first)).containsExactlyElementsOf(ids(second));
+
+        String legacyDigest = StructuralArtifactDigest.sha256(mapping.legacyCompatibility());
         String artifactDigest = StructuralArtifactDigest.sha256(first);
-        assertThat(artifactDigest)
-            .isEqualTo(StructuralArtifactDigest.sha256(second))
-            .isEqualTo("f6137a158d6a4f5fd45bca4b75033e675435fe6bd00098f478d6cada6cb63147");
+        assertThat(legacyDigest).isEqualTo(reference.legacyReferenceDigest());
+        assertThat(mapping.legacyCompatibility().text()).isEqualTo(first.text());
+        assertThat(artifactDigest).isEqualTo(reference.canonicalDigest());
+        assertThat(mapping.differences()).containsExactlyElementsOf(reference.differences());
         java.nio.file.Files.createDirectories(java.nio.file.Path.of("build/p1-exit"));
         java.nio.file.Files.writeString(
-            java.nio.file.Path.of("build/p1-exit/structural-artifact-digest.txt"), artifactDigest);
+            java.nio.file.Path.of("build/p1-exit/structural-artifact-digest.txt"), legacyDigest);
+        java.nio.file.Files.writeString(
+            java.nio.file.Path.of("build/p1-exit/canonical-structural-artifact-digest.txt"),
+            artifactDigest);
 
         int resolved = 0;
         for (JsonNode expected : annotations.path("expected")) {
@@ -67,7 +74,7 @@ class P1ExitConformanceTest {
                 .orElseThrow(() -> new AssertionError("expected element not found: " + text));
             assertThat(element.elementType().name()).isEqualTo(expected.path("elementType").asText());
             assertThat(element.geometryStatus().name()).isEqualTo(expected.path("geometry").asText());
-            assertThat(element.parserName()).isEqualTo("Synanton Markdown Adapter");
+            assertThat(element.parserName()).isEqualTo("text-adapter");
             assertThat(element.parserVersion()).isNotBlank();
             StructuralEvidenceResolver.Evidence evidence = new StructuralEvidenceResolver()
                 .resolveDocumentSpan(first, element.documentStartOffset(), element.documentEndOffset());

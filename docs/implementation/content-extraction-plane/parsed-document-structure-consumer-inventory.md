@@ -1,6 +1,6 @@
 # ParsedDocument.structure() Consumer Inventory
 
-**Status:** Migration complete; local conformance/evaluation retained.
+**Status:** Migration complete; local parser/evidence compatibility helpers are test-scoped (#947).
 **Baseline:** PR #961 / merge `9a8f6442` removed local parsing from production `ExtractionStage`.
 PR #963 / merge `bda6ed72` migrated `PersistStage` to canonical SCEP evidence.
 
@@ -96,5 +96,5 @@ Focused regression tests should cover:
 
 - Production migration: `PersistStage` only.
 - Evaluation migration remains separate (P1/A2/A4 consumers).
-- Local `DocumentStructureService` remains available for conformance/evaluation until a separate retirement decision.
+- Local `DocumentStructureService` and adapters moved to the test source set under #947 (canonical payload fixtures + compatibility mapper replace parser calls); final helper removal remains #948.
 - No parser, schema, adapter, benchmark, or baseline changes in the inventory step.
