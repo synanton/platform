@@ -32,13 +32,21 @@ Three additive tables exist in production, PostgreSQL integration, and H2 test m
 - Head mutations lock/update via expected revision and write a new immutable revision, CAS head update, and matching audit event in one transaction. Failed CAS/revision/audit persistence rolls back the head/revision/audit together.
 - Revoke retains old target and creates a new `REVOKED` revision; update/revoke/reactivate are explicit state transitions and all historical revisions remain inspectable.
 
+## Ownership and immutability policy
+
+- `owner_actor_id` is stable and never silently transferred if an owner leaves, is disabled, or loses a role. No other tenant actor gains management access; runtime resolution authority is separate from management ownership. Explicit audited ownership transfer is deferred beyond v1.
+- Revision/audit immutability is enforced at the application boundary: repository APIs expose insert/read only; service lifecycle operations create new revisions and never update/delete history. Database-role/trigger defense-in-depth and migration parity are tracked: V12 files are byte-identical across production, PostgreSQL, and H2 test paths and guarded by `MigrationParityTest`.
+
 ## Verification
 
 `OntologyBindingLifecycleIntegrationTest` covers:
 - create → update → revoke → reactivate with same stable binding identity, exact target changes, retained revoked target, immutable revision history, and ordered CREATED/UPDATE/REVOKE/REACTIVATE audit evidence;
 - concurrent update-vs-revoke and repeated reactivation races against one expected revision: exactly one winner, loser `BINDING_CONFLICT`, no extra revision/audit;
 - owner/foreign-actor/cross-tenant isolation and target/digest/profile validation errors;
-- injected audit persistence failures during create and update: transaction rollback leaves zero rows on create and preserves the prior head/revision/audit on update.
+- injected audit persistence failures during create and update: transaction rollback leaves zero rows on create and preserves the prior head/revision/audit on update;
+- concurrent workspace-default creation by two different owners: one winner, one generic conflict/not-found loser, exactly one head/revision/audit row and no partial losing state;
+- database invariants after lifecycle traversal: every head points at an existing current revision with matching state, every audit references its revision, every revision has a committed audit event, and revision sequences start at 1 with no gaps/duplicates;
+- V12 migration parity test across production, PostgreSQL integration, and H2 test paths.
 
 Full `./gradlew :java:syntology:test -PskipUi --no-configuration-cache` passes on H2 and PostgreSQL integration suites.
 

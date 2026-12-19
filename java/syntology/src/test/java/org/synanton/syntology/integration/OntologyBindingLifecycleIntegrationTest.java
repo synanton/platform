@@ -193,6 +193,96 @@ class OntologyBindingLifecycleIntegrationTest {
     }
 
     @Test
+    void concurrentWorkspaceDefaultCreationByDifferentOwnersHasOneWinner() throws Exception {
+        Target targetA = createRelease(TENANT, "actor:owner-a", "insurance-core");
+        Target targetB = createRelease(TENANT, "actor:owner-b", "insurance-core");
+        ExecutorService executor = Executors.newFixedThreadPool(2);
+        CountDownLatch start = new CountDownLatch(1);
+        try {
+            List<Future<String>> attempts = List.of(
+                    executor.submit(() -> concurrentCreate(
+                            "actor:owner-a", targetA, start)),
+                    executor.submit(() -> concurrentCreate(
+                            "actor:owner-b", targetB, start)));
+            start.countDown();
+            assertThat(List.of(attempts.get(0).get(), attempts.get(1).get()))
+                    .contains("ok")
+                    .allSatisfy(result -> assertThat(result)
+                            .isIn("ok", "BINDING_CONFLICT", "RESOURCE_NOT_FOUND"));
+        } finally {
+            executor.shutdownNow();
+        }
+        assertThat(count("ontology_bindings", TENANT)).isEqualTo(1);
+        assertThat(count("ontology_binding_revisions", TENANT)).isEqualTo(1);
+        assertThat(count("ontology_binding_audit", TENANT)).isEqualTo(1);
+        Integer winnerHeads = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM syntology.ontology_bindings "
+                        + "WHERE tenant_id = ? AND current_revision = 1 AND state = 'ACTIVE'",
+                Integer.class, TENANT);
+        assertThat(winnerHeads).isEqualTo(1);
+        Integer winnerRevisions = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM syntology.ontology_binding_revisions "
+                        + "WHERE tenant_id = ? AND revision = 1 AND state = 'ACTIVE'",
+                Integer.class, TENANT);
+        assertThat(winnerRevisions).isEqualTo(1);
+        Integer winnerAudits = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM syntology.ontology_binding_audit "
+                        + "WHERE tenant_id = ? AND revision = 1 AND operation = 'CREATE' "
+                        + "AND outcome = 'COMMITTED'",
+                Integer.class, TENANT);
+        assertThat(winnerAudits).isEqualTo(1);
+    }
+
+    @Test
+    void databaseInvariantsMatchHeadsRevisionsAndAuditAcrossLifecycle() throws Exception {
+        Target first = createRelease(TENANT, ACTOR, "insurance-core");
+        Target second = createRelease(TENANT, ACTOR, "insurance-core");
+        actor(TENANT, ACTOR);
+        OntologyBindingRevision created = bindingService.createWorkspaceDefault(
+                first.projectReleaseId(), first.projectReleaseDigest(), first.ontologyId(),
+                first.ontologyReleaseId(), first.ontologyReleaseDigest(), null, "initial");
+        bindingService.updateBinding(created.bindingId(), 1, second.projectReleaseId(),
+                second.projectReleaseDigest(), second.ontologyId(), second.ontologyReleaseId(),
+                second.ontologyReleaseDigest(), null, "update");
+        bindingService.revokeBinding(created.bindingId(), 2, "revoke");
+        bindingService.reactivateBinding(created.bindingId(), 3, first.projectReleaseId(),
+                first.projectReleaseDigest(), first.ontologyId(), first.ontologyReleaseId(),
+                first.ontologyReleaseDigest(), null, "reactivate");
+
+        assertThat(jdbcTemplate.queryForObject("""
+                SELECT COUNT(*) FROM syntology.ontology_bindings b
+                LEFT JOIN syntology.ontology_binding_revisions r
+                  ON r.tenant_id = b.tenant_id AND r.binding_id = b.binding_id
+                 AND r.revision = b.current_revision
+                WHERE r.revision IS NULL OR r.state <> b.state
+                """, Integer.class)).isZero();
+        assertThat(jdbcTemplate.queryForObject("""
+                SELECT COUNT(*) FROM syntology.ontology_binding_audit a
+                LEFT JOIN syntology.ontology_binding_revisions r
+                  ON r.tenant_id = a.tenant_id AND r.binding_id = a.binding_id
+                 AND r.revision = a.revision
+                WHERE r.revision IS NULL
+                """, Integer.class)).isZero();
+        assertThat(jdbcTemplate.queryForObject("""
+                SELECT COUNT(*) FROM syntology.ontology_binding_revisions r
+                LEFT JOIN syntology.ontology_binding_audit a
+                  ON a.tenant_id = r.tenant_id AND a.binding_id = r.binding_id
+                 AND a.revision = r.revision
+                WHERE a.event_id IS NULL
+                """, Integer.class)).isZero();
+        assertThat(jdbcTemplate.queryForObject("""
+                SELECT COUNT(*) FROM (
+                    SELECT tenant_id, binding_id
+                    FROM syntology.ontology_binding_revisions
+                    GROUP BY tenant_id, binding_id
+                    HAVING MIN(revision) <> 1
+                        OR MAX(revision) <> COUNT(*)
+                        OR COUNT(*) <> COUNT(DISTINCT revision)
+                ) gaps
+                """, Integer.class)).isZero();
+    }
+
+    @Test
     void concurrentUpdateAndRevokeAgainstSameRevisionHaveExactlyOneWinner() throws Exception {
         Target target = createRelease(TENANT, ACTOR, "insurance-core");
         actor(TENANT, ACTOR);
@@ -337,6 +427,24 @@ class OntologyBindingLifecycleIntegrationTest {
         assertThat(bindingService.getRevision(created.bindingId(), 1).projectReleaseId())
                 .isEqualTo(first.projectReleaseId());
         assertThat(bindingService.listAudit(created.bindingId())).hasSize(1);
+    }
+
+    private String concurrentCreate(String actorId, Target target, CountDownLatch start) {
+        actor(TENANT, actorId);
+        try {
+            start.await();
+            bindingService.createWorkspaceDefault(
+                    target.projectReleaseId(), target.projectReleaseDigest(), target.ontologyId(),
+                    target.ontologyReleaseId(), target.ontologyReleaseDigest(), null, "race");
+            return "ok";
+        } catch (OntologyBindingException conflict) {
+            return conflict.code();
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            throw new AssertionError(interrupted);
+        } finally {
+            TenantContext.clear();
+        }
     }
 
     private String concurrentUpdate(String bindingId, Target target, CountDownLatch start) {
