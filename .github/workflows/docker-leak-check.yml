@@ -5,11 +5,15 @@ on:
     paths:
       - 'scripts/ci/check-docker-leaks.sh'
       - 'scripts/ci/test-check-docker-leaks.sh'
+      - 'scripts/ci/test-docker-failure-cleanup.sh'
+      - 'deployments/docker/compose.docker-failure-test.yaml'
       - '.github/workflows/docker-leak-check.yml'
   pull_request:
     paths:
       - 'scripts/ci/check-docker-leaks.sh'
       - 'scripts/ci/test-check-docker-leaks.sh'
+      - 'scripts/ci/test-docker-failure-cleanup.sh'
+      - 'deployments/docker/compose.docker-failure-test.yaml'
       - '.github/workflows/docker-leak-check.yml'
   workflow_dispatch:
 
@@ -25,6 +29,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Make scripts executable
-        run: chmod +x scripts/ci/check-docker-leaks.sh scripts/ci/test-check-docker-leaks.sh
+        run: chmod +x scripts/ci/check-docker-leaks.sh scripts/ci/test-check-docker-leaks.sh scripts/ci/test-docker-failure-cleanup.sh
       - name: Synthetic labeled leak and unlabeled negative case
         run: ./scripts/ci/test-check-docker-leaks.sh
+      - name: Real Docker failure and timeout cleanup
+        run: timeout --kill-after=5s 150s ./scripts/ci/test-docker-failure-cleanup.sh
