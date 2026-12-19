@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.synanton.common.tenant.TenantContext;
 import org.synanton.syntology.domain.model.project.ProjectReleaseModule;
 import org.synanton.syntology.domain.service.ProjectNotFoundException;
+import org.synanton.syntology.domain.service.ProjectReleaseModuleNotFoundException;
 import org.synanton.syntology.domain.service.ProjectReleaseService;
 
 import java.util.Map;
@@ -51,9 +52,14 @@ public class ProjectReleaseBindingController {
             return ResponseEntity.ok(new ProjectReleaseModuleResponse(
                     module.projectReleaseId(), module.projectReleaseDigest(), module.ontologyId(),
                     module.ontologyReleaseId(), ontologyDigest));
+        } catch (ProjectReleaseModuleNotFoundException ex) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(Map.of("error", "ontology_module_not_found",
+                            "ontologyId", ontologyId));
         } catch (ProjectNotFoundException ex) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(Map.of("error", "no_project_release_module"));
+                    .body(Map.of("error", "project_release_not_found",
+                            "releaseId", releaseId));
         }
     }
 

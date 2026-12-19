@@ -1582,7 +1582,8 @@ public class IngestionCacheClient {
 
     public Optional<OntologyReleaseRef> readExtractionOntologyRelease(ExtractionRequestRow request) {
         Row row = session.execute(SimpleStatement.newInstance(
-            "SELECT ontology_release_id, ontology_release_digest, project_release_id, project_release_digest "
+            "SELECT ontology_release_id, ontology_release_digest, project_release_id, "
+                    + "project_release_digest, ontology_id, ontology_binding_source "
                     + "FROM ingestion_cache.source_versions " +
             "WHERE tenant_id=? AND connector_id=? AND source_id=? AND resource_id=? AND version_id=?",
             request.tenantId(), request.connectorId(), request.sourceId(), request.resourceId(),
@@ -1598,18 +1599,22 @@ public class IngestionCacheClient {
         return Optional.of(new OntologyReleaseRef(releaseId,
                 row.getString("ontology_release_digest"),
                 row.getString("project_release_id"),
-                row.getString("project_release_digest")));
+                row.getString("project_release_digest"),
+                row.getString("ontology_id"),
+                row.getString("ontology_binding_source")));
     }
 
     public void markExtractionOntologyRelease(ExtractionRequestRow request,
                                               OntologyReleaseRef release) {
         session.execute(SimpleStatement.newInstance(
             "UPDATE ingestion_cache.source_versions SET ontology_release_id=?, " +
-            "ontology_release_digest=?, project_release_id=?, project_release_digest=? " +
+            "ontology_release_digest=?, project_release_id=?, project_release_digest=?, " +
+            "ontology_id=?, ontology_binding_source=? " +
             "WHERE tenant_id=? AND connector_id=? " +
             "AND source_id=? AND resource_id=? AND version_id=?",
             release.releaseId(), release.releaseDigest(), release.projectReleaseId(),
-            release.projectReleaseDigest(), request.tenantId(),
+            release.projectReleaseDigest(), release.ontologyId(), release.bindingSource(),
+            request.tenantId(),
             request.connectorId(), request.sourceId(), request.resourceId(), request.versionId()
         ));
     }

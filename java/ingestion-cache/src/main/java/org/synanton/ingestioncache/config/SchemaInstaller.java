@@ -70,6 +70,7 @@ public class SchemaInstaller {
         "cql/V39__generation_ontology_provenance.cql",
         "cql/V40__gateway_extraction_provenance.cql",
         "cql/V41__project_release_provenance.cql",
+        "cql/V42__ontology_binding_provenance.cql",
     };
 
     public static void install(CqlSession session) {

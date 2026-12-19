@@ -55,11 +55,16 @@ class QuarantineStoreTest {
         store.createGeneration(QuarantineGeneration.staged(tenant, sourceVersion, generation,
                 "doc", "extraction-v2", "a".repeat(64), "b".repeat(64),
                 "qwen3-8b-fp8", "rev", Instant.now(), UUID.randomUUID(),
-                "release-1", "d".repeat(64)));
+                "release-1", "d".repeat(64), "project-release-1", "sha256:" + "e".repeat(64),
+                "it-books", "EXPLICIT_PROJECT_RELEASE"));
 
         QuarantineGeneration row = store.generations(tenant, sourceVersion).getFirst();
         assertThat(row.ontologyReleaseId()).isEqualTo("release-1");
         assertThat(row.ontologyReleaseDigest()).isEqualTo("d".repeat(64));
+        assertThat(row.projectReleaseId()).isEqualTo("project-release-1");
+        assertThat(row.projectReleaseDigest()).isEqualTo("sha256:" + "e".repeat(64));
+        assertThat(row.ontologyId()).isEqualTo("it-books");
+        assertThat(row.ontologyBindingSource()).isEqualTo("EXPLICIT_PROJECT_RELEASE");
     }
 
     @Test
@@ -257,6 +262,8 @@ class QuarantineStoreTest {
                 .satisfies(candidate -> {
                     assertThat(candidate.projectReleaseId()).isNull();
                     assertThat(candidate.projectReleaseDigest()).isNull();
+                    assertThat(candidate.ontologyId()).isNull();
+                    assertThat(candidate.ontologyBindingSource()).isNull();
                 });
     }
 
