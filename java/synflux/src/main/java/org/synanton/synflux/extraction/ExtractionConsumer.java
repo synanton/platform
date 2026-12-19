@@ -334,7 +334,9 @@ public class ExtractionConsumer {
                                 ontologyRelease == null ? null : ontologyRelease.releaseId(),
                                 ontologyRelease == null ? null : ontologyRelease.releaseDigest(),
                                 ontologyRelease == null ? null : ontologyRelease.projectReleaseId(),
-                                ontologyRelease == null ? null : ontologyRelease.projectReleaseDigest());
+                                ontologyRelease == null ? null : ontologyRelease.projectReleaseDigest(),
+                                ontologyRelease == null ? null : ontologyRelease.ontologyId(),
+                                ontologyRelease == null ? null : ontologyRelease.bindingSource());
                         quarantineStore.createGeneration(generation);
                         quarantineStore.recordAudit(QuarantineAuditEvent.of(
                                 request.tenantId(), request.versionId(), extractionGeneration,
@@ -503,17 +505,21 @@ public class ExtractionConsumer {
             return new OntologyRelease(persisted.get().releaseId(),
                     persisted.get().releaseDigest(),
                     persisted.get().projectReleaseId(),
-                    persisted.get().projectReleaseDigest());
+                    persisted.get().projectReleaseDigest(),
+                    persisted.get().ontologyId(),
+                    persisted.get().bindingSource());
         }
         if (ontologyReleaseResolver == null) {
             return null;
         }
         OntologyRelease release = ontologyReleaseResolver.resolve(request.tenantId())
                 .orElseThrow(() -> new IllegalStateException(
-                        "No active ontology release for tenant " + request.tenantId()));
+                        "No ontology release binding could be resolved for tenant "
+                            + request.tenantId()));
         cacheClient.markExtractionOntologyRelease(request,
                 new OntologyReleaseRef(release.releaseId(), release.releaseDigest(),
-                        release.projectReleaseId(), release.projectReleaseDigest()));
+                        release.projectReleaseId(), release.projectReleaseDigest(),
+                        release.ontologyId(), release.bindingSource()));
         return release;
     }
 

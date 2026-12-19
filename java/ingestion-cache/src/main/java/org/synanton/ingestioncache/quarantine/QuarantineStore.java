@@ -51,8 +51,9 @@ public final class QuarantineStore {
                      superseded_by, promoted_at, promoted_by, promotion_reason,
                      previous_generation, deletion_mode, deleted_at, deleted_reason,
                      ontology_release_id, ontology_release_digest,
-                     project_release_id, project_release_digest)
-                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                     project_release_id, project_release_digest,
+                     ontology_id, ontology_binding_source)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
                 """, generation.tenantId(), generation.sourceVersionId(),
                 generation.extractionGeneration(), generation.sourceDocumentId(),
                 generation.promptVersion(), generation.promptDigest(), generation.schemaDigest(),
@@ -62,7 +63,8 @@ public final class QuarantineStore {
                 generation.promotionReason(), generation.previousGeneration(),
                 generation.deletionMode(), generation.deletedAt(), generation.deletedReason(),
                 generation.ontologyReleaseId(), generation.ontologyReleaseDigest(),
-                generation.projectReleaseId(), generation.projectReleaseDigest()));
+                generation.projectReleaseId(), generation.projectReleaseDigest(),
+                generation.ontologyId(), generation.ontologyBindingSource()));
     }
 
     public void append(QuarantineRecord record) {
@@ -316,7 +318,9 @@ public final class QuarantineStore {
                 row.getString("ontology_release_id"),
                 row.getString("ontology_release_digest"),
                 row.getString("project_release_id"),
-                row.getString("project_release_digest"));
+                row.getString("project_release_digest"),
+                row.getString("ontology_id"),
+                row.getString("ontology_binding_source"));
     }
 
     private static QuarantineRecord record(Row row) {

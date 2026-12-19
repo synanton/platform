@@ -15,6 +15,8 @@ import org.springframework.web.util.UriUtils;
 
 /** Resolves the active or explicitly project-pinned Syntology ontology release for extraction. */
 public final class HttpSyntologyOntologyReleaseResolver implements OntologyReleaseResolver {
+    public static final String BINDING_SOURCE_EXPLICIT_PROJECT_RELEASE = "EXPLICIT_PROJECT_RELEASE";
+    public static final String BINDING_SOURCE_LEGACY_ACTIVE_DEFAULT = "LEGACY_ACTIVE_DEFAULT";
 
     private final HttpClient client;
     private final String baseUrl;
@@ -59,6 +61,11 @@ public final class HttpSyntologyOntologyReleaseResolver implements OntologyRelea
             HttpResponse<String> response = client.send(builder.build(),
                     HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
             if (response.statusCode() == 404) {
+                if (projectReleaseId != null) {
+                    throw new IllegalStateException(
+                            "Explicit project release ontology-module binding could not be resolved: "
+                                    + projectReleaseId + "/" + ontologyId);
+                }
                 return Optional.empty();
             }
             if (response.statusCode() / 100 != 2) {
@@ -76,7 +83,8 @@ public final class HttpSyntologyOntologyReleaseResolver implements OntologyRelea
             if (releaseId == null || releaseId.isBlank()) {
                 throw new IllegalStateException("Syntology active release has no release identity");
             }
-            return Optional.of(new OntologyRelease(releaseId, string(body.get("releaseDigest"))));
+            return Optional.of(new OntologyRelease(releaseId, string(body.get("releaseDigest")),
+                    null, null, ontologyId, BINDING_SOURCE_LEGACY_ACTIVE_DEFAULT));
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new IllegalStateException("Syntology ontology release lookup interrupted", e);
@@ -99,7 +107,8 @@ public final class HttpSyntologyOntologyReleaseResolver implements OntologyRelea
                 || !projectReleaseId.equals(projectId) || !ontologyId.equals(resolvedOntology)) {
             throw new IllegalStateException("Syntology project release module response does not match the binding");
         }
-        return new OntologyRelease(releaseId, releaseDigest, projectId, projectDigest);
+        return new OntologyRelease(releaseId, releaseDigest, projectId, projectDigest,
+                resolvedOntology, BINDING_SOURCE_EXPLICIT_PROJECT_RELEASE);
     }
 
     private String activePath(String tenantId) {

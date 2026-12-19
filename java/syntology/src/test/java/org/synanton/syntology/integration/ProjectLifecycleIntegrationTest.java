@@ -354,6 +354,7 @@ class ProjectLifecycleIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.projectReleaseId").value(release.releaseId()))
                 .andExpect(jsonPath("$.projectReleaseDigest").value(release.manifestDigest()))
+                .andExpect(jsonPath("$.ontologyId").value("insurance-core"))
                 .andExpect(jsonPath("$.releaseId").value(releaseId))
                 .andExpect(jsonPath("$.releaseDigest").value(RELEASE_DIGEST));
     }

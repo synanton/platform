@@ -34,7 +34,7 @@ The internal exact resolution route is:
 
 It uses verified tenant context, verifies containment in the persisted release manifest, and returns exact project-release and ontology-module IDs/digests. It never consults active-ontology selection.
 
-Synflux adds optional `EXTRACTION_PROJECT_RELEASE_ID`. When set, its resolver uses that exact module route; when unset, existing active-ontology resolution remains unchanged. Persisted source-version binding wins on retries, including project-aware bindings.
+Synflux adds optional `EXTRACTION_PROJECT_RELEASE_ID`. When set, its resolver uses that exact module route and fails closed if the module cannot be resolved or the response identity disagrees; when unset, existing active-ontology resolution remains unchanged. Persisted source-version binding wins on retries, including project-aware bindings. Binding-source and ontology-ID provenance details are documented in [ontology-binding-resolution.md](./ontology-binding-resolution.md).
 
 Cassandra V41 adds nullable `project_release_id` and `project_release_digest` columns to `source_versions`, with matching nullable provenance on `quarantine_generations`. Legacy ontology-only rows remain null and readable; there is no backfill. Generation API views expose the new nullable fields additively and existing result-generation linkage is unchanged.
 

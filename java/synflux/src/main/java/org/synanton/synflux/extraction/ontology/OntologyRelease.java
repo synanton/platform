@@ -7,10 +7,17 @@ public record OntologyRelease(
         String releaseId,
         String releaseDigest,
         String projectReleaseId,
-        String projectReleaseDigest
+        String projectReleaseDigest,
+        String ontologyId,
+        String bindingSource
 ) {
     public OntologyRelease(String releaseId, String releaseDigest) {
-        this(releaseId, releaseDigest, null, null);
+        this(releaseId, releaseDigest, null, null, null, null);
+    }
+
+    public OntologyRelease(String releaseId, String releaseDigest,
+                           String projectReleaseId, String projectReleaseDigest) {
+        this(releaseId, releaseDigest, projectReleaseId, projectReleaseDigest, null, null);
     }
 
     public OntologyRelease {
