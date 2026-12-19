@@ -24,6 +24,19 @@ Each open item was checked against current `main` source and merged PR state:
 
 Issue titles and old descriptions were not treated as completion evidence.
 
+## Progress update — 2026-12-19
+
+Baseline: merged `main` `2bd8fdcb` (PR #1103). This supersedes the historical 2026-11-28
+dispositions below for the completed items.
+
+| Issue | Current status | Evidence |
+|---|---|---|
+| [#947](https://github.com/synanton/platform/issues/947) | **Completed; closed** | PR #1103 (`2bd8fdcb`) migrates P1/A2/A4 evidence consumers to pinned canonical SCEP payloads (`content_extractor` `c58a097`) with a canonical/legacy compatibility mapper and frozen comparison reference. P1 digest, A2 mappings, and A4 baseline/A4.1 inspection outputs remain verified; see [`p1a2a4-canonical-evidence-migration.md`](../content-extraction-plane/p1a2a4-canonical-evidence-migration.md). |
+| [#948](https://github.com/synanton/platform/issues/948) | **Open — residual test-helper cleanup** | Production sources now contain no parser implementation; PDFBox is `testImplementation` only. Legacy parser/evidence helpers moved to test scope under #947; remaining work is final helper disposition/removal and boundary documentation. |
+| [#949](https://github.com/synanton/platform/issues/949) | **Open** | Final guardrail still needs to cover PDFBox/Markdown as well as Tika across production source sets and maintain an explicit shrinking allowlist. |
+
+Merged-main verification: full `:java:synflux:test` passes, `scripts/ci/check-no-platform-document-extraction.sh` passes, and production grep finds no legacy parser/evidence helper or PDFBox reference. Frozen evaluation artifacts were not changed.
+
 ## Baseline evidence
 
 | Area | Current state | Evidence |
