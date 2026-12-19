@@ -24,8 +24,8 @@ class SchemaCompilerTest {
     void compilesPinnedReleaseDeterministicallyWithGoldenDigest(@TempDir Path tempDir) throws Exception {
         SchemaCompileRequest request = request(resource("it-books-v1-ir.json"));
         SchemaCompiler compiler = new SchemaCompiler();
-        SchemaCompiler.CompileResult first = compiler.compile(request);
-        SchemaCompiler.CompileResult second = compiler.compile(request);
+        SchemaCompiler.CompileResult first = compiler.compile(request, release(resource("it-books-v1-active.json")));
+        SchemaCompiler.CompileResult second = compiler.compile(request, release(resource("it-books-v1-active.json")));
 
         assertThat(first.schemaDigest()).hasSize(64).isEqualTo(second.schemaDigest());
         assertThat(first.schemaDigest()).isEqualTo("ba9273832d7f4420852a0d7ae7eb2813c81387035a4fc84afc97e303fa277043");
@@ -90,11 +90,40 @@ class SchemaCompilerTest {
     }
 
     @Test
+    void canonicalDigestIsStableAcrossUnicodeEscapingAndInputKeyOrder() throws Exception {
+        JsonNode ir = resource("it-books-v1-ir.json");
+        ObjectNode withUnicode = ((ObjectNode) ir).deepCopy();
+        ObjectNode book = (ObjectNode) nodeById(withUnicode.path("classes"), "Book");
+        assertThat(book).isNotNull();
+        book.put("label", "Bücher \"quoted\" \\ path\nline");
+        book.putArray("aliases").add("π").add("beta");
+        SchemaCompileRequest requestA = request(withUnicode);
+        SchemaCompiler.CompileResult resultA =
+            new SchemaCompiler().compile(requestA, resolvedFor(requestA));
+
+        ObjectNode reordered = mapper.createObjectNode();
+        reordered.set("relations", withUnicode.path("relations").deepCopy());
+        reordered.set("ontology", withUnicode.path("ontology").deepCopy());
+        reordered.set("classes", withUnicode.path("classes").deepCopy());
+        SchemaCompileRequest requestB = request(reordered);
+        SchemaCompiler.CompileResult resultB =
+            new SchemaCompiler().compile(requestB, resolvedFor(requestB));
+
+        assertThat(resultA.schemaDigest()).isEqualTo(resultB.schemaDigest());
+        assertThat(resultA.canonicalJson()).isEqualTo(resultB.canonicalJson());
+        JsonNode bookArtifact = nodeById(resultA.artifact().path("classes"), "Book");
+        assertThat(bookArtifact.path("label").asText())
+            .isEqualTo("Bücher \"quoted\" \\ path\nline");
+        assertThat(strings(bookArtifact.path("aliases"))).containsExactly("beta", "π");
+    }
+
+    @Test
     void digestChangesTraceablyWithReleaseInputsAndRejectsUnsupportedVersions() throws Exception {
         JsonNode ir = resource("it-books-v1-ir.json");
         SchemaCompileRequest baseline = request(ir);
         SchemaCompiler compiler = new SchemaCompiler();
-        SchemaCompiler.CompileResult base = compiler.compile(baseline);
+        ReleaseIdentity baseRelease = release(resource("it-books-v1-active.json"));
+        SchemaCompiler.CompileResult base = compiler.compile(baseline, baseRelease);
 
         SchemaCompileRequest changedReleaseId = new SchemaCompileRequest(
             baseline.schemaFormatVersion(), baseline.compilerVersion(), baseline.ontologyId(),
@@ -108,9 +137,14 @@ class SchemaCompilerTest {
             release(resource("it-books-v1-active.json")), changedIr,
             SchemaCompiler.SUPPORTED_COMPILER_VERSION, SchemaCompiler.SUPPORTED_SCHEMA_FORMAT_VERSION);
 
-        SchemaCompiler.CompileResult byReleaseId = compiler.compile(changedReleaseId);
-        SchemaCompiler.CompileResult byReleaseDigest = compiler.compile(changedReleaseDigest);
-        SchemaCompiler.CompileResult byIr = compiler.compile(changedIrRequest);
+        ReleaseIdentity changedIdRelease = new ReleaseIdentity(
+            "demo", "it-books", "it-books-v1", "release-other", baseRelease.releaseDigest());
+        ReleaseIdentity changedDigestRelease = new ReleaseIdentity(
+            "demo", "it-books", "it-books-v1", baseRelease.releaseId(), "b".repeat(64));
+        SchemaCompiler.CompileResult byReleaseId = compiler.compile(changedReleaseId, changedIdRelease);
+        SchemaCompiler.CompileResult byReleaseDigest =
+            compiler.compile(changedReleaseDigest, changedDigestRelease);
+        SchemaCompiler.CompileResult byIr = compiler.compile(changedIrRequest, baseRelease);
 
         assertThat(byReleaseId.schemaDigest()).isNotEqualTo(base.schemaDigest());
         assertThat(byReleaseDigest.schemaDigest()).isNotEqualTo(base.schemaDigest());
@@ -124,18 +158,29 @@ class SchemaCompilerTest {
         SchemaCompileRequest changedCompiler = new SchemaCompileRequest(
             baseline.schemaFormatVersion(), "ogce-schema-compiler-0.2.0", baseline.ontologyId(),
             baseline.releaseId(), baseline.releaseDigest(), baseline.irDigest(), baseline.ontologyIr());
-        assertCode(changedFormat, "SCHEMA_FORMAT_UNSUPPORTED", "schema_format_version");
-        assertCode(changedCompiler, "COMPILER_VERSION_UNSUPPORTED", "compiler_version");
+        assertCodeResolved(changedFormat, resolvedFor(changedFormat), "SCHEMA_FORMAT_UNSUPPORTED",
+            "schema_format_version");
+        assertCodeResolved(changedCompiler, resolvedFor(changedCompiler),
+            "COMPILER_VERSION_UNSUPPORTED", "compiler_version");
+        ReleaseIdentity wrongReleaseId = new ReleaseIdentity(
+            "demo", "it-books", "it-books-v1", "other-release", baseRelease.releaseDigest());
+        assertCodeResolved(baseline, wrongReleaseId, "ONTOLOGY_RELEASE_DIGEST_MISMATCH",
+            "ontology_release.release_id");
+        ReleaseIdentity wrongReleaseDigest = new ReleaseIdentity(
+            "demo", "it-books", "it-books-v1", baseRelease.releaseId(), "d".repeat(64));
+        assertCodeResolved(baseline, wrongReleaseDigest, "ONTOLOGY_RELEASE_DIGEST_MISMATCH",
+            "ontology_release.release_digest");
 
         SchemaCompileRequest wrongIrDigest = new SchemaCompileRequest(
             baseline.schemaFormatVersion(), baseline.compilerVersion(), baseline.ontologyId(),
             baseline.releaseId(), baseline.releaseDigest(), "c".repeat(64), baseline.ontologyIr());
-        assertCode(wrongIrDigest, "ONTOLOGY_IR_DIGEST_MISMATCH", "ir_digest");
+        assertCodeResolved(wrongIrDigest, baseRelease, "ONTOLOGY_IR_DIGEST_MISMATCH", "ir_digest");
 
         SchemaCompileRequest wrongOntology = new SchemaCompileRequest(
             baseline.schemaFormatVersion(), baseline.compilerVersion(), "other-ontology",
             baseline.releaseId(), baseline.releaseDigest(), baseline.irDigest(), baseline.ontologyIr());
-        assertCode(wrongOntology, "ONTOLOGY_ID_MISMATCH", "ontology_ir.ontology.id");
+        assertCodeResolved(wrongOntology, resolvedFor(wrongOntology), "ONTOLOGY_ID_MISMATCH",
+            "ontology_ir.ontology.id");
     }
 
     @Test
@@ -144,59 +189,76 @@ class SchemaCompilerTest {
         SchemaCompileRequest baseline = request(validIr);
         SchemaCompiler compiler = new SchemaCompiler();
 
-        assertCode(new SchemaCompileRequest(
+        SchemaCompileRequest blankFormat = new SchemaCompileRequest(
             "", baseline.compilerVersion(), baseline.ontologyId(), baseline.releaseId(),
-            baseline.releaseDigest(), baseline.irDigest(), baseline.ontologyIr()),
+            baseline.releaseDigest(), baseline.irDigest(), baseline.ontologyIr());
+        assertCodeResolved(blankFormat, resolvedFor(blankFormat),
             "SCHEMA_REQUEST_INVALID", "schema_format_version");
-        assertCode(new SchemaCompileRequest(
+        SchemaCompileRequest badDigest = new SchemaCompileRequest(
             baseline.schemaFormatVersion(), baseline.compilerVersion(), baseline.ontologyId(),
-            baseline.releaseId(), "not-a-digest", baseline.irDigest(), baseline.ontologyIr()),
+            baseline.releaseId(), "not-a-digest", baseline.irDigest(), baseline.ontologyIr());
+        assertCodeResolved(badDigest, release(resource("it-books-v1-active.json")),
             "SCHEMA_REQUEST_INVALID", "release_digest");
 
         ObjectNode missingOntology = ((ObjectNode) validIr).deepCopy();
         missingOntology.remove("ontology");
-        assertCode(request(missingOntology), "ONTOLOGY_IR_MALFORMED", "ontology_ir.ontology");
+        SchemaCompileRequest missingOntologyRequest = request(missingOntology);
+        assertCodeResolved(missingOntologyRequest, resolvedFor(missingOntologyRequest),
+            "ONTOLOGY_IR_MALFORMED", "ontology_ir.ontology");
 
         ObjectNode duplicateClass = ((ObjectNode) validIr).deepCopy();
-        ((ArrayNode) duplicateClass.path("classes")).add(duplicateClass.path("classes").get(0).deepCopy());
-        assertCode(request(duplicateClass), "ONTOLOGY_DUPLICATE_ID", "ontology_ir.classes[20].id");
+        ((ArrayNode) duplicateClass.path("classes")).add(
+            duplicateClass.path("classes").get(0).deepCopy());
+        SchemaCompileRequest duplicateClassRequest = request(duplicateClass);
+        assertCodeResolved(duplicateClassRequest, resolvedFor(duplicateClassRequest),
+            "ONTOLOGY_DUPLICATE_ID", "ontology_ir.classes[20].id");
 
         ObjectNode unknownParent = ((ObjectNode) validIr).deepCopy();
-        ((ObjectNode) unknownParent.path("classes").get(0)).putArray("superTypes").add("MissingType");
-        assertCode(request(unknownParent), "ONTOLOGY_UNKNOWN_REFERENCE",
-            "ontology_ir.classes[0].parents");
+        ((ObjectNode) unknownParent.path("classes").get(0)).putArray("superTypes")
+            .add("MissingType");
+        SchemaCompileRequest unknownParentRequest = request(unknownParent);
+        assertCodeResolved(unknownParentRequest, resolvedFor(unknownParentRequest),
+            "ONTOLOGY_UNKNOWN_REFERENCE", "ontology_ir.classes[0].parents");
 
         ObjectNode cycle = ((ObjectNode) validIr).deepCopy();
         ((ObjectNode) cycle.path("classes").get(0)).putArray("superTypes").add("Book");
-        assertCode(request(cycle), "ONTOLOGY_SUBCLASS_CYCLE", "ontology_ir.classes[0]");
+        SchemaCompileRequest cycleRequest = request(cycle);
+        assertCodeResolved(cycleRequest, resolvedFor(cycleRequest),
+            "ONTOLOGY_SUBCLASS_CYCLE", "ontology_ir.classes[0]");
 
         ObjectNode unknownDomain = ((ObjectNode) validIr).deepCopy();
         ((ObjectNode) unknownDomain.path("relations").get(0)).put("domain", "MissingType");
-        assertCode(request(unknownDomain), "ONTOLOGY_UNKNOWN_REFERENCE",
-            "ontology_ir.relations[0].domain");
+        SchemaCompileRequest unknownDomainRequest = request(unknownDomain);
+        assertCodeResolved(unknownDomainRequest, resolvedFor(unknownDomainRequest),
+            "ONTOLOGY_UNKNOWN_REFERENCE", "ontology_ir.relations[0].domain");
 
         ObjectNode unsupportedDatatype = ((ObjectNode) validIr).deepCopy();
         ((ObjectNode) unsupportedDatatype.path("classes").get(0)).putArray("properties")
             .addObject().put("name", "raw").put("datatype", "xsd:binary");
-        assertCode(request(unsupportedDatatype), "ONTOLOGY_DATATYPE_UNSUPPORTED",
+        SchemaCompileRequest unsupportedDatatypeRequest = request(unsupportedDatatype);
+        assertCodeResolved(unsupportedDatatypeRequest, resolvedFor(unsupportedDatatypeRequest),
+            "ONTOLOGY_DATATYPE_UNSUPPORTED",
             "ontology_ir.classes[0].properties[0].datatype");
 
         ObjectNode unsupportedConstruct = ((ObjectNode) validIr).deepCopy();
         unsupportedConstruct.putArray("axioms");
-        assertCode(request(unsupportedConstruct), "ONTOLOGY_CONSTRUCT_UNSUPPORTED",
-            "ontology_ir.axioms");
+        SchemaCompileRequest unsupportedConstructRequest = request(unsupportedConstruct);
+        assertCodeResolved(unsupportedConstructRequest, resolvedFor(unsupportedConstructRequest),
+            "ONTOLOGY_CONSTRUCT_UNSUPPORTED", "ontology_ir.axioms");
 
         ObjectNode badInverse = ((ObjectNode) validIr).deepCopy();
         ((ObjectNode) badInverse.path("relations").get(0)).put("inverseOf", "NO_SUCH_PROPERTY");
-        assertCode(request(badInverse), "ONTOLOGY_UNKNOWN_REFERENCE",
-            "ontology_ir.relations[0].inverseOf");
+        SchemaCompileRequest badInverseRequest = request(badInverse);
+        assertCodeResolved(badInverseRequest, resolvedFor(badInverseRequest),
+            "ONTOLOGY_UNKNOWN_REFERENCE", "ontology_ir.relations[0].inverseOf");
 
         ObjectNode aliasesAndDescription = ((ObjectNode) validIr).deepCopy();
         ObjectNode book = (ObjectNode) aliasesAndDescription.path("classes").get(9);
         assertThat(book.path("id").asText()).isEqualTo("Book");
         book.put("description", "A book.");
         book.putArray("aliases").add("  volume ").add("tome").add("volume");
-        SchemaCompiler.CompileResult compiled = compiler.compile(request(aliasesAndDescription));
+        SchemaCompileRequest aliasedRequest = request(aliasesAndDescription);
+        SchemaCompiler.CompileResult compiled = compiler.compile(aliasedRequest, resolvedFor(aliasedRequest));
         JsonNode bookArtifact = nodeById(compiled.artifact().path("classes"), "Book");
         assertThat(bookArtifact).isNotNull();
         assertThat(bookArtifact.path("id").asText()).isEqualTo("Book");
@@ -204,13 +266,19 @@ class SchemaCompilerTest {
         assertThat(strings(bookArtifact.path("aliases"))).containsExactly("tome", "volume");
     }
 
-    private void assertCode(SchemaCompileRequest request, String code, String field) {
-        assertThatThrownBy(() -> new SchemaCompiler().compile(request))
+    private void assertCodeResolved(SchemaCompileRequest request, ReleaseIdentity resolvedRelease,
+                                    String code, String field) {
+        assertThatThrownBy(() -> new SchemaCompiler().compile(request, resolvedRelease))
             .isInstanceOfSatisfying(SchemaCompileException.class, error -> {
                 assertThat(error.code()).isEqualTo(code);
                 assertThat(error.field()).isEqualTo(field);
                 assertThat(error.toJson().path("code").asText()).isEqualTo(code);
             });
+    }
+
+    private ReleaseIdentity resolvedFor(SchemaCompileRequest request) {
+        return new ReleaseIdentity(
+            "demo", request.ontologyId(), "it-books-v1", request.releaseId(), request.releaseDigest());
     }
 
     private SchemaCompileRequest request(JsonNode ir) throws Exception {

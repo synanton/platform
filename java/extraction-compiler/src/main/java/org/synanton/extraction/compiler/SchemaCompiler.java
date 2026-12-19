@@ -100,9 +100,11 @@ public final class SchemaCompiler {
         String sourcePath
     ) {}
 
-    public CompileResult compile(SchemaCompileRequest request) {
+    public CompileResult compile(SchemaCompileRequest request, ReleaseIdentity resolvedRelease) {
         Objects.requireNonNull(request, "request");
+        Objects.requireNonNull(resolvedRelease, "resolvedRelease");
         validateRequest(request);
+        verifyResolvedRelease(request, resolvedRelease);
         JsonNode ir = request.ontologyIr();
         if (!ir.isObject()) {
             throw error("ONTOLOGY_IR_MALFORMED", "ontology_ir must be a JSON object", "ontologyIr");
@@ -133,6 +135,31 @@ public final class SchemaCompiler {
         String schemaDigest = digestArtifact(artifact);
         artifact.put("schema_digest", schemaDigest);
         return new CompileResult(artifact, schemaDigest);
+    }
+
+    private void verifyResolvedRelease(SchemaCompileRequest request,
+                                       ReleaseIdentity resolvedRelease) {
+        if (!request.ontologyId().equals(resolvedRelease.ontologyId())) {
+            throw new SchemaCompileException(
+                "ONTOLOGY_RELEASE_DIGEST_MISMATCH",
+                "resolved release ontology id does not match pinned request",
+                "ontology_release.ontology_id", resolvedRelease.ontologyId(),
+                request.ontologyId());
+        }
+        if (!request.releaseId().equals(resolvedRelease.releaseId())) {
+            throw new SchemaCompileException(
+                "ONTOLOGY_RELEASE_DIGEST_MISMATCH",
+                "resolved release id does not match pinned request",
+                "ontology_release.release_id", resolvedRelease.releaseId(),
+                request.releaseId());
+        }
+        if (!request.releaseDigest().equals(resolvedRelease.releaseDigest())) {
+            throw new SchemaCompileException(
+                "ONTOLOGY_RELEASE_DIGEST_MISMATCH",
+                "resolved release digest does not match pinned request",
+                "ontology_release.release_digest", resolvedRelease.releaseDigest(),
+                request.releaseDigest());
+        }
     }
 
     private void validateRequest(SchemaCompileRequest request) {

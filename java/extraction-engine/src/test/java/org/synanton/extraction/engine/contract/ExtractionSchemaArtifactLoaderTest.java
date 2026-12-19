@@ -10,6 +10,7 @@ import org.synanton.extraction.compiler.SchemaCompileRequest;
 import org.synanton.extraction.compiler.SchemaCompiler;
 import org.synanton.extraction.engine.ExtractionContext;
 import org.synanton.extraction.engine.ExtractionResult;
+import org.synanton.extraction.engine.PreEntity;
 import org.synanton.extraction.engine.TextSegment;
 import org.synanton.extraction.engine.jsonl.JsonlLineParser;
 import org.synanton.extraction.engine.llm.LlmExtractionAdapter;
@@ -33,7 +34,7 @@ class ExtractionSchemaArtifactLoaderTest {
     @Test
     void loadsVerifiedArtifactAndExposesOnlyItsDeclaredVocabulary(@TempDir Path tempDir)
             throws Exception {
-        SchemaCompiler.CompileResult compiled = new SchemaCompiler().compile(request());
+        SchemaCompiler.CompileResult compiled = new SchemaCompiler().compile(request(), release());
         compiled.writeTo(tempDir);
         ExtractionSchemaArtifact artifact =
             new ExtractionSchemaArtifactLoader().load(tempDir.resolve("extraction-schema.json"));
@@ -75,7 +76,7 @@ class ExtractionSchemaArtifactLoaderTest {
 
     @Test
     void failsClosedOnMissingTamperedAndUnsupportedArtifacts() throws Exception {
-        SchemaCompiler.CompileResult compiled = new SchemaCompiler().compile(request());
+        SchemaCompiler.CompileResult compiled = new SchemaCompiler().compile(request(), release());
         ExtractionSchemaArtifactLoader loader = new ExtractionSchemaArtifactLoader();
 
         ObjectNode missingDigest = ((ObjectNode) compiled.artifact()).deepCopy();
@@ -119,7 +120,7 @@ class ExtractionSchemaArtifactLoaderTest {
     @Test
     void llmAdapterConsumesVerifiedArtifactAndPinsDigestWithoutFallback(@TempDir Path tempDir)
             throws Exception {
-        SchemaCompiler.CompileResult compiled = new SchemaCompiler().compile(request());
+        SchemaCompiler.CompileResult compiled = new SchemaCompiler().compile(request(), release());
         compiled.writeTo(tempDir);
         ExtractionSchemaArtifact artifact =
             new ExtractionSchemaArtifactLoader().load(tempDir.resolve("extraction-schema.json"));
@@ -168,6 +169,45 @@ class ExtractionSchemaArtifactLoaderTest {
         assertThat(cacheKey.schemaDigest()).isEqualTo(artifact.schemaDigest());
     }
 
+    @Test
+    void artifactAdapterRefusesLegacyVocabularyEvenWhenContextDeclaresIt(@TempDir Path tempDir)
+            throws Exception {
+        SchemaCompiler.CompileResult compiled = new SchemaCompiler().compile(request(), release());
+        compiled.writeTo(tempDir);
+        ExtractionSchemaArtifact artifact =
+            new ExtractionSchemaArtifactLoader().load(tempDir.resolve("extraction-schema.json"));
+        LlmClient client = new LlmClient() {
+            @Override
+            public CompletionResponse complete(CompletionRequest request) {
+                String content = "{\"type\":\"entity\",\"surfaceForm\":\"Acme\","
+                    + "\"proposedType\":\"Organization\"}\n"
+                    + "{\"type\":\"entity\",\"surfaceForm\":\"Alice\","
+                    + "\"proposedType\":\"Person\"}\n"
+                    + "{\"type\":\"relation\",\"subjectForm\":\"Alice\","
+                    + "\"predicate\":\"hasSupplier\",\"objectForm\":\"Acme\","
+                    + "\"evidenceQuote\":\"Alice Acme\"}\n";
+                return new CompletionResponse(content, 10, 10, "stop", "req", "exec");
+            }
+
+            @Override
+            public EmbedResponse embed(EmbedRequest request) {
+                throw new UnsupportedOperationException();
+            }
+        };
+        LlmExtractionAdapter adapter = new LlmExtractionAdapter(
+            client, "artifact-model", 512, null, "extraction-v2", artifact);
+        ExtractionResult result = adapter.extract(
+            new TextSegment("chunk-b", "Alice Acme", 0),
+            new ExtractionContext(
+                "demo", "doc-b", Set.of("Organization"), "22222222-2222-2222-2222-222222222222"));
+        assertThat(result.preEntities()).extracting(PreEntity::surfaceForm)
+            .containsExactly("Alice");
+        assertThat(result.relations()).isEmpty();
+        assertThat(result.quarantined()).extracting(line -> line.reasonCode())
+            .containsExactly("UNKNOWN_ENTITY_TYPE", "UNKNOWN_PREDICATE");
+        assertThat(result.provenance().schemaDigest()).isEqualTo(artifact.schemaDigest());
+    }
+
     private void assertCode(ThrowingRunnable action, String code) {
         assertThatThrownBy(action::run).isInstanceOfSatisfying(
             SchemaArtifactException.class,
@@ -194,10 +234,13 @@ class ExtractionSchemaArtifactLoaderTest {
               ]
             }
             """);
-        ReleaseIdentity release = new ReleaseIdentity(
-            "demo", "mini-genealogy", "v1", "rel-1", "a".repeat(64));
         return SchemaCompileRequest.fromRelease(
-            release, ir, SchemaCompiler.SUPPORTED_COMPILER_VERSION,
+            release(), ir, SchemaCompiler.SUPPORTED_COMPILER_VERSION,
             SchemaCompiler.SUPPORTED_SCHEMA_FORMAT_VERSION);
+    }
+
+    private ReleaseIdentity release() {
+        return new ReleaseIdentity(
+            "demo", "mini-genealogy", "v1", "rel-1", "a".repeat(64));
     }
 }
