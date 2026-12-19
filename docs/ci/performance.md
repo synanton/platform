@@ -156,3 +156,84 @@ CI-only PR.
   `--no-configuration-cache`) if a new Gradle task becomes incompatible.
 - Lane assignments are data-only in `scripts/ci/build-lanes.txt`; workers are bounded
   per lane for reproducible memory behavior.
+
+## Post-Testcontainers baseline (#1098)
+
+Five comparable runs of `gradle-build.yml` on merged `main` commit `be7b2d77` (run
+`50457737662`, attempts 1-5, all green):
+
+| Attempt | Workflow total (s) | Critical lane | Critical lane (s) |
+|---|---:|---|---:|
+| 1 | 357 | relix | 338 |
+| 2 | 380 | relix | 354 |
+| 3 | 381 | relix | 355 |
+| 4 | 371 | relix | 348 |
+| 5 | 342 | relix / synflux tied | 311 |
+| **Median** | **371** | **relix** | **348** |
+| **P90 (nearest-rank)** | **381** | **relix** | **355** |
+| **Mean** | **366** | | |
+
+Lane medians (seconds; jobs run concurrently, so do not sum these):
+`relix` **348**, `synflux` 311, `synquest` 307, `storage-cassandra` 297,
+`ingestion` 275, `core` 192, `ydb` 187; aggregate `Build All Modules` gate 6-8s;
+`Replica Read Parity` 56-124s. The workflow total is critical-lane time plus
+runner scheduling and gate overhead (roughly 20-31s).
+
+### Updated breakdown
+
+- **Critical path:** `:java:relix:test` remains the main workflow bottleneck in
+  four of five runs (tied with `synflux` in run 5). Relix job time decomposes in
+  attempt 5 as ~41s Gradle configuration + cached compile (~2s) + **240s test
+  task** + cleanup/overhead.
+- **Gradle configuration/execution:** configuration-cache restore artifacts were
+  present, but Gradle still reported `Calculating task graph as no cached
+  configuration is available` and stored a new entry in every lane/run. The
+  relix configuration phase is ~41s; execution is dominated by the test task.
+  Configuration-cache cold calculation remains a separate P3 optimization.
+- **Test execution vs infrastructure:** relix test methods themselves run in
+  ~25-40s, but a ~200s gap occurs when the first Cassandra-backed integration
+  class initializes `RelixCassandraTestSupport`. Local container startup is ~35s;
+  the dominant remaining cost is `SchemaInstaller` issuing 183 sequential DDL
+  statements across 39 tables (max 53 statements on one table).
+- **Cache restoration/task execution (attempt 5, all lanes):** 901 Gradle task
+  invocations total: 437 executed, **200 from cache**, 138 up-to-date, 115
+  no-source, 11 skipped, 0 failed. Build cache and dependency cache restoration
+  remain healthy.
+- **Runner/concurrency utilization:** seven lane jobs plus Replica Read Parity
+  overlap at peak (peak 8 concurrent GitHub-hosted 4-vCPU/16GB runners; each lane
+  has its own runner). Lanes use bounded `--max-workers=2` (`core` = 3), so the
+  configured lane worker cap sums to 15 across the 7 build runners. GitHub does
+  not expose per-runner CPU/RSS telemetry to workflows; job timings and lane
+  concurrency are the reproducible utilization evidence.
+
+## #1099 optimization: parallel Cassandra schema installation
+
+The measured remaining bottleneck was Cassandra schema bootstrap, not container
+count. `SchemaInstaller` now builds one ordered DDL chain per table and runs up to
+eight table chains concurrently, longest chains first. Statements within a table
+still execute in original migration order; migration files and all schema
+checks/assertions are unchanged. This benefits every Cassandra-backed lane
+(`relix`, `synflux`, `synquest`, `ingestion`, `storage-cassandra`) because they
+all call the same `SchemaInstaller`.
+
+Local verification (same image caches, sequential-class test execution):
+
+| Suite | Before `SchemaInstaller` change | After |
+|---|---:|---:|
+| `:java:synflux:test` | 4m39s | **1m36s** |
+| `:java:relix:test` | 4m53s | **1m50s** |
+| `:java:ingestion-cache:test` (`SchemaInventoryTest`) | — | passed (81s incl. cold startup) |
+
+`SchemaInventoryTest` verifies every migration table and expanded column remains
+present; both full module suites executed all existing integration tests and
+passed. CI lane measurements for this optimization should be collected after the
+focused optimization PR merges rather than inferred from local timings.
+
+### CI result for the schema-install optimization (PR #1100)
+
+PR #1100 run `50461877681` passed all checks with workflow time **233s (3m53s)**,
+down from the post-#1098 five-run median of 371s (single verification run; collect
+a new five-run median after merge). Lane times: `relix` 3m30s, `core` 3m04s,
+`synflux` 2m57s, `synquest` 2m31s, `storage-cassandra` 2m29s, `ydb` 2m24s,
+`ingestion` 2m14s; aggregate gate 8s; `Replica Read Parity` 59s. Relix remains the
+longest lane, but the lanes are now clustered within roughly 2m14s-3m30s.

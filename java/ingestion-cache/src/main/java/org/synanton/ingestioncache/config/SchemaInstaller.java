@@ -7,11 +7,26 @@ import org.springframework.core.io.ClassPathResource;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class SchemaInstaller {
 
     private static final Logger log = LoggerFactory.getLogger(SchemaInstaller.class);
+    private static final int SCHEMA_INSTALL_WORKERS = 8;
+    private static final Pattern TABLE_STATEMENT = Pattern.compile(
+            "^(?:CREATE TABLE(?: IF NOT EXISTS)?|ALTER TABLE)\\s+([A-Za-z0-9_.]+).*$",
+            Pattern.CASE_INSENSITIVE | Pattern.DOTALL);
 
     private static final String[] MIGRATIONS = {
         "cql/V1__baseline.cql",
@@ -59,20 +74,78 @@ public class SchemaInstaller {
 
     public static void install(CqlSession session) {
         log.info("Installing ingestion_cache schema...");
+        List<String> preStatements = new ArrayList<>();
+        Map<String, List<String>> tableStatements = new LinkedHashMap<>();
         for (String path : MIGRATIONS) {
-            runScript(session, path);
+            for (String statement : statements(path)) {
+                String table = tableName(statement);
+                if (table == null) {
+                    preStatements.add(statement);
+                } else {
+                    tableStatements.computeIfAbsent(table, ignored -> new ArrayList<>()).add(statement);
+                }
+            }
+        }
+        for (String statement : preStatements) {
+            executeLogged(session, statement);
+        }
+        if (!tableStatements.isEmpty()) {
+            // Each table's CREATE/ALTER sequence stays ordered on one worker, while
+            // independent tables run concurrently. Start the longest chains first
+            // so the tail of the batch is minimized.
+            List<Map.Entry<String, List<String>>> tables = new ArrayList<>(tableStatements.entrySet());
+            tables.sort(Map.Entry.<String, List<String>>comparingByValue(
+                    Comparator.comparingInt(List::size)).reversed());
+            ExecutorService executor = Executors.newFixedThreadPool(
+                    Math.min(SCHEMA_INSTALL_WORKERS, tables.size()), runnable -> {
+                        Thread thread = new Thread(runnable, "cassandra-schema-install");
+                        thread.setDaemon(true);
+                        return thread;
+                    });
+            List<Future<?>> futures = new ArrayList<>();
+            try {
+                for (Map.Entry<String, List<String>> entry : tables) {
+                    futures.add(executor.submit(() -> {
+                        for (String statement : entry.getValue()) {
+                            executeLogged(session, statement);
+                        }
+                    }));
+                }
+                for (Future<?> future : futures) {
+                    try {
+                        future.get();
+                    } catch (InterruptedException interrupted) {
+                        Thread.currentThread().interrupt();
+                        throw new IllegalStateException(
+                                "Cassandra schema installation interrupted", interrupted);
+                    } catch (ExecutionException failure) {
+                        Throwable cause = failure.getCause();
+                        if (cause instanceof RuntimeException runtime) {
+                            throw runtime;
+                        }
+                        throw new IllegalStateException("Cassandra schema installation failed", cause);
+                    }
+                }
+            } finally {
+                executor.shutdownNow();
+            }
         }
         log.info("ingestion_cache schema installed");
     }
 
-    private static void runScript(CqlSession session, String path) {
+    private static String tableName(String statement) {
+        Matcher matcher = TABLE_STATEMENT.matcher(statement);
+        return matcher.matches() ? matcher.group(1) : null;
+    }
+
+    private static List<String> statements(String path) {
         String cql;
         try {
             var resource = new ClassPathResource(path);
             cql = resource.getContentAsString(StandardCharsets.UTF_8);
         } catch (IOException e) {
             log.warn("CQL migration not found, skipping: {}", path);
-            return;
+            return List.of();
         }
         // Strip full-line `--` comments BEFORE splitting: a semicolon inside a
         // comment (e.g. V7's header) would otherwise split a statement mid-text and
@@ -83,15 +156,17 @@ public class SchemaInstaller {
                 Arrays.stream(cql.split("\n"))
                         .filter(line -> !line.trim().startsWith("--"))
                         .collect(java.util.stream.Collectors.joining("\n"));
-        Arrays.stream(uncommented.split(";"))
+        return Arrays.stream(uncommented.split(";"))
             .map(String::trim)
-            .filter(s -> !s.isBlank())
-            .forEach(stmt -> {
-                try {
-                    session.execute(stmt + ";");
-                } catch (Exception e) {
-                    log.warn("CQL statement failed (may already exist): {}", e.getMessage());
-                }
-            });
+            .filter(statement -> !statement.isBlank())
+            .toList();
+    }
+
+    private static void executeLogged(CqlSession session, String statement) {
+        try {
+            session.execute(statement + ";");
+        } catch (Exception failure) {
+            log.warn("CQL statement failed (may already exist): {}", failure.getMessage());
+        }
     }
 }
