@@ -718,7 +718,8 @@ class ExtractionConsumerTest {
                 null, null, false);
         cache.markExtractionOntologyRelease(request,
                 new OntologyReleaseRef("release-A", "a".repeat(64),
-                        "project-release-A", "sha256:" + "c".repeat(64)));
+                        "project-release-A", "sha256:" + "c".repeat(64),
+                        "it-books", "EXPLICIT_PROJECT_RELEASE"));
         OntologyReleaseResolver changedResolver = tenantId -> Optional.of(
                 new OntologyRelease("release-B", "b".repeat(64),
                         "project-release-B", "sha256:" + "f".repeat(64)));
@@ -738,6 +739,9 @@ class ExtractionConsumerTest {
                     assertThat(generation.ontologyReleaseDigest()).isEqualTo("a".repeat(64));
                     assertThat(generation.projectReleaseId()).isEqualTo("project-release-A");
                     assertThat(generation.projectReleaseDigest()).isEqualTo("sha256:" + "c".repeat(64));
+                    assertThat(generation.ontologyId()).isEqualTo("it-books");
+                    assertThat(generation.ontologyBindingSource())
+                            .isEqualTo("EXPLICIT_PROJECT_RELEASE");
                 });
     }
 

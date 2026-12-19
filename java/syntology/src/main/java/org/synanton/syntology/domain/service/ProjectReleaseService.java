@@ -123,7 +123,8 @@ public class ProjectReleaseService {
                             module.get("ontology_release_digest").asText());
                 }
             }
-            throw new ProjectNotFoundException("Ontology module is not contained in project release");
+            throw new ProjectReleaseModuleNotFoundException(
+                    "Ontology module is not contained in project release");
         } catch (java.io.IOException ex) {
             throw new IllegalStateException("Stored project release manifest is not valid JSON", ex);
         }

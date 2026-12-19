@@ -262,6 +262,8 @@ class QuarantineStoreTest {
                 .satisfies(candidate -> {
                     assertThat(candidate.projectReleaseId()).isNull();
                     assertThat(candidate.projectReleaseDigest()).isNull();
+                    assertThat(candidate.ontologyId()).isNull();
+                    assertThat(candidate.ontologyBindingSource()).isNull();
                 });
     }
 

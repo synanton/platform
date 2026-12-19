@@ -10,6 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Map;
 import java.util.Optional;
+import java.util.regex.Pattern;
 import org.synanton.common.jwt.ServiceTokenMinter;
 import org.springframework.web.util.UriUtils;
 
@@ -17,6 +18,8 @@ import org.springframework.web.util.UriUtils;
 public final class HttpSyntologyOntologyReleaseResolver implements OntologyReleaseResolver {
     public static final String BINDING_SOURCE_EXPLICIT_PROJECT_RELEASE = "EXPLICIT_PROJECT_RELEASE";
     public static final String BINDING_SOURCE_LEGACY_ACTIVE_DEFAULT = "LEGACY_ACTIVE_DEFAULT";
+    private static final Pattern SHA256 = Pattern.compile("^[0-9a-f]{64}$");
+    private static final Pattern PREFIXED_SHA256 = Pattern.compile("^sha256:[0-9a-f]{64}$");
 
     private final HttpClient client;
     private final String baseUrl;
@@ -62,9 +65,7 @@ public final class HttpSyntologyOntologyReleaseResolver implements OntologyRelea
                     HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
             if (response.statusCode() == 404) {
                 if (projectReleaseId != null) {
-                    throw new IllegalStateException(
-                            "Explicit project release ontology-module binding could not be resolved: "
-                                    + projectReleaseId + "/" + ontologyId);
+                    throw explicitBindingFailure(response.body());
                 }
                 return Optional.empty();
             }
@@ -96,6 +97,28 @@ public final class HttpSyntologyOntologyReleaseResolver implements OntologyRelea
         }
     }
 
+    private IllegalStateException explicitBindingFailure(String responseBody) {
+        String error = null;
+        try {
+            Map<?, ?> body = mapper.readValue(responseBody == null ? "{}" : responseBody, Map.class);
+            error = string(body.get("error"));
+        } catch (Exception ignored) {
+            // Keep the failure closed with the generic explicit-binding diagnostic.
+        }
+        if ("ontology_module_not_found".equals(error)) {
+            return new IllegalStateException(
+                    "Explicit project release ontology module not found: "
+                            + projectReleaseId + "/" + ontologyId);
+        }
+        if ("project_release_not_found".equals(error)) {
+            return new IllegalStateException(
+                    "Explicit project release not found: " + projectReleaseId);
+        }
+        return new IllegalStateException(
+                "Explicit project release ontology-module binding could not be resolved: "
+                        + projectReleaseId + "/" + ontologyId);
+    }
+
     private OntologyRelease projectRelease(Map<?, ?> body) {
         String releaseId = string(body.get("releaseId"));
         String releaseDigest = string(body.get("releaseDigest"));
@@ -103,9 +126,18 @@ public final class HttpSyntologyOntologyReleaseResolver implements OntologyRelea
         String projectDigest = string(body.get("projectReleaseDigest"));
         String resolvedOntology = string(body.get("ontologyId"));
         if (releaseId == null || releaseId.isBlank() || releaseDigest == null || releaseDigest.isBlank()
-                || projectDigest == null || projectDigest.isBlank()
-                || !projectReleaseId.equals(projectId) || !ontologyId.equals(resolvedOntology)) {
-            throw new IllegalStateException("Syntology project release module response does not match the binding");
+                || projectDigest == null || projectDigest.isBlank()) {
+            throw new IllegalStateException(
+                    "Syntology project release module response is missing digest evidence");
+        }
+        if (!SHA256.matcher(releaseDigest).matches()
+                || !PREFIXED_SHA256.matcher(projectDigest).matches()) {
+            throw new IllegalStateException(
+                    "Syntology project release module response has invalid digest evidence");
+        }
+        if (!projectReleaseId.equals(projectId) || !ontologyId.equals(resolvedOntology)) {
+            throw new IllegalStateException(
+                    "Syntology project release module response does not match the binding");
         }
         return new OntologyRelease(releaseId, releaseDigest, projectId, projectDigest,
                 resolvedOntology, BINDING_SOURCE_EXPLICIT_PROJECT_RELEASE);

@@ -41,9 +41,9 @@ Cassandra V42 adds nullable `ontology_id` and `ontology_binding_source` columns 
 
 ## Failure behavior
 
-- Missing explicit project module returns a fail-closed error without querying the legacy active path.
-- Incomplete or mismatched response identity/digest/ontology fields fail closed.
-- Unauthorized or cross-tenant project-release resolution returns not-found without leaking release existence.
+- Missing explicit project release returns `project_release_not_found`; an authorized release whose manifest lacks the requested module returns `ontology_module_not_found`; the resolver surfaces these as distinct fail-closed diagnostics and never queries the legacy active path.
+- Missing or malformed digest evidence returns an explicit digest-evidence error; response identity/ontology/digest mismatches return a binding-mismatch error. All fail closed.
+- Unauthorized or cross-tenant project-release resolution returns the same not-found response as an absent release without leaking release/module existence.
 - Missing legacy active release remains an error; no implicit fallback to another ontology is introduced.
 - Existing `EXTRACTION_PROJECT_RELEASE_ID` behavior and all legacy ontology-only bindings remain unchanged when unset.
 

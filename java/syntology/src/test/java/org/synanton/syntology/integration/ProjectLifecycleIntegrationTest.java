@@ -357,6 +357,16 @@ class ProjectLifecycleIntegrationTest {
                 .andExpect(jsonPath("$.ontologyId").value("insurance-core"))
                 .andExpect(jsonPath("$.releaseId").value(releaseId))
                 .andExpect(jsonPath("$.releaseDigest").value(RELEASE_DIGEST));
+        mockMvc.perform(get("/v1/tenants/{tenantId}/project-releases/{releaseId}/ontology-modules/missing",
+                        TENANT, release.releaseId())
+                        .header("Authorization", "Bearer " + token(TENANT, "synflux-extraction")))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.error").value("ontology_module_not_found"));
+        mockMvc.perform(get("/v1/tenants/{tenantId}/project-releases/missing-release/ontology-modules/insurance-core",
+                        TENANT)
+                        .header("Authorization", "Bearer " + token(TENANT, "synflux-extraction")))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.error").value("project_release_not_found"));
     }
 
     @Test
