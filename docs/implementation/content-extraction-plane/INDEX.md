@@ -133,6 +133,29 @@ content_extractor/
 
 ---
 
+## SCEP roadmap status — 2026-12-19
+
+**Closed milestone:** parser-boundary cleanup on `main` `92db3dcb`.
+
+- Production extraction is SCEP-only and consumes canonical `DocumentPayload` evidence.
+- P1/A2/A4 historical evidence consumers use pinned canonical payloads with frozen compatibility checks (#947, PR #1103, `2bd8fdcb`).
+- Platform production sources contain no Tika, PDFBox, or Markdown document parser; PDFBox was removed from all Platform modules (#948/#949, PR #1105, `92db3dcb`).
+- `checkNoPlatformDocumentExtraction` enforces the final production parser boundary with an empty legacy allowlist.
+
+**Next unresolved SCEP gaps (do not extend compatibility infrastructure):**
+
+| Gap | Owner/repo | Status |
+|---|---|---|
+| PDF structural-parity matrix and adapter parity | `content_extractor` #20 | Open — capability gap |
+| Format-neutral contract / typed PDF source-location provenance | `content_extractor` #22 | Open — approval/implementation gap |
+| Offline PDF adapter and canonical-evidence validation | `platform` #1008 | Open — K8S-independent evidence path |
+| Payload descriptor `schema_digest` population | `content_extractor` #32 | Open — independent descriptor field |
+| Topology equivalence + hardening | both (SCEP-6) | Planned |
+
+The next SCEP focus is PDF capability/provenance evidence (`#20`, `#22`, `#1008`), not more Platform compatibility tooling.
+
+---
+
 ## Phased Delivery
 
 Phases follow §31 of the proposal (Contract → Embedded → Async → External → Scaling), with the multimodal stubs of the draft folded in. **SCEP-1 through SCEP-4 are the v1.21 critical path.** SCEP-5 and SCEP-6 are post-v1.21.
@@ -141,9 +164,9 @@ Phases follow §31 of the proposal (Contract → Embedded → Async → External
 |-------|------|---------|--------|
 | SCEP-1 | Contract | both | Done |
 | SCEP-2 | Extraction plane skeleton + sync path | `content_extractor` | Done (DoD: metrics, ArchUnit, pre-download reject) |
-| SCEP-3 | PDF PoC (OpenDataLoader) | `content_extractor` | In progress (honest feature_states) |
+| SCEP-3 | PDF PoC (OpenDataLoader) | `content_extractor` | In progress (capability parity/typed provenance gaps #20/#22) |
 | SCEP-4 | Async operation model | `content_extractor` | Done (Flyway + worker + gRPC) |
-| SCEP-5 | Platform integration | `platform` | Done (`extraction-client` + synflux) |
+| SCEP-5 | Platform integration | `platform` | Done (`extraction-client` + synflux; canonical evidence and parser boundary closed via #1103/#1105) |
 | SCEP-6 | Topology equivalence + hardening | both | Planned |
 | SCEP-7 | Multimodal expansion (audio/image/video) | `content_extractor` | Post-v1.21 |
 
