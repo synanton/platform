@@ -4,10 +4,6 @@ import io.grpc.Server;
 import io.grpc.ServerBuilder;
 import io.grpc.stub.StreamObserver;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
-import org.apache.pdfbox.pdmodel.PDDocument;
-import org.apache.pdfbox.pdmodel.PDPage;
-import org.apache.pdfbox.pdmodel.PDPageContentStream;
-import org.apache.pdfbox.pdmodel.font.PDType1Font;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -35,9 +31,9 @@ import org.synanton.extraction.v1.PayloadDescriptor;
 import org.synanton.extraction.v1.StructuredPayload;
 import org.synanton.extraction.v1.SubmitExtractionRequest;
 
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.UUID;
 
@@ -195,22 +191,7 @@ class ExtractionStageGrpcTest {
     }
 
     private static byte[] pdfBytes() {
-        try (PDDocument document = new PDDocument();
-             ByteArrayOutputStream output = new ByteArrayOutputStream()) {
-            PDPage page = new PDPage();
-            document.addPage(page);
-            try (PDPageContentStream content = new PDPageContentStream(document, page)) {
-                content.beginText();
-                content.setFont(PDType1Font.HELVETICA, 12);
-                content.newLineAtOffset(72, 720);
-                content.showText("Mocked extraction source");
-                content.endText();
-            }
-            document.save(output);
-            return output.toByteArray();
-        } catch (IOException e) {
-            throw new IllegalStateException(e);
-        }
+        return "%PDF-1.4\n% mocked extraction source fixture\n".getBytes(StandardCharsets.UTF_8);
     }
 
     private ExtractionStage buildStage(ObjectStorePort objectStore, String mode) {

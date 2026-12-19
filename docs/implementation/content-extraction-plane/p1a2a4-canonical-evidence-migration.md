@@ -16,11 +16,16 @@ Markdown parser:
 - `EvidenceBinderTest`
 - `RegexBaselineSmoke`, `RegexBaselineA4`, `GpuSemanticEvaluation`
 
-The former Platform parser implementations (`DocumentStructureService`, PDF/Markdown adapters,
-legacy builder/source/evidence helpers) moved from `src/main` to `src/test`; PDFBox is now a
-`testImplementation` dependency. Production source sets contain no document-format parser and no
-PDFBox dependency. The `DocumentStructure` data record remains in main only because
-`ParsedDocument.structure()` still exposes the null compatibility field until #948.
+Under #947 the former Platform parser implementations (`DocumentStructureService`, PDF/Markdown
+adapters, legacy builder/source helpers) moved from `src/main` to `src/test`; #948 then removed
+those unused parser helpers entirely and removed the Platform PDFBox dependency from every module.
+`EvidenceBinder`, `StructuralArtifactDigest`, and `StructuralEvidenceResolver` remain test-scoped
+evaluation compatibility helpers. Production source sets contain no document-format parser and no
+PDFBox/Tika/OpenDataLoader dependency. `checkNoPlatformDocumentExtraction` now enforces this final
+boundary across production sources and module build files. The `DocumentStructure` data record
+remains in main only because `ParsedDocument.structure()` still exposes the null compatibility
+field. Canonical payload fixtures and `CanonicalDocumentStructureMapper` replace the old parser
+helpers for P1/A2/A4 reproduction.
 
 ## Adapter parity and provenance verification
 

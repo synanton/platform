@@ -96,5 +96,5 @@ Focused regression tests should cover:
 
 - Production migration: `PersistStage` only.
 - Evaluation migration remains separate (P1/A2/A4 consumers).
-- Local `DocumentStructureService` and adapters moved to the test source set under #947 (canonical payload fixtures + compatibility mapper replace parser calls); final helper removal remains #948.
+- Legacy `DocumentStructureService` and PDF/Markdown adapters were moved to test scope under #947 and removed under #948; canonical payload fixtures + compatibility mapper replace them. Remaining `EvidenceBinder`/digest/resolver helpers are test-scoped evaluation compatibility only.
 - No parser, schema, adapter, benchmark, or baseline changes in the inventory step.

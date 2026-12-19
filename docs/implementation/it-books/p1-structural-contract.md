@@ -85,9 +85,10 @@ the local conformance tests.
 - `StructuralEvidenceResolver` resolves document/chunk spans to exact canonical text, element IDs,
   page/bbox and provenance.
 
-Under #947, P1/A2/A4 evaluation and conformance consumers read pinned canonical SCEP payload
-fixtures through `CanonicalDocumentStructureMapper`; the historical parser is test-scoped
-compatibility code only. See
+Under #947/#948, P1/A2/A4 evaluation and conformance consumers read pinned canonical SCEP
+payload fixtures through `CanonicalDocumentStructureMapper`; the historical Platform parser
+classes and PDFBox dependency have been removed. Remaining evidence helpers are test/evaluation
+scope only. See
 [`../content-extraction-plane/p1a2a4-canonical-evidence-migration.md`](../content-extraction-plane/p1a2a4-canonical-evidence-migration.md).
 
 This is **not** the A2 annotated evaluation fixture and makes no quality/entity judgments. A2

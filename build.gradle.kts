@@ -77,7 +77,7 @@ tasks.register<Exec>("checkBaseImages") {
 
 tasks.register<Exec>("checkNoPlatformDocumentExtraction") {
     group = "verification"
-    description = "Fail when platform modules add direct document extraction providers such as Tika"
+    description = "Fail when platform production sources add document parsers or direct extraction provider dependencies"
     commandLine("bash", "scripts/ci/check-no-platform-document-extraction.sh")
     isIgnoreExitValue = false
 }

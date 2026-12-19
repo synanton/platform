@@ -42,7 +42,6 @@ dependencies {
     testImplementation(platform(libs.testcontainers.bom))
     testImplementation(libs.testcontainers.junit)
     testImplementation(libs.testcontainers.cassandra)
-    testImplementation(libs.pdfbox)
 }
 
 tasks.test {
