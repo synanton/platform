@@ -1,5 +1,7 @@
 package org.synanton.relix.identity;
 
+import org.junit.jupiter.api.parallel.ResourceLock;
+
 import org.synanton.relix.RelixCassandraTestSupport;
 import org.synanton.relix.RelixNeo4jTestSupport;
 import com.datastax.oss.driver.api.core.CqlSession;
@@ -17,6 +19,7 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@ResourceLock("shared-test-databases")
 class ActivateRevisionIntegrationTest {
 
     private static CqlSession session;

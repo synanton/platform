@@ -1,5 +1,7 @@
 package org.synanton.relix.integration;
 
+import org.junit.jupiter.api.parallel.ResourceLock;
+
 import com.datastax.oss.driver.api.core.CqlSession;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -145,6 +147,7 @@ import static org.mockito.Mockito.when;
  * #654 real-store lifecycle: acceptance, durable graph-commit event, activation
  * recovery, cross-store fence race, and the ingestion-to-current headline path.
  */
+@ResourceLock("shared-test-databases")
 class IngestionActivationIntegrationTest {
 
     private static CqlSession session;

@@ -1,5 +1,7 @@
 package org.synanton.synflux;
 
+import org.junit.jupiter.api.parallel.ResourceLock;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -39,6 +41,7 @@ import static org.assertj.core.api.Assertions.assertThat;
         "SYNFLUX_CONTENT_CACHE_ROOT=/tmp/synflux-filter-test-cc",
         "EXTRACTION_CLIENT_ENABLED=false",
 })
+@ResourceLock("shared-test-databases")
 class TenantFilterRegistrationTest {
 
     static final String FIXTURE_ROOT = "/tmp/synflux-filter-test-fixtures";

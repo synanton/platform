@@ -86,8 +86,15 @@ bottleneck; the remaining lanes are now clustered around ~5 minutes on fresh run
 
 - No assertions were removed or weakened; live Cassandra/Neo4j integration tests
   continue to run and were executed in full for both modules.
-- Class isolation is preserved by clearing Neo4j data before each class, truncating
-  the shared Cassandra keyspace before migrated classes, and treating
-  `maxParallelForks = 1` as a hard precondition for these shared fixtures.
-- Shared containers are stopped by JVM shutdown hooks; failed startup still surfaces
-  Testcontainers diagnostics and container logs in the test log.
+- Class isolation is preserved by clearing Neo4j data before each class and
+  truncating the shared Cassandra keyspace before migrated classes. All classes
+  using the shared fixtures carry the same JUnit `@ResourceLock("shared-test-databases")`,
+  so tests serialize on the shared containers even if JUnit parallel execution is
+  enabled externally; test data is reset before each class, making class order
+  independent. `maxParallelForks = 1` remains the existing task configuration.
+- Shared containers are stopped by JVM shutdown hooks; startup failures close a
+  partially-created session/driver and stop the container while preserving the
+  original Testcontainers diagnostic. Failed startup still surfaces container logs.
+- `scripts/ci/check-testcontainer-fixtures.sh` is verified to reject any new
+  `new CassandraContainer`/`new Neo4jContainer` in Synflux or Relix outside the
+  approved shared support classes.

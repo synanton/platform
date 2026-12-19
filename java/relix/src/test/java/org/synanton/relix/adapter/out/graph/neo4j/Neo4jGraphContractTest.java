@@ -1,5 +1,7 @@
 package org.synanton.relix.adapter.out.graph.neo4j;
 
+import org.junit.jupiter.api.parallel.ResourceLock;
+
 import org.junit.jupiter.api.BeforeAll;
 import org.synanton.common.resolution.GraphCapabilities;
 import org.synanton.common.resolution.GraphIdentity;
@@ -16,6 +18,7 @@ import java.util.Map;
 
 import static org.mockito.Mockito.mock;
 
+@ResourceLock("shared-test-databases")
 class Neo4jGraphContractTest extends AbstractGraphContractTest {
 
     private static DriverCypherExecutor cypher;

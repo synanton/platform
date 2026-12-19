@@ -1,5 +1,7 @@
 package org.synanton.relix.adapter.out.graph.neo4j;
 
+import org.junit.jupiter.api.parallel.ResourceLock;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
@@ -36,6 +38,7 @@ import org.synanton.common.resolution.ResolutionOutcome;
 import org.synanton.common.resolution.ResolutionKey;
 
 /** Real Neo4j persistence/idempotency test for the isolated extracted-mention graph. */
+@ResourceLock("shared-test-databases")
 class Neo4jGraphWriteIntegrationTest {
 
     private static final String TENANT = "tenant-graph-write";

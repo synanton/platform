@@ -1,5 +1,7 @@
 package org.synanton.relix.integration;
 
+import org.junit.jupiter.api.parallel.ResourceLock;
+
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -32,6 +34,7 @@ import static org.mockito.Mockito.when;
 /**
  * #655 acceptance matrix for evidence retirement and derived assertion state.
  */
+@ResourceLock("shared-test-databases")
 class RelationRetirementIntegrationTest {
 
     private static DriverCypherExecutor cypher;

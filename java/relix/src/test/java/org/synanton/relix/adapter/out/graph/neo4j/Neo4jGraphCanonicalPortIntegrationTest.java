@@ -1,5 +1,7 @@
 package org.synanton.relix.adapter.out.graph.neo4j;
 
+import org.junit.jupiter.api.parallel.ResourceLock;
+
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.synanton.common.resolution.CanonicalRelation;
@@ -33,6 +35,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
 
+@ResourceLock("shared-test-databases")
 class Neo4jGraphCanonicalPortIntegrationTest {
 
     private static DriverCypherExecutor cypher;

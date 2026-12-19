@@ -30,10 +30,26 @@ public final class RelixNeo4jTestSupport {
 
     public static synchronized Driver driver() {
         if (driver == null) {
-            NEO4J.start();
-            driver = GraphDatabase.driver(NEO4J.getBoltUrl(), AuthTokens.none());
-            cypher = new DriverCypherExecutor(driver, "neo4j");
-            installShutdownHook();
+            try {
+                NEO4J.start();
+                driver = GraphDatabase.driver(NEO4J.getBoltUrl(), AuthTokens.none());
+                cypher = new DriverCypherExecutor(driver, "neo4j");
+                installShutdownHook();
+            } catch (RuntimeException failure) {
+                if (driver != null) {
+                    driver.close();
+                    driver = null;
+                }
+                cypher = null;
+                try {
+                    if (NEO4J.isRunning()) {
+                        NEO4J.stop();
+                    }
+                } catch (RuntimeException ignored) {
+                    // Preserve the original startup failure for diagnostics.
+                }
+                throw failure;
+            }
         }
         return driver;
     }

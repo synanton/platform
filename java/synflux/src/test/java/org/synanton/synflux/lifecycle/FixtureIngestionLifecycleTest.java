@@ -1,5 +1,7 @@
 package org.synanton.synflux.lifecycle;
 
+import org.junit.jupiter.api.parallel.ResourceLock;
+
 import org.synanton.synflux.SynfluxCassandraTestSupport;
 import com.datastax.oss.driver.api.core.CqlSession;
 import com.datastax.oss.driver.api.core.cql.SimpleStatement;
@@ -71,6 +73,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+@ResourceLock("shared-test-databases")
 class FixtureIngestionLifecycleTest {
 
     private static CqlSession session;

@@ -1,5 +1,7 @@
 package org.synanton.relix.adapter.out.metadata;
 
+import org.junit.jupiter.api.parallel.ResourceLock;
+
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.synanton.common.resolution.GraphIdentity;
@@ -31,6 +33,7 @@ import java.util.concurrent.TimeUnit;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+@ResourceLock("shared-test-databases")
 class Neo4jCanonicalGraphMetadataIntegrationTest {
 
     private static final Instant NOW = Instant.parse("2026-11-12T00:00:00Z");

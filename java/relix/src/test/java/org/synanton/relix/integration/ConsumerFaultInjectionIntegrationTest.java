@@ -1,5 +1,7 @@
 package org.synanton.relix.integration;
 
+import org.junit.jupiter.api.parallel.ResourceLock;
+
 import org.synanton.relix.RelixCassandraTestSupport;
 import com.datastax.oss.driver.api.core.CqlSession;
 import com.datastax.oss.driver.api.core.cql.SimpleStatement;
@@ -56,6 +58,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
 
 /** #589: real Cassandra + Neo4j fault injection for consumers/reconciliation. No vLLM/TEI. */
+@ResourceLock("shared-test-databases")
 class ConsumerFaultInjectionIntegrationTest {
 
     private static final String TENANT = "tenant-589";
