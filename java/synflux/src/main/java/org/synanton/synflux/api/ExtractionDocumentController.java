@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.UUID;
 import org.synanton.common.tenant.TenantContext;
 import org.synanton.ingestioncache.client.IngestionCacheClient;
+import org.synanton.ingestioncache.compliance.ComplianceDeletionException;
+import org.synanton.ingestioncache.compliance.ComplianceDeletionStore;
 import org.synanton.ingestioncache.domain.ExtractionResultRow;
 import org.synanton.ingestioncache.domain.SourceVersionRow;
 import org.synanton.ingestioncache.quarantine.QuarantineGeneration;
@@ -28,11 +30,14 @@ public class ExtractionDocumentController {
 
     private final IngestionCacheClient cache;
     private final QuarantineStore quarantineStore;
+    private final ComplianceDeletionStore complianceDeletionStore;
     private final ObjectMapper mapper = new ObjectMapper();
 
-    public ExtractionDocumentController(IngestionCacheClient cache, QuarantineStore quarantineStore) {
+    public ExtractionDocumentController(IngestionCacheClient cache, QuarantineStore quarantineStore,
+                                         ComplianceDeletionStore complianceDeletionStore) {
         this.cache = cache;
         this.quarantineStore = quarantineStore;
+        this.complianceDeletionStore = complianceDeletionStore;
     }
 
     @GetMapping
@@ -78,6 +83,39 @@ public class ExtractionDocumentController {
         var result = quarantineStore.promote(tenant, request.versionId(), request.generationId(),
                 actor, request.reason() == null ? "ui promotion" : request.reason());
         return new PromotionView(result.currentGeneration(), result.applied());
+    }
+
+    /**
+     * Executes the tenant-scoped seven-record-type compliance hard-deletion cascade.
+     * Normal source deletion remains the separate tombstone path.
+     */
+    @PostMapping("/compliance-delete")
+    public ComplianceDeletionView complianceDelete(@RequestBody ComplianceDeletionRequest request) {
+        String tenant = tenant();
+        if (request == null || request.connectorId() == null || request.connectorId().isBlank()
+                || request.sourceId() == null || request.sourceId().isBlank()
+                || request.resourceId() == null || request.resourceId().isBlank()
+                || request.versionId() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "connectorId, sourceId, resourceId and versionId are required");
+        }
+        SourceVersionRow version = cache.readSourceVersion(tenant, request.connectorId(),
+                        request.sourceId(), request.resourceId(), request.versionId())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
+                        "source version not found"));
+        String actor = TenantContext.get() == null || TenantContext.get().subject() == null
+                ? "user" : TenantContext.get().subject();
+        String reason = request.reason() == null || request.reason().isBlank()
+                ? "compliance deletion" : request.reason();
+        try {
+            ComplianceDeletionStore.DeletionResult result = complianceDeletionStore.hardDeleteSource(
+                    tenant, request.versionId(), version.contentRefId(), actor, reason);
+            return ComplianceDeletionView.from(result);
+        } catch (ComplianceDeletionException partial) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "compliance deletion incomplete; retry is safe: " + partial.getMessage(),
+                    partial);
+        }
     }
 
     private String tenant() {
@@ -153,4 +191,28 @@ public class ExtractionDocumentController {
                                    UUID versionId, UUID generationId, String reason) {}
 
     public record PromotionView(UUID currentGeneration, boolean applied) {}
+
+    public record ComplianceDeletionRequest(String connectorId, String sourceId, String resourceId,
+                                            UUID versionId, String reason) {}
+
+    public record ComplianceDeletionStep(String recordType, String status, int deletedCount,
+                                         String detail) {}
+
+    public record ComplianceDeletionView(int generations, int acceptedCandidates,
+                                         int quarantineRecords, int extractionCacheEntries,
+                                         int diagnosticArtifacts,
+                                         boolean captureDirectoryRemoved,
+                                         boolean devTouchedRetained, boolean idempotent,
+                                         String status, List<ComplianceDeletionStep> steps) {
+        static ComplianceDeletionView from(ComplianceDeletionStore.DeletionResult result) {
+            return new ComplianceDeletionView(
+                result.generations(), result.extractionResults(), result.quarantineRecords(),
+                result.cacheEntries(), result.captureArtifacts(),
+                result.captureDirectoryRemoved(), result.devTouchedRetained(),
+                result.idempotent(), result.status(),
+                result.steps().stream().map(step -> new ComplianceDeletionStep(
+                    step.recordType().name(), step.status().name(),
+                    step.deletedCount(), step.detail())).toList());
+        }
+    }
 }

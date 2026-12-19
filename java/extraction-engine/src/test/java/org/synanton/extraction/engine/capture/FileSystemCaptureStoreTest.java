@@ -40,9 +40,13 @@ class FileSystemCaptureStoreTest {
         store.writeQuarantine(context("tenant-a", "version-2"), segment(), LlmUsage.NONE, lines());
         store.writeQuarantine(context("tenant-b", "version-1"), segment(), LlmUsage.NONE, lines());
 
-        store.deleteSource("tenant-a", "version-1");
-        store.deleteSource("tenant-a", "version-1");
+        CaptureStore.SourceDeletion first = store.deleteSource("tenant-a", "version-1");
+        CaptureStore.SourceDeletion second = store.deleteSource("tenant-a", "version-1");
 
+        assertThat(first.diagnosticArtifactsDeleted()).isEqualTo(1);
+        assertThat(first.captureDirectoryRemoved()).isTrue();
+        assertThat(second.diagnosticArtifactsDeleted()).isZero();
+        assertThat(second.captureDirectoryRemoved()).isFalse();
         try (var files = Files.walk(root)) {
             List<Path> remaining = files.filter(Files::isRegularFile).toList();
             assertThat(remaining).hasSize(2);

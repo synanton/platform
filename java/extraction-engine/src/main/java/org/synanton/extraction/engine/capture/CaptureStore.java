@@ -16,6 +16,9 @@ import org.synanton.extraction.engine.TextSegment;
  */
 public interface CaptureStore {
 
+    /** Result of idempotent source-version cleanup. */
+    record SourceDeletion(int diagnosticArtifactsDeleted, boolean captureDirectoryRemoved) {}
+
     void writeQuarantine(ExtractionContext context, TextSegment segment, LlmUsage usage,
                          List<QuarantinedLine> lines);
 
@@ -24,7 +27,7 @@ public interface CaptureStore {
                            RuntimeException failure);
 
     /** Idempotent source-version cleanup; must not touch another tenant/version. */
-    void deleteSource(String tenantId, String sourceVersionId);
+    SourceDeletion deleteSource(String tenantId, String sourceVersionId);
 
     /** Deletes capture files older than the cutoff. Returns the number removed. */
     int expireOlderThan(Instant cutoff);

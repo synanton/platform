@@ -109,16 +109,20 @@ public final class FileSystemCaptureStore implements CaptureStore {
     }
 
     @Override
-    public void deleteSource(String tenantId, String sourceVersionId) {
+    public SourceDeletion deleteSource(String tenantId, String sourceVersionId) {
         if (tenantId == null || tenantId.isBlank()
                 || sourceVersionId == null || sourceVersionId.isBlank()) {
-            return;
+            return new SourceDeletion(0, false);
         }
         Path directory = directory(tenantId, sourceVersionId);
         if (!directory.normalize().startsWith(root.normalize())) {
             throw new IllegalArgumentException("capture path escapes root");
         }
-        deleteRecursively(directory);
+        if (!Files.exists(directory)) {
+            return new SourceDeletion(0, false);
+        }
+        int deleted = deleteRecursively(directory);
+        return new SourceDeletion(deleted, !Files.exists(directory));
     }
 
     @Override
@@ -174,17 +178,20 @@ public final class FileSystemCaptureStore implements CaptureStore {
         }
     }
 
-    private static void deleteRecursively(Path directory) {
-        if (!Files.exists(directory)) {
-            return;
-        }
+    private static int deleteRecursively(Path directory) {
+        int deletedFiles = 0;
         try (Stream<Path> paths = Files.walk(directory)) {
             for (Path path : paths.sorted(java.util.Comparator.reverseOrder()).toList()) {
-                Files.deleteIfExists(path);
+                if (Files.isRegularFile(path) && Files.deleteIfExists(path)) {
+                    deletedFiles++;
+                } else if (Files.isDirectory(path)) {
+                    Files.deleteIfExists(path);
+                }
             }
-        } catch (IOException ignored) {
-            // Idempotent cleanup; the next run retries remaining entries.
+        } catch (IOException failure) {
+            throw new IllegalStateException("capture source deletion failed", failure);
         }
+        return deletedFiles;
     }
 
     private static StringBuilder appendField(StringBuilder json, String key, String value) {
