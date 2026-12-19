@@ -4,6 +4,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
@@ -16,8 +17,12 @@ import org.synanton.syntology.domain.model.ontology.OntologyDraftClass;
 import org.synanton.syntology.domain.model.ontology.OntologyDraftContent;
 import org.synanton.syntology.domain.model.ontology.OntologyDraftProperty;
 import org.synanton.syntology.domain.port.out.OntologyDraftRepository;
+import org.synanton.syntology.domain.model.ontology.OntologyDraftValidationRun;
 import org.synanton.syntology.domain.service.OntologyAuthoringConflictException;
+import org.synanton.syntology.domain.service.OntologyDraftPublicationService;
 import org.synanton.syntology.domain.service.OntologyDraftService;
+import org.synanton.syntology.domain.service.OntologyDraftValidationService;
+import org.synanton.syntology.domain.service.OntologyDraftValidationWorker;
 import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
@@ -56,6 +61,14 @@ class OntologyDraftPostgresIntegrationTest {
     private OntologyDraftService draftService;
     @Autowired
     private OntologyDraftRepository draftRepository;
+    @Autowired
+    private OntologyDraftValidationService validationService;
+    @Autowired
+    private OntologyDraftValidationWorker validationWorker;
+    @Autowired
+    private OntologyDraftPublicationService publicationService;
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
 
     @DynamicPropertySource
     static void postgresProperties(DynamicPropertyRegistry registry) {
@@ -99,6 +112,52 @@ class OntologyDraftPostgresIntegrationTest {
 
         actor("other-tenant", ACTOR);
         assertThat(draftRepository.findDraft("other-tenant", ontologyId)).isEmpty();
+    }
+
+    @Test
+    void postgres_concurrentPublicationReplaysOneImmutableRelease() throws Exception {
+        String ontologyId = "ontology:pg-pub-" + UUID.randomUUID();
+        String version = "pg-" + UUID.randomUUID().toString().substring(0, 8);
+        actor(TENANT, ACTOR);
+        draftService.createOntologyDraft(ontologyId, content("Concurrent Publication"));
+        OntologyDraftValidationRun run = validationService.submit(ontologyId, 1);
+        assertThat(validationWorker.processNext()).isTrue();
+        ExecutorService executor = Executors.newFixedThreadPool(2);
+        CountDownLatch start = new CountDownLatch(1);
+        try {
+            List<Future<String>> attempts = List.of(
+                    executor.submit(() -> concurrentPublication(
+                            ontologyId, run.validationRunId(), version, start)),
+                    executor.submit(() -> concurrentPublication(
+                            ontologyId, run.validationRunId(), version, start)));
+            start.countDown();
+            assertThat(attempts.get(0).get()).isEqualTo(attempts.get(1).get());
+        } finally {
+            executor.shutdownNow();
+        }
+        assertThat(jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM syntology.ontology_draft_publications "
+                        + "WHERE tenant_id = ? AND version = ?",
+                Integer.class, TENANT, version)).isEqualTo(1);
+        assertThat(jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM syntology.ontology_versions "
+                        + "WHERE tenant_id = ? AND version = ?",
+                Integer.class, TENANT, version)).isEqualTo(1);
+    }
+
+    private String concurrentPublication(
+            String ontologyId, String validationRunId, String version, CountDownLatch start) {
+        actor(TENANT, ACTOR);
+        try {
+            start.await();
+            return publicationService.publishDraft(
+                    ontologyId, 1L, validationRunId, version, null, null).releaseId();
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            throw new AssertionError(interrupted);
+        } finally {
+            TenantContext.clear();
+        }
     }
 
     private String concurrentUpdate(String ontologyId, String name, CountDownLatch start) {

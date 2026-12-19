@@ -39,6 +39,16 @@ final class ProjectIdentity {
                 Long.toString(draftRevision), contentDigest, validatorVersion, rulesetVersion);
     }
 
+    static UUID ontologyDraftReleaseId(
+            String tenantId,
+            String ontologyId,
+            String contentDigest,
+            String releaseDigest
+    ) {
+        return uuidV5("ontology-draft-release-v1", tenantId, ontologyId,
+                contentDigest, releaseDigest);
+    }
+
     static UUID projectReleaseId(
             String tenantId,
             String projectId,

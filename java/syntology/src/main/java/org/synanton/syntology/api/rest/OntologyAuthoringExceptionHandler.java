@@ -17,6 +17,7 @@ import org.synanton.syntology.domain.service.OntologyDraftValidationException;
 import org.synanton.syntology.domain.service.OntologyDraftValidationRunNotFoundException;
 import org.synanton.syntology.domain.service.OntologyImportException;
 import org.synanton.syntology.domain.service.OntologyImportFormatException;
+import org.synanton.syntology.domain.service.OntologyPublicationException;
 import org.synanton.syntology.domain.service.ProjectAuthenticationException;
 
 import java.util.Map;
@@ -98,6 +99,17 @@ public class OntologyAuthoringExceptionHandler {
             OntologyDraftValidationRunNotFoundException ex, HttpServletRequest request) {
         return problem(404, "RESOURCE_NOT_FOUND", "Resource Not Found",
                 ex.getMessage(), request, Map.of(), false);
+    }
+
+    @ExceptionHandler(OntologyPublicationException.class)
+    ResponseEntity<ProjectExceptionHandler.ApiProblem> publication(
+            OntologyPublicationException ex, HttpServletRequest request) {
+        String title = ex.status() == 404 ? "Resource Not Found"
+                : ex.status() == 415 ? "Unsupported Export Format"
+                : ex.status() == 503 ? "Ontology Publication Unavailable"
+                : "Ontology Publication Rejected";
+        return problem(ex.status(), ex.code(), title, ex.getMessage(), request, Map.of(),
+                ex.status() == 503);
     }
 
     @ExceptionHandler(OntologyAuthoringConflictException.class)

@@ -70,7 +70,8 @@ class SyntologyIntegrationTest {
                         .value("datatype,minCount,maxCount,allowedValue"))
                 .andExpect(jsonPath("$.features.ONTOLOGY_DRAFT_IMPORT").value("turtle,hcl"))
                 .andExpect(jsonPath("$.features.ONTOLOGY_DRAFT_VALIDATION").value("NATIVE"))
-                .andExpect(jsonPath("$.features.ONTOLOGY_DRAFT_PUBLICATION").value("UNSUPPORTED"));
+                .andExpect(jsonPath("$.features.ONTOLOGY_DRAFT_PUBLICATION").value("NATIVE"))
+                .andExpect(jsonPath("$.features.ONTOLOGY_DRAFT_RELEASE_EXPORT").value("json"));
     }
 
     @Test

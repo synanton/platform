@@ -19,6 +19,7 @@ last_reviewed: "2026-12-18"
 | [project-revision-eligibility.md](./project-revision-eligibility.md) | Implemented prerequisite | Tenant-owned artifacts, immutable revisions, CAS, validation freshness, authorization, and OpenAPI source |
 | [ontology-draft-authoring.md](./ontology-draft-authoring.md) | Implemented | Tenant/owner ontology catalog and mutable draft CAS lifecycle; import/validation/publication boundaries |
 | [ontology-draft-validation.md](./ontology-draft-validation.md) | Implemented | Persisted asynchronous exact-snapshot draft validation, diagnostics, CAS worker state, and historical evidence |
+| [ontology-draft-publication.md](./ontology-draft-publication.md) | Implemented | Immutable validated draft publication, exact validation evidence binding, release inspection, and canonical JSON export |
 | [project-release-lifecycle.md](./project-release-lifecycle.md) | Implemented | Immutable eligible ProjectRelease persistence, exact module resolution, and additive run provenance |
 | [ontology-management.md](./ontology-management.md) | Historical demo design | v1.17 standalone demo scope; not the production governance specification |
 | [../../../schemas/ontology/README.md](../../../schemas/ontology/README.md) | Schema contract | HCL schema-as-code (JSON IR → SHACL + OWL TBox), includes, Admin API load |

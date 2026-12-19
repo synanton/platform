@@ -39,4 +39,4 @@ Submission requires verified tenant and owner context; foreign owners/tenants re
 
 ## Deferred
 
-Validation does not publish or activate a draft, create a ProjectRelease, or implement SKOS/SKOS-XL/unsupported RDF semantics. Publication/export remain later #895/#1079 slices. #888 remains a separate deployed-acceptance gate.
+Validation does not publish or activate a draft, create a ProjectRelease, or implement SKOS/SKOS-XL/unsupported RDF semantics. Validated immutable draft publication and canonical JSON release export are now documented in [ontology-draft-publication.md](./ontology-draft-publication.md); they still do not activate releases or create ProjectReleases. #888 remains a separate deployed-acceptance gate.
