@@ -228,3 +228,12 @@ Local verification (same image caches, sequential-class test execution):
 present; both full module suites executed all existing integration tests and
 passed. CI lane measurements for this optimization should be collected after the
 focused optimization PR merges rather than inferred from local timings.
+
+### CI result for the schema-install optimization (PR #1100)
+
+PR #1100 run `50461877681` passed all checks with workflow time **233s (3m53s)**,
+down from the post-#1098 five-run median of 371s (single verification run; collect
+a new five-run median after merge). Lane times: `relix` 3m30s, `core` 3m04s,
+`synflux` 2m57s, `synquest` 2m31s, `storage-cassandra` 2m29s, `ydb` 2m24s,
+`ingestion` 2m14s; aggregate gate 8s; `Replica Read Parity` 59s. Relix remains the
+longest lane, but the lanes are now clustered within roughly 2m14s-3m30s.
