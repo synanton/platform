@@ -5,10 +5,11 @@ info:
   description: |
     Hand-maintained source of truth for authoritative project revisions,
     content-addressed artifacts, validation evidence, eligibility, immutable
-    ProjectReleases, tenant-scoped ontology catalog/draft authoring/import, and
-    persisted exact-snapshot draft validation runs. This document does not
-    describe activation, default binding, draft publication/export, or
-    project-aware processing-run management operations.
+    ProjectReleases, tenant-scoped ontology catalog/draft authoring/import,
+    persisted exact-snapshot draft validation runs, immutable validated draft
+    publication, and canonical JSON release export. This document does not
+    describe activation, default binding, or project-aware processing-run
+    management operations.
 servers:
   - url: /api/v1
 security:
@@ -391,6 +392,78 @@ paths:
         '404': { $ref: '#/components/responses/NotFoundError' }
         '409': { $ref: '#/components/responses/ConflictError' }
         '415': { $ref: '#/components/responses/OntologyImportError' }
+  /ontologies/{ontologyId}/draft/publications:
+    post:
+      operationId: publishOntologyDraft
+      summary: Publish an exact successfully validated draft snapshot as an immutable release
+      parameters:
+        - $ref: '#/components/parameters/OntologyId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PublishOntologyDraftRequest' }
+      responses:
+        '201':
+          description: Published immutable release or idempotent replay of the same release
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OntologyRelease' }
+        '400': { $ref: '#/components/responses/OntologyValidationError' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+        '404': { $ref: '#/components/responses/NotFoundError' }
+        '409': { $ref: '#/components/responses/ConflictError' }
+  /ontologies/{ontologyId}/releases:
+    get:
+      operationId: listOntologyReleases
+      summary: List tenant-visible immutable ontology releases newest first
+      parameters:
+        - $ref: '#/components/parameters/OntologyId'
+      responses:
+        '200':
+          description: Immutable ontology releases
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/OntologyRelease' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+        '404': { $ref: '#/components/responses/NotFoundError' }
+  /ontologies/{ontologyId}/releases/{releaseId}:
+    get:
+      operationId: getOntologyRelease
+      summary: Inspect one tenant-visible immutable ontology release
+      parameters:
+        - $ref: '#/components/parameters/OntologyId'
+        - $ref: '#/components/parameters/ReleaseId'
+      responses:
+        '200':
+          description: Immutable ontology release inspection
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OntologyRelease' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+        '404': { $ref: '#/components/responses/NotFoundError' }
+  /ontologies/{ontologyId}/releases/{releaseId}/export:
+    get:
+      operationId: exportOntologyRelease
+      summary: Export one immutable published draft release as canonical snapshot JSON
+      parameters:
+        - $ref: '#/components/parameters/OntologyId'
+        - $ref: '#/components/parameters/ReleaseId'
+        - name: format
+          in: query
+          required: false
+          schema: { type: string, enum: [json], default: json }
+      responses:
+        '200':
+          description: Canonical ontology draft snapshot preserving identifiers and semantics
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OntologyDraftSnapshot' }
+        '401': { $ref: '#/components/responses/AuthenticationError' }
+        '404': { $ref: '#/components/responses/NotFoundError' }
+        '415': { $ref: '#/components/responses/OntologyValidationError' }
 components:
   securitySchemes:
     bearerAuth:
@@ -767,6 +840,38 @@ components:
                 supportedFormats:
                   type: array
                   items: { type: string }
+    PublishOntologyDraftRequest:
+      type: object
+      additionalProperties: false
+      required: [draftRevision, validationRunId, version]
+      properties:
+        draftRevision: { type: integer, format: int64, minimum: 1 }
+        validationRunId: { type: string, minLength: 1 }
+        version: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$' }
+        label: { type: string, maxLength: 255 }
+        description: { type: string, maxLength: 4000 }
+    OntologyRelease:
+      type: object
+      required: [releaseId, ontologyId, version, label, description, status, releaseDigest, createdAt, exportFormats]
+      properties:
+        releaseId: { type: string }
+        ontologyId: { type: string }
+        version: { type: string }
+        label: { type: string }
+        description: { type: string }
+        status: { type: string }
+        releaseDigest: { type: string, pattern: '^[0-9a-f]{64}$' }
+        contentDigest: { type: [string, 'null'], pattern: '^sha256:[0-9a-f]{64}$' }
+        draftRevision: { type: [integer, 'null'], format: int64, minimum: 1 }
+        validationRunId: { type: [string, 'null'] }
+        validationResultDigest: { type: [string, 'null'], pattern: '^sha256:[0-9a-f]{64}$' }
+        validatorVersion: { type: [string, 'null'] }
+        rulesetVersion: { type: [string, 'null'] }
+        publishedBy: { type: [string, 'null'] }
+        createdAt: { type: string, format: date-time }
+        exportFormats:
+          type: array
+          items: { type: string, enum: [json] }
     CreateProjectRequest:
       type: object
       additionalProperties: false

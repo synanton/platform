@@ -229,7 +229,7 @@ public class OntologyDraftValidationExecutor {
         return model.createTypedLiteral(value, datatypeIri);
     }
 
-    private static OntologySchemaIr toSchemaIr(OntologyDraftSnapshot snapshot) {
+    static OntologySchemaIr toSchemaIr(OntologyDraftSnapshot snapshot) {
         String namespace = snapshot.namespaces().isEmpty()
                 ? "http://synanton.example/ontology/" + snapshot.ontologyId() + "#"
                 : snapshot.namespaces().getFirst();

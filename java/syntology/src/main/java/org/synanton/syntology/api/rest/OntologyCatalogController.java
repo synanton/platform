@@ -23,6 +23,7 @@ import org.synanton.syntology.domain.model.ontology.OntologyDraftContent;
 import org.synanton.syntology.domain.model.ontology.OntologyDraftProperty;
 import org.synanton.syntology.domain.model.ontology.OntologyImportResult;
 import org.synanton.syntology.domain.service.OntologyCatalogService;
+import org.synanton.syntology.domain.service.OntologyDraftPublicationService;
 import org.synanton.syntology.domain.service.OntologyDraftService;
 import org.synanton.syntology.domain.service.OntologyImportException;
 import org.synanton.syntology.domain.service.OntologyImportService;
@@ -30,6 +31,8 @@ import org.synanton.syntology.domain.service.OntologyImportService;
 import java.io.IOException;
 import java.net.URI;
 import java.util.List;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 
 /** Tenant-scoped ontology catalog and optimistic-concurrency draft authoring API. */
 @RestController
@@ -38,17 +41,20 @@ public class OntologyCatalogController {
     private final OntologyCatalogService catalogService;
     private final OntologyDraftService draftService;
     private final OntologyImportService importService;
+    private final OntologyDraftPublicationService publicationService;
     private final ObjectMapper strictMapper;
 
     public OntologyCatalogController(
             OntologyCatalogService catalogService,
             OntologyDraftService draftService,
             OntologyImportService importService,
+            OntologyDraftPublicationService publicationService,
             ObjectMapper objectMapper
     ) {
         this.catalogService = catalogService;
         this.draftService = draftService;
         this.importService = importService;
+        this.publicationService = publicationService;
         this.strictMapper = objectMapper.copy()
                 .enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
     }
@@ -140,6 +146,55 @@ public class OntologyCatalogController {
                         request.classes(), request.properties()));
     }
 
+    @PostMapping("/{ontologyId}/draft/publications")
+    public ResponseEntity<OntologyDraftPublicationService.ReleaseView> publishDraft(
+            @PathVariable String ontologyId,
+            @RequestBody JsonNode body
+    ) {
+        PublishOntologyDraftRequest request = convert(body, PublishOntologyDraftRequest.class);
+        if (request.draftRevision() == null) {
+            throw new IllegalArgumentException("draftRevision is required");
+        }
+        OntologyDraftPublicationService.ReleaseView view = publicationService.publishDraft(
+                ontologyId, request.draftRevision(), request.validationRunId(),
+                request.version(), request.label(), request.description());
+        return ResponseEntity.created(URI.create(
+                "/api/v1/ontologies/" + ontologyId + "/releases/" + view.releaseId())).body(view);
+    }
+
+    @GetMapping("/{ontologyId}/releases")
+    public List<OntologyDraftPublicationService.ReleaseView> listReleases(
+            @PathVariable String ontologyId
+    ) {
+        return publicationService.listReleases(ontologyId);
+    }
+
+    @GetMapping("/{ontologyId}/releases/{releaseId}")
+    public OntologyDraftPublicationService.ReleaseView getRelease(
+            @PathVariable String ontologyId,
+            @PathVariable String releaseId
+    ) {
+        return publicationService.getRelease(ontologyId, releaseId);
+    }
+
+    @GetMapping("/{ontologyId}/releases/{releaseId}/export")
+    public ResponseEntity<byte[]> exportRelease(
+            @PathVariable String ontologyId,
+            @PathVariable String releaseId,
+            @RequestParam(required = false, defaultValue = "json") String format
+    ) {
+        OntologyDraftPublicationService.ExportArtifact artifact =
+                publicationService.exportRelease(ontologyId, releaseId, format);
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType(artifact.contentType()))
+                .header(HttpHeaders.CONTENT_DISPOSITION,
+                        "attachment; filename=\"" + artifact.filename() + "\"")
+                .header("X-Synanton-Release-Id", artifact.releaseId())
+                .header("X-Synanton-Release-Digest", artifact.releaseDigest())
+                .header("X-Synanton-Content-Digest", artifact.contentDigest())
+                .body(artifact.bytes());
+    }
+
     private <T> T convert(JsonNode body, Class<T> type) {
         if (body == null || !body.isObject()) {
             throw new IllegalArgumentException("Malformed request input");
@@ -173,6 +228,16 @@ public class OntologyCatalogController {
             List<String> namespaces,
             List<OntologyDraftClass> classes,
             List<OntologyDraftProperty> properties
+    ) {
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = false)
+    public record PublishOntologyDraftRequest(
+            Long draftRevision,
+            String validationRunId,
+            String version,
+            String label,
+            String description
     ) {
     }
 
