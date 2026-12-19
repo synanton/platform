@@ -1,6 +1,6 @@
 ---
 title: "Syntology Persistent Ontology Binding Scope and Resolution Contract"
-status: "proposed — #896 review gate"
+status: "frozen — #896 v1 contract"
 last_reviewed: "2026-12-19"
 issue: "#896"
 ---
@@ -9,7 +9,7 @@ issue: "#896"
 
 **Tracking:** [#896](https://github.com/synanton/platform/issues/896)
 **Prerequisites:** [ontology-binding-resolution.md](./ontology-binding-resolution.md) (merged exact-resolution foundation), [project-release-lifecycle.md](./project-release-lifecycle.md), [ontology-pipeline-project-contract.md](./ontology-pipeline-project-contract.md)
-**Status:** Proposed contract frozen for review. No management API, resolver changes, schema, or behavior is implemented or claimed by this document.
+**Status:** Frozen v1 contract for #896. Implementation follows in separate PRs; this document alone claims no management API, resolver, schema, or behavior implementation.
 
 Normative words **MUST**, **MUST NOT**, **SHOULD**, and **MAY** have their usual RFC-2119 meaning.
 
@@ -125,7 +125,7 @@ Existing V42 processing columns (`ontology_id`, `ontology_binding_source`, `onto
 
 ## 4. Lifecycle, concurrency, and audit
 
-Proposed management operations (to be implemented only after this contract is approved):
+Normative management operations (implementation follows separately):
 
 | Operation | Proposed route | Semantics |
 |---|---|---|
