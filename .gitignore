@@ -67,3 +67,6 @@ bench-staging/
 demo-data/documents/slice-run-*/
 demo-data/documents/slice-main-*/
 demo-data/documents/slice-recovery-*/
+
+# Local synthetic evaluation runs, captures, generated credentials and data
+/build-local-old/
