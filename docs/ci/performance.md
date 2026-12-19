@@ -240,16 +240,17 @@ longest lane, but the lanes are now clustered within roughly 2m14s-3m30s.
 
 ## Post-schema-install baseline (#1101)
 
-Five comparable runs of `gradle-build.yml` on merged `main` commit `2b0ffa00` (run
-`50462971419`, attempts 1-5, all green):
+Five comparable runs of `gradle-build.yml` on merged `main` commit
+`2b0ffa00dc5fea263b774ae99392bb1e12affddb` (run `50462971419`, attempts 1-5, all
+green):
 
 | Attempt | Workflow total (s) | Critical lane | Critical lane (s) |
 |---|---:|---|---:|
-| 1 | 268 | relix | 246 |
-| 2 | 213 | synquest / relix tied | 193 |
-| 3 | 247 | relix | 226 |
-| 4 | 240 | relix | 219 |
-| 5 | 242 | core | 212 |
+| [1](https://github.com/synanton/platform/actions/runs/50462971419/attempts/1) | 268 | relix | 246 |
+| [2](https://github.com/synanton/platform/actions/runs/50462971419/attempts/2) | 213 | synquest / relix tied | 193 |
+| [3](https://github.com/synanton/platform/actions/runs/50462971419/attempts/3) | 247 | relix | 226 |
+| [4](https://github.com/synanton/platform/actions/runs/50462971419/attempts/4) | 240 | relix | 219 |
+| [5](https://github.com/synanton/platform/actions/runs/50462971419/attempts/5) | 242 | core | 212 |
 | **Median** | **242** | **distributed** | — |
 | **P90 (nearest-rank)** | **268** | — | — |
 | **Mean** | **242** | — | — |
@@ -276,6 +277,28 @@ live-service integration test; schema-inventory and full module suites from the
 optimization verification remain green. Attempt 5 task totals: 900 invocations,
 436 executed, 200 from build cache, 138 up-to-date, 115 no-source, 11 skipped,
 0 failed.
+
+### Scheduler verification
+
+The `SchemaInstaller` change was reviewed against the operational failure modes
+requested by #1101:
+
+- **Cross-table dependencies:** the migration set has one non-table prerequisite,
+  `CREATE KEYSPACE` (executed synchronously before table chains). Every remaining
+  statement touches exactly one table; `CREATE TABLE`/`ALTER TABLE` order is
+  preserved within that table's chain, and independent tables have no ordering
+  dependency. No cross-table dependency defect was found.
+- **DDL warnings/failures:** per-statement failures retain the prior
+  `executeLogged` warn-and-continue behavior; unexpected runtime failures are
+  propagated after worker join. On the five fresh CI runs, the inspected Relix
+  job emitted **0** `CQL statement failed` warnings, all schema-inventory
+  assertions passed, and no missing tables/columns were found.
+- **Worker shutdown and hangs:** the executor is shut down in `finally`
+  (`shutdownNow()`), an interrupted caller restores the interrupt flag and
+  throws, and all five CI runs completed without hung schema workers or failed
+  tasks.
+- **Coverage:** all five runs executed the existing live Cassandra/Neo4j/YDB
+  integration suites; no tests, assertions, or service dependencies were removed.
 
 ### Recommendation
 
