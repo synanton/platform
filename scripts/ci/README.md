@@ -23,6 +23,7 @@
 
 - **Workflow/job:** `Docker Leak Check` → `Run-scoped Docker leak detection` (`.github/workflows/docker-leak-check.yml`).
 - **Local synthetic test:** `./scripts/ci/test-check-docker-leaks.sh` (creates a labeled container/network/volume, proves detection, proves an unlabeled resource is ignored, and removes only its own resources).
+- **Real failure/timeout cleanup test:** `./scripts/ci/test-docker-failure-cleanup.sh` (starts a labeled Compose fixture, forces child failure and timeout, exercises `compose down`, verifies no run/project resources remain, and preserves unrelated/unlabeled containers; outer timeout 120s by default).
 - **Verify a run/project:** `./scripts/ci/check-docker-leaks.sh --run <id> [--compose-project <name>] [--types containers,networks,volumes]`.
 - The checker is read-only: it reports resources and exits non-zero; it never prunes, deletes, or stops containers.
 - `Local Real Demo v1` runs the checker after teardown for its Compose project and run label.
