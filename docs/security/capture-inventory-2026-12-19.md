@@ -23,6 +23,10 @@ access limitations recorded below. Staging/pre-production, shared DEV, other dev
 and remote capture directories remain **unknown** and are treated as potentially tenant-bearing.
 The #1109 structural gate remains unchanged and enforced.
 
+**Canonical environment/ownership matrix:** [`capture-environment-matrix.md`](./capture-environment-matrix.md)
+(owners, evidence status, access gaps and exit criteria for every known scope; unknown remains
+unknown until evidence/remediation/risk acceptance).
+
 ## Method and evidence
 
 - Searched current repository configuration, docs, Compose files, k8s manifests, workflows, and
