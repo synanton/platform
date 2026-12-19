@@ -47,6 +47,10 @@ Cassandra V42 adds nullable `ontology_id` and `ontology_binding_source` columns 
 - Missing legacy active release remains an error; no implicit fallback to another ontology is introduced.
 - Existing `EXTRACTION_PROJECT_RELEASE_ID` behavior and all legacy ontology-only bindings remain unchanged when unset.
 
+## Next contract gate
+
+Persistent binding scopes, ownership, deterministic precedence, lifecycle/audit, and management/resolution APIs are proposed in [ontology-binding-management-contract.md](./ontology-binding-management-contract.md) and remain unimplemented until that review gate is approved.
+
 ## Verification
 
 `HttpSyntologyOntologyReleaseResolverTest` covers active default binding source, exact project-module resolution without active lookup, mismatched module rejection, and missing explicit project module fail-closed behavior. `ExtractionConsumerTest` includes an end-to-end contract test using the real HTTP resolver and real Cassandra persistence: the processing run calls only the project-module route, persists both exact release identities/digests plus ontology ID and binding source on `source_versions` and `quarantine_generations`, and exposes them through the generation view. `QuarantineStoreTest` covers V42 round-trip and legacy-null compatibility; `ExtractionDocumentControllerTest` covers additive API exposure.

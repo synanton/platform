@@ -22,6 +22,7 @@ last_reviewed: "2026-12-18"
 | [ontology-draft-publication.md](./ontology-draft-publication.md) | Implemented | Immutable validated draft publication, exact validation evidence binding, release inspection, and canonical JSON export |
 | [project-release-lifecycle.md](./project-release-lifecycle.md) | Implemented | Immutable eligible ProjectRelease persistence, exact module resolution, and additive run provenance |
 | [ontology-binding-resolution.md](./ontology-binding-resolution.md) | Implemented first slice | Explicit project-release vs legacy active-default binding precedence, fail-closed module resolution, and full processing provenance |
+| [ontology-binding-management-contract.md](./ontology-binding-management-contract.md) | Proposed — #896 review gate | Persistent binding scopes, ownership, deterministic precedence, ambiguity/legacy rules, lifecycle/audit, and resolution provenance |
 | [ontology-management.md](./ontology-management.md) | Historical demo design | v1.17 standalone demo scope; not the production governance specification |
 | [../../../schemas/ontology/README.md](../../../schemas/ontology/README.md) | Schema contract | HCL schema-as-code (JSON IR → SHACL + OWL TBox), includes, Admin API load |
 | [../proposals/ontology-domain-mapping-v0.3.md](../proposals/ontology-domain-mapping-v0.3.md) | Approved baseline; specification open | Domain ownership, concept identity, contextual mapping, candidate/governed separation, and mapping governance |
