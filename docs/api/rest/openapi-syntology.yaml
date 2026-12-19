@@ -413,6 +413,11 @@ paths:
         '401': { $ref: '#/components/responses/AuthenticationError' }
         '404': { $ref: '#/components/responses/NotFoundError' }
         '409': { $ref: '#/components/responses/ConflictError' }
+        '503':
+          description: Artifact persistence unavailable; DB transaction rolled back and partial artifacts cleaned
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
   /ontologies/{ontologyId}/releases:
     get:
       operationId: listOntologyReleases
@@ -464,6 +469,11 @@ paths:
         '401': { $ref: '#/components/responses/AuthenticationError' }
         '404': { $ref: '#/components/responses/NotFoundError' }
         '415': { $ref: '#/components/responses/OntologyValidationError' }
+        '500':
+          description: Stored publication snapshot or digest failed canonical verification
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
 components:
   securitySchemes:
     bearerAuth:

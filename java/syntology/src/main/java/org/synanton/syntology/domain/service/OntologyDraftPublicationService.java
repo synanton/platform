@@ -1,6 +1,7 @@
 package org.synanton.syntology.domain.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.synanton.syntology.app.SyntologyProperties;
@@ -160,6 +161,13 @@ public class OntologyDraftPublicationService {
                             actor.tenantId(), releaseId)
                     .orElseThrow(() -> new IllegalStateException(
                             "Published ontology release metadata is missing: " + releaseId));
+            if (!stored.releaseDigest().equals(releaseDigest)
+                    || !stored.version().equals(releaseVersion)
+                    || !"PUBLISHED".equals(stored.status())) {
+                throw new IllegalStateException(
+                        "Published ontology release metadata conflicts with publication evidence: "
+                                + releaseId);
+            }
             return view(existing, stored);
         }
         Optional<OntologyVersion> existingVersion =
@@ -167,10 +175,6 @@ public class OntologyDraftPublicationService {
         if (existingVersion.isPresent()) {
             throw new OntologyPublicationException(409, "ONTOLOGY_RELEASE_VERSION_CONFLICT",
                     "Ontology release version is already in use: " + releaseVersion);
-        }
-        if (ontologyAdapter.versionExists(actor.tenantId(), releaseVersion)) {
-            throw new OntologyPublicationException(409, "ONTOLOGY_RELEASE_VERSION_CONFLICT",
-                    "Ontology release artifact version already exists: " + releaseVersion);
         }
         String resolvedLabel = label == null || label.isBlank() ? snapshot.name() : label;
         if (resolvedLabel == null || resolvedLabel.isBlank() || resolvedLabel.length() > 255) {
@@ -196,7 +200,12 @@ public class OntologyDraftPublicationService {
                 run.validatorVersion(), run.rulesetVersion(), run.resultDigest(),
                 actor.actorId(), now);
 
-        metadataRepository.insert(ontologyVersion);
+        try {
+            metadataRepository.insert(ontologyVersion);
+        } catch (DataIntegrityViolationException conflict) {
+            throw new OntologyPublicationException(409, "ONTOLOGY_RELEASE_VERSION_CONFLICT",
+                    "Ontology release version is already in use: " + releaseVersion);
+        }
         if (!publicationRepository.insert(publication)) {
             throw new OntologyPublicationException(409, "ONTOLOGY_RELEASE_VERSION_CONFLICT",
                     "Ontology release identity or version is already in use: " + releaseVersion);
@@ -212,10 +221,12 @@ public class OntologyDraftPublicationService {
             ontologyAdapter.persistSchemaIr(actor.tenantId(), releaseVersion, schema);
         } catch (RuntimeException failure) {
             cleanupArtifacts(actor.tenantId(), releaseVersion, failure);
-            throw failure;
+            throw new OntologyPublicationException(503, "ONTOLOGY_RELEASE_ARTIFACTS_UNAVAILABLE",
+                    "Ontology release artifacts could not be stored", failure);
         } catch (Exception failure) {
             cleanupArtifacts(actor.tenantId(), releaseVersion, failure);
-            throw new IllegalStateException("Ontology release artifacts could not be stored", failure);
+            throw new OntologyPublicationException(503, "ONTOLOGY_RELEASE_ARTIFACTS_UNAVAILABLE",
+                    "Ontology release artifacts could not be stored", failure);
         }
         return view(publication, ontologyVersion);
     }
@@ -268,7 +279,7 @@ public class OntologyDraftPublicationService {
         if (!contentDigest.equals(publication.contentDigest())
                 || !releaseDigest.equals(publication.releaseDigest())
                 || !releaseDigest.equals(version.releaseDigest())) {
-            throw new IllegalStateException(
+            throw new OntologyPublicationException(500, "ONTOLOGY_RELEASE_EVIDENCE_INVALID",
                     "Stored ontology release evidence failed canonical verification: " + releaseId);
         }
         byte[] bytes = canonicalSnapshot.getBytes(StandardCharsets.UTF_8);

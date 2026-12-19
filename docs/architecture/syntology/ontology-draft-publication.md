@@ -45,6 +45,18 @@ Publish request body:
 - `release_id` is a deterministic UUIDv5 over tenant, ontology ID, content digest, and release digest. Publishing the same exact snapshot/version replays the existing release; the same snapshot with a conflicting version or another snapshot reusing a version fails with `ONTOLOGY_RELEASE_VERSION_CONFLICT` / `ONTOLOGY_RELEASE_IDENTITY_CONFLICT`.
 - V11 `syntology.ontology_draft_publications` persists the immutable snapshot, validation evidence reference/digests, release identity/digest, publisher, and timestamps. Metadata insert + publication insert + Jena TBox/SHACL/IR writes run in one service transaction; artifact files are removed if persistence fails, and metadata/publication rows cannot become visible on failure.
 - New releases use status `PUBLISHED`; existing active releases are not deprecated. `findActive` continues to select only `ACTIVE`, so publication does not implicitly activate.
+- Concurrent publication of the same draft is serialized by the draft row lock; the first commits, and the second re-reads the deterministic publication and returns the same release. Concurrent reuse of a version by another ontology fails on the database uniqueness boundary before any artifact write.
+
+## JDBC/Jena recovery boundary
+
+JDBC metadata/publication inserts and Jena filesystem writes cannot share one ACID transaction, so the write order is deliberate:
+
+1. Lock the draft row and validate exact evidence; check deterministic/version conflicts.
+2. Insert metadata and immutable publication rows inside the transaction.
+3. Write Jena `ontology.ttl`, `shapes.ttl`, and `schema.json` before transaction commit.
+4. Commit only after all three artifacts are written.
+
+A Jena write failure rolls back the transaction, deletes the attempted version directory, and returns 503 `ONTOLOGY_RELEASE_ARTIFACTS_UNAVAILABLE`. A process crash after some artifact files are written but before commit leaves no committed metadata/publication row; the artifact directory is recoverable garbage and a retry of the same deterministic publication overwrites it from the validated snapshot. Artifacts are never treated as a published release without committed metadata/publication evidence. If artifacts disappear after commit, inspection/export fail closed rather than inventing content; restore artifacts from reviewed backup/export or publish a new version explicitly. No silent overwrite of a committed release version is allowed.
 
 ## Export
 

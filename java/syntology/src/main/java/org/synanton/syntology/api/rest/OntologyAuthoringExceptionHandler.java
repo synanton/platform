@@ -106,8 +106,10 @@ public class OntologyAuthoringExceptionHandler {
             OntologyPublicationException ex, HttpServletRequest request) {
         String title = ex.status() == 404 ? "Resource Not Found"
                 : ex.status() == 415 ? "Unsupported Export Format"
+                : ex.status() == 503 ? "Ontology Publication Unavailable"
                 : "Ontology Publication Rejected";
-        return problem(ex.status(), ex.code(), title, ex.getMessage(), request, Map.of(), false);
+        return problem(ex.status(), ex.code(), title, ex.getMessage(), request, Map.of(),
+                ex.status() == 503);
     }
 
     @ExceptionHandler(OntologyAuthoringConflictException.class)
