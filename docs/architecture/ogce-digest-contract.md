@@ -10,6 +10,7 @@ last_reviewed: "2026-11-23"
 **Decision context:** [ADR-044](./decisions/adr-044-ontology-grounded-chunk-extraction.md)
 **Consumers:** [#829](https://github.com/synanton/platform/issues/829) prompt digest, [#827](https://github.com/synanton/platform/issues/827) schema compiler contract, [#832](https://github.com/synanton/platform/issues/832) schema compiler implementation.
 **Status:** contract for implementation. No runtime behavior is claimed by this document.
+**Schema compiler API contract:** [OGCE Schema Compiler Contract](./ogce-schema-compiler-contract.md).
 
 ## Purpose
 
