@@ -83,6 +83,29 @@ class ExtractionCacheTest {
     }
 
     @Test
+    void schemaDigestIsGenerationKeyInputWithExplicitNullTransition() {
+        ExtractionCacheKey historicalUnknown = ExtractionCacheKey.forRequest(
+            "tenant", SOURCE_VERSION, "segment text", PROMPT_DIGEST, null,
+            "qwen3-8b-fp8", "rev", 0.0, 0.0, "tok");
+        ExtractionCacheKey populated = ExtractionCacheKey.forRequest(
+            "tenant", SOURCE_VERSION, "segment text", PROMPT_DIGEST, "d".repeat(64),
+            "qwen3-8b-fp8", "rev", 0.0, 0.0, "tok");
+        ExtractionCacheKey populatedSame = ExtractionCacheKey.forRequest(
+            "tenant", SOURCE_VERSION, "segment text", PROMPT_DIGEST, "d".repeat(64),
+            "qwen3-8b-fp8", "rev", 0.0, 0.0, "tok");
+        ExtractionCacheKey changedSchema = ExtractionCacheKey.forRequest(
+            "tenant", SOURCE_VERSION, "segment text", PROMPT_DIGEST, "e".repeat(64),
+            "qwen3-8b-fp8", "rev", 0.0, 0.0, "tok");
+
+        assertThat(historicalUnknown.schemaDigest()).isNull();
+        assertThat(populated.schemaDigest()).isEqualTo("d".repeat(64));
+        assertThat(populated.cacheKey()).isEqualTo(populatedSame.cacheKey());
+        assertThat(historicalUnknown.cacheKey()).isNotEqualTo(populated.cacheKey());
+        assertThat(changedSchema.cacheKey()).isNotEqualTo(populated.cacheKey());
+        assertThat(historicalUnknown.cacheKey()).contains("|null|");
+    }
+
+    @Test
     void changedPromptDigestMisses() {
         ExtractionCache cache = new ExtractionCache();
         cache.put(key(PROMPT_DIGEST), new CachedExtraction(UUID.randomUUID(), List.of(), List.of()));
