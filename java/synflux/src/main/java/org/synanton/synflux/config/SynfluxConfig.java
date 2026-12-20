@@ -122,9 +122,11 @@ public class SynfluxConfig {
      */
     @Bean
     @ConditionalOnMissingBean(ExtractionEngineAdapter.class)
-    public ExtractionEngineAdapter extractionEngineAdapter(ExtractionEngineProperties properties) {
+    public ExtractionEngineAdapter extractionEngineAdapter(
+            ExtractionEngineProperties properties,
+            @Value("${EXTRACTION_LEXICAL_PROFILE_PATH:}") String lexicalProfilePath) {
         ExtractionProvider provider = ExtractionProvider.parseOrDefault(properties.provider());
-        return ExtractionEngines.create(provider, properties);
+        return ExtractionEngines.create(provider, properties, lexicalProfilePath);
     }
 
     @Bean
