@@ -4,6 +4,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.synanton.extraction.engine.ExtractionEngineAdapter;
 import org.synanton.synflux.config.ExtractionEngineProperties;
@@ -16,13 +17,21 @@ import org.synanton.synflux.config.ExtractionEngineProperties;
 public final class ExtractionAdapterFactory implements ExtractionAdapterResolver {
     private final ProviderConfigRepository config;
     private final ExtractionEngineProperties properties;
+    private final String lexicalProfilePath;
     private final Map<ExtractionProvider, ExtractionEngineAdapter> adapters = new ConcurrentHashMap<>();
 
     @Autowired
     public ExtractionAdapterFactory(ProviderConfigRepository config,
-                                    ExtractionEngineProperties properties) {
+                                    ExtractionEngineProperties properties,
+                                    @Value("${EXTRACTION_LEXICAL_PROFILE_PATH:}") String lexicalProfilePath) {
         this.config = config;
         this.properties = properties;
+        this.lexicalProfilePath = lexicalProfilePath;
+    }
+
+    public ExtractionAdapterFactory(ProviderConfigRepository config,
+                                    ExtractionEngineProperties properties) {
+        this(config, properties, "");
     }
 
     @Override
@@ -50,7 +59,7 @@ public final class ExtractionAdapterFactory implements ExtractionAdapterResolver
 
     private ResolvedExtractionAdapter resolve(ExtractionProvider provider, String source) {
         ExtractionEngineAdapter adapter = adapters.computeIfAbsent(
-                provider, p -> ExtractionEngines.create(p, properties));
+                provider, p -> ExtractionEngines.create(p, properties, lexicalProfilePath));
         return new ResolvedExtractionAdapter(adapter, provider, source);
     }
 

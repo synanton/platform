@@ -79,6 +79,10 @@ public final class RegexExtractorAdapter implements ExtractionEngineAdapter {
         this.profile = profile == null ? RegexLexicalProfile.LEGACY : profile;
     }
 
+    public RegexLexicalProfile profile() {
+        return profile;
+    }
+
     @Override
     public ExtractionResult extract(TextSegment segment, ExtractionContext context) {
         String text = segment.text() == null ? "" : segment.text();
