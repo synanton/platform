@@ -1,0 +1,11 @@
+{
+  "runId": "synthetic-ingestion-v1-run6a4",
+  "operationId": "c8ab29ba-158a-47b5-97f6-dc37e665d69f",
+  "status": "PASS",
+  "authorExpected": "Alex Morgan",
+  "authorObserved": "Alex Morgan",
+  "authorValueMatches": true,
+  "metadataLabelLeakageCount": 0,
+  "leakedSurfaces": [],
+  "note": "Author value is metadata; metadata labels must not appear in lexical candidates."
+}

@@ -1,0 +1,63 @@
+chunk_ordinal,section_path,surface_form,proposed_type,document_start,document_end,char_start,char_end,extraction_generation
+0,Distributed Systems: A Short Technical Primer,Distributed Systems,Concept,0,19,0,19,b81faef9-77b3-4603-aedc-110814c067e7
+0,Distributed Systems: A Short Technical Primer,Short Technical,Concept,23,38,23,38,b81faef9-77b3-4603-aedc-110814c067e7
+0,Distributed Systems: A Short Technical Primer,Technical Primer,Concept,29,45,29,45,b81faef9-77b3-4603-aedc-110814c067e7
+1,Distributed Systems: A Short Technical Primer > Preface,Preface,Concept,309,316,0,7,b81faef9-77b3-4603-aedc-110814c067e7
+2,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication,Nodes,Concept,545,550,11,16,b81faef9-77b3-4603-aedc-110814c067e7
+2,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication,Communication,Concept,555,568,21,34,b81faef9-77b3-4603-aedc-110814c067e7
+3,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.1 Distributed Systems,1.1,Identifier,569,572,0,3,b81faef9-77b3-4603-aedc-110814c067e7
+3,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.1 Distributed Systems,distributed system,Concept,597,615,29,47,b81faef9-77b3-4603-aedc-110814c067e7
+3,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.1 Distributed Systems,Distributed Systems,Concept,573,592,4,23,b81faef9-77b3-4603-aedc-110814c067e7
+4,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.2 Definition: Node,1.2,Identifier,752,755,0,3,b81faef9-77b3-4603-aedc-110814c067e7
+4,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.2 Definition: Node,node,Concept,777,781,26,30,b81faef9-77b3-4603-aedc-110814c067e7
+4,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.2 Definition: Node,Definition,Concept,756,766,4,14,b81faef9-77b3-4603-aedc-110814c067e7
+4,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.2 Definition: Node,Node,Concept,768,772,16,20,b81faef9-77b3-4603-aedc-110814c067e7
+5,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.3 Definition: Message,1.3,Identifier,905,908,0,3,b81faef9-77b3-4603-aedc-110814c067e7
+5,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.3 Definition: Message,message,Concept,933,940,29,36,b81faef9-77b3-4603-aedc-110814c067e7
+5,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.3 Definition: Message,Definition,Concept,909,919,4,14,b81faef9-77b3-4603-aedc-110814c067e7
+5,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.3 Definition: Message,Message,Concept,921,928,16,23,b81faef9-77b3-4603-aedc-110814c067e7
+5,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.3 Definition: Message,Message,Concept,993,1000,89,96,b81faef9-77b3-4603-aedc-110814c067e7
+6,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.4 Acronym: RPC,1.4,Identifier,1180,1183,0,3,b81faef9-77b3-4603-aedc-110814c067e7
+6,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.4 Acronym: RPC,RPC,Concept,1222,1225,43,46,b81faef9-77b3-4603-aedc-110814c067e7
+6,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.4 Acronym: RPC,Acronym,Concept,1184,1191,4,11,b81faef9-77b3-4603-aedc-110814c067e7
+6,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.4 Acronym: RPC,RPC,Concept,1193,1196,13,16,b81faef9-77b3-4603-aedc-110814c067e7
+6,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.4 Acronym: RPC,Remote Procedure Call,Concept,1199,1220,20,41,b81faef9-77b3-4603-aedc-110814c067e7
+6,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.4 Acronym: RPC,Remote Procedure,Concept,1199,1215,20,36,b81faef9-77b3-4603-aedc-110814c067e7
+6,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.4 Acronym: RPC,Procedure Call,Concept,1206,1220,27,41,b81faef9-77b3-4603-aedc-110814c067e7
+6,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.4 Acronym: RPC,RPC,Concept,1331,1334,152,155,b81faef9-77b3-4603-aedc-110814c067e7
+7,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability,Coordination,Concept,1444,1456,11,23,b81faef9-77b3-4603-aedc-110814c067e7
+7,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability,Reliability,Concept,1461,1472,28,39,b81faef9-77b3-4603-aedc-110814c067e7
+8,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.1 Consensus,2.1,Identifier,1473,1476,0,3,b81faef9-77b3-4603-aedc-110814c067e7
+8,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.1 Consensus,Consensus,Concept,1489,1498,17,26,b81faef9-77b3-4603-aedc-110814c067e7
+8,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.1 Consensus,Consensus,Concept,1477,1486,4,13,b81faef9-77b3-4603-aedc-110814c067e7
+8,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.1 Consensus,Consensus,Concept,1573,1582,101,110,b81faef9-77b3-4603-aedc-110814c067e7
+9,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.2 Raft,2.2,Identifier,1627,1630,0,3,b81faef9-77b3-4603-aedc-110814c067e7
+9,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.2 Raft,Raft,Algorithm,1638,1642,12,16,b81faef9-77b3-4603-aedc-110814c067e7
+9,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.2 Raft,Raft,Concept,1631,1635,4,8,b81faef9-77b3-4603-aedc-110814c067e7
+10,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.3 Replicated Log,2.3,Identifier,1773,1776,0,3,b81faef9-77b3-4603-aedc-110814c067e7
+10,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.3 Replicated Log,replicated log,Concept,1796,1810,24,38,b81faef9-77b3-4603-aedc-110814c067e7
+10,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.3 Replicated Log,Replicated Log,Concept,1777,1791,4,18,b81faef9-77b3-4603-aedc-110814c067e7
+10,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.3 Replicated Log,Raft,Concept,1888,1892,116,120,b81faef9-77b3-4603-aedc-110814c067e7
+11,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.4 Fault Tolerance,2.4,Identifier,1996,1999,0,3,b81faef9-77b3-4603-aedc-110814c067e7
+11,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.4 Fault Tolerance,Fault tolerance,Concept,2018,2033,23,38,b81faef9-77b3-4603-aedc-110814c067e7
+11,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.4 Fault Tolerance,Fault Tolerance,Concept,2000,2015,4,19,b81faef9-77b3-4603-aedc-110814c067e7
+11,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.4 Fault Tolerance,Fault,Concept,2018,2023,23,28,b81faef9-77b3-4603-aedc-110814c067e7
+11,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.4 Fault Tolerance,Replication,Concept,2143,2154,148,159,b81faef9-77b3-4603-aedc-110814c067e7
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Compact Reference,Concept,,,12,29,b81faef9-77b3-4603-aedc-110814c067e7
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Term,Concept,2267,2271,31,35,b81faef9-77b3-4603-aedc-110814c067e7
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Short,Concept,2274,2279,38,43,b81faef9-77b3-4603-aedc-110814c067e7
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Node,Concept,2306,2310,56,60,b81faef9-77b3-4603-aedc-110814c067e7
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Message,Concept,2344,2351,90,97,b81faef9-77b3-4603-aedc-110814c067e7
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Information,Concept,2354,2365,100,111,b81faef9-77b3-4603-aedc-110814c067e7
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,RPC,Concept,2394,2397,136,139,b81faef9-77b3-4603-aedc-110814c067e7
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Remote Procedure Call,Concept,2400,2423,142,163,b81faef9-77b3-4603-aedc-110814c067e7
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Remote Procedure,Concept,2400,2416,142,158,b81faef9-77b3-4603-aedc-110814c067e7
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Procedure Call,Concept,2407,2423,149,163,b81faef9-77b3-4603-aedc-110814c067e7
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Consensus,Concept,2426,2435,164,173,b81faef9-77b3-4603-aedc-110814c067e7
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Agreement,Concept,2438,2447,176,185,b81faef9-77b3-4603-aedc-110814c067e7
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Raft,Concept,2475,2479,209,213,b81faef9-77b3-4603-aedc-110814c067e7
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Replicated,Concept,2508,2518,238,248,b81faef9-77b3-4603-aedc-110814c067e7
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Fault,Concept,2571,2576,297,302,b81faef9-77b3-4603-aedc-110814c067e7
+12,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,Continued,Concept,2589,,315,324,b81faef9-77b3-4603-aedc-110814c067e7
+13,Distributed Systems: A Short Technical Primer > Appendix B: Code Example,Appendix B,Concept,2636,2646,0,10,b81faef9-77b3-4603-aedc-110814c067e7
+13,Distributed Systems: A Short Technical Primer > Appendix B: Code Example,Code Example,Concept,2648,2660,12,24,b81faef9-77b3-4603-aedc-110814c067e7
