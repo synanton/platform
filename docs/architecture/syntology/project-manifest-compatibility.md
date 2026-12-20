@@ -1,119 +1,77 @@
 ---
-title: "Syntology Project Manifest Compatibility and Implementation Readiness"
+title: "Syntology Project Manifest Compatibility and Migration Assessment"
 status: "current-assessment"
-last_reviewed: "2026-12-17"
+last_reviewed: "2026-12-20"
 ---
 
-# Syntology Project Manifest Compatibility and Implementation Readiness
+# Syntology Project Manifest Compatibility and Migration Assessment
 
-**Baseline:** `d42685e95df2d918e1062241ad7956fa316368a2`
+**Baseline:** `8128b6757c3f6430c605e70438149fbb4332ddd2` (merged #1126 deterministic binding resolver)
+**Related:** [#1128](https://github.com/synanton/platform/issues/1128), [#1079](https://github.com/synanton/platform/issues/1079), [#895](https://github.com/synanton/platform/issues/895), [#896](https://github.com/synanton/platform/issues/896), [#832](https://github.com/synanton/platform/issues/832)
 
-**Related:** [#1085](https://github.com/synanton/platform/issues/1085), [#1079](https://github.com/synanton/platform/issues/1079), [#895](https://github.com/synanton/platform/issues/895), [#896](https://github.com/synanton/platform/issues/896)
+## 1. Purpose and baseline
 
-**Scope:** Current-main compatibility evidence and follow-up sequencing; not a ProjectRelease implementation claim
+This assessment describes current-main compatibility surfaces after the merged project/ontology lifecycle, publication, binding-persistence, and resolver increments. It replaces the pre-#895/#896 assessment that correctly reported those capabilities absent at its earlier baseline. It records behavior verified in code and tests; it does not authorize schema/API/runtime changes beyond the bounded #1128 fixture increment.
 
-## 1. Baseline and boundaries
+No production migration, storage table, REST route, activation/default-pointer behavior, or Synflux runtime integration is added by the #1128 documentation/fixture work.
 
-The inspected `origin/main` commit is the merge of PR #1084. Its Project Manifest v1 implementation is therefore current-main content and is assessed directly, without copying or cherry-picking branch content. The handoff's reference to PR #1094 could not be resolved in `synanton/platform` and was not used as evidence.
+## 2. Implemented lifecycle and contract foundations
 
-Current `main` implements manifest modeling, strict validation, and deterministic digest generation. It does **not** implement ProjectRevision or ProjectRelease persistence, project publication, project-aware binding, or a project-manifest HTTP API. No production model, API behavior, database schema, active/default pointer, or published release is changed by this assessment.
-
-## 2. Existing identity, digest, and validation contracts
-
-| Contract | Current-main implementation | Compatibility consequence |
+| Contract | Current implementation | Compatibility consequence |
 |---|---|---|
-| Ontology release model | `java/syntology/src/main/java/org/synanton/syntology/domain/model/OntologyVersion.java` | `OntologyVersion` is the effective release record. It carries tenant, ontology, version, release ID, raw-hex digest, status, and timestamps. Compatibility constructors preserve legacy Supply Chain IDs and nullable legacy digests. |
-| Ontology release digest | `java/syntology/src/main/java/org/synanton/syntology/domain/service/OntologyDigest.java` | `releaseDigest(format, components)` is the line-oriented `ontology-release-v1` algorithm over named component hashes. Stored and API values are bare lowercase hex; it is not an RFC 8785 manifest digest and must not be replaced. |
-| HCL release creation | `java/syntology/src/main/java/org/synanton/syntology/domain/service/SchemaLoadService.java` | HCL publication hashes `tbox`, `shapes`, and `schema_ir`, inserts a new release, deprecates only the prior active release of the same tenant/ontology, and emits `VersionBumped`. It is not an atomic ProjectRelease transaction. |
-| Project manifest model | `java/syntology/src/main/java/org/synanton/syntology/domain/model/project/ProjectManifest.java` | Versioned immutable records cover artifacts, stages, exact dependency edges, ontology modules, validation references, and provenance. The v1 schema is closed; unspecified fields fail rather than receiving invented semantics. |
-| Project manifest digest | `java/syntology/src/main/java/org/synanton/syntology/domain/service/ProjectManifestDigest.java` | RFC 8785/JCS plus SHA-256, with only top-level `manifest_digest` excluded and `sha256:` prefixed output. Array order is preserved. Existing ontology release digests remain a separate contract. |
-| Project manifest validation | `java/syntology/src/main/java/org/synanton/syntology/domain/service/ProjectManifestValidator.java` | Strict JSON/schema checks, exact positive revisions, duplicate detection, typed artifact-revision DAG validation, verified actor equality, digest verification, and exact same-tenant ontology release resolution. A valid result is not release eligibility. |
-| Validation results | `java/syntology/src/main/java/org/synanton/syntology/domain/model/project/ProjectManifestValidationResult.java` | Contains `valid`, computed digest, and sorted diagnostics only. It has no persisted snapshot, validation-run identity, freshness proof, authorization decision, or release eligibility record. |
+| Project manifest v1 | `domain/model/project/ProjectManifest.java`, `ProjectManifestDigest`, `ProjectManifestValidator` | Manifest schema remains closed v1; RFC 8785 canonical JSON with `sha256:` digest, top-level `manifest_digest` excluded. Existing manifests and digests are unchanged. |
+| Project revisions/releases | `ProjectService`, `ProjectValidationService`, `ProjectReleaseService`, `ProjectRevision`, `ProjectRelease`, JDBC V7/V8 | Immutable exact snapshots, CAS head, manifest/release digest pinning, validation evidence, eligibility and immutable releases are implemented. Project creation/inspect/revision/validation/release routes exist in `ProjectController` and the hand-maintained Syntology OpenAPI source. |
+| Project artifacts | `ProjectArtifact`, `ProjectService.createArtifact`, `ProjectArtifactVerifier`, V7 `project_artifacts` | Artifact bytes are immutable and content-addressed by exact `artifact_id@revision` with `sha256:` content digest. Registration remains content-addressed; pinning/validation verifies exact stored bytes/descriptors. |
+| Semantic artifact contracts | `SemanticArtifactContractValidator`, `docs/architecture/syntology/semantic-artifact-contracts.md` | Optional validation for five explicitly versioned profiles only; legacy/null/unknown profiles remain opaque. No SKOS/RDF/SSSOM runtime or storage model is introduced. |
+| Ontology lifecycle | #1095 import, #1096 persisted draft validation, #1121 immutable publication, `OntologyCatalogController`, `OntologyService`, V9–V11 | Draft/import/validation/publication/export lifecycle is implemented; immutable ontology release identity and legacy `OntologyVersion` digest semantics remain unchanged. |
+| Binding contract/persistence/resolver | #1124 contract, #1125 V12 binding heads/revisions/audit, #1126 deterministic resolver, `OntologyBindingService`, `OntologyBindingResolver` | Tenant/owner-scoped persistent `WORKSPACE_DEFAULT` bindings, CAS revisions, revoke/reactivate, transactional audit, and side-effect-free deterministic resolution are implemented as application/domain capabilities. No binding management/resolution REST API or Synflux runtime integration is implemented yet. |
+| Explicit process binding compatibility | `HttpSyntologyOntologyReleaseResolver`, `EXTRACTION_PROJECT_RELEASE_ID`, `ProjectReleaseBindingController`, `ExtractionGraphProperties` | Existing legacy process explicit setting still resolves the exact project module route and fails closed on missing/mismatched modules; active/default ontology resolution remains when it is unset. |
+| Generation provenance | V42 Cassandra columns, `OntologyReleaseRef`, `QuarantineGeneration`, `ExtractionDocumentController` | Additive nullable `ontology_id`/`ontology_binding_source` and existing release/project-release fields record exact provenance; legacy rows remain null-readable with no backfill. |
+| Schema compiler | #832 `SchemaCompiler` + artifact loader | Deterministic compiler artifact/digest path and golden IT Books v1 digest `ba9273832d7f4420852a0d7ae7eb2813c81387035a4fc84afc97e303fa277043` remain unchanged. |
 
-`ProjectManifestValidator` is a Spring service but currently has no production caller outside the domain API. Its tenant and actor arguments must be derived by a future caller from authenticated context; passing strings to the service does not authenticate them.
+## 3. Compatibility surfaces and consumers
 
-## 3. API, authorization, persistence, and audit inventory
-
-### Existing APIs and tenant boundaries
-
-- `java/syntology/src/main/java/org/synanton/syntology/api/rest/OntologyReleaseController.java` implements `GET /v1/tenants/{tenantId}/ontology-releases/{releaseId}`. It returns the existing camelCase release identity and raw-hex digest and rejects missing tenant context and path/context mismatch.
-- `java/syntology/src/main/java/org/synanton/syntology/api/rest/ActiveOntologyVersionController.java` implements `GET /v1/tenants/{tenantId}/active-ontology-version`. Omitting `ontologyId` retains Supply Chain as the default; an explicit IT Books selection remains independent.
-- `java/syntology/src/main/java/org/synanton/syntology/api/rest/OntologyAdminController.java` owns HCL bundle publication, preview, path-based loading, and stored IR retrieval. No project manifest or ProjectRelease route exists.
-- `java/syntology/src/main/java/org/synanton/syntology/app/AppConfig.java` installs verified `TenantContextFilter` authentication by default, with a development-only anonymous tenant filter when authentication is disabled. `java/shared/common/src/main/java/org/synanton/common/tenant/TenantContext.java` exposes tenant and subject for a future project API.
-- Some legacy ontology services retain configured default-tenant fallbacks. A ProjectRelease API must not copy those fallbacks or infer publication permission from tenant equality or filesystem UID/GID checks.
-
-### Persistence and transaction boundaries
-
-- `java/syntology/src/main/java/org/synanton/syntology/domain/port/out/MetadataRepository.java` is ontology-only. Its `findByReleaseId(tenantId, releaseId)` is the correct exact immutable-release resolution seam used by manifest validation.
-- `java/syntology/src/main/java/org/synanton/syntology/infra/jdbc/H2MetadataRepository.java` performs independent JDBC operations. It has no project repository, connection-scoped package transaction, or ProjectRelease uniqueness constraint.
-- `java/syntology/src/main/java/org/synanton/syntology/infra/jena/JenaTdb2Adapter.java` writes Turtle, SHACL, and JSON IR files separately from JDBC metadata. Existing HCL/Turtle publication therefore does not provide a cross-store atomic transaction that ProjectRelease creation could honestly claim.
-- Existing migrations permit legacy nullable release IDs/digests and mutable active/deprecated status. Project persistence must enforce non-null tenant-scoped identities and immutable snapshots rather than copying those legacy compatibility concessions.
-- `java/syntology/src/main/java/org/synanton/syntology/infra/events/SyntologyEventPublisher.java` supports ontology/entity events only. `SyntologyEventConfig.java` wires the shared outbox, and `java/eventing-outbox/src/main/java/org/synanton/eventing/outbox/OutboxEventPublisher.java` offers a `BusinessWork` transaction seam, but current Syntology publication does not expose an atomic project-release-plus-audit operation.
-
-No database migration is included in this assessment. A ProjectRelease implementation will require a separately reviewed persistence/migration design.
-
-## 4. Existing consumers that must remain compatible
-
-| Consumer | Current contract | Required preservation |
+| Consumer | Current contract/version | Required compatibility |
 |---|---|---|
-| Extraction compiler | `java/extraction-compiler/src/main/java/org/synanton/extraction/compiler/ReleaseIdentity.java`, `SyntologyReleaseClient.java`, `Main.java`, `OntologyCompiler.java` | Exact release lookup by ID, raw 64-hex release digest, compiler provenance, and existing compilation identity. Its canonical JSON is a separate contract and is not the project JCS implementation. |
-| Synflux release resolution | `java/synflux/src/main/java/org/synanton/synflux/extraction/ontology/HttpSyntologyOntologyReleaseResolver.java` and `java/synflux/src/main/java/org/synanton/synflux/config/ExtractionGraphProperties.java` | Current configured ontology resolution and Supply Chain default remain unchanged. Project-aware selection must be additive. |
-| Processing generations and retries | `java/synflux/src/main/java/org/synanton/synflux/extraction/ExtractionConsumer.java` and `java/ingestion-cache/src/main/java/org/synanton/ingestioncache/client/IngestionCacheClient.java` | A retry reuses the persisted ontology release rather than following a changed active pointer. New project fields must not overwrite or reinterpret this identity. |
-| Generation persistence/read models | `java/ingestion-cache/src/main/java/org/synanton/ingestioncache/quarantine/QuarantineGeneration.java`, CQL V39, and `java/synflux/src/main/java/org/synanton/synflux/api/ExtractionDocumentController.java` | Nullable legacy ontology fields and historical generation readability remain intact. Project release/digest fields require additive contracts, not a new meaning for existing fields. |
-| Supply Chain and IT Books | `DemoDataLoader.java`, V6 migration, `SyntologyIntegrationTest`, and IT Books publication scripts | Supply Chain remains the default active ontology; IT Books activation does not replace it. Project publication must not deprecate or rebind either implicitly. |
+| Project management API (`ProjectController`) | Manifest v1, project/revision IDs, positive revisions, `sha256:` manifest/artifact digests, validation run/result digests | Existing project/revision/validation/release payload shapes and error codes remain stable; semantic validation adds diagnostics without changing manifest grammar. |
+| Project artifact storage/verifier | Arbitrary media bytes with exact artifact revision/digest; semantic profile validation only when `profile_id` is one of the five recognized contracts | Existing artifacts with no profile or unrecognized profiles (for example `vocabulary-profile-v1` in existing fixtures) remain accepted as opaque bytes. |
+| Ontology draft/publication clients | Existing catalog/draft/import/validation/publication routes, `OntologyVersion` releases, deterministic publication digests, V42 legacy-null provenance semantics | Existing ontology release IDs/digests and active Supply Chain/IT Books defaults remain unchanged; publication does not activate releases. |
+| Extraction compiler (`SyntologyReleaseClient`/`SchemaCompiler`) | Exact release-by-ID lookup and raw 64-hex ontology release digest | Compiler contracts, artifact loading, and golden digest stay untouched. |
+| Synflux legacy ontology-only path | Active ontology release resolution when no explicit project selection is configured | Must remain unchanged; no implicit migration to project releases or persistent bindings. |
+| Synflux explicit project path (`EXTRACTION_PROJECT_RELEASE_ID`) | Internal exact project-release module route, `sha256:` project-release digest, ontology module identity/digest, V42 nullable provenance | Missing/mismatched module fails closed with no active fallback; existing runtime path continues to record project/ontology provenance and retries reuse persisted values. |
+| Persistent binding resolver (`OntologyBindingResolver`) | Frozen binding contract v1, V12 binding revisions, deterministic precedence/redaction/explainable diagnostics | Application service only; callers must use exact immutable release/module resolution and never mutate historical provenance. No REST/runtime consumer exists yet. |
+| Ingestion cache/Cassandra | Current CQL V42; additive nullable project/binding provenance columns | Existing rows and null semantics remain valid; no backfill or column removal is part of this increment. |
 
-## 5. Executable contract evidence
+## 4. Capability status matrix
 
-The existing `ProjectManifestDigestTest`, `ProjectManifestValidatorTest`, and fixtures under `src/test/resources/project-manifests/v1/` establish:
+| Status | Capability |
+|---|---|
+| **Implemented** | Manifest v1 validation/digests, immutable project revisions/releases and CAS, artifact availability/digest verification, ontology draft/import/validation/publication, frozen binding contract with V12 persistence/audit and deterministic resolver, legacy explicit project-module resolution, V42 provenance fields, deterministic schema compiler, five explicit semantic fixture payload validators (taxonomy, thesaurus associations/collections, typed mappings, schema assertions, instance/evidence assertions). |
+| **Partially implemented** | Persistent bindings exist as domain service/resolver without REST management/resolution API or Synflux runtime consumption; project-aware runtime provenance uses the legacy env-driven path; semantic validation is limited to explicit profile IDs and fixture-level JSON contracts; `ontology_module`/`graph_context` semantic profiles are synthetic contract fixtures, not compiler/graph runtime capabilities. |
+| **Documented only** | Broad #1079 semantic-authoring artifact model, metadata-profile/SKOS-XL profile requirements, UI workbench mapping, GraphLab/Ontony interoperability boundaries, capability-discovery design beyond existing `OntologyService.getCapabilities`. |
+| **Unsupported** | SKOS/SKOS-XL parsers/exporters, SSSOM import/export, general RDF/N-Triples/JSON-LD/CSV round-trip, full OWL 2 support, semantic-authoring REST APIs/UI, binding management/resolution REST APIs, activation/default-pointer mutations, Synflux persistent-binding runtime integration, Ontony candidate ingestion, GraphLab write-back. |
 
-- Stable golden digests, deterministic repetition, object-key-order independence, ordered-array sensitivity, and digest-field exclusion.
-- RFC 8785 primitive, difficult floating-point, Unicode escaping, and UTF-16 key-order vectors.
-- Project identity/revision and artifact identity/revision participation in the canonical digest.
-- Exact artifact revision resolution, malformed/floating/noncanonical revisions, duplicate identities, and malformed content/reference digests.
-- Typed dependency relations, duplicate edge rejection, valid typed parallel edges and diamond DAGs, self/direct/transitive cycle rejection, and a 10,000-node acyclic chain.
-- Unsupported versions, artifact kinds, applicability values, fields, malformed JSON, duplicate JSON keys, and invalid Unicode/noncharacters.
-- Duplicate stage, validation-run, ontology-definition, and ontology-release references.
-- Validation-reference structure, not-applicable rationale, provenance source references, and verified actor matching.
-- Verified tenant requirements, rejection of client-supplied tenant fields, foreign-tenant release rejection, exact release ID/definition/digest matching, and no active/latest fallback.
-- Representative valid project and ontology-project fixtures, including a retained deprecated exact ontology release.
+Current `OntologyService.getCapabilities()` continues to advertise `SKOS_SKOSXL=UNSUPPORTED`; existing draft/publication/import capabilities remain as implemented. This assessment does not claim semantic format support from fixture naming.
 
-The compatibility regression suites are `OntologyDigestTest`, `OntologyReleaseControllerTest`, `ActiveOntologyVersionControllerTest`, `SyntologyIntegrationTest`, `SyntologyReleaseClientTest`, `OntologyCompilerTest`, `HttpSyntologyOntologyReleaseResolverTest`, `ExtractionConsumerTest`, `QuarantineStoreTest`, and `ExtractionDocumentControllerTest`.
+## 5. Migration impact and safe sequencing
 
-There is no project HTTP authorization boundary to test on current `main`. Manifest-level tests therefore cover verified tenant/actor inputs and tenant-isolated release resolution, while existing controller suites remain the API authorization evidence. Adding speculative project endpoint tests would invent an API contract.
+1. **No destructive migration in #1128:** documentation, test resources, and semantic validation code only; no new SQL/CQL migration, table, route, or default-pointer operation.
+2. **Existing data stays authoritative:** project revisions/releases, manifest digests, artifact content digests, ontology releases, and V42 provenance columns are not rewritten or backfilled. Semantic fixtures are test-only synthetic content.
+3. **Opt-in semantic validation:** only recognized `profile_id` values are validated at project revision pinning/validation time; legacy/unknown-profile artifacts remain opaque, preserving existing callers/tests. A future profile validator change must be versioned and invalidates freshness through the semantic contract version in the validation fingerprint, not by rewriting releases.
+4. **Legacy bindings remain unchanged:** ontology-only bindings with null project-release columns remain valid; explicit process `EXTRACTION_PROJECT_RELEASE_ID` behavior remains unchanged; no implicit migration to persistent `WORKSPACE_DEFAULT` binding is introduced.
+5. **Safe future order:** (a) add a profile contract only with representative fixtures/negative tests and consumer justification; (b) add REST/runtime consumption only after a concrete consumer workflow and separate contract review; (c) activation/default-pointer operations remain separate; (d) schema/RDF/SKOS/SSSOM import/export requires separately reviewed profile/migration design and cannot silently replace opaque artifacts.
+6. **Rollback caution:** dropping existing project/binding/ontology tables or Cassandra columns would be destructive history loss; future migrations require backup/forward-fix review. No migration change exists here.
 
-## 6. Gaps that block an honest ProjectRelease claim
+## 6. Verification and regression suites
 
-1. **Exact validated snapshot:** the current validation result does not retain the decoded immutable snapshot or tie validation to a validator/ruleset execution record.
-2. **Artifact and validation availability:** content digests are checked syntactically, but artifact payload availability/content and validation-run existence, outcome, and freshness are not verified.
-3. **Revision history and concurrency:** positive revisions are validated, but monotonicity, expected-revision compare-and-set, and conflict behavior are not implemented.
-4. **Immutable package persistence:** there are no ProjectRevision, ProjectRelease, artifact-membership, or validation-reference records/repositories.
-5. **Atomic publication and audit:** no transaction or outbox event atomically creates a package release and its audit record.
-6. **Publication authorization:** no project role/policy check or server-derived publication audit identity exists.
-7. **Public contract:** there is no generated project manifest/release API schema or capability response. The architecture example remains illustrative, not a deployed wire schema.
-8. **Remaining manifest grammar:** stage-check/derived-output dependency references and unspecified stage configuration are intentionally rejected until versioned grammar is defined.
+- Existing: `ProjectManifestDigestTest`, `ProjectManifestValidatorTest`, `ProjectLifecycleIntegrationTest`, `ProjectPostgresLifecycleIntegrationTest`, `OntologyImportIntegrationTest`, `OntologyDraftValidationIntegrationTest`, `OntologyDraftPublicationIntegrationTest`, `OntologyBindingLifecycleIntegrationTest`, `OntologyBindingResolverTest`, `OntologyBindingResolverIntegrationTest`, `MigrationParityTest`, `SyntologyIntegrationTest`, `OntologyReleaseControllerTest`, `ActiveOntologyVersionControllerTest`, `HttpSyntologyOntologyReleaseResolverTest`, `ExtractionConsumerTest`, `QuarantineStoreTest`, `ExtractionDocumentControllerTest`, `SchemaCompilerTest`/artifact-loader tests.
+- Added by #1128: `SemanticArtifactContractValidatorTest` (positive/negative fixtures, kind/profile mismatch, malformed JSON, opaque profile compatibility, deterministic diagnostics), `SemanticArtifactContractIntegrationTest` (manifest/revision/release pinning, immutable release preservation after new artifact revision, tampered digest rejection, malformed semantic payload rejection with no state change, legacy opaque artifact compatibility).
 
-## 7. Ordered follow-up implementation plan
+## 7. Discovered gaps / separate future decisions
 
-### Step 1 — Freeze the validated-snapshot contract
-
-Extend the existing domain seam, rather than introducing another manifest model, so one operation retains the exact raw manifest, canonical digest, decoded immutable representation, validator/profile/ruleset identity, and diagnostics. Define which artifact availability, validation outcome, source-rights, compatibility, and authorization checks constitute release eligibility. Define stage-check/derived-output grammar before enabling those node types.
-
-### Step 2 — Add project-owned persistence ports and schema
-
-Add project-specific records and ports beside `ProjectManifest` under `domain/model/project` and `domain/port/out`, with a JDBC implementation under `infra/jdbc`. Persist tenant, stable project ID, immutable project revision, exact manifest bytes/digest, artifact and ontology module memberships, validation references, immutable ProjectRelease ID, and creation provenance. Enforce non-null tenant-scoped uniqueness and expected-revision checks in the database. Do not repurpose `OntologyVersion` or its mutable active status. Review the required migration explicitly before implementation.
-
-### Step 3 — Implement atomic ProjectRelease creation
-
-Add a Syntology domain service that reads one expected ProjectRevision, rechecks tenant/actor authorization and release eligibility against the same manifest digest, and persists the immutable release plus validation/audit records in one connection-scoped transaction. The existing outbox `BusinessWork` seam is a candidate only if its transaction semantics cover every write. Concurrent attempts must conflict deterministically or return the same idempotent release; neither may overwrite a snapshot. Active/default pointer updates and downstream recalculation remain separate operations.
-
-### Step 4 — Extend the existing management API
-
-Add project revision/release operations through the #895 Syntology boundary, deriving tenant and actor from `TenantContext`, requiring an expected revision, and returning stable conflict/validation diagnostics. Publish no mutable `latest` alias and do not copy legacy default-tenant or filesystem-permission behavior. Advertise only implemented manifest/release capabilities.
-
-### Step 5 — Add project-aware binding without breaking ontology-only consumers
-
-Extend #896 binding records with exact project release ID/digest and selected ontology definition/release ID/digest. Verify module membership in the containing project release. Persist both identities on new processing runs while retaining existing ontology-only bindings, raw ontology digest format, compiler provenance, nullable legacy generation fields, and retry pinning. Existing Supply Chain and IT Books defaults must not move unless an authorized binding operation explicitly changes future runs.
-
-### Step 6 — Prove lifecycle and backward compatibility
-
-Add tests for release atomicity, rollback after every write failure, immutable reads, revision conflicts, idempotent retries, validation freshness, artifact/module membership, publication authorization, audit identity, legacy bindings, generation provenance, and unchanged Supply Chain/IT Books defaults. Keep downstream graph/search/vector recalculation outside ProjectRelease creation.
+- No payload contract/validator for `controlled_vocabulary`, `metadata_profile`, or `concept_scheme` yet; these remain opaque by documented exclusion until profile requirements are settled.
+- No semantic-authoring REST API/UI or binding management/resolution REST API; persistent resolver is domain-only and runtime provenance remains on the legacy explicit path.
+- No SKOS/SKOS-XL/SSSOM/RDF/JSON-LD/CSV import/export or round-trip capability.
+- Project manifest stage-check/derived-output grammar remains unresolved and must not be accepted by inference.
+- Instance/evidence fixture uses the `graph_context` artifact kind as a synthetic contract boundary; it is not a claim that Syntology persists graph instances or replaces existing graph/evidence storage.
+- Reference SKOS tool licensing/rights remain unresolved; no external code/data was copied.

@@ -1,0 +1,12 @@
+{
+  "contract_version": "syntology.instance-evidence-contract-v1",
+  "graph_context_id": "graph-context:policy-claims-invalid-v1",
+  "assertions": [
+    {
+      "id": "assertion:entity:policy-123:type",
+      "subject": "entity:policy-123",
+      "predicate": "instance_of",
+      "object": "class:Policy"
+    }
+  ]
+}

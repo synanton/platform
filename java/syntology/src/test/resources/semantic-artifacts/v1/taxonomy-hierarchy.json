@@ -1,0 +1,40 @@
+{
+  "contract_version": "syntology.taxonomy-contract-v1",
+  "taxonomy_id": "taxonomy:insurance-policy-v1",
+  "relation_direction": "subject_is_narrower_than_object",
+  "concepts": [
+    {
+      "id": "concept:agreement",
+      "preferred_label": "Agreement"
+    },
+    {
+      "id": "concept:policy",
+      "preferred_label": "Policy"
+    },
+    {
+      "id": "concept:policy-term",
+      "preferred_label": "Policy Term"
+    },
+    {
+      "id": "concept:policy-clause",
+      "preferred_label": "Policy Clause"
+    }
+  ],
+  "hierarchy": [
+    {
+      "subject": "concept:policy",
+      "object": "concept:agreement",
+      "relation_type": "generic_broader"
+    },
+    {
+      "subject": "concept:policy-clause",
+      "object": "concept:policy",
+      "relation_type": "partitive_broader"
+    },
+    {
+      "subject": "concept:policy-term",
+      "object": "concept:policy",
+      "relation_type": "instantial_broader"
+    }
+  ]
+}

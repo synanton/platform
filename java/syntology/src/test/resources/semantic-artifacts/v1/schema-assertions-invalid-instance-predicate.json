@@ -1,0 +1,12 @@
+{
+  "contract_version": "syntology.schema-assertions-contract-v1",
+  "ontology_id": "ontology:insurance-core",
+  "assertions": [
+    {
+      "id": "assertion:entity:policy-123",
+      "subject": "entity:policy-123",
+      "predicate": "instance_of",
+      "object": "class:Policy"
+    }
+  ]
+}

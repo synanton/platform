@@ -1,0 +1,22 @@
+{
+  "contract_version": "syntology.taxonomy-contract-v1",
+  "taxonomy_id": "taxonomy:insurance-policy-invalid-v1",
+  "relation_direction": "subject_is_narrower_than_object",
+  "concepts": [
+    {
+      "id": "concept:agreement",
+      "preferred_label": "Agreement"
+    },
+    {
+      "id": "concept:policy",
+      "preferred_label": "Policy"
+    }
+  ],
+  "hierarchy": [
+    {
+      "subject": "concept:policy",
+      "object": "concept:agreement",
+      "relation_type": "ontology_subclass"
+    }
+  ]
+}

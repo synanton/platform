@@ -1,0 +1,63 @@
+{
+  "contract_version": "syntology.mapping-set-contract-v1",
+  "mapping_set_id": "mapping-set:policy-crosswalk-v1",
+  "source_scheme": "scheme:insurance-policy",
+  "target_scheme": "scheme:external-policy",
+  "mappings": [
+    {
+      "subject": "concept:policy",
+      "predicate": "exact_match",
+      "object": "external:policy",
+      "provenance": {
+        "agent": "actor:semantic-reviewer",
+        "source_ref": "source:crosswalk:1",
+        "evidence_ref": "evidence:crosswalk:1",
+        "method": "manual-review-v1"
+      }
+    },
+    {
+      "subject": "concept:policy-term",
+      "predicate": "close_match",
+      "object": "external:policy-term",
+      "provenance": {
+        "agent": "actor:semantic-reviewer",
+        "source_ref": "source:crosswalk:2",
+        "evidence_ref": "evidence:crosswalk:2",
+        "method": "manual-review-v1"
+      }
+    },
+    {
+      "subject": "concept:policy",
+      "predicate": "broad_match",
+      "object": "external:coverage",
+      "provenance": {
+        "agent": "actor:semantic-reviewer",
+        "source_ref": "source:crosswalk:3",
+        "evidence_ref": "evidence:crosswalk:3",
+        "method": "manual-review-v1"
+      }
+    },
+    {
+      "subject": "concept:policy-clause",
+      "predicate": "narrow_match",
+      "object": "external:clause",
+      "provenance": {
+        "agent": "actor:semantic-reviewer",
+        "source_ref": "source:crosswalk:4",
+        "evidence_ref": "evidence:crosswalk:4",
+        "method": "manual-review-v1"
+      }
+    },
+    {
+      "subject": "concept:claim",
+      "predicate": "related_match",
+      "object": "external:claim",
+      "provenance": {
+        "agent": "actor:semantic-reviewer",
+        "source_ref": "source:crosswalk:5",
+        "evidence_ref": "evidence:crosswalk:5",
+        "method": "manual-review-v1"
+      }
+    }
+  ]
+}
