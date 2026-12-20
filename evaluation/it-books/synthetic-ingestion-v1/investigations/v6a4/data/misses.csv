@@ -1,0 +1,5 @@
+gold_id,surface,gold_type,gold_span,confirmed_defect,root_cause
+gold:concept:message-passing,Message passing,Concept,"[993, 1008]",True,candidate_generation/phrase_boundary: capitalized pattern stops at first token (Message) and does not consume following lowercase token; no lexicon signal
+gold:concept:leader-election,leader election,Concept,"[1679, 1694]",False,candidate_generation: lowercase multiword noun phrase has no emphasis/capitalized/lexicon signal
+gold:concept:log-replication,log replication,Concept,"[1699, 1714]",False,candidate_generation: lowercase multiword noun phrase has no emphasis/capitalized/lexicon signal
+gold:concept:fault-tolerance,fault tolerance,Concept,"[2173, 2188]",True,"candidate_generation/occurrence_match: emphasized first occurrence emitted as Fault tolerance at 2018, but selected gold plain lowercase occurrence at 2173 is not propagated; no case-insensitive term lexicon/matching"

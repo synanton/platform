@@ -28,7 +28,7 @@ import org.synanton.extraction.engine.TextSegment;
 public final class RegexExtractorAdapter implements ExtractionEngineAdapter {
 
     private static final Pattern IDENTIFIER = Pattern.compile(
-            "\\b(?:ERR_[A-Z0-9_]+|[A-Z]{2,}[-_]\\d+[A-Za-z0-9-]*|v?\\d+\\.\\d+(?:\\.\\d+)?"
+            "\\b(?:ERR_[A-Z0-9_]+|[A-Z]{2,}[-_]\\d+[A-Za-z0-9-]*|v\\d+\\.\\d+(?:\\.\\d+)?"
                     + "|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})\\b");
     private static final Pattern METRIC = Pattern.compile("\\b\\d+(?:\\.\\d+)?\\s?%");
     private static final Pattern QUOTED = Pattern.compile("\"([^\"\\n]{3,80})\"");
@@ -71,8 +71,8 @@ public final class RegexExtractorAdapter implements ExtractionEngineAdapter {
         collect(IDENTIFIER, "Identifier", lexicalText, unique);
         collect(METRIC, "Metric", lexicalText, unique);
         collectQuoted(lexicalText, unique);
-        collectEmphasis(lexicalText, unique);
-        collectCapitalized(lexicalText, unique);
+        List<int[]> suppressed = collectEmphasis(lexicalText, unique);
+        collectCapitalized(lexicalText, unique, suppressed);
 
         List<PreEntity> entities = new ArrayList<>();
         Map<String, PreEntity> bySpan = new LinkedHashMap<>();
@@ -132,7 +132,8 @@ public final class RegexExtractorAdapter implements ExtractionEngineAdapter {
         }
     }
 
-    private static void collectEmphasis(String text, Map<String, Candidate> unique) {
+    private static List<int[]> collectEmphasis(String text, Map<String, Candidate> unique) {
+        List<int[]> suppressed = new ArrayList<>();
         Matcher matcher = EMPHASIS.matcher(text);
         while (matcher.find()) {
             int group = matcher.group(1) != null ? 1 : 2;
@@ -144,6 +145,7 @@ public final class RegexExtractorAdapter implements ExtractionEngineAdapter {
             if (content.length() < 2) {
                 continue;
             }
+            suppressed.add(new int[]{start, end});
             Matcher acronym = PAREN_ACRONYM.matcher(content);
             boolean parentheticalAcronym = false;
             while (acronym.find()) {
@@ -157,9 +159,11 @@ public final class RegexExtractorAdapter implements ExtractionEngineAdapter {
                 add(unique, start, end, typeFor(content, text, end));
             }
         }
+        return suppressed;
     }
 
-    private static void collectCapitalized(String text, Map<String, Candidate> unique) {
+    private static void collectCapitalized(String text, Map<String, Candidate> unique,
+                                           List<int[]> suppressed) {
         Matcher matcher = CAPITALIZED.matcher(text);
         while (matcher.find()) {
             String phrase = matcher.group();
@@ -174,24 +178,31 @@ public final class RegexExtractorAdapter implements ExtractionEngineAdapter {
             if (tokens.isEmpty()) {
                 continue;
             }
-            if (!isStopword(tokenText.getFirst()) && !isStopword(tokenText.getLast())) {
+            if (!isStopword(tokenText.getFirst()) && !isStopword(tokenText.getLast())
+                    && !isSuppressed(tokens.getFirst()[0], tokens.getLast()[1], suppressed)) {
                 add(unique, tokens.getFirst()[0], tokens.getLast()[1], "Concept");
-            }
-            for (int i = 0; i + 1 < tokens.size(); i++) {
-                if (!isStopword(tokenText.get(i)) && !isStopword(tokenText.get(i + 1))) {
-                    add(unique, tokens.get(i)[0], tokens.get(i + 1)[1], "Concept");
-                }
             }
             for (int i = 0; i < tokens.size(); i++) {
                 String token = tokenText.get(i);
                 boolean stopword = isStopword(token);
-                if (token.indexOf('-') >= 0 && token.length() > 2 && !stopword) {
-                    add(unique, tokens.get(i)[0], tokens.get(i)[1], "Concept");
-                } else if (tokens.size() == 1 && !stopword && token.length() >= 3) {
-                    add(unique, tokens.get(i)[0], tokens.get(i)[1], "Concept");
+                if (!stopword && !isSuppressed(tokens.get(i)[0], tokens.get(i)[1], suppressed)) {
+                    if (token.indexOf('-') >= 0 && token.length() > 2) {
+                        add(unique, tokens.get(i)[0], tokens.get(i)[1], "Concept");
+                    } else if (tokens.size() == 1 && token.length() >= 3) {
+                        add(unique, tokens.get(i)[0], tokens.get(i)[1], "Concept");
+                    }
                 }
             }
         }
+    }
+
+    private static boolean isSuppressed(int start, int end, List<int[]> suppressed) {
+        for (int[] range : suppressed) {
+            if (start >= range[0] && end <= range[1]) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static boolean isStopword(String token) {

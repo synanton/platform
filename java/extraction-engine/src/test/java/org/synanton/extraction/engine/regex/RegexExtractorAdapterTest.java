@@ -2,6 +2,9 @@ package org.synanton.extraction.engine.regex;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.InputStream;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 import org.synanton.extraction.engine.ExtractionContext;
@@ -45,6 +48,71 @@ class RegexExtractorAdapterTest {
             assertThat(entity.surfaceForm()).isEqualTo("RPC");
             assertThat(entity.proposedType()).isEqualTo("Concept");
         });
+    }
+
+    @Test
+    void confirmedV6A4DefectFixturesRemainClosed() throws Exception {
+        JsonNode cases;
+        try (InputStream input = getClass().getClassLoader()
+                .getResourceAsStream("fixtures/regex/v6a4-confirmed-defects.json")) {
+            assertThat(input).isNotNull();
+            cases = new ObjectMapper().readTree(input);
+        }
+        RegexExtractorAdapter adapter = new RegexExtractorAdapter();
+        for (JsonNode fixture : cases) {
+            String text = fixture.path("text").asText();
+            ExtractionResult result = adapter.extract(new TextSegment("fixture", text, 0), CONTEXT);
+            for (JsonNode forbidden : fixture.path("forbidden")) {
+                assertThat(result.preEntities())
+                        .as(fixture.path("name").asText() + " forbids " + forbidden.asText())
+                        .extracting(PreEntity::surfaceForm)
+                        .doesNotContain(forbidden.asText());
+            }
+            for (JsonNode expected : fixture.path("expected")) {
+                String surface = expected.path("surface").asText();
+                String type = expected.path("type").asText();
+                assertThat(result.preEntities())
+                        .as(fixture.path("name").asText() + " expects " + surface + "/" + type)
+                        .anySatisfy(entity -> {
+                            assertThat(entity.surfaceForm()).isEqualTo(surface);
+                            assertThat(entity.proposedType()).isEqualTo(type);
+                        });
+            }
+            assertThat(result.preEntities()).allSatisfy(entity -> {
+                assertThat(text.substring(entity.charStart(), entity.charEnd()))
+                        .isEqualTo(entity.surfaceForm());
+            });
+        }
+    }
+
+    @Test
+    void doesNotExpandEmphasizedPhrasesIntoSubphrases() {
+        String text = "A **Remote Procedure Call (RPC)** is a mechanism. **Fault tolerance** is useful.";
+        ExtractionResult result = new RegexExtractorAdapter()
+                .extract(new TextSegment("c1", text, 0), CONTEXT);
+
+        assertThat(result.preEntities())
+                .extracting(PreEntity::surfaceForm)
+                .doesNotContain("Remote Procedure", "Procedure Call", "Fault", "Fault tolerance is");
+        assertThat(result.preEntities()).anySatisfy(entity -> {
+            assertThat(entity.surfaceForm()).isEqualTo("RPC");
+            assertThat(entity.proposedType()).isEqualTo("Concept");
+        });
+        assertThat(result.preEntities()).anySatisfy(entity -> {
+            assertThat(entity.surfaceForm()).isEqualTo("Fault tolerance");
+            assertThat(entity.proposedType()).isEqualTo("Concept");
+        });
+    }
+
+    @Test
+    void doesNotEmitBareSectionNumbersAsIdentifiers() {
+        String text = "1.1 Distributed Systems\n1.2 Definition: Node";
+        ExtractionResult result = new RegexExtractorAdapter()
+                .extract(new TextSegment("c1", text, 0), CONTEXT);
+
+        assertThat(result.preEntities())
+                .filteredOn(entity -> "Identifier".equals(entity.proposedType()))
+                .isEmpty();
     }
 
     @Test

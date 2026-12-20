@@ -13,6 +13,10 @@ contract, lexical **7/11 exact-span+type** (4 plain lexical surfaces missed; 0 t
 remain). The frozen source/gold/ontology and historical run-v6a3 evidence are unchanged. Do not silently switch
 providers or tune to gold; #992 remains open.
 
+**Lexical error analysis (2026-12-20):** run-v6a4 misses/candidate-noise classification and proposed next-run thresholds are in
+`evaluation/it-books/synthetic-ingestion-v1/investigations/v6a4/README.md`. Confirmed generic extraction defects were fixed with
+regression fixtures; no new V6-A run was executed by that follow-up.
+
 ## Decision
 
 1. **Split mention production by responsibility instead of scoring one mixed regex contract.**
