@@ -20,6 +20,9 @@ public interface OntologyBindingRepository {
     Optional<OntologyBinding> findBindingByScope(
             String tenantId, OntologyBindingScopeType scopeType, String scopeKey);
 
+    List<OntologyBinding> findBindingsByScope(
+            String tenantId, OntologyBindingScopeType scopeType, String scopeKey);
+
     Optional<OntologyBinding> findBindingByScopeForUpdate(
             String tenantId, OntologyBindingScopeType scopeType, String scopeKey);
 
