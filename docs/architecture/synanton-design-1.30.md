@@ -1938,3 +1938,30 @@ The resulting architectural boundary is:
 > **Platform owns execution semantics; GPU Runtime owns execution mechanics.**
 
 This is the foundation for scalable, reproducible, replaceable and security-aware AI processing across Synanton.
+
+
+---
+
+# 68. Experiment Factory Integration — Proposed
+
+The Experiment Factory treats AI/model inference as one possible replaceable component within a pipeline. It does not become a model runtime, model registry or inference scheduler.
+
+A component binding should pin the model identity and version, immutable artifact digest, runtime capability requirements and every semantic configuration input (including prompt/template and preprocessing identities). The run manifest records the requested binding and the actual runtime identity/result reference returned by the execution plane.
+
+The separation remains:
+
+- Experiment Factory defines the experiment, component variant and evaluation context.
+- Platform model-execution contract defines model identity, execution semantics, security context, result and usage.
+- GPU/model runtime owns physical scheduling, hardware and inference mechanics.
+- Design 1.25 owns Processing Run and derived-knowledge provenance.
+- Design 1.27 owns durable asynchronous coordination and workflow recovery.
+
+The Factory must distinguish reproducible configuration from bit-identical execution. A pinned model and prompt do not guarantee deterministic output on every runtime or hardware configuration. Component registrations therefore declare their determinism/reproducibility class, and evaluation records actual runtime details and observed deviations.
+
+Model execution outcomes must preserve this design's error, cancellation, retry and idempotency semantics. An experiment-level retry must not blindly create a duplicate logical inference; it must use the runtime's execution identity and idempotency contract.
+
+The initial #936 ingestion reference workload may include model-backed extraction as one variant, but it must also retain deterministic controls and must not require an LLM to make the pipeline executable.
+
+See [Experiment Factory architecture proposal](./experiment-factory-architecture.md).
+
+**Status:** proposed integration direction; no new model-runtime API or implementation is approved by this addendum.
