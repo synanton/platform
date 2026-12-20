@@ -1,0 +1,121 @@
+{
+  "addressed_limitations": {
+    "lowercase_lexical_phrases": "Configured sentence-subject phrases, cue-coordinated lowercase phrases, and emphasized-term propagation provide explicit deterministic signals without reading gold.",
+    "selected_occurrence_accounting": "Emphasized multiword terms propagate case-insensitively to other occurrences; evaluator reports alternate occurrences separately and enforces non-gold noise thresholds.",
+    "structural_line_masking": "ExtractionConsumer attaches ChunkRow heading-line TextMask ranges; profile masks them while preserving offsets.",
+    "table_masking": "ExtractionConsumer attaches TABLE TextMask ranges; profile masks table chunks so structural table fragments cannot become lexical candidates."
+  },
+  "authorization": {
+    "capture": "DISABLED",
+    "model_execution": "ON_HOLD",
+    "relation_promotion_graph_writes": "ON_HOLD",
+    "required": [
+      "owner approval of this frozen run-config/profile/acceptance digests",
+      "new immutable run ID distinct from run-v6a3/run-v6a4",
+      "fresh isolated local-real-demo data root",
+      "built image pinned by digest from extractor commit",
+      "confirmation no gold/source/ontology/run-v6a3/run-v6a4 changes"
+    ],
+    "status": "NOT_AUTHORIZED",
+    "v6b": "UNAUTHORIZED"
+  },
+  "baseline": {
+    "immutable": true,
+    "manifest_path": "evaluation/it-books/synthetic-ingestion-v1/results/run-v6a4/run-manifest.json",
+    "manifest_sha256": "2b5bb00329c2f0766060f1ae1330353451004979f9973760c46ebe6ce5ed5663",
+    "report_path": "evaluation/it-books/synthetic-ingestion-v1/results/run-v6a4/REPORT.md",
+    "report_sha256": "f489d6f4e8974478653979d52ad19b60b8efccf56c0d1144fd97544da9992c21",
+    "result": "FAILED",
+    "run_id": "synthetic-ingestion-v1-run6a4"
+  },
+  "config_id": "v6a-next-20261220",
+  "evaluation": {
+    "acceptance_contract": {
+      "path": "evaluation/it-books/synthetic-ingestion-v1/configs/v6a-next/acceptance-v1.json",
+      "sha256": "cb0b63818fb7ca6d21cc441a1a8a990965d596da57777fb8871b3ae045b5711d"
+    },
+    "evaluator": "tools/it-books-synthetic/v6a_eval.py plus canonical aligned comparison used in run-v6a4",
+    "predicates": {
+      "alternate_gold_surface_occurrences": "reported separately",
+      "boundary_crossing_candidates": 0,
+      "exact_span_type_mismatches": 0,
+      "exact_span_type_recall": "11/11 (1.0)",
+      "metadata_label_leakage": 0,
+      "non_gold_unsupported_candidates": 0,
+      "numeric_section_identifiers": 0,
+      "structural_heading_or_title_fragments": 0,
+      "subphrase_or_expansion_fragments": 0,
+      "table_header_or_description_fragments": 0
+    },
+    "threshold_authority": {
+      "path": "evaluation/it-books/synthetic-ingestion-v1/investigations/v6a4/README.md",
+      "sha256": "a954501b211059e7ea0ea926c031cca0a5d5796b23e46bab085032020d75f90c"
+    }
+  },
+  "execution": {
+    "allowed": false,
+    "authorization_required": "explicit owner approval of this frozen configuration and a new immutable run ID before any execution",
+    "note": "Configuration preparation only; no new V6-A run was executed."
+  },
+  "extractor": {
+    "commit": "6013cfd5670518b7156df28a249eca40be85e68f",
+    "implementation": "org.synanton.extraction.engine.regex.RegexExtractorAdapter",
+    "kind": "regex",
+    "legacy_default_unchanged": true,
+    "profile_id": "v6a-next-deterministic-v1",
+    "profile_revision": 1,
+    "profile_runtime_path": "/config/v6a-next-extraction-profile-v1.json",
+    "profile_sha256": "3150f9a92081145bf2188734b1926d4e68549cb4e08889eebe468a32cd4b3e51",
+    "profile_source_path": "evaluation/it-books/synthetic-ingestion-v1/configs/v6a-next/extraction-profile-v1.json"
+  },
+  "inputs": {
+    "canonical_text_path": "evaluation/it-books/synthetic-ingestion-v1/investigations/v6a3/data/canonical-text.txt",
+    "canonical_text_sha256": "7eb08310542e2a9988cad81e05b0fdb78b94d1d6e9ef660c4b17204492ad0834",
+    "fixture_version": "synthetic-ingestion-v1",
+    "gold_path": "evaluation/it-books/synthetic-ingestion-v1/gold/manifest.json",
+    "gold_sha256": "f12619bd00056e7e996c776f288c2c814840dae31549936e9cbb61b41f04411b",
+    "ontology_id": "it-books",
+    "pinned_release_digest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c",
+    "pinned_release_id": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+    "source_path": "evaluation/it-books/synthetic-ingestion-v1/source/distributed-systems-primer.md",
+    "source_sha256": "db4f2e992df82deb62578b0245eed4e99c04cb6bc16c88674820fbcb73add063"
+  },
+  "preservation": {
+    "gold_unchanged": true,
+    "ontology_unchanged": true,
+    "run_v6a3_unchanged": true,
+    "run_v6a4_unchanged": true,
+    "source_unchanged": true
+  },
+  "revision": 1,
+  "runtime": {
+    "capture_enabled": false,
+    "chunk_strategy": "semantic-benchmark",
+    "compose_project": "synanton-local-real-demo",
+    "env": {
+      "EXTRACTION_CONSUMER_ENABLED": "true",
+      "EXTRACTION_CONSUMER_TENANT": "synthetic-ingestion",
+      "EXTRACTION_GRAPH_ENABLED": "false",
+      "EXTRACTION_LEXICAL_PROFILE_PATH": "/config/v6a-next-extraction-profile-v1.json",
+      "EXTRACTION_ONTOLOGY_ID": "it-books",
+      "EXTRACTION_PROVIDER": "regex",
+      "RESOLUTION_CONSUMER_ENABLED": "false",
+      "SYNFLUX_INGEST_CHUNK_STRATEGY": "semantic-benchmark"
+    },
+    "extraction_consumer_enabled": true,
+    "extraction_consumer_tenant": "synthetic-ingestion",
+    "extraction_graph_enabled": false,
+    "extraction_ontology_id": "it-books",
+    "extraction_provider": "regex",
+    "fresh_isolated_data_root_required": true,
+    "model_execution": false,
+    "required_container_mount": {
+      "read_only": true,
+      "source": "evaluation/it-books/synthetic-ingestion-v1/configs/v6a-next/extraction-profile-v1.json",
+      "target": "/config/v6a-next-extraction-profile-v1.json"
+    },
+    "resolution_consumer_enabled": false
+  },
+  "schema_version": "v6a-next-run-config-v1",
+  "status": "PREPARED_NOT_AUTHORIZED"
+}

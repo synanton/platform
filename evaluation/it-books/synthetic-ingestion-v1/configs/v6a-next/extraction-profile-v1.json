@@ -1,0 +1,11 @@
+{
+  "cue_coordinated_phrases": true,
+  "mask_structural_heading_lines": true,
+  "mask_table_chunks": true,
+  "notes": "Frozen deterministic profile for the next approved V6-A control. Legacy extractor behaviour remains default when this profile is not configured.",
+  "profile_id": "v6a-next-deterministic-v1",
+  "propagate_emphasis_terms": true,
+  "revision": 1,
+  "schema_version": "v6a-next-extraction-profile-v1",
+  "sentence_subject_phrases": true
+}

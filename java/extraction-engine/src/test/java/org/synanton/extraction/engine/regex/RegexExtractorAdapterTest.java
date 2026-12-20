@@ -5,11 +5,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.InputStream;
+import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 import org.synanton.extraction.engine.ExtractionContext;
 import org.synanton.extraction.engine.ExtractionResult;
 import org.synanton.extraction.engine.PreEntity;
+import org.synanton.extraction.engine.TextMask;
 import org.synanton.extraction.engine.TextSegment;
 
 class RegexExtractorAdapterTest {
@@ -113,6 +115,38 @@ class RegexExtractorAdapterTest {
         assertThat(result.preEntities())
                 .filteredOn(entity -> "Identifier".equals(entity.proposedType()))
                 .isEmpty();
+    }
+
+    @Test
+    void configuredProfileMasksStructureAndUsesExplicitDeterministicSignals() {
+        String text = "1.1 Heading\n"
+                + "Message passing is useful. It uses leader election and log replication to coordinate. "
+                + "**Fault tolerance** is useful. fault tolerance succeeds.\n"
+                + "Node | Info";
+        List<TextMask> masks = List.of(
+                new TextMask(0, 12, TextMask.HEADING),
+                new TextMask(text.indexOf("Node | Info"), text.length(), TextMask.TABLE));
+        RegexLexicalProfile profile = new RegexLexicalProfile(
+                "test-profile", 1, true, true, true, true, true);
+        ExtractionResult result = new RegexExtractorAdapter(profile)
+                .extract(new TextSegment("c1", text, 0, masks), CONTEXT);
+
+        assertThat(result.preEntities())
+                .extracting(PreEntity::surfaceForm)
+                .doesNotContain("Heading", "1.1", "Node", "Info");
+        assertThat(result.preEntities()).anySatisfy(entity -> {
+            assertThat(entity.surfaceForm()).isEqualTo("Message passing");
+            assertThat(entity.proposedType()).isEqualTo("Concept");
+        });
+        assertThat(result.preEntities()).anySatisfy(entity ->
+                assertThat(entity.surfaceForm()).isEqualTo("leader election"));
+        assertThat(result.preEntities()).anySatisfy(entity ->
+                assertThat(entity.surfaceForm()).isEqualTo("log replication"));
+        assertThat(result.preEntities()).anySatisfy(entity ->
+                assertThat(entity.surfaceForm()).isEqualTo("fault tolerance"));
+        assertThat(result.preEntities()).allSatisfy(entity ->
+                assertThat(text.substring(entity.charStart(), entity.charEnd()))
+                        .isEqualTo(entity.surfaceForm()));
     }
 
     @Test

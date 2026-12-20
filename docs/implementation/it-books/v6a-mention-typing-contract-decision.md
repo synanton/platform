@@ -17,6 +17,11 @@ providers or tune to gold; #992 remains open.
 `evaluation/it-books/synthetic-ingestion-v1/investigations/v6a4/README.md`. Confirmed generic extraction defects were fixed with
 regression fixtures; no new V6-A run was executed by that follow-up.
 
+**Next-run configuration (prepared, not authorized):** `evaluation/it-books/synthetic-ingestion-v1/configs/v6a-next/`
+(`run-config-v1.json`, `extraction-profile-v1.json`, `acceptance-v1.json`), with extractor commit frozen at
+`6013cfd5`; `PREPARED_NOT_AUTHORIZED` — no new V6-A run has been executed. See
+`docs/implementation/it-books/v6a-next-run-configuration.md`.
+
 ## Decision
 
 1. **Split mention production by responsibility instead of scoring one mixed regex contract.**

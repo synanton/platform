@@ -15,6 +15,7 @@ import org.synanton.extraction.engine.ExtractionEngineAdapter;
 import org.synanton.extraction.engine.ExtractionResult;
 import org.synanton.extraction.engine.PreEntity;
 import org.synanton.extraction.engine.RelationCandidate;
+import org.synanton.extraction.engine.TextMask;
 import org.synanton.extraction.engine.TextSegment;
 
 /**
@@ -49,6 +50,13 @@ public final class RegexExtractorAdapter implements ExtractionEngineAdapter {
             "(?i)\\b(requires|uses|has|includes|contains|is|are|performs|logs|verifies|replaces|records|"
                     + "signs|combines|implements|obeys|measures|computes|visits|seeks|matches|applied to|"
                     + "part of|discussed in|improves over)\\b");
+    private static final Pattern SENTENCE_SUBJECT = Pattern.compile(
+            "(?m)(^|[.!?][ \\t]+)([A-Z][A-Za-z0-9-]*(?:[ \\t]+[a-z][A-Za-z0-9-]*){1,2})"
+                    + "[ \\t]+(?:is|are|was|were)\\b");
+    private static final Pattern CUE_OBJECT = Pattern.compile(
+            "(?i)\\b(?:uses|requires|includes|contains|combines|has)[ \\t]+"
+                    + "([a-z][a-z0-9-]*(?:[ \\t]+[a-z][a-z0-9-]*)*?)"
+                    + "[ \\t]*(?=to\\b|[.,;])");
 
     private static final Set<String> STOPWORDS = Set.of(
             "The", "This", "That", "These", "Those", "A", "An", "In", "On", "For", "With", "Only",
@@ -59,12 +67,22 @@ public final class RegexExtractorAdapter implements ExtractionEngineAdapter {
             "More", "Less", "Not", "No", "Yes", "I", "He", "She", "His", "Her", "Its", "Their", "Our",
             "Your", "My", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten");
 
+    private final RegexLexicalProfile profile;
+
     private record Candidate(int start, int end, String type) {}
+
+    public RegexExtractorAdapter() {
+        this(RegexLexicalProfile.LEGACY);
+    }
+
+    public RegexExtractorAdapter(RegexLexicalProfile profile) {
+        this.profile = profile == null ? RegexLexicalProfile.LEGACY : profile;
+    }
 
     @Override
     public ExtractionResult extract(TextSegment segment, ExtractionContext context) {
         String text = segment.text() == null ? "" : segment.text();
-        String lexicalText = maskNonContent(text);
+        String lexicalText = maskNonContent(text, segment.maskedRanges());
         int base = segment.charOffsetStart();
 
         Map<String, Candidate> unique = new LinkedHashMap<>();
@@ -72,6 +90,7 @@ public final class RegexExtractorAdapter implements ExtractionEngineAdapter {
         collect(METRIC, "Metric", lexicalText, unique);
         collectQuoted(lexicalText, unique);
         List<int[]> suppressed = collectEmphasis(lexicalText, unique);
+        collectProfilePhrases(lexicalText, unique, suppressed);
         collectCapitalized(lexicalText, unique, suppressed);
 
         List<PreEntity> entities = new ArrayList<>();
@@ -99,12 +118,28 @@ public final class RegexExtractorAdapter implements ExtractionEngineAdapter {
         return new ExtractionResult(entities, relations);
     }
 
-    private static String maskNonContent(String text) {
+    private String maskNonContent(String text, List<TextMask> structuralMasks) {
         char[] masked = text.toCharArray();
         mask(masked, text, COMMENT);
         mask(masked, text, MARKDOWN_HEADING);
         mask(masked, text, MARKDOWN_METADATA);
+        for (TextMask range : structuralMasks) {
+            if (TextMask.HEADING.equals(range.reason()) && profile.maskStructuralHeadingLines()
+                    || TextMask.TABLE.equals(range.reason()) && profile.maskTableChunks()) {
+                maskRange(masked, range.start(), range.end());
+            }
+        }
         return new String(masked);
+    }
+
+    private static void maskRange(char[] masked, int start, int end) {
+        int from = Math.max(0, Math.min(start, masked.length));
+        int to = Math.max(from, Math.min(end, masked.length));
+        for (int i = from; i < to; i++) {
+            if (masked[i] != '\n' && masked[i] != '\r') {
+                masked[i] = ' ';
+            }
+        }
     }
 
     private static void mask(char[] masked, String text, Pattern pattern) {
@@ -160,6 +195,92 @@ public final class RegexExtractorAdapter implements ExtractionEngineAdapter {
             }
         }
         return suppressed;
+    }
+
+    private void collectProfilePhrases(String text, Map<String, Candidate> unique, List<int[]> suppressed) {
+        if (profile.sentenceSubjectPhrases()) {
+            collectSentenceSubjects(text, unique, suppressed);
+        }
+        if (profile.cueCoordinatedPhrases()) {
+            collectCuePhrases(text, unique, suppressed);
+        }
+        if (profile.propagateEmphasisTerms()) {
+            collectPropagatedEmphasis(text, unique, suppressed);
+        }
+    }
+
+    private static void collectSentenceSubjects(String text, Map<String, Candidate> unique,
+                                                 List<int[]> suppressed) {
+        Matcher matcher = SENTENCE_SUBJECT.matcher(text);
+        while (matcher.find()) {
+            int start = matcher.start(2);
+            int end = matcher.end(2);
+            if (isPhraseCandidate(text.substring(start, end)) && !isSuppressed(start, end, suppressed)) {
+                add(unique, start, end, "Concept");
+            }
+        }
+    }
+
+    private static void collectCuePhrases(String text, Map<String, Candidate> unique,
+                                           List<int[]> suppressed) {
+        Matcher matcher = CUE_OBJECT.matcher(text);
+        while (matcher.find()) {
+            String captured = matcher.group(1);
+            int base = matcher.start(1);
+            Matcher separator = Pattern.compile("(?i)\\band\\b").matcher(captured);
+            int partStart = 0;
+            while (separator.find()) {
+                addCuePhrase(captured, partStart, separator.start(), base, text, unique, suppressed);
+                partStart = separator.end();
+            }
+            addCuePhrase(captured, partStart, captured.length(), base, text, unique, suppressed);
+        }
+    }
+
+    private static void addCuePhrase(String captured, int from, int to, int base, String text,
+                                     Map<String, Candidate> unique, List<int[]> suppressed) {
+        int start = from;
+        int end = to;
+        while (start < end && Character.isWhitespace(captured.charAt(start))) start++;
+        while (end > start && Character.isWhitespace(captured.charAt(end - 1))) end--;
+        if (end - start < 2) return;
+        String phrase = captured.substring(start, end);
+        int absoluteStart = base + start;
+        int absoluteEnd = base + end;
+        if (isPhraseCandidate(phrase) && !isSuppressed(absoluteStart, absoluteEnd, suppressed)) {
+            add(unique, absoluteStart, absoluteEnd, "Concept");
+        }
+    }
+
+    private static boolean isPhraseCandidate(String phrase) {
+        String[] words = phrase.split("[ \\t]+");
+        if (words.length < 2 || words.length > 3) return false;
+        for (String word : words) {
+            if (!word.matches("[A-Za-z][A-Za-z0-9-]*") || isStopword(word)) return false;
+        }
+        return true;
+    }
+
+    private static void collectPropagatedEmphasis(String text, Map<String, Candidate> unique,
+                                                   List<int[]> suppressed) {
+        Matcher emphasis = EMPHASIS.matcher(text);
+        while (emphasis.find()) {
+            String raw = emphasis.group(emphasis.group(1) != null ? 1 : 2).trim();
+            if (raw.isEmpty() || !raw.contains(" ") || raw.contains("(") || raw.contains(")")
+                    || !raw.matches("[A-Za-z][A-Za-z0-9 _-]{1,60}")) {
+                continue;
+            }
+            Pattern occurrence = Pattern.compile("(?i)(?<![A-Za-z0-9])"
+                    + Pattern.quote(raw) + "(?![A-Za-z0-9])");
+            Matcher matcher = occurrence.matcher(text);
+            while (matcher.find()) {
+                int start = matcher.start();
+                int end = matcher.end();
+                if (!isSuppressed(start, end, suppressed)) {
+                    add(unique, start, end, typeFor(text.substring(start, end), text, end));
+                }
+            }
+        }
     }
 
     private static void collectCapitalized(String text, Map<String, Candidate> unique,

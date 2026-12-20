@@ -6,6 +6,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.Clock;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,6 +25,7 @@ import org.synanton.extraction.engine.ExtractionIntegrity;
 import org.synanton.extraction.engine.ExtractionResult;
 import org.synanton.extraction.engine.LlmUsage;
 import org.synanton.extraction.engine.QuarantinedLine;
+import org.synanton.extraction.engine.TextMask;
 import org.synanton.extraction.engine.TextSegment;
 import org.synanton.extraction.engine.llm.LlmCorruptedOutputException;
 import org.synanton.extraction.engine.llm.LlmIncompleteOutputException;
@@ -288,7 +290,8 @@ public class ExtractionConsumer {
             String finishReason = null;
             for (ChunkRow chunk : chunks) {
                 TextSegment segment = new TextSegment(
-                        request.contentRefId() + ":" + chunk.chunkOrdinal(), chunk.chunkText(), 0);
+                        request.contentRefId() + ":" + chunk.chunkOrdinal(), chunk.chunkText(), 0,
+                        structuralMasks(chunk));
                 ExtractionContext context = new ExtractionContext(request.tenantId(),
                         request.contentRefId().toString(), Set.of(), request.versionId().toString());
                 ExtractionResult result = cacheHit
@@ -457,7 +460,8 @@ public class ExtractionConsumer {
         UUID cachedGeneration = null;
         for (ChunkRow chunk : chunks) {
             TextSegment segment = new TextSegment(
-                    request.contentRefId() + ":" + chunk.chunkOrdinal(), chunk.chunkText(), 0);
+                    request.contentRefId() + ":" + chunk.chunkOrdinal(), chunk.chunkText(), 0,
+                    structuralMasks(chunk));
             ExtractionContext context = new ExtractionContext(request.tenantId(),
                     request.contentRefId().toString(), Set.of(), request.versionId().toString());
             final Optional<ExtractionCacheKey> key;
@@ -497,6 +501,28 @@ public class ExtractionConsumer {
             cached.put(chunk.chunkOrdinal(), hit.get().result());
         }
         return new CachePreflight(cached, cachedGeneration);
+    }
+
+    private static List<TextMask> structuralMasks(ChunkRow chunk) {
+        String text = chunk.chunkText();
+        if (text == null || text.isEmpty()) {
+            return List.of();
+        }
+        List<TextMask> masks = new ArrayList<>();
+        String heading = chunk.heading();
+        if (heading != null && !heading.isBlank()) {
+            int offset = 0;
+            for (String line : text.split("\n", -1)) {
+                if (line.trim().equals(heading.trim())) {
+                    masks.add(new TextMask(offset, offset + line.length(), TextMask.HEADING));
+                }
+                offset += line.length() + 1;
+            }
+        }
+        if ("TABLE".equalsIgnoreCase(chunk.chunkType())) {
+            masks.add(new TextMask(0, text.length(), TextMask.TABLE));
+        }
+        return List.copyOf(masks);
     }
 
     private OntologyRelease resolveOntologyRelease(ExtractionRequestRow request) {
