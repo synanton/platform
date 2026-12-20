@@ -3053,3 +3053,31 @@ The following review findings are incorporated:
    `docs/architecture/synanton-design-1.25.md`
 
 The 1.23 security and representation model is normative. This 1.24/1.25 document is the consolidated architectural extension for annotation, derived knowledge, recalculation, analytics and reporting.
+
+
+---
+
+# 96. Experiment Factory Integration — Proposed
+
+This section records a proposed consumer of the Design 1.25 knowledge lifecycle. It does not create a new Processing Run, provenance or recalculation authority, and it does not amend the normative contracts in this design.
+
+The proposed Experiment Factory defines a reproducible experiment over one or more processing pipelines. An experiment run may invoke many Processing Runs and stage executions, but it must **reference the existing Processing Run identities** rather than redefine their lifecycle.
+
+The separation is:
+
+| Concern | Owner |
+|---|---|
+| Experiment hypothesis, pinned dataset, pipeline revision, variants and evaluation plan | Proposed Experiment Factory |
+| Processing Run identity, processing state and knowledge provenance | This design |
+| Dependency analysis and recalculation planning | Resolutor |
+| Controlled recalculation execution | Equalix, coordinated with Design 1.27 |
+| Immutable content/artifact storage | Existing content/artifact storage contract |
+| Event publication and durable workflow state | Design 1.27 |
+
+An experiment-level run manifest should reference the Processing Runs and artifacts it observes. It may add experiment-specific context (variant, evaluation plan, comparison group) but must not become an alternative source of truth for processing status or knowledge provenance.
+
+Experiment evaluation should distinguish stage-level processing metrics from end-to-end knowledge outcomes. Rejected, partial and abstained candidate outputs must remain distinguishable from accepted derived knowledge. An experiment may compare outputs, but it must not promote candidates into governed knowledge without the existing admission and lifecycle controls.
+
+The first proposed reference workload is [#936 — Synthetic Ingestion Benchmark v1](https://github.com/synanton/platform/issues/936). The detailed integration proposal is [Experiment Factory architecture](./experiment-factory-architecture.md).
+
+**Status:** proposed integration direction; implementation and contract approval are not implied.

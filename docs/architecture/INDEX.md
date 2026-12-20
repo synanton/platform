@@ -1,17 +1,18 @@
 ---
 title: "Architecture"
 status: "current"
-last_reviewed: "2026-11-22"
+last_reviewed: "2026-12-20"
 ---
 
 # Architecture
 
 **Purpose:** Long-lived design decisions, Architecture Decision Records (ADRs), and the current authoritative design document for the Synanton platform.
 **Audience:** Architects, module owners, security engineers
-**Last Updated:** 2026-11-22
+**Last Updated:** 2026-12-20
 
 `docs/VERSION` tracks the highest approved design number registered in this index (not a document-revision counter and not the current baseline pointer). The current baseline remains explicitly identified above; minor design numbers are not required to be contiguous. Designs 1.23–1.34 are registered below, so setting the highest approved design to 1.35 does not imply skipped or unpublished designs.
 
+> **Experiment Factory (proposed integration architecture):** [`experiment-factory-architecture.md`](./experiment-factory-architecture.md) — proposed component/pipeline/experiment/run/evaluation model; not yet an approved contract or implementation claim.
 > **Synanton Platform Architecture 1.0 (capstone):** [`synanton-platform-architecture-1.0.md`](./synanton-platform-architecture-1.0.md) — the cumulative document showing how Designs 1.22–1.35 fit together. Read this first for the platform-wide picture; each plane document below remains authoritative for its own domain.
 > **Current approved design (base):** [`synanton-design-1.22.md`](./synanton-design-1.22.md) (platform baseline)
 > **v1.23 (approved design):** [`synanton-design-1.23.md`](./synanton-design-1.23.md) — classification-aware semantic search; **normative for security platform-wide**; enforcement remains in progress (#339)
@@ -53,6 +54,7 @@ last_reviewed: "2026-11-22"
 
 ## Open Proposals
 
+| Document | Status | Scope |\n|---|---|---|\n| [Experiment Factory architecture](./experiment-factory-architecture.md) | **Proposed direction — review required** | Cross-plane experiment definitions, replaceable components, pipeline composition, run evidence, evaluation and the #936 reference workload; reuses existing workflow and Processing Run authorities. |\n
 | Document | Status | Scope |
 |---|---|---|
 | [Ontology-Grounded, Budget-Bounded LLM Extraction (OGCE)](./proposals/v1.36/ontology-grounded-chunk-extraction.md) | **Accepted (design) — ADR-044; implementation pending** | JSONL/per-line schema output, ontology-compiled extraction schemas, smaller extraction segments, fan-out budgets, and explicit partial-coverage semantics; numerical gates remain provisional. |

@@ -2696,3 +2696,28 @@ The final boundary is:
 ```
 
 **Design 1.27 establishes the asynchronous backbone required for Synanton to scale from a collection of processing components into a coordinated platform.**
+
+
+---
+
+# 112. Experiment Factory Integration — Proposed
+
+The Experiment Factory is a proposed consumer of the common execution fabric defined by this design. It does not introduce a competing event bus, workflow engine, retry mechanism, durable workflow state store or command/event model.
+
+The boundary is:
+
+- **Experiment definition** says what is being tested: pinned data, pipeline revision, component variants and evaluation plan.
+- **Workflow** coordinates the execution steps, retries, timeouts, cancellation and recovery.
+- **Processing Runs** record domain processing and remain governed by Design 1.25.
+- **Run manifest** records experiment-level configuration, stage/attempt references, artifact digests, deviations and evaluation links.
+- **Evaluation** compares stage and end-to-end outcomes; it does not redefine workflow completion semantics.
+
+The Factory should express orchestration through the command/workflow abstractions and rely on this design's at-least-once delivery, idempotent consumer and recovery rules. A workflow execution ID and experiment run ID are related but not interchangeable. The exact mapping must be defined by the Factory contract without creating duplicate durable authorities.
+
+A complete experiment may contain multiple workflows or Processing Runs. The experiment-level record aggregates references and outcomes; each underlying workflow and Processing Run remains authoritative for its own state.
+
+The initial reference pipeline is [#936 — Synthetic Ingestion Benchmark v1](https://github.com/synanton/platform/issues/936). Existing [#394](https://github.com/synanton/platform/issues/394) is a prerequisite workstream for reliable event publication, not evidence that the full Experiment Factory lifecycle or all workflow capabilities are implemented.
+
+See [Experiment Factory architecture proposal](./experiment-factory-architecture.md) for concepts, contract requirements and the proposed v0 acceptance criteria.
+
+**Status:** proposed integration direction only. It does not change the implementation status or scope of EWP-1–EWP-6.

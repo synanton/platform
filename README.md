@@ -15,7 +15,7 @@ The platform is developed through versioned designs, incremental implementations
 
 **Platform is Synanton's main product and integration boundary.** Ontony and GraphLab are independent research projects; neither is currently a production runtime dependency. Books records the engineering knowledge but does not define implementation status.
 
-The current delivery priority is to convert the architecture and existing component-level slices into a **reproducible, secure, end-to-end knowledge-processing vertical slice**. The intended path is:
+The current strategic direction is to make Synanton a **factory for making factories**: define, compose, execute, compare and reproduce end-to-end experiments from replaceable components. The first proof should be a reproducible, secure knowledge-processing vertical slice using the controlled IT Books synthetic benchmark. The Experiment Factory is a proposed integration direction, not an implemented product capability. See the [Experiment Factory architecture proposal](docs/architecture/experiment-factory-architecture.md). The reference pipeline is:
 
 1. Register and version a source with stable identity.
 2. Extract structured content and validate canonical evidence coordinates.
@@ -27,7 +27,7 @@ The current delivery priority is to convert the architecture and existing compon
 
 This is the delivery target, not a claim that every step is complete. Existing demos and module implementations cover parts of this path; the architecture-level acceptance checklist still records cross-plane security, idempotency/recovery, compatibility CI, and a reproducible first vertical slice as open implementation criteria. Use the architecture status table and linked workstream evidence as the authority for each plane.
 
-The immediate tracked follow-ups include [#587 graph-storage contracts and adapter conformance](https://github.com/synanton/platform/issues/587), [#538 routing demo inference through the GPU gateway](https://github.com/synanton/platform/issues/538), and [#556 query-adaptive retrieval fusion](https://github.com/synanton/platform/issues/556). Their priority and scope are tracked in the issues; they should not be mistaken for a complete roadmap.
+The immediate integration work is to assess the overlap and seams among [#859 six-layer vertical slice](https://github.com/synanton/platform/issues/859), [#936 synthetic ingestion benchmark v1](https://github.com/synanton/platform/issues/936), [#394 event publication](https://github.com/synanton/platform/issues/394), [#634 Knowledge Operations Foundation](https://github.com/synanton/platform/issues/634), and [#892 IT Books demo](https://github.com/synanton/platform/issues/892). Existing component follow-ups such as [#587 graph-storage contracts](https://github.com/synanton/platform/issues/587), [#538 GPU gateway routing](https://github.com/synanton/platform/issues/538), and [#556 retrieval fusion](https://github.com/synanton/platform/issues/556) remain scoped to their own capabilities.
 
 
 ## Architecture
@@ -85,6 +85,21 @@ flowchart TD
 ```
 
 Changes to inputs or processing rules can invalidate derived knowledge and its projections. Resolutor plans dependency-aware recalculation; Equalix provides controlled execution. The goal is to recompute the smallest correct portion of state while preserving provenance and security.
+
+## Experiment Factory direction
+
+Synanton's proposed integration model is an **experiment factory built from replaceable black-box components**. It separates:
+
+- **Component** — one implementation of a versioned capability.
+- **Pipeline** — a versioned DAG that binds component inputs and outputs.
+- **Experiment** — a pinned dataset, pipeline, variants and evaluation plan.
+- **Run** — the actual execution, attempts, artifacts, metrics and deviations.
+
+The Factory defines and evaluates experiments; it does not replace the existing workflow, Processing Run, provenance, ontology, model-runtime or graph authorities. Design 1.27 coordinates execution; Design 1.25 remains authoritative for knowledge processing runs and derived-state lifecycle; Design 1.30 owns the Platform model-execution contract. Ontony and GraphLab participate through replaceable adapters and remain independent projects.
+
+The first reference workload is [#936 — Synthetic Ingestion Benchmark v1](https://github.com/synanton/platform/issues/936). Its pipeline should exercise source registration, structural extraction/evidence validation, semantic extraction, resolution, deterministic admission, graph construction, projections/retrieval and end-to-end evaluation. The initial proof is component substitution with unchanged downstream contracts—not a new workflow engine or a model-quality competition.
+
+**Status:** architecture proposal only. The component inventory, minimum integration seam and actual implementation status must be established before freezing v0 contracts or creating overlapping implementation tickets.
 
 ## Ontology research status
 
@@ -238,6 +253,7 @@ and the [async extraction consumer design](docs/planning/extraction-consumer-pha
 
 ## Documentation
 
+- [Experiment Factory architecture proposal](docs/architecture/experiment-factory-architecture.md) — proposed experiment, pipeline, component, run and evaluation model
 - [Platform Architecture 1.0](docs/architecture/synanton-platform-architecture-1.0.md) — architecture decisions and implementation status
 - [Architecture index and design history](docs/architecture/INDEX.md)
 - [Documentation index](docs/INDEX.md) · [Documentation inventory](docs/DOCUMENTATION-INVENTORY.md)
