@@ -5,7 +5,7 @@
 > **Document ID:** `synanton-platform-architecture-1.0`
 > **Date:** 2026-09-07
 > **Status:** Approved (architecture) — capstone document; implementation in progress for 1.26 and 1.32, not started for 1.27–1.31, 1.33–1.35, partial for 1.25 (see §15), furthest along for 1.22/1.23
-> **Status revision 2026-11-09:** Designs 1.22–1.35 remain **Approved (design)**; that is not an implementation or production-readiness claim. Design 1.32 contracts were frozen 2026-10-17 (#246) and generation-A implementation is in progress. Design 1.27's contract was frozen 2026-10-17 (#247); implementation has not started. Design 1.26 has a Go reference service and Java adapters at differing implementation stages; cross-plane adoption remains in progress. Security design 1.23 is approved; platform-wide enforcement remains tracked by #339. See §15 and the dated implementation evidence linked there.
+> **Status revision 2026-12-20:** The Experiment Factory is now documented as a proposed cross-plane integration direction in [experiment-factory-architecture.md](./experiment-factory-architecture.md); it is not an approved contract or an implementation claim. Existing workflow, Processing Run, provenance, ontology, model-runtime and graph authorities remain unchanged.\n> **Historical status revision 2026-11-09:** Designs 1.22–1.35 remain **Approved (design)**; that is not an implementation or production-readiness claim. Design 1.32 contracts were frozen 2026-10-17 (#246) and generation-A implementation is in progress. Design 1.27's contract was frozen 2026-10-17 (#247); implementation has not started. Design 1.26 has a Go reference service and Java adapters at differing implementation stages; cross-plane adoption remains in progress. Security design 1.23 is approved; platform-wide enforcement remains tracked by #339. See §15 and the dated implementation evidence linked there.
 > **Basis:** [SNTP-14 / GitHub Issue #39](https://github.com/synanton/platform/issues/39); promoted from [`docs/architecture/proposals/synanton-platform-1.0-proposal.md`](./proposals/synanton-platform-1.0-proposal.md); extended by SNTP-15 with Design 1.34 (Temporal Versioned Knowledge and Retrieval)
 > **Audience:** Architects, module owners, security engineers, SREs, platform engineers, technical decision makers
 > **Related docs:** [ADR-011](./decisions/adr-011-platform-architecture-1.0.md), [ADR-012](./decisions/adr-012-temporal-versioned-knowledge-retrieval.md), [Architecture Review Resolution](./proposals/synanton-architecture-review-resolution.md), and every design document listed in §3
@@ -467,3 +467,34 @@ It is a set of explicit architectural contracts with clear authority boundaries:
 The architecture therefore remains:
 
 **security-first, provenance-aware, event-driven, recalculable, storage-independent, runtime-independent, search-derived, temporally-aware, API-stable and deployment-independent.**
+
+
+## 18. Experiment Factory — Proposed Cross-Plane Integration
+
+The proposed Experiment Factory makes the Platform's existing contracts composable into reproducible end-to-end experiments. It is a **control and evaluation layer**, not a new domain-processing plane and not a replacement for the existing workflow engine.
+
+The core concepts are deliberately distinct:
+
+- **Component:** a replaceable implementation behind a versioned input/output contract.
+- **Pipeline:** a versioned directed composition of components and artifact bindings.
+- **Experiment:** a pinned dataset, pipeline, implementation/configuration variants and evaluation plan.
+- **Run:** an actual execution with attempts, stage outcomes, artifact references, metrics and provenance.
+- **Evaluation:** stage-level and end-to-end measurement against pinned evaluation definitions and gold evidence.
+
+The relationship to the existing architecture is:
+
+| Existing authority | Factory relationship |
+|---|---|
+| Design 1.25 — Processing Runs, provenance, derived knowledge, Resolutor/Equalix | Reuse for processing identity, knowledge lifecycle and recalculation; the experiment run links to these records rather than replacing them |
+| Design 1.27 — Eventing and Workflow | Reuse for durable coordination, retries, recovery, idempotency and workflow state; the Factory defines experiment semantics, not a second workflow engine |
+| Design 1.30 — AI / Model Runtime | Treat model execution as one replaceable component capability; runtime owns physical inference mechanics |
+| Source/ingestion and Syntology authorities | Pin source revisions, ontology releases and project bindings using their existing identities |
+| Graph/knowledge projections | Consume and produce governed artifacts through existing graph and projection contracts |
+
+The proposed first reference workload is [#936 — Synthetic Ingestion Benchmark v1](https://github.com/synanton/platform/issues/936). It should exercise source registration, structural extraction and canonical evidence validation, semantic extraction, resolution, deterministic admission, graph construction, projection/retrieval and evaluation. The first proof is to substitute one implementation while leaving downstream contracts unchanged.
+
+This direction also requires reconciliation with [#859](https://github.com/synanton/platform/issues/859), [#394](https://github.com/synanton/platform/issues/394), [#634](https://github.com/synanton/platform/issues/634) and [#892](https://github.com/synanton/platform/issues/892). No parallel implementation stream should be created until a bounded gap assessment establishes which contracts, run identities, artifact stores and coordination capabilities already exist.
+
+The detailed proposal defines the component and pipeline contracts, experiment pinning, run manifest, outcome semantics, evaluation, v0 acceptance criteria and non-goals: [Experiment Factory architecture proposal](./experiment-factory-architecture.md).
+
+**Status:** proposed architecture direction only. It does not change the implementation status in §15, and it does not claim that a complete experiment lifecycle currently runs on the platform.
