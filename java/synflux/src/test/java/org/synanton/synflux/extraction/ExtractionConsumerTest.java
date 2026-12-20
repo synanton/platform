@@ -20,6 +20,8 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
@@ -33,6 +35,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.LoggerFactory;
 import org.synanton.extraction.engine.ExtractionContext;
 import org.synanton.extraction.engine.TextSegment;
@@ -67,18 +70,37 @@ import org.synanton.ingestioncache.quarantine.QuarantineStore;
 import org.synanton.ingestioncache.domain.ResolutionResultRow;
 import org.synanton.ingestioncache.domain.RelationPromotionResultRow;
 import org.synanton.synflux.config.ExtractionConsumerProperties;
+import org.synanton.synflux.config.ExtractionEngineProperties;
 import org.synanton.synflux.extraction.cache.ExtractionCacheService;
 import org.synanton.synflux.extraction.graph.GraphCommitResult;
 import org.synanton.synflux.extraction.graph.GraphWriter;
+import org.synanton.synflux.extraction.provider.ExtractionAdapterFactory;
 import org.synanton.synflux.extraction.provider.ExtractionAdapterResolver;
 import org.synanton.synflux.extraction.provider.ExtractionProvider;
 import org.synanton.synflux.extraction.provider.ProviderConfigInvalidException;
+import org.synanton.synflux.extraction.provider.ProviderConfigRepository;
 import org.synanton.synflux.extraction.provider.ResolvedExtractionAdapter;
 import org.testcontainers.cassandra.CassandraContainer;
 import org.testcontainers.utility.DockerImageName;
 
 @ResourceLock("shared-test-databases")
 class ExtractionConsumerTest {
+
+    private static final String PROFILE_JSON = """
+            {
+              "schema_version": "v6a-next-extraction-profile-v1",
+              "profile_id": "v6a-next-deterministic-v1",
+              "revision": 1,
+              "mask_structural_heading_lines": true,
+              "mask_table_chunks": true,
+              "sentence_subject_phrases": true,
+              "cue_coordinated_phrases": true,
+              "propagate_emphasis_terms": true
+            }
+            """;
+
+    @TempDir
+    Path tempDir;
 
     private static final String CONNECTOR = "upload";
     private static final String SOURCE = "extraction-source";
@@ -330,6 +352,31 @@ class ExtractionConsumerTest {
                     assertThat(event.attemptCount()).isEqualTo(1);
                     assertThat(event.nextAttemptAt()).isNotNull();
                 });
+    }
+
+
+    @Test
+    void consumerUsesConfiguredProfileThroughAdapterFactory() throws Exception {
+        String tenant = "tenant-profile-wiring";
+        Fixture fixture = seed(tenant, "Message passing is a protocol.");
+        Path profile = tempDir.resolve("v6a-next-extraction-profile-v1.json");
+        Files.writeString(profile, PROFILE_JSON);
+        ProviderConfigRepository repo = mock(ProviderConfigRepository.class);
+        when(repo.findByTenant(org.mockito.ArgumentMatchers.anyString()))
+                .thenReturn(Optional.empty());
+        ExtractionAdapterFactory factory = new ExtractionAdapterFactory(repo,
+                new ExtractionEngineProperties("regex", "http://localhost:8000/v1",
+                        "qwen3-extraction", 120, null, null, false, null, null),
+                profile.toString());
+
+        new ExtractionConsumer(cache, factory,
+                new ExtractionConsumerProperties(true, tenant, 1, 5, 30, 5000L),
+                mock(GraphWriter.class), Clock.systemUTC()).poll();
+
+        assertThat(cache.listExtractionResults(tenant, fixture.contentRefId()))
+                .singleElement()
+                .satisfies(result -> assertThat(result.entitiesJson())
+                        .contains("Message passing"));
     }
 
     @Test
