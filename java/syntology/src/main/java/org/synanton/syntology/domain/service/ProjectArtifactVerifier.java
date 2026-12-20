@@ -24,10 +24,16 @@ public class ProjectArtifactVerifier {
 
     private final ProjectRepository projectRepository;
     private final ProjectManifestDigest manifestDigest;
+    private final SemanticArtifactContractValidator semanticValidator;
 
-    public ProjectArtifactVerifier(ProjectRepository projectRepository, ProjectManifestDigest manifestDigest) {
+    public ProjectArtifactVerifier(
+            ProjectRepository projectRepository,
+            ProjectManifestDigest manifestDigest,
+            SemanticArtifactContractValidator semanticValidator
+    ) {
         this.projectRepository = projectRepository;
         this.manifestDigest = manifestDigest;
+        this.semanticValidator = semanticValidator;
     }
 
     String verifyAndFingerprint(ProjectRevision revision) {
@@ -85,9 +91,14 @@ public class ProjectArtifactVerifier {
                                 "Artifact descriptor differs from the immutable stored revision.",
                                 "Match artifact kind, media type, profile, and provenance to the stored revision."));
                     }
+                    diagnostics.addAll(semanticValidator.validate(
+                            stored.artifactKind(), stored.profileId(), stored.content(),
+                            path, artifactId));
                     ObjectNode input = artifactInputs.addObject();
                     input.put("artifact_id", artifactId + "@" + artifactRevision);
                     input.put("content_digest", actualDigest);
+                    semanticValidator.contractVersion(stored.profileId())
+                            .ifPresent(version -> input.put("semantic_contract_version", version));
                 }, () -> diagnostics.add(error("artifact_unavailable", path, artifactId,
                         "Exact artifact revision is unavailable: " + artifactId + "@" + artifactRevision + ".",
                         "Register the immutable artifact content before creating the project revision.")));

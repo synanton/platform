@@ -15,7 +15,8 @@ last_reviewed: "2026-12-18"
 | Document | Status | Description |
 |---|---|---|
 | [ontology-governance.md](./ontology-governance.md) | Proposed | Model-assisted discovery, human review/editing, deterministic validation, immutable publication, and impact-aware evolution |\n| [ontology-pipeline-project-contract.md](./ontology-pipeline-project-contract.md) | Proposed (architecture contract) | Project manifest v1, internal artifact revisions, immutable project releases, project-aware ontology binding, dependency staleness and standards capability boundaries |
-| [project-manifest-compatibility.md](./project-manifest-compatibility.md) | Current assessment | Verified current-main manifest/release compatibility, contract evidence, and ordered ProjectRelease/binding roadmap |
+| [project-manifest-compatibility.md](./project-manifest-compatibility.md) | Current assessment | Refreshed current-main compatibility/migration assessment across project/ontology/binding/resolver foundations and semantic contract boundaries |
+| [semantic-artifact-contracts.md](./semantic-artifact-contracts.md) | Implemented contract fixtures | Versioned semantic payload contracts/validators for taxonomy, thesaurus associations/collections, typed mappings, schema and instance/evidence assertions |
 | [project-revision-eligibility.md](./project-revision-eligibility.md) | Implemented prerequisite | Tenant-owned artifacts, immutable revisions, CAS, validation freshness, authorization, and OpenAPI source |
 | [ontology-draft-authoring.md](./ontology-draft-authoring.md) | Implemented | Tenant/owner ontology catalog and mutable draft CAS lifecycle; import/validation/publication boundaries |
 | [ontology-draft-validation.md](./ontology-draft-validation.md) | Implemented | Persisted asynchronous exact-snapshot draft validation, diagnostics, CAS worker state, and historical evidence |

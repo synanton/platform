@@ -1,0 +1,51 @@
+{
+  "contract_version": "syntology.thesaurus-contract-v1",
+  "thesaurus_id": "thesaurus:insurance-policy-v1",
+  "concepts": [
+    {
+      "id": "concept:policy",
+      "preferred_label": "Policy"
+    },
+    {
+      "id": "concept:claim",
+      "preferred_label": "Claim"
+    },
+    {
+      "id": "concept:premium",
+      "preferred_label": "Premium"
+    }
+  ],
+  "associative_relations": [
+    {
+      "subject": "concept:policy",
+      "object": "concept:claim",
+      "relation_type": "related"
+    },
+    {
+      "subject": "concept:claim",
+      "object": "concept:policy",
+      "relation_type": "related"
+    },
+    {
+      "subject": "concept:policy",
+      "object": "concept:premium",
+      "relation_type": "related"
+    },
+    {
+      "subject": "concept:premium",
+      "object": "concept:policy",
+      "relation_type": "related"
+    }
+  ],
+  "collections": [
+    {
+      "id": "collection:policy-review",
+      "label": "Policy Review Set",
+      "ordered": false,
+      "members": [
+        "concept:policy",
+        "concept:claim"
+      ]
+    }
+  ]
+}

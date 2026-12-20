@@ -1,0 +1,30 @@
+{
+  "contract_version": "syntology.schema-assertions-contract-v1",
+  "ontology_id": "ontology:insurance-core",
+  "assertions": [
+    {
+      "id": "assertion:class:policy",
+      "subject": "class:Policy",
+      "predicate": "subclass_of",
+      "object": "class:Agreement"
+    },
+    {
+      "id": "assertion:property:policyNumber:domain",
+      "subject": "property:policyNumber",
+      "predicate": "domain",
+      "object": "class:Policy"
+    },
+    {
+      "id": "assertion:property:policyNumber:range",
+      "subject": "property:policyNumber",
+      "predicate": "range",
+      "object": "class:PolicyNumber"
+    },
+    {
+      "id": "assertion:property:policyNumber:datatype",
+      "subject": "property:policyNumber",
+      "predicate": "datatype",
+      "object": "datatype:string"
+    }
+  ]
+}

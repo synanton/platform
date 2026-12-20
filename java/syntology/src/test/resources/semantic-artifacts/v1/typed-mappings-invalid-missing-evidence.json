@@ -1,0 +1,18 @@
+{
+  "contract_version": "syntology.mapping-set-contract-v1",
+  "mapping_set_id": "mapping-set:policy-crosswalk-invalid-v1",
+  "source_scheme": "scheme:insurance-policy",
+  "target_scheme": "scheme:external-policy",
+  "mappings": [
+    {
+      "subject": "concept:policy",
+      "predicate": "exact_match",
+      "object": "external:policy",
+      "provenance": {
+        "agent": "actor:semantic-reviewer",
+        "source_ref": "source:crosswalk:1",
+        "method": "manual-review-v1"
+      }
+    }
+  ]
+}
