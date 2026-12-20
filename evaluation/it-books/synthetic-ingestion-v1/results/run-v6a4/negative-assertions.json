@@ -1,0 +1,32 @@
+{
+  "runId": "synthetic-ingestion-v1-run6a4",
+  "operationId": "c8ab29ba-158a-47b5-97f6-dc37e665d69f",
+  "assertions": [
+    {
+      "id": "gold:negative:no-spdx-mention",
+      "kind": "NO_MENTION",
+      "forbiddenSurface": "SPDX-License-Identifier",
+      "found": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "gold:negative:no-author-label",
+      "kind": "NO_MENTION",
+      "forbiddenSurface": "Author",
+      "found": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "gold:negative:no-replication-fault-tolerance",
+      "kind": "NO_RELATION",
+      "status": "NOT_EVALUATED"
+    },
+    {
+      "id": "gold:negative:no-code-arrows",
+      "kind": "NO_RELATION",
+      "status": "NOT_EVALUATED"
+    }
+  ],
+  "status": "PASS",
+  "note": "Mention-level negative assertions pass; relation-level negative assertions remain NOT_EVALUATED for V6-A."
+}

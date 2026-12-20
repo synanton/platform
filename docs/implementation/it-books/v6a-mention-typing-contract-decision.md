@@ -6,6 +6,13 @@
 **Frozen inputs:** #936 fixture source `db4f2e99...` and gold manifest `f12619bd...` (unchanged)
 **Baseline evidence:** `evaluation/it-books/synthetic-ingestion-v1/investigations/v6a3/` and V6-A3 failure artifacts.
 
+**Execution update (2026-12-20):** the new immutable run was executed as
+`evaluation/it-books/synthetic-ingestion-v1/results/run-v6a4/` (`REPORT.md`, `run-manifest.json`).
+Result: **V6-A still FAILED** — structural PASS, metadata/negative-assertion PASS, provenance PASS by
+contract, lexical **7/11 exact-span+type** (4 plain lexical surfaces missed; 0 type mismatches; extra candidates
+remain). The frozen source/gold/ontology and historical run-v6a3 evidence are unchanged. Do not silently switch
+providers or tune to gold; #992 remains open.
+
 ## Decision
 
 1. **Split mention production by responsibility instead of scoring one mixed regex contract.**

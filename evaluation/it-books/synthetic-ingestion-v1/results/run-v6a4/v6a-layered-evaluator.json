@@ -1,0 +1,842 @@
+{
+  "runId": "synthetic-ingestion-v1-run6a4",
+  "mode": "SELECTED_OCCURRENCE",
+  "overall": "FAIL",
+  "tracks": {
+    "structural": {
+      "track": "structural",
+      "outcome": "PASS",
+      "metrics": {
+        "goldChunks": 14,
+        "generatedChunks": 14,
+        "matchedChunks": 14,
+        "missingChunks": [],
+        "unexpectedChunks": [],
+        "headingLevelMismatches": [],
+        "parentMismatches": [],
+        "offsetMismatches": []
+      },
+      "findings": [],
+      "notes": [
+        "Structural track uses SCEP hierarchy/chunk data, not lexical candidates."
+      ]
+    },
+    "metadata": {
+      "track": "metadata",
+      "outcome": "PASS",
+      "metrics": {
+        "authorExpected": "Alex Morgan",
+        "authorObserved": "Alex Morgan",
+        "authorValueMatches": true,
+        "metadataLabelLeakageCount": 0,
+        "leakedLabels": []
+      },
+      "findings": [],
+      "notes": [
+        "Metadata labels may not be emitted by the lexical producer."
+      ]
+    },
+    "lexical": {
+      "track": "lexical",
+      "outcome": "FAIL",
+      "metrics": {
+        "mode": "SELECTED_OCCURRENCE",
+        "goldLexicalOccurrences": 11,
+        "candidatesAfterScope": 58,
+        "exactSpanMatches": 7,
+        "exactSpanTypeMatches": 7,
+        "exactSpanWrongType": 0,
+        "overlapOnly": 1,
+        "validUnannotated": 0,
+        "invalidCandidates": 0,
+        "duplicates": 0,
+        "ambiguous": 0,
+        "outOfScope": 0,
+        "evidenceInvalid": 4,
+        "unclassified": 50,
+        "exactSpanRecall": 0.6363636363636364,
+        "exactSpanTypeRecall": 0.6363636363636364,
+        "typeAccuracyOnExactSpan": 1.0,
+        "precision": null,
+        "recall": 0.6363636363636364
+      },
+      "findings": [
+        {
+          "candidate_id": "12:6e00cf10-5ce0-3626-8a39-d6f8e5974dd3",
+          "surface": "Compact Reference",
+          "proposed_type": "Concept",
+          "category": "EVIDENCE_INVALID",
+          "matched_occurrence_id": null,
+          "span": null,
+          "reason": "document span unavailable"
+        },
+        {
+          "candidate_id": "12:d31e3c8a-af12-312c-99b6-021a57737d21",
+          "surface": "Remote Procedure Call",
+          "proposed_type": "Concept",
+          "category": "EVIDENCE_INVALID",
+          "matched_occurrence_id": null,
+          "span": [
+            2400,
+            2423
+          ],
+          "reason": "surface does not match canonical slice"
+        },
+        {
+          "candidate_id": "12:c419aa49-6fa6-3fa4-b302-6ea46d25c5bc",
+          "surface": "Procedure Call",
+          "proposed_type": "Concept",
+          "category": "EVIDENCE_INVALID",
+          "matched_occurrence_id": null,
+          "span": [
+            2407,
+            2423
+          ],
+          "reason": "surface does not match canonical slice"
+        },
+        {
+          "candidate_id": "12:ea69f7a7-8773-3713-97ee-503eece17a01",
+          "surface": "Continued",
+          "proposed_type": "Concept",
+          "category": "EVIDENCE_INVALID",
+          "matched_occurrence_id": null,
+          "span": null,
+          "reason": "document span unavailable"
+        },
+        {
+          "candidate_id": "3:6453af85-66fd-3723-9050-82b16ef9dd34",
+          "surface": "distributed system",
+          "proposed_type": "Concept",
+          "category": "EXACT_MATCH",
+          "matched_occurrence_id": "gold:concept:distributed-system",
+          "span": [
+            597,
+            615
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "4:df372200-fa72-3ef6-a089-f41eced08b26",
+          "surface": "node",
+          "proposed_type": "Concept",
+          "category": "EXACT_MATCH",
+          "matched_occurrence_id": "gold:concept:node",
+          "span": [
+            777,
+            781
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "5:23cf20ef-4269-384b-9d53-a825b82832db",
+          "surface": "message",
+          "proposed_type": "Concept",
+          "category": "EXACT_MATCH",
+          "matched_occurrence_id": "gold:concept:message",
+          "span": [
+            933,
+            940
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "5:93c0dd1e-9d0c-32bd-aa14-6fdbd9cff91a",
+          "surface": "Message",
+          "proposed_type": "Concept",
+          "category": "OVERLAP_ONLY",
+          "matched_occurrence_id": "gold:concept:message-passing",
+          "span": [
+            993,
+            1000
+          ],
+          "reason": "intersects gold span but not exact"
+        },
+        {
+          "candidate_id": "6:70709727-3fe2-35eb-a245-ae2d9df47bcc",
+          "surface": "RPC",
+          "proposed_type": "Concept",
+          "category": "EXACT_MATCH",
+          "matched_occurrence_id": "gold:concept:rpc",
+          "span": [
+            1222,
+            1225
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "8:9aff9eda-f76a-30f5-b365-4b875b01e11f",
+          "surface": "Consensus",
+          "proposed_type": "Concept",
+          "category": "EXACT_MATCH",
+          "matched_occurrence_id": "gold:concept:consensus",
+          "span": [
+            1489,
+            1498
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "9:5a5880d6-7ebf-37fc-9819-60992d66839b",
+          "surface": "Raft",
+          "proposed_type": "Algorithm",
+          "category": "EXACT_MATCH",
+          "matched_occurrence_id": "gold:algorithm:raft",
+          "span": [
+            1638,
+            1642
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "10:84aa7ae2-ef1a-3d19-9f28-924333e36c78",
+          "surface": "replicated log",
+          "proposed_type": "Concept",
+          "category": "EXACT_MATCH",
+          "matched_occurrence_id": "gold:concept:replicated-log",
+          "span": [
+            1796,
+            1810
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "0:d544d9da-fd44-3925-8296-8e9a2de95b0a",
+          "surface": "Distributed Systems",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            0,
+            19
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "0:de7053c9-e3c7-37e1-ba4f-0326cc073ac0",
+          "surface": "Short Technical",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            23,
+            38
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "0:ca946ff0-1470-312d-8247-f95a9a6dc1ec",
+          "surface": "Technical Primer",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            29,
+            45
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "1:d1319074-8c93-3947-aaf3-b1a6745a0390",
+          "surface": "Preface",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            309,
+            316
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "2:3a7fd398-0a9d-3e8a-bad9-0344764ffc6a",
+          "surface": "Nodes",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            545,
+            550
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "2:37b2b959-32f1-3ef5-ba88-709afa84ea1f",
+          "surface": "Communication",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            555,
+            568
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "3:0d8efd05-4854-3259-a030-dd4d9cba8911",
+          "surface": "1.1",
+          "proposed_type": "Identifier",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            569,
+            572
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "3:034ead02-9cf3-330b-9fa0-ef62c939e4a6",
+          "surface": "Distributed Systems",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            573,
+            592
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "4:f91ff87d-54ad-35b8-8532-fa39537b0862",
+          "surface": "1.2",
+          "proposed_type": "Identifier",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            752,
+            755
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "4:379b3242-2bdf-3f4e-bbfa-321d8322d0b7",
+          "surface": "Definition",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            756,
+            766
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "4:fd0ef5b2-9f57-3abc-9aca-715312ae4ce6",
+          "surface": "Node",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            768,
+            772
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "5:17a2a458-44fb-3303-bb34-8bc8e62af005",
+          "surface": "1.3",
+          "proposed_type": "Identifier",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            905,
+            908
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "5:38dd77a0-1597-3e13-bbe7-3677015c478f",
+          "surface": "Definition",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            909,
+            919
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "5:eb1e4430-fe5c-3182-bf30-187dea5c94a0",
+          "surface": "Message",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            921,
+            928
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "6:af9db857-17a5-3850-b5c0-0a7b6096090c",
+          "surface": "1.4",
+          "proposed_type": "Identifier",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            1180,
+            1183
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "6:22f6e009-396b-38e4-84ba-7c8586e6effe",
+          "surface": "Acronym",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            1184,
+            1191
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "6:0f3b7422-342f-387b-bb51-63ae64b828a0",
+          "surface": "RPC",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            1193,
+            1196
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "6:2572fec0-02c8-3cf9-9ddc-46cc5284fd87",
+          "surface": "Remote Procedure Call",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            1199,
+            1220
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "6:7b54533c-c1a8-36b4-a7f0-91af73bbc5a5",
+          "surface": "Remote Procedure",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            1199,
+            1215
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "6:33060729-167b-3143-88b8-e4f747e24b1b",
+          "surface": "Procedure Call",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            1206,
+            1220
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "6:eff6a0fe-58f8-35b3-a31b-92382eee0037",
+          "surface": "RPC",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            1331,
+            1334
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "7:09b791b9-bd8c-32a3-965d-aea9b28787d3",
+          "surface": "Coordination",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            1444,
+            1456
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "7:86a3ac85-591f-33a4-b9f8-8307a1284314",
+          "surface": "Reliability",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            1461,
+            1472
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "8:0375868a-f96f-3da3-b078-92a70c545f50",
+          "surface": "2.1",
+          "proposed_type": "Identifier",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            1473,
+            1476
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "8:c57f44d1-bb5c-3f6f-a83a-08aa0966ca7b",
+          "surface": "Consensus",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            1477,
+            1486
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "8:57710af1-0eb1-3096-b89d-420a47600cfb",
+          "surface": "Consensus",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            1573,
+            1582
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "9:309d5df4-6e26-33d8-b8e7-307259a41ec8",
+          "surface": "2.2",
+          "proposed_type": "Identifier",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            1627,
+            1630
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "9:19930fc8-60c8-32be-8e3b-ace36f44d6a4",
+          "surface": "Raft",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            1631,
+            1635
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "10:a0621eef-ceb4-35fb-b1f4-6847404410bb",
+          "surface": "2.3",
+          "proposed_type": "Identifier",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            1773,
+            1776
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "10:2d3c46cf-7c27-35d5-9cc5-ff6ff42e7671",
+          "surface": "Replicated Log",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            1777,
+            1791
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "10:888531e4-8f3b-32b6-bec7-d69af74b425f",
+          "surface": "Raft",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            1888,
+            1892
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "11:897ba227-198c-3503-915b-2aecb8a3ce24",
+          "surface": "2.4",
+          "proposed_type": "Identifier",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            1996,
+            1999
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "11:f9055ca7-2d46-36fa-b5fa-2802567ce44a",
+          "surface": "Fault tolerance",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            2018,
+            2033
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "11:956e7b43-7b26-3c1c-a408-4bd9506815ea",
+          "surface": "Fault Tolerance",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            2000,
+            2015
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "11:8b17d8ae-8013-37f0-934b-e5c76eb62499",
+          "surface": "Fault",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            2018,
+            2023
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "11:b5b44f03-5039-3d55-8819-fd1aa86fac63",
+          "surface": "Replication",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            2143,
+            2154
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "12:7fee0cd3-5c1a-3451-a351-6fd01976353d",
+          "surface": "Term",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            2267,
+            2271
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "12:80748a10-98b7-3e61-b26b-219e01dfd521",
+          "surface": "Short",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            2274,
+            2279
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "12:36a986ae-ea73-3eb1-8d52-d2b86bedd1e8",
+          "surface": "Node",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            2306,
+            2310
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "12:fbd40f07-aee8-3d08-8f6c-a942087ffac2",
+          "surface": "Message",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            2344,
+            2351
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "12:339ed8a6-f878-3bb6-aab1-8c0bd118420a",
+          "surface": "Information",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            2354,
+            2365
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "12:d65dee20-f8bf-37d3-9f5f-cf7ac1734497",
+          "surface": "RPC",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            2394,
+            2397
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "12:557664dd-da96-3bbf-841d-0f8f237de481",
+          "surface": "Remote Procedure",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            2400,
+            2416
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "12:c67a8581-e186-337e-991b-3f7ad6711a2a",
+          "surface": "Consensus",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            2426,
+            2435
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "12:a3535016-34f6-3441-8daa-90be21ad44b7",
+          "surface": "Agreement",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            2438,
+            2447
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "12:0ca5bb98-d4fd-325e-9c36-8d9770db43d2",
+          "surface": "Raft",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            2475,
+            2479
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "12:51660ea6-5b39-3dec-a2f0-9302448bd596",
+          "surface": "Replicated",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            2508,
+            2518
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "12:143d18d8-978d-351c-9755-36a0cc8d112c",
+          "surface": "Fault",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            2571,
+            2576
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "13:fa03f811-e575-3bc0-8184-d04be2a6cd7e",
+          "surface": "Appendix B",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            2636,
+            2646
+          ],
+          "reason": ""
+        },
+        {
+          "candidate_id": "13:dd25b90c-29f7-3504-8a10-0f2008ae831c",
+          "surface": "Code Example",
+          "proposed_type": "Concept",
+          "category": "UNCLASSIFIED",
+          "matched_occurrence_id": null,
+          "span": [
+            2648,
+            2660
+          ],
+          "reason": ""
+        }
+      ],
+      "notes": []
+    },
+    "provenance": {
+      "track": "provenance",
+      "outcome": "PASS",
+      "metrics": {
+        "provider": "regex",
+        "engine": "RegexExtractorAdapter",
+        "promptVersion": "NOT_APPLICABLE",
+        "schemaVersion": null,
+        "schemaDigest": "NOT_APPLICABLE",
+        "requiredFields": {
+          "provider": true,
+          "engine": true,
+          "configuration": true,
+          "sourceVersion": true,
+          "extractionGeneration": true
+        }
+      },
+      "findings": [],
+      "notes": []
+    },
+    "crossTrack": {
+      "track": "crossTrack",
+      "outcome": "PASS",
+      "metrics": {
+        "metadataLabelLeakageCount": 0,
+        "structuralHeadingLeakageCount": 0,
+        "duplicateCandidateGroups": 0,
+        "graphEnabled": false,
+        "acceptedRelations": 0
+      },
+      "findings": [],
+      "notes": [
+        "Cross-track checks forbid duplicate ownership and unauthorized downstream writes."
+      ]
+    }
+  },
+  "notes": []
+}
