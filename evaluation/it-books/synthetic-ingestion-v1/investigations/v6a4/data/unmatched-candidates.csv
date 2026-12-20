@@ -2,24 +2,24 @@ category,surface_form,proposed_type,section_path,document_start,document_end,con
 structural_heading_or_title_fragment,Distributed Systems,Concept,Distributed Systems: A Short Technical Primer,0,19,Distributed Systems: A Short Te
 subphrase_or_expansion_fragment,Short Technical,Concept,Distributed Systems: A Short Technical Primer,23,38, Systems: A Short Technical Primer\n**Au
 subphrase_or_expansion_fragment,Technical Primer,Concept,Distributed Systems: A Short Technical Primer,29,45,ms: A Short Technical Primer\n**Author:**
-structural_heading_or_title_fragment,Preface,Concept,Distributed Systems: A Short Technical Primer > Preface,309,316,owledge -->\nPreface\nThis short 
+structural_heading_or_title_fragment,Preface,Concept,Distributed Systems: A Short Technical Primer > Preface,309,316,owledge -->\nPreface\nThis short
 structural_heading_or_title_fragment,Nodes,Concept,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication,545,550,\nChapter 1: Nodes and Communi
 structural_heading_or_title_fragment,Communication,Concept,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication,555,568,: Nodes and Communication\n1.1 Distrib
 numeric_section_identifier,1.1,Identifier,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.1 Distributed Systems,569,572,mmunication\n1.1 Distributed
 structural_heading_or_title_fragment,Distributed Systems,Concept,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.1 Distributed Systems,573,592,ication\n1.1 Distributed Systems\nA **distrib
 numeric_section_identifier,1.2,Identifier,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.2 Definition: Node,752,755,mory space.\n1.2 Definition:
 structural_heading_or_title_fragment,Definition,Concept,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.2 Definition: Node,756,766, space.\n1.2 Definition: Node\nA **n
-alternate_gold_surface_occurrence,Node,Concept,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.2 Definition: Node,768,772,Definition: Node\nA **node** 
+alternate_gold_surface_occurrence,Node,Concept,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.2 Definition: Node,768,772,Definition: Node\nA **node**
 numeric_section_identifier,1.3,Identifier,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.3 Definition: Message,905,908,re process.\n1.3 Definition:
-structural_heading_or_title_fragment,Definition,Concept,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.3 Definition: Message,909,919,rocess.\n1.3 Definition: Message\nA 
+structural_heading_or_title_fragment,Definition,Concept,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.3 Definition: Message,909,919,rocess.\n1.3 Definition: Message\nA
 alternate_gold_surface_occurrence,Message,Concept,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.3 Definition: Message,921,928,Definition: Message\nA **message
-missed_gold_partial_candidate,Message,Concept,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.3 Definition: Message,993,1000,ween nodes. Message passing is 
+missed_gold_partial_candidate,Message,Concept,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.3 Definition: Message,993,1000,ween nodes. Message passing is
 numeric_section_identifier,1.4,Identifier,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.4 Acronym: RPC,1180,1183,a response.\n1.4 Acronym: RP
 structural_heading_or_title_fragment,Acronym,Concept,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.4 Acronym: RPC,1184,1191,sponse.\n1.4 Acronym: RPC\n**Remo
 alternate_gold_surface_occurrence,RPC,Concept,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.4 Acronym: RPC,1193,1196,.4 Acronym: RPC\n**Remote Pr
-subphrase_or_expansion_fragment,Remote Procedure Call,Concept,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.4 Acronym: RPC,1199,1220,onym: RPC\n**Remote Procedure Call (RPC)** is 
+subphrase_or_expansion_fragment,Remote Procedure Call,Concept,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.4 Acronym: RPC,1199,1220,onym: RPC\n**Remote Procedure Call (RPC)** is
 subphrase_or_expansion_fragment,Remote Procedure,Concept,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.4 Acronym: RPC,1199,1215,onym: RPC\n**Remote Procedure Call (RPC)*
-subphrase_or_expansion_fragment,Procedure Call,Concept,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.4 Acronym: RPC,1206,1220,PC\n**Remote Procedure Call (RPC)** is 
+subphrase_or_expansion_fragment,Procedure Call,Concept,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.4 Acronym: RPC,1206,1220,PC\n**Remote Procedure Call (RPC)** is
 alternate_gold_surface_occurrence,RPC,Concept,Distributed Systems: A Short Technical Primer > Chapter 1: Nodes and Communication > 1.4 Acronym: RPC,1331,1334,"is fixture, RPC is a commun"
 structural_heading_or_title_fragment,Coordination,Concept,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability,1444,1456,\nChapter 2: Coordination and Reliabi
 structural_heading_or_title_fragment,Reliability,Concept,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability,1461,1472,ination and Reliability\n2.1 Consens
@@ -28,7 +28,7 @@ alternate_gold_surface_occurrence,Consensus,Concept,Distributed Systems: A Short
 alternate_gold_surface_occurrence,Consensus,Concept,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.1 Consensus,1573,1582,r decision. Consensus protocols h
 numeric_section_identifier,2.2,Identifier,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.2 Raft,1627,1630,ated state.\n2.2 Raft\n**Raft
 alternate_gold_surface_occurrence,Raft,Concept,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.2 Raft,1631,1635, state.\n2.2 Raft\n**Raft** is
-numeric_section_identifier,2.3,Identifier,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.3 Replicated Log,1773,1776,ting nodes.\n2.3 Replicated 
+numeric_section_identifier,2.3,Identifier,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.3 Replicated Log,1773,1776,ting nodes.\n2.3 Replicated
 alternate_gold_surface_occurrence,Replicated Log,Concept,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.3 Replicated Log,1777,1791, nodes.\n2.3 Replicated Log\nA **replica
 alternate_gold_surface_occurrence,Raft,Concept,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.3 Replicated Log,1888,1892,"des. In the Raft example, lo"
 numeric_section_identifier,2.4,Identifier,Distributed Systems: A Short Technical Primer > Chapter 2: Coordination and Reliability > 2.4 Fault Tolerance,1996,1999,ed entries.\n2.4 Fault Toler
@@ -47,7 +47,7 @@ subphrase_or_expansion_fragment,Remote Procedure Call,Concept,Distributed System
 subphrase_or_expansion_fragment,Remote Procedure,Concept,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,2400,2416,s |\n| RPC | Remote Procedure Call |\n| Co
 subphrase_or_expansion_fragment,Procedure Call,Concept,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,2407,2423,PC | Remote Procedure Call |\n| Consensus
 alternate_gold_surface_occurrence,Consensus,Concept,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,2426,2435,re Call |\n| Consensus | Agreement
-table_header_or_description_fragment,Agreement,Concept,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,2438,2447,Consensus | Agreement on a value 
+table_header_or_description_fragment,Agreement,Concept,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,2438,2447,Consensus | Agreement on a value
 alternate_gold_surface_occurrence,Raft,Concept,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,2475,2479,ecision |\n| Raft | A consens
 table_header_or_description_fragment,Replicated,Concept,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,2508,2518,gorithm |\n| Replicated log | An or
 subphrase_or_expansion_fragment,Fault,Concept,Distributed Systems: A Short Technical Primer > Appendix A: Compact Reference,2571,2576,entries |\n| Fault tolerance |

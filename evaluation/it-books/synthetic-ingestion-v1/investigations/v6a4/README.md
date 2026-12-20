@@ -1,8 +1,8 @@
 # V6-A run-v6a4 lexical error analysis
 
-**Baseline:** immutable `run-v6a4` (`evaluation/it-books/synthetic-ingestion-v1/results/run-v6a4/`, PR #1136)  
-**Scope:** diagnosis and targeted deterministic defect fixes; **no new V6-A run** and **no change to run-v6a4**  
-**Gold/source:** frozen #936 fixture and gold; no gold tuning, no sealed-set access  
+**Baseline:** immutable `run-v6a4` (`evaluation/it-books/synthetic-ingestion-v1/results/run-v6a4/`, PR #1136)
+**Scope:** diagnosis and targeted deterministic defect fixes; **no new V6-A run** and **no change to run-v6a4**
+**Gold/source:** frozen #936 fixture and gold; no gold tuning, no sealed-set access
 **Status:** Analysis complete; 3 confirmed deterministic defects fixed with regression tests; 4 lexical misses and remaining noise classes require an explicitly approved next configuration before another run.
 
 ## Summary
