@@ -1,0 +1,38 @@
+{
+  "confirmedDefectFixes": [
+    "suppress capitalized candidates contained inside emphasized spans (removes Fault and Remote Procedure/Procedure Call fragments from bold phrases while keeping acronyms/full terms)",
+    "remove adjacent capitalized subphrase expansion (removes Short Technical/Technical Primer and table subphrase fragments)",
+    "require v prefix for decimal identifiers (removes bare numeric section identifiers)"
+  ],
+  "counts": {
+    "exactSpanAndTypeMatches": 7,
+    "extractedCandidates": 62,
+    "goldLexicalMentions": 11,
+    "misses": 4,
+    "typeMismatches": 0,
+    "unmatchedCandidates": 55
+  },
+  "missesBySurface": {
+    "Message passing": "candidate_generation/phrase_boundary: capitalized pattern stops at first token (Message) and does not consume following lowercase token; no lexicon signal",
+    "fault tolerance": "candidate_generation/occurrence_match: emphasized first occurrence emitted as Fault tolerance at 2018, but selected gold plain lowercase occurrence at 2173 is not propagated; no case-insensitive term lexicon/matching",
+    "leader election": "candidate_generation: lowercase multiword noun phrase has no emphasis/capitalized/lexicon signal",
+    "log replication": "candidate_generation: lowercase multiword noun phrase has no emphasis/capitalized/lexicon signal"
+  },
+  "remainingLimitations": [
+    "plain lowercase multiword phrases require a lexicon/structural context or approved semantic extractor",
+    "plain canonical heading/title lines are not masked by Markdown-only masking; structural/line-aware context needed",
+    "Markdown table cells/descriptions are still scanned as prose; structural table policy needed",
+    "selected-occurrence gold means alternate occurrences of gold terms remain unmatched; exhaustive inventory or separate accounting required"
+  ],
+  "result": "V6-A FAILED",
+  "runId": "synthetic-ingestion-v1-run6a4",
+  "unmatchedCategories": {
+    "alternate_gold_surface_occurrence": 16,
+    "missed_gold_partial_candidate": 1,
+    "numeric_section_identifier": 8,
+    "structural_heading_or_title_fragment": 12,
+    "subphrase_or_expansion_fragment": 10,
+    "table_header_or_description_fragment": 7,
+    "unsupported_generic_concept": 1
+  }
+}

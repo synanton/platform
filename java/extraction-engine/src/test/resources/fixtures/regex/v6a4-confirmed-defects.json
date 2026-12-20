@@ -1,0 +1,20 @@
+[
+  {
+    "name": "emphasis-subphrase-suppression",
+    "text": "A **Remote Procedure Call (RPC)** is a mechanism. **Fault tolerance** is useful.",
+    "forbidden": ["Remote Procedure", "Procedure Call", "Fault"],
+    "expected": [{"surface": "RPC", "type": "Concept"}, {"surface": "Fault tolerance", "type": "Concept"}]
+  },
+  {
+    "name": "bare-section-number-suppression",
+    "text": "1.1 Distributed Systems\n1.2 Definition: Node",
+    "forbidden": ["1.1", "1.2"],
+    "expected": []
+  },
+  {
+    "name": "metadata-comment-heading-mask",
+    "text": "# Title\n**Author:** Alice\n<!-- SPDX-License-Identifier: CC0-1.0 -->\n## Chapter 1: Intro\nA **distributed system** is a collection. It is useful.\n**Raft** is a consensus algorithm.",
+    "forbidden": ["Author", "SPDX-License-Identifier", "Chapter", "Intro", "It"],
+    "expected": [{"surface": "distributed system", "type": "Concept"}, {"surface": "Raft", "type": "Algorithm"}]
+  }
+]
