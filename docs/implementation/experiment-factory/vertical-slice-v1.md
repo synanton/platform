@@ -1,8 +1,8 @@
 # Experiment Factory vertical slice v1 — #936 reference implementation
 
-**Issue:** #1133  
-**Grounding:** #1132 architecture-to-implementation gap assessment; #936 Synthetic Ingestion Benchmark v1  
-**Status:** Implemented and tested reference slice; #1131 remains an unapproved proposal. This is wired-path proof, not a claim that the full #936 semantic pipeline is complete.  
+**Issue:** #1133
+**Grounding:** #1132 architecture-to-implementation gap assessment; #936 Synthetic Ingestion Benchmark v1
+**Status:** Implemented and tested reference slice; #1131 remains an unapproved proposal. This is wired-path proof, not a claim that the full #936 semantic pipeline is complete.
 **Date:** 2026-12-20
 
 ## What this slice proves
