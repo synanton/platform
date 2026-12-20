@@ -100,6 +100,16 @@ public class JdbcOntologyBindingRepository implements OntologyBindingRepository 
     }
 
     @Override
+    public List<OntologyBinding> findBindingsByScope(
+            String tenantId, OntologyBindingScopeType scopeType, String scopeKey) {
+        return jdbcTemplate.query(
+                "SELECT * FROM syntology.ontology_bindings "
+                        + "WHERE tenant_id = ? AND scope_type = ? AND scope_key = ? "
+                        + "ORDER BY binding_id",
+                BINDING_MAPPER, tenantId, scopeType.name(), scopeKey);
+    }
+
+    @Override
     public Optional<OntologyBinding> findBindingByScopeForUpdate(
             String tenantId, OntologyBindingScopeType scopeType, String scopeKey) {
         return jdbcTemplate.query(
