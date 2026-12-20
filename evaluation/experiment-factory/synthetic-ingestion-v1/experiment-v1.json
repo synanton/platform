@@ -1,0 +1,126 @@
+{
+  "schema_version": "experiment-factory-v1",
+  "experiment_id": "synthetic-ingestion-v1",
+  "revision": 1,
+  "question": "Can the existing Synflux local-real-demo path execute, observe, evaluate, substitute and recover the #936 synthetic fixture without changing frozen benchmark inputs or adding a second runner?",
+  "fixture": {
+    "fixture_version": "synthetic-ingestion-v1",
+    "source_path": "evaluation/it-books/synthetic-ingestion-v1/source/distributed-systems-primer.md",
+    "source_sha256": "db4f2e992df82deb62578b0245eed4e99c04cb6bc16c88674820fbcb73add063",
+    "gold_path": "evaluation/it-books/synthetic-ingestion-v1/gold/manifest.json",
+    "gold_sha256": "f12619bd00056e7e996c776f288c2c814840dae31549936e9cbb61b41f04411b"
+  },
+  "ontology": {
+    "ontology_id": "it-books",
+    "release_id": "47fe38f8-9f72-481b-826a-6c5b12a6027a",
+    "release_digest": "3a4a5edf876792ac92fa63494bd7181e4d8eb3826fb70e6fe4112d796be3831c"
+  },
+  "evaluation": {
+    "plan_id": "synthetic-ingestion-v1-factory-wired-stages",
+    "evaluator_version": "experiment-factory-v1-structural-chunk-gold-adapter",
+    "metric_definition_version": "#936-gold-v1"
+  },
+  "run_policy": {
+    "extraction_provider": "regex",
+    "graph_enabled": false,
+    "capture_enabled": false,
+    "hosted_calls_allowed": false,
+    "training_allowed": false,
+    "sealed_test_allowed": false
+  },
+  "pipeline": {
+    "pipeline_id": "synflux-ingestion-wired-path",
+    "revision": 1,
+    "stages": ["acquire", "extract", "chunk", "persist"]
+  },
+  "components": [
+    {
+      "stage_id": "acquire",
+      "component_id": "synflux-acquire",
+      "version": "1",
+      "contract_version": "PipelineStage<ContentRef,AcquiredDocument>/v1",
+      "implementation": "org.synanton.synflux.pipeline.stage.AcquireStage"
+    },
+    {
+      "stage_id": "extract",
+      "component_id": "synflux-extraction",
+      "version": "1",
+      "contract_version": "PipelineStage<AcquiredDocument,ParsedDocument>/v1",
+      "implementation": "org.synanton.synflux.pipeline.stage.ExtractionStage"
+    },
+    {
+      "stage_id": "chunk",
+      "component_id": "synflux-semantic-chunk-benchmark",
+      "version": "1",
+      "contract_version": "PipelineStage<ParsedDocument,ChunkedDocument>/v1",
+      "implementation": "org.synanton.synflux.pipeline.stage.SemanticChunkStage"
+    },
+    {
+      "stage_id": "persist",
+      "component_id": "synflux-persist",
+      "version": "1",
+      "contract_version": "PipelineStage<ChunkedDocument,ChunkedDocument>/v1",
+      "implementation": "org.synanton.synflux.pipeline.stage.PersistStage"
+    }
+  ],
+  "variants": [
+    {
+      "variant_id": "reference-semantic-benchmark",
+      "overrides": []
+    },
+    {
+      "variant_id": "substitute-sentence-chunk",
+      "overrides": [
+        {
+          "stage_id": "chunk",
+          "component_id": "synflux-sentence-chunk",
+          "version": "1",
+          "contract_version": "PipelineStage<ParsedDocument,ChunkedDocument>/v1",
+          "implementation": "org.synanton.synflux.pipeline.stage.SentenceChunkStage"
+        }
+      ]
+    }
+  ],
+  "deferred_stages": [
+    {
+      "stage_id": "mention-extraction",
+      "reason": "regex mention extraction consumer is not wired into the existing local-real-demo ingestion workflow in this slice",
+      "owner_issue": "#992"
+    },
+    {
+      "stage_id": "mention-typing",
+      "reason": "downstream of mention extraction; remains NOT_RUN",
+      "owner_issue": "#992"
+    },
+    {
+      "stage_id": "canonical-resolution",
+      "reason": "resolution consumer is disabled in the #936 baseline path",
+      "owner_issue": "#634"
+    },
+    {
+      "stage_id": "relation-extraction",
+      "reason": "relation candidates are NOT_EVALUATED in the existing #936 V6-A baseline",
+      "owner_issue": "#992"
+    },
+    {
+      "stage_id": "ontology-validation",
+      "reason": "ontology admission is not wired in the existing local-real-demo slice",
+      "owner_issue": "#634"
+    },
+    {
+      "stage_id": "evidence-binding",
+      "reason": "evidence binding is not wired in the existing local-real-demo slice",
+      "owner_issue": "#634"
+    },
+    {
+      "stage_id": "graph-projection",
+      "reason": "graph writes are disabled in the isolated #936 protocol and no projection was run",
+      "owner_issue": "#892"
+    },
+    {
+      "stage_id": "retrieval",
+      "reason": "retrieval eval is NOT_RUN/CONDITIONAL in the existing #936 baseline",
+      "owner_issue": "#892"
+    }
+  ]
+}
