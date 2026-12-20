@@ -15,7 +15,7 @@ The platform is developed through versioned designs, incremental implementations
 
 **Platform is Synanton's main product and integration boundary.** Ontony and GraphLab are independent research projects; neither is currently a production runtime dependency. Books records the engineering knowledge but does not define implementation status.
 
-The current strategic direction is to make Synanton a **factory for making factories**: define, compose, execute, compare and reproduce end-to-end experiments from replaceable components. The first proof should be a reproducible, secure knowledge-processing vertical slice using the controlled IT Books synthetic benchmark. The Experiment Factory is a proposed integration direction, not an implemented product capability. See the [Experiment Factory architecture proposal](docs/architecture/experiment-factory-architecture.md). The reference pipeline is:
+The current strategic direction is to make Synanton a **factory for making factories**: define, compose, execute, compare and reproduce end-to-end experiments from replaceable components. A bounded reference slice is implemented and tested for the wired `acquire -> extract -> chunk -> persist` path on the controlled IT Books synthetic benchmark (#1134; see the [vertical-slice report](docs/implementation/experiment-factory/vertical-slice-v1.md)); the broader [Experiment Factory architecture](docs/architecture/experiment-factory-architecture.md) remains a proposal, not an approved general platform contract. The reference pipeline is:
 
 1. Register and version a source with stable identity.
 2. Extract structured content and validate canonical evidence coordinates.
@@ -99,7 +99,7 @@ The Factory defines and evaluates experiments; it does not replace the existing 
 
 The first reference workload is [#936 — Synthetic Ingestion Benchmark v1](https://github.com/synanton/platform/issues/936). Its pipeline should exercise source registration, structural extraction/evidence validation, semantic extraction, resolution, deterministic admission, graph construction, projections/retrieval and end-to-end evaluation. The initial proof is component substitution with unchanged downstream contracts—not a new workflow engine or a model-quality competition.
 
-**Status:** architecture proposal only. The component inventory, minimum integration seam and actual implementation status must be established before freezing v0 contracts or creating overlapping implementation tickets.
+**Status:** architecture proposal with one tested reference slice. The bounded #936 wired-path proof (definition pins, stage artifacts/manifest, structural/chunk evaluation, chunker substitution and recovery) is implemented in #1134 (`docs/implementation/experiment-factory/vertical-slice-v1.md`); full semantic stages and general Factory contracts remain unimplemented/proposed. See #1132 for the gap assessment and #1133 for the vertical slice.
 
 ## Ontology research status
 

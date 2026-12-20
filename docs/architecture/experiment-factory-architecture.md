@@ -1,7 +1,7 @@
 # Synanton Experiment Factory — Architecture Proposal
 
 > **Document type:** Cross-plane architecture proposal
-> **Status:** Proposed direction for review; not an approved platform contract and not an implementation claim
+> **Status:** Proposed direction for review; not an approved general platform contract. One bounded wired-path reference slice is implemented and tested (#1134): see [vertical slice v1](../implementation/experiment-factory/vertical-slice-v1.md). Full semantic pipeline stages and general Factory contracts remain deferred.
 > **Scope:** Experiment definitions, pipeline composition, execution integration, evidence, evaluation and reproducibility
 > **Related architecture:** [Platform Architecture 1.0](./synanton-platform-architecture-1.0.md), [Design 1.25](./synanton-design-1.25.md), [Design 1.27](./synanton-design-1.27.md), [Design 1.30](./synanton-design-1.30.md)
 > **Reference workload:** [#936 — Synthetic Ingestion Benchmark v1](https://github.com/synanton/platform/issues/936)
