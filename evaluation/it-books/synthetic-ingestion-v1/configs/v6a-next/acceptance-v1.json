@@ -1,0 +1,62 @@
+{
+  "authority": "evaluation/it-books/synthetic-ingestion-v1/investigations/v6a4/README.md",
+  "lexical": {
+    "alternate_gold_surface_occurrences": "reported separately with spans; not counted as semantic false positives unless exhaustive inventory is adjudicated",
+    "boundary_crossing_candidates": 0,
+    "exact_span_matches": {
+      "required": "11/11"
+    },
+    "exact_span_type_mismatches": 0,
+    "exact_span_type_recall": {
+      "denominator": 11,
+      "numerator": 11,
+      "required": "1.0"
+    },
+    "non_gold_unsupported_candidates": 0,
+    "numeric_section_identifiers": 0,
+    "protocol": "SELECTED_OCCURRENCE and separate alternate-occurrence accounting",
+    "structural_heading_or_title_fragments": 0,
+    "subphrase_or_expansion_fragments": 0,
+    "table_header_or_description_fragments": 0
+  },
+  "metadata": {
+    "author_value_matches_gold": true,
+    "metadata_label_leakage": "0",
+    "required": "PASS"
+  },
+  "negative_assertions": {
+    "author_and_spdx_label_mentions": "0",
+    "required": "PASS"
+  },
+  "provenance": {
+    "raw_legacy_fields": "preserved",
+    "regex_prompt_schema_fields": "NOT_APPLICABLE",
+    "required": "PASS"
+  },
+  "reproducibility": {
+    "fresh_immutable_run_id": true,
+    "gold_source_ontology_unchanged": true,
+    "historical_run_v6a3_unchanged": true,
+    "historical_run_v6a4_unchanged": true,
+    "independent_evaluator_agreement": true,
+    "sha256sums_verified": true
+  },
+  "schema_version": "v6a-next-acceptance-v1",
+  "scope": {
+    "canonical_resolution": "NOT_RUN",
+    "capture_enabled": false,
+    "evidence_binding": "NOT_RUN",
+    "graph_projection": "NOT_RUN",
+    "model_execution_authorized": false,
+    "ontology_validation": "NOT_RUN",
+    "relation_candidates": "NOT_EVALUATED",
+    "retrieval": "NOT_RUN",
+    "v6b_authorized": false
+  },
+  "status": "PREPARED_NOT_AUTHORIZED",
+  "structural": {
+    "gold_section_paths": "14/14",
+    "offset_and_conditional_table_checks": "PASS",
+    "required": "PASS"
+  }
+}
