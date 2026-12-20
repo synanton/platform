@@ -1,8 +1,8 @@
 # V6-A next-run configuration (prepared, not authorized)
 
-**Status:** Prepared for owner review; **no new V6-A run has been executed**.  
-**Issue:** #992  
-**Extractor commit frozen:** `6013cfd5670518b7156df28a249eca40be85e68f`  
+**Status:** Prepared for owner review; **no new V6-A run has been executed**.
+**Issue:** #992
+**Extractor commit frozen:** `6013cfd5670518b7156df28a249eca40be85e68f`
 **Configuration artifacts:**
 - `evaluation/it-books/synthetic-ingestion-v1/configs/v6a-next/run-config-v1.json`
 - `evaluation/it-books/synthetic-ingestion-v1/configs/v6a-next/extraction-profile-v1.json`
