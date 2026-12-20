@@ -7,6 +7,12 @@
 - **Concrete acceptance target:** [#936 — Synthetic Ingestion Benchmark v1](https://github.com/synanton/platform/issues/936)
 - **Related trackers:** [#859](https://github.com/synanton/platform/issues/859), [#394](https://github.com/synanton/platform/issues/394), [#634](https://github.com/synanton/platform/issues/634), [#892](https://github.com/synanton/platform/issues/892)
 
+> **Historical baseline update (2026-12-20):** This assessment remains the inventory and plan baseline. Its
+> bounded #936 wired-path implementation was delivered and tested in #1134 (`cf478cf2`); see
+> [vertical-slice-v1.md](./vertical-slice-v1.md) and issue #1133. The deferred semantic stages and general Factory
+> contracts listed here are still not implemented; this note does not convert the architecture proposal into an
+> approved platform contract or claim full end-to-end semantic quality.
+
 This is a grounded inventory and small plan for the first Factory-compatible execution, not another architecture
 document. It treats [#1131](https://github.com/synanton/platform/pull/1131) as a proposal and makes no claim that
 Experiment Factory, component contracts, or an experiment service are implemented.

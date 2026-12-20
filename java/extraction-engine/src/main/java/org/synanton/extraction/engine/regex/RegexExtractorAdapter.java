@@ -19,10 +19,11 @@ import org.synanton.extraction.engine.TextSegment;
 
 /**
  * Phase A baseline adapter: deterministic, auditable regex extraction. It is
- * deliberately generic (identifiers, metrics, quoted phrases, capitalized
- * terms) and emits candidate mentions/relations only. Resolution and validation
- * are downstream. Expected to beat the previous 0.000 keyword-only baseline, not
- * to rival the LLM adapter.
+ * deliberately generic (identifiers, metrics, quoted phrases, emphasized terms,
+ * capitalized terms) and emits candidate mentions/relations only. Resolution
+ * and validation are downstream. It is a deterministic control, not a semantic
+ * parser: metadata/comments/headings are masked before lexical collection and
+ * structural or metadata producers remain separate.
  */
 public final class RegexExtractorAdapter implements ExtractionEngineAdapter {
 
@@ -30,11 +31,20 @@ public final class RegexExtractorAdapter implements ExtractionEngineAdapter {
             "\\b(?:ERR_[A-Z0-9_]+|[A-Z]{2,}[-_]\\d+[A-Za-z0-9-]*|v?\\d+\\.\\d+(?:\\.\\d+)?"
                     + "|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})\\b");
     private static final Pattern METRIC = Pattern.compile("\\b\\d+(?:\\.\\d+)?\\s?%");
-    private static final Pattern QUOTED = Pattern.compile("\"([^\"]{3,80})\"");
+    private static final Pattern QUOTED = Pattern.compile("\"([^\"\\n]{3,80})\"");
+    private static final Pattern EMPHASIS = Pattern.compile(
+            "\\*\\*([^*\\n]{2,80})\\*\\*|__([^_\\n]{2,80})__");
+    private static final Pattern PAREN_ACRONYM = Pattern.compile("\\(([A-Z][A-Z0-9-]{1,15})\\)");
     private static final Pattern CAPITALIZED = Pattern.compile(
-            "\\b[A-Z][A-Za-z0-9]*(?:[-'][A-Za-z0-9]+)*(?:\\s+[A-Z][A-Za-z0-9]*(?:[-'][A-Za-z0-9]+)*)*\\b");
+            "\\b[A-Z][A-Za-z0-9]*(?:[-'][A-Za-z0-9]+)*(?:[ \\t]+[A-Z][A-Za-z0-9]*(?:[-'][A-Za-z0-9]+)*)*\\b");
+    private static final Pattern ALGORITHM_DEFINITION = Pattern.compile(
+            "(?is)^\\s*(?:\\*\\*|__)?\\s+is\\s+(?:a|an)\\s+[^.!?]{0,40}\\balgorithm\\b");
     private static final Pattern TOKEN = Pattern.compile("\\S+");
     private static final Pattern SENTENCE = Pattern.compile("(?<=[.!?])\\s+");
+    private static final Pattern COMMENT = Pattern.compile("(?s)<!--.*?-->");
+    private static final Pattern MARKDOWN_HEADING = Pattern.compile("(?m)^[ \\t]*#{1,6}[ \\t]+.*$");
+    private static final Pattern MARKDOWN_METADATA = Pattern.compile(
+            "(?m)^[ \\t]*\\*\\*[^*\\n]+:\\*\\*.*$");
     private static final Pattern CUE = Pattern.compile(
             "(?i)\\b(requires|uses|has|includes|contains|is|are|performs|logs|verifies|replaces|records|"
                     + "signs|combines|implements|obeys|measures|computes|visits|seeks|matches|applied to|"
@@ -54,13 +64,15 @@ public final class RegexExtractorAdapter implements ExtractionEngineAdapter {
     @Override
     public ExtractionResult extract(TextSegment segment, ExtractionContext context) {
         String text = segment.text() == null ? "" : segment.text();
+        String lexicalText = maskNonContent(text);
         int base = segment.charOffsetStart();
 
         Map<String, Candidate> unique = new LinkedHashMap<>();
-        collect(IDENTIFIER, "Identifier", text, unique);
-        collect(METRIC, "Metric", text, unique);
-        collectQuoted(text, unique);
-        collectCapitalized(text, unique);
+        collect(IDENTIFIER, "Identifier", lexicalText, unique);
+        collect(METRIC, "Metric", lexicalText, unique);
+        collectQuoted(lexicalText, unique);
+        collectEmphasis(lexicalText, unique);
+        collectCapitalized(lexicalText, unique);
 
         List<PreEntity> entities = new ArrayList<>();
         Map<String, PreEntity> bySpan = new LinkedHashMap<>();
@@ -87,6 +99,25 @@ public final class RegexExtractorAdapter implements ExtractionEngineAdapter {
         return new ExtractionResult(entities, relations);
     }
 
+    private static String maskNonContent(String text) {
+        char[] masked = text.toCharArray();
+        mask(masked, text, COMMENT);
+        mask(masked, text, MARKDOWN_HEADING);
+        mask(masked, text, MARKDOWN_METADATA);
+        return new String(masked);
+    }
+
+    private static void mask(char[] masked, String text, Pattern pattern) {
+        Matcher matcher = pattern.matcher(text);
+        while (matcher.find()) {
+            for (int i = matcher.start(); i < matcher.end(); i++) {
+                if (masked[i] != '\n' && masked[i] != '\r') {
+                    masked[i] = ' ';
+                }
+            }
+        }
+    }
+
     private static void collect(Pattern pattern, String type, String text, Map<String, Candidate> unique) {
         Matcher matcher = pattern.matcher(text);
         while (matcher.find()) {
@@ -98,6 +129,33 @@ public final class RegexExtractorAdapter implements ExtractionEngineAdapter {
         Matcher matcher = QUOTED.matcher(text);
         while (matcher.find()) {
             add(unique, matcher.start(1), matcher.end(1), "Concept");
+        }
+    }
+
+    private static void collectEmphasis(String text, Map<String, Candidate> unique) {
+        Matcher matcher = EMPHASIS.matcher(text);
+        while (matcher.find()) {
+            int group = matcher.group(1) != null ? 1 : 2;
+            String raw = matcher.group(group);
+            int leading = raw.indexOf(raw.trim());
+            int start = matcher.start(group) + Math.max(0, leading);
+            String content = raw.trim();
+            int end = start + content.length();
+            if (content.length() < 2) {
+                continue;
+            }
+            Matcher acronym = PAREN_ACRONYM.matcher(content);
+            boolean parentheticalAcronym = false;
+            while (acronym.find()) {
+                int acronymStart = start + acronym.start(1);
+                int acronymEnd = start + acronym.end(1);
+                add(unique, acronymStart, acronymEnd,
+                        typeFor(acronym.group(1), text, acronymEnd));
+                parentheticalAcronym = true;
+            }
+            if (!parentheticalAcronym && content.matches("[A-Za-z][A-Za-z0-9 _-]{1,60}")) {
+                add(unique, start, end, typeFor(content, text, end));
+            }
         }
     }
 
@@ -116,26 +174,46 @@ public final class RegexExtractorAdapter implements ExtractionEngineAdapter {
             if (tokens.isEmpty()) {
                 continue;
             }
-            add(unique, tokens.getFirst()[0], tokens.getLast()[1], "Concept");
+            if (!isStopword(tokenText.getFirst()) && !isStopword(tokenText.getLast())) {
+                add(unique, tokens.getFirst()[0], tokens.getLast()[1], "Concept");
+            }
             for (int i = 0; i + 1 < tokens.size(); i++) {
-                add(unique, tokens.get(i)[0], tokens.get(i + 1)[1], "Concept");
+                if (!isStopword(tokenText.get(i)) && !isStopword(tokenText.get(i + 1))) {
+                    add(unique, tokens.get(i)[0], tokens.get(i + 1)[1], "Concept");
+                }
             }
             for (int i = 0; i < tokens.size(); i++) {
                 String token = tokenText.get(i);
-                if (token.indexOf('-') >= 0 && token.length() > 2) {
+                boolean stopword = isStopword(token);
+                if (token.indexOf('-') >= 0 && token.length() > 2 && !stopword) {
                     add(unique, tokens.get(i)[0], tokens.get(i)[1], "Concept");
-                } else if (tokens.size() == 1 && !STOPWORDS.contains(token) && token.length() >= 3) {
+                } else if (tokens.size() == 1 && !stopword && token.length() >= 3) {
                     add(unique, tokens.get(i)[0], tokens.get(i)[1], "Concept");
                 }
             }
         }
     }
 
+    private static boolean isStopword(String token) {
+        return STOPWORDS.contains(token)
+                || STOPWORDS.contains(token.length() > 1
+                ? Character.toUpperCase(token.charAt(0)) + token.substring(1) : token);
+    }
+
+    private static String typeFor(String surface, String text, int end) {
+        String tail = text.substring(Math.min(end, text.length()),
+                Math.min(text.length(), end + 100));
+        if (ALGORITHM_DEFINITION.matcher(tail).find()) {
+            return "Algorithm";
+        }
+        return "Concept";
+    }
+
     private static void add(Map<String, Candidate> unique, int start, int end, String type) {
         if (end - start < 2) {
             return;
         }
-        unique.putIfAbsent(start + ":" + end + ":" + type, new Candidate(start, end, type));
+        unique.putIfAbsent(start + ":" + end, new Candidate(start, end, type));
     }
 
     private static List<RelationCandidate> relations(
