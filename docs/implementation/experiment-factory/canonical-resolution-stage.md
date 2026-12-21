@@ -27,6 +27,10 @@ candidate's explicit resolution outcome in the Factory manifest.
 - The stage writes immutable input and output payloads through the existing `ContentStore` adapter
   (`StageArtifactRecorder`), records a `StageObservation` (`SUCCEEDED` only when all candidates resolved, otherwise
   `PARTIAL`), and records `CanonicalResolutionObservation` in `ExperimentRunManifest.Observed`.
+- Input artifact storage is inside the guarded execution path: a serialization/store failure records a `FAILED`
+  observation with no input or output artifact and no canonical-resolution manifest evidence.
+- A failed retry clears prior successful `canonicalResolution` manifest evidence so stale success cannot look like
+  the final result; a successful retry replaces it.
 - The definition now declares `canonical-resolution` after `persist`; `ontology-validation` and `evidence-binding`
   remain deferred (`SKIPPED`/`NOT_RUN`).
 
@@ -39,7 +43,8 @@ The stage fails closed before resolution on:
 - binding ontology ID, release ID, or release digest mismatch against the pinned experiment ontology;
 - catalog version or digest mismatch against the pin, or catalog pin mismatch against the binding;
 - missing catalog/catalog pin;
-- corrupt candidate input: null list/candidate, blank `mentionId` or `surfaceForm`, duplicate `mentionId`.
+- corrupt candidate input: null list/candidate, blank `mentionId`, `surfaceForm`, or `proposedType` (typed
+  candidates require an explicit type; null/blank types cannot bypass type compatibility), duplicate `mentionId`.
 
 No fallback to another ontology release, catalog, or resolver is performed.
 
@@ -58,7 +63,9 @@ No fallback to another ontology release, catalog, or resolver is performed.
 
 - `CanonicalResolutionStageTest` covers exact canonical match, alias resolution, unresolved, ambiguous,
   type-mismatch rejection, wrong tenant, wrong ontology release, digest mismatch, revoked/invalid binding, catalog
-  pin mismatch, corrupt candidates, retry artifact stability, and manifest binding/outcome evidence.
+  pin mismatch, corrupt candidates including null/blank types, input artifact store failure, failed-retry evidence
+  clearing, retry artifact stability, manifest binding/outcome evidence, and compatibility for definitions without
+  the stage.
 - `SyntologyBindingSynfluxIntegrationTest` consumes the real Syntology-resolved workspace binding and records both
   `ontologyBinding` and `canonicalResolution` evidence in the same Factory manifest; revoked bindings fail before
   canonical resolution.

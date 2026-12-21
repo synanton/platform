@@ -54,6 +54,10 @@ public final class ExperimentRunRecorder {
         this.canonicalResolution = Objects.requireNonNull(observation);
     }
 
+    public void clearCanonicalResolution() {
+        this.canonicalResolution = null;
+    }
+
     public void recordDeferredStages() {
         if (deferredRecorded) {
             return;

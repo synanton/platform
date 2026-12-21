@@ -65,8 +65,9 @@ public final class CanonicalResolutionStage
     @Override
     public CanonicalResolutionReport apply(CanonicalResolutionInput input, StageContext context) {
         Instant started = clock.instant();
-        ArtifactReference inputArtifact = artifacts.store("application/json", ExperimentJson.bytes(input));
+        ArtifactReference inputArtifact = null;
         try {
+            inputArtifact = artifacts.store("application/json", ExperimentJson.bytes(input));
             validateInput(input, context);
             CanonicalCatalog catalog = input.catalog();
             DeterministicEntityResolver resolver = new DeterministicEntityResolver(catalog);
@@ -123,6 +124,7 @@ public final class CanonicalResolutionStage
                     CanonicalResolutionObservation.from(stageId, report, output));
             return report;
         } catch (RuntimeException failure) {
+            recorder.clearCanonicalResolution();
             recorder.record(new StageObservation(
                     stageId, pin.componentId(), pin.version(), pin.contractVersion(), 1,
                     ExperimentOutcome.FAILED, inputArtifact, null, "", "", "", "",
@@ -236,6 +238,9 @@ public final class CanonicalResolutionStage
             }
             if (blank(candidate.surfaceForm())) {
                 throw invalid("Candidate input has a blank surfaceForm");
+            }
+            if (blank(candidate.proposedType())) {
+                throw invalid("Candidate input has a blank proposedType");
             }
             if (!mentionIds.add(candidate.mentionId())) {
                 throw invalid("Candidate input has duplicate mentionId: " + candidate.mentionId());

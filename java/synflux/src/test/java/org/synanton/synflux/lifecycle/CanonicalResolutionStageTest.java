@@ -4,6 +4,9 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.synanton.contentcache.ContentMetadata;
+import org.synanton.contentcache.ContentStore;
+import org.synanton.contentcache.ContentStoreException;
 import org.synanton.contentcache.FileSystemContentStore;
 import org.synanton.synflux.experiment.ArtifactReference;
 import org.synanton.synflux.experiment.CanonicalCatalogPin;
@@ -40,6 +43,10 @@ import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 class CanonicalResolutionStageTest {
 
@@ -278,6 +285,12 @@ class CanonicalResolutionStageTest {
                         List.of(new TypedMentionCandidate("m1", "   ", "Book"))),
                 TENANT, "blank surfaceForm");
         assertFailure(loaded, catalog, input(loaded, TENANT, valid, catalog,
+                        List.of(new TypedMentionCandidate("m1", "Think Python", null))),
+                TENANT, "blank proposedType");
+        assertFailure(loaded, catalog, input(loaded, TENANT, valid, catalog,
+                        List.of(new TypedMentionCandidate("m1", "Think Python", "   "))),
+                TENANT, "blank proposedType");
+        assertFailure(loaded, catalog, input(loaded, TENANT, valid, catalog,
                         List.of(candidate("m1"), candidate("m1"))),
                 TENANT, "duplicate mentionId");
         assertFailure(loaded, catalog, new CanonicalResolutionInput(TENANT, valid, catalog,
@@ -363,6 +376,69 @@ class CanonicalResolutionStageTest {
                 .filteredOn(stage -> "ontology-validation".equals(stage.stageId())
                         || "evidence-binding".equals(stage.stageId()))
                 .allSatisfy(stage -> assertThat(stage.outcome()).isEqualTo(ExperimentOutcome.SKIPPED));
+    }
+
+    @Test
+    void inputArtifactStorageFailureRecordsFailedObservationWithoutOutput() throws Exception {
+        Loaded loaded = loadDefinition();
+        CanonicalCatalog catalog = catalog();
+        ContentStore store = mock(ContentStore.class);
+        when(store.put(anyString(), any(byte[].class), any(ContentMetadata.class)))
+                .thenThrow(new ContentStoreException("simulated put failure"));
+        StageArtifactRecorder artifacts = new StageArtifactRecorder(store, TENANT, "experiment:test");
+        ExperimentRunRecorder recorder = new ExperimentRunRecorder(
+                loaded.loaded(), VARIANT, "canonical-resolution-store-failure",
+                "test:authorization:canonical-resolution", CLOCK);
+        CanonicalResolutionStage stage = new CanonicalResolutionStage(
+                STAGE_ID, loaded.loaded().pinsForVariant(VARIANT).get(STAGE_ID),
+                loaded.definition().ontology(), artifacts, recorder, CLOCK);
+        CanonicalResolutionInput input = input(loaded, TENANT, validBinding(loaded, TENANT), catalog,
+                List.of(candidate("m1")));
+
+        assertThatThrownBy(() -> stage.apply(input, new StageContext(TENANT, "job-store-failure", null)))
+                .isInstanceOf(ContentStoreException.class)
+                .hasMessageContaining("simulated put failure");
+
+        ExperimentRunManifest manifest = manifest(recorder, List.of());
+        assertThat(manifest.observed().overallOutcome()).isEqualTo(ExperimentOutcome.FAILED);
+        assertThat(manifest.observed().canonicalResolution()).isNull();
+        StageObservation failed = manifest.observed().stages().stream()
+                .filter(observation -> STAGE_ID.equals(observation.stageId()))
+                .findFirst().orElseThrow();
+        assertThat(failed.outcome()).isEqualTo(ExperimentOutcome.FAILED);
+        assertThat(failed.inputArtifact()).isNull();
+        assertThat(failed.outputArtifact()).isNull();
+        assertThat(failed.diagnostic()).contains("simulated put failure");
+    }
+
+    @Test
+    void failedRetryClearsPreviousSuccessfulCanonicalResolutionManifestEvidence() throws Exception {
+        Loaded loaded = loadDefinition();
+        CanonicalCatalog catalog = catalog();
+        Fixture fixture = fixture(loaded, "canonical-resolution-retry-failure",
+                tempDir.resolve("retry-failure-store"));
+        CanonicalResolutionInput validInput = input(loaded, TENANT, validBinding(loaded, TENANT),
+                catalog, List.of(candidate("m1")));
+
+        fixture.stage().apply(validInput, new StageContext(TENANT, "job-success", null));
+        assertThat(manifest(fixture.recorder(), List.of("processing-run-original"))
+                .observed().canonicalResolution()).isNotNull();
+
+        CanonicalResolutionInput invalidInput = input(loaded, TENANT, validBinding(loaded, TENANT),
+                catalog, List.of(new TypedMentionCandidate("m1", "Think Python", null)));
+        assertThatThrownBy(() -> fixture.stage().apply(invalidInput,
+                new StageContext(TENANT, "job-failed-retry", null)))
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("blank proposedType");
+
+        ExperimentRunManifest manifest = manifest(fixture.recorder(), List.of("processing-run-original"));
+        assertThat(manifest.observed().overallOutcome()).isEqualTo(ExperimentOutcome.FAILED);
+        assertThat(manifest.observed().canonicalResolution()).isNull();
+        assertThat(manifest.observed().processingRunIds()).containsExactly("processing-run-original");
+        assertThat(manifest.observed().stages())
+                .filteredOn(observation -> STAGE_ID.equals(observation.stageId()))
+                .extracting(StageObservation::outcome)
+                .containsExactly(ExperimentOutcome.SUCCEEDED, ExperimentOutcome.FAILED);
     }
 
     private void assertFailure(
