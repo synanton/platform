@@ -31,8 +31,9 @@ candidate's explicit resolution outcome in the Factory manifest.
   observation with no input or output artifact and no canonical-resolution manifest evidence.
 - A failed retry clears prior successful `canonicalResolution` manifest evidence so stale success cannot look like
   the final result; a successful retry replaces it.
-- The definition now declares `canonical-resolution` after `persist`; `ontology-validation` and `evidence-binding`
-  remain deferred (`SKIPPED`/`NOT_RUN`).
+- The definition declares `mention-extraction` after `persist` and `canonical-resolution` after it; the real
+  upstream path passes `TypedMentionCandidate` source evidence and `upstreamMentionExtractionStatus=CONSUMED`.
+  `ontology-validation` and `evidence-binding` remain deferred (`SKIPPED`/`NOT_RUN`).
 
 ## Fail-closed validation
 
@@ -50,10 +51,10 @@ No fallback to another ontology release, catalog, or resolver is performed.
 
 ## Honest boundaries
 
-- Mention extraction, mention typing, and relation extraction remain deferred under #992. This stage is exercised
-  with a small synthetic candidate input and records
-  `SYNTHETIC_CANDIDATE_INPUT: upstream mention extraction/typing remains NOT_RUN (#992)` in stage diagnostics and
-  `upstreamMentionExtractionStatus = NOT_RUN` in the report.
+- Real upstream mention extraction and typing outputs are consumed from persisted `ExtractionResultRow` rows
+  produced by the existing `ExtractionConsumer`/`RegexExtractorAdapter` path; relation extraction remains deferred
+  under #992. Synthetic candidate unit inputs remain supported with `upstreamMentionExtractionStatus = NOT_RUN` and
+  the synthetic diagnostic; real upstream inputs require complete source evidence and record `CONSUMED`.
 - Ontology validation and evidence binding remain `SKIPPED`/`NOT_RUN` under #634.
 - No graph writes, promotion, retrieval, model/hosted inference, GPU execution, or capture.
 - No V6-A execution (including run6a5), and no frozen source, gold, ontology, scoring, or historical benchmark

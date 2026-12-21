@@ -1,7 +1,7 @@
 # A8 v1 — Deterministic entity resolution
 
 **Issue:** #893 Workstream A / A8
-**Status:** Library and tests implemented; wired into the Experiment Factory canonical-resolution stage (synthetic candidates); not yet wired into production ingestion processing
+**Status:** Library and tests implemented; wired into the Experiment Factory canonical-resolution stage from real mention extraction/typing outputs; not yet wired into production ingestion processing
 **Predecessor:** A4 baseline (fixed `8c9c3a2b…`) and A4.1 inspection findings
 
 ## Strategy

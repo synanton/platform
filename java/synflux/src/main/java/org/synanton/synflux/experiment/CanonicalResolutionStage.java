@@ -87,7 +87,10 @@ public final class CanonicalResolutionStage
                         resolution.canonicalId(), resolution.canonicalLabel(),
                         resolution.matchMethod(), resolution.reason(),
                         resolution.strategyVersion(), resolution.catalogVersion(),
-                        resolution.catalogDigest()));
+                        resolution.catalogDigest(), candidate.sourceContentRefId(),
+                        candidate.sourceVersionId(), candidate.chunkOrdinal(),
+                        candidate.charStart(), candidate.charEnd(), candidate.context(),
+                        candidate.extractionGeneration()));
             }
             OntologyRelease binding = input.binding();
             CanonicalCatalogPin catalogPin = input.catalogPin();
@@ -108,10 +111,10 @@ public final class CanonicalResolutionStage
                     catalog.version(),
                     catalogPin.catalogDigest(),
                     DeterministicEntityResolver.STRATEGY_VERSION,
-                    UPSTREAM_MENTION_EXTRACTION_STATUS,
+                    input.upstreamMentionExtractionStatus(),
                     counts,
                     results,
-                    List.of(SYNTHETIC_INPUT_DIAGNOSTIC));
+                    List.of(input.upstreamMentionExtractionDiagnostic()));
             ArtifactReference output = artifacts.store("application/json", ExperimentJson.bytes(report));
             ExperimentOutcome stageOutcome = results.stream()
                     .allMatch(result -> result.outcome() == CanonicalResolutionOutcome.RESOLVED)
@@ -119,7 +122,8 @@ public final class CanonicalResolutionStage
             recorder.record(new StageObservation(
                     stageId, pin.componentId(), pin.version(), pin.contractVersion(), 1,
                     stageOutcome, inputArtifact, output, "", "", "", "",
-                    started.toString(), clock.instant().toString(), SYNTHETIC_INPUT_DIAGNOSTIC));
+                    started.toString(), clock.instant().toString(),
+                    input.upstreamMentionExtractionDiagnostic()));
             recorder.recordCanonicalResolution(
                     CanonicalResolutionObservation.from(stageId, report, output));
             return report;
@@ -145,7 +149,16 @@ public final class CanonicalResolutionStage
         }
         validateBinding(input.binding(), contextTenant);
         validateCatalogPin(input.catalog(), input.catalogPin(), input.binding());
-        validateCandidates(input.candidates());
+        if (blank(input.upstreamMentionExtractionStatus())
+                || !Set.of(UPSTREAM_MENTION_EXTRACTION_STATUS,
+                MentionExtractionStage.UPSTREAM_MENTION_EXTRACTION_STATUS)
+                .contains(input.upstreamMentionExtractionStatus())) {
+            throw invalid("Upstream mention extraction status is missing or unsupported");
+        }
+        if (blank(input.upstreamMentionExtractionDiagnostic())) {
+            throw invalid("Upstream mention extraction diagnostic is missing");
+        }
+        validateCandidates(input.candidates(), input.upstreamMentionExtractionStatus());
     }
 
     private void validateBinding(OntologyRelease binding, String tenantId) {
@@ -224,7 +237,8 @@ public final class CanonicalResolutionStage
         }
     }
 
-    private void validateCandidates(List<TypedMentionCandidate> candidates) {
+    private void validateCandidates(
+            List<TypedMentionCandidate> candidates, String upstreamStatus) {
         if (candidates == null) {
             throw invalid("Candidate input is missing");
         }
@@ -241,6 +255,10 @@ public final class CanonicalResolutionStage
             }
             if (blank(candidate.proposedType())) {
                 throw invalid("Candidate input has a blank proposedType");
+            }
+            if (MentionExtractionStage.UPSTREAM_MENTION_EXTRACTION_STATUS.equals(upstreamStatus)
+                    && !candidate.hasCompleteSourceEvidence()) {
+                throw invalid("Candidate source evidence is incomplete for " + candidate.mentionId());
             }
             if (!mentionIds.add(candidate.mentionId())) {
                 throw invalid("Candidate input has duplicate mentionId: " + candidate.mentionId());
