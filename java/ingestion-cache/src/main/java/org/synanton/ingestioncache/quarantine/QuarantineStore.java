@@ -52,8 +52,11 @@ public final class QuarantineStore {
                      previous_generation, deletion_mode, deleted_at, deleted_reason,
                      ontology_release_id, ontology_release_digest,
                      project_release_id, project_release_digest,
-                     ontology_id, ontology_binding_source)
-                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                     ontology_id, ontology_binding_source,
+                     ontology_binding_id, ontology_binding_revision,
+                     ontology_binding_scope_type, ontology_binding_scope_key,
+                     ontology_binding_contract_version)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
                 """, generation.tenantId(), generation.sourceVersionId(),
                 generation.extractionGeneration(), generation.sourceDocumentId(),
                 generation.promptVersion(), generation.promptDigest(), generation.schemaDigest(),
@@ -64,7 +67,10 @@ public final class QuarantineStore {
                 generation.deletionMode(), generation.deletedAt(), generation.deletedReason(),
                 generation.ontologyReleaseId(), generation.ontologyReleaseDigest(),
                 generation.projectReleaseId(), generation.projectReleaseDigest(),
-                generation.ontologyId(), generation.ontologyBindingSource()));
+                generation.ontologyId(), generation.ontologyBindingSource(),
+                generation.ontologyBindingId(), generation.ontologyBindingRevision(),
+                generation.ontologyBindingScopeType(), generation.ontologyBindingScopeKey(),
+                generation.ontologyBindingContractVersion()));
     }
 
     public void append(QuarantineRecord record) {
@@ -320,7 +326,12 @@ public final class QuarantineStore {
                 row.getString("project_release_id"),
                 row.getString("project_release_digest"),
                 row.getString("ontology_id"),
-                row.getString("ontology_binding_source"));
+                row.getString("ontology_binding_source"),
+                row.getString("ontology_binding_id"),
+                row.isNull("ontology_binding_revision") ? null : row.getLong("ontology_binding_revision"),
+                row.getString("ontology_binding_scope_type"),
+                row.getString("ontology_binding_scope_key"),
+                row.getString("ontology_binding_contract_version"));
     }
 
     private static QuarantineRecord record(Row row) {

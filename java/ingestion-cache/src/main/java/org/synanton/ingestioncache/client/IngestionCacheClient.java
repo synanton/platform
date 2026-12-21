@@ -1583,7 +1583,10 @@ public class IngestionCacheClient {
     public Optional<OntologyReleaseRef> readExtractionOntologyRelease(ExtractionRequestRow request) {
         Row row = session.execute(SimpleStatement.newInstance(
             "SELECT ontology_release_id, ontology_release_digest, project_release_id, "
-                    + "project_release_digest, ontology_id, ontology_binding_source "
+                    + "project_release_digest, ontology_id, ontology_binding_source, "
+                    + "ontology_binding_id, ontology_binding_revision, "
+                    + "ontology_binding_scope_type, ontology_binding_scope_key, "
+                    + "ontology_binding_contract_version "
                     + "FROM ingestion_cache.source_versions " +
             "WHERE tenant_id=? AND connector_id=? AND source_id=? AND resource_id=? AND version_id=?",
             request.tenantId(), request.connectorId(), request.sourceId(), request.resourceId(),
@@ -1601,7 +1604,12 @@ public class IngestionCacheClient {
                 row.getString("project_release_id"),
                 row.getString("project_release_digest"),
                 row.getString("ontology_id"),
-                row.getString("ontology_binding_source")));
+                row.getString("ontology_binding_source"),
+                row.getString("ontology_binding_id"),
+                row.isNull("ontology_binding_revision") ? null : row.getLong("ontology_binding_revision"),
+                row.getString("ontology_binding_scope_type"),
+                row.getString("ontology_binding_scope_key"),
+                row.getString("ontology_binding_contract_version")));
     }
 
     public void markExtractionOntologyRelease(ExtractionRequestRow request,
@@ -1609,11 +1617,15 @@ public class IngestionCacheClient {
         session.execute(SimpleStatement.newInstance(
             "UPDATE ingestion_cache.source_versions SET ontology_release_id=?, " +
             "ontology_release_digest=?, project_release_id=?, project_release_digest=?, " +
-            "ontology_id=?, ontology_binding_source=? " +
+            "ontology_id=?, ontology_binding_source=?, ontology_binding_id=?, " +
+            "ontology_binding_revision=?, ontology_binding_scope_type=?, " +
+            "ontology_binding_scope_key=?, ontology_binding_contract_version=? " +
             "WHERE tenant_id=? AND connector_id=? " +
             "AND source_id=? AND resource_id=? AND version_id=?",
             release.releaseId(), release.releaseDigest(), release.projectReleaseId(),
             release.projectReleaseDigest(), release.ontologyId(), release.bindingSource(),
+            release.bindingId(), release.bindingRevision(), release.bindingScopeType(),
+            release.bindingScopeKey(), release.bindingContractVersion(),
             request.tenantId(),
             request.connectorId(), request.sourceId(), request.resourceId(), request.versionId()
         ));

@@ -50,6 +50,6 @@ Three additive tables exist in production, PostgreSQL integration, and H2 test m
 
 Full `./gradlew :java:syntology:test -PskipUi --no-configuration-cache` passes on H2 and PostgreSQL integration suites.
 
-## Deferred
+## Follow-up status (2026-12-21)
 
-Next #896 increments: deterministic resolver and precedence/error matrix with redacted diagnostics; then management/resolution APIs, OpenAPI contract tests, and end-to-end Synflux provenance integration. #1079 remains behind those increments.
+The deterministic resolver (#1126), its runtime HTTP endpoint, and Synflux consumer provenance integration are now implemented. Management CRUD routes/OpenAPI contract tests remain deferred; #1079 compatibility/migration assessment remains separate.

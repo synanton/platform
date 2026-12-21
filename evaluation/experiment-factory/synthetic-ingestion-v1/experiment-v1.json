@@ -31,9 +31,16 @@
   "pipeline": {
     "pipeline_id": "synflux-ingestion-wired-path",
     "revision": 1,
-    "stages": ["acquire", "extract", "chunk", "persist"]
+    "stages": ["binding-resolve", "acquire", "extract", "chunk", "persist"]
   },
   "components": [
+    {
+      "stage_id": "binding-resolve",
+      "component_id": "synflux-ontology-binding",
+      "version": "1",
+      "contract_version": "PipelineStage<OntologyPin,OntologyRelease>/v1",
+      "implementation": "org.synanton.synflux.experiment.OntologyBindingStage"
+    },
     {
       "stage_id": "acquire",
       "component_id": "synflux-acquire",

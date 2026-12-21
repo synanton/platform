@@ -132,7 +132,10 @@ public class ExtractionDocumentController {
                 row.promptDigest(), row.schemaDigest(), row.modelId(), row.modelRevision(),
                 row.extractionStartedAt(), row.extractionRunId(),
                 row.projectReleaseId(), row.projectReleaseDigest(),
-                row.ontologyId(), row.ontologyBindingSource());
+                row.ontologyId(), row.ontologyBindingSource(),
+                row.ontologyBindingId(), row.ontologyBindingRevision(),
+                row.ontologyBindingScopeType(), row.ontologyBindingScopeKey(),
+                row.ontologyBindingContractVersion());
     }
 
     private ResultView result(ExtractionResultRow row) {
@@ -167,7 +170,23 @@ public class ExtractionDocumentController {
                                  String modelId, String modelRevision, Instant startedAt,
                                  UUID extractionRunId, String projectReleaseId,
                                  String projectReleaseDigest, String ontologyId,
-                                 String ontologyBindingSource) {
+                                 String ontologyBindingSource, String ontologyBindingId,
+                                 Long ontologyBindingRevision, String ontologyBindingScopeType,
+                                 String ontologyBindingScopeKey,
+                                 String ontologyBindingContractVersion) {
+        public GenerationView(UUID generationId, String status, String ontologyReleaseId,
+                              String ontologyReleaseDigest, String promptVersion,
+                              String promptCompiledDigest, String schemaDigest,
+                              String modelId, String modelRevision, Instant startedAt,
+                              UUID extractionRunId, String projectReleaseId,
+                              String projectReleaseDigest, String ontologyId,
+                              String ontologyBindingSource) {
+            this(generationId, status, ontologyReleaseId, ontologyReleaseDigest, promptVersion,
+                    promptCompiledDigest, schemaDigest, modelId, modelRevision, startedAt,
+                    extractionRunId, projectReleaseId, projectReleaseDigest, ontologyId,
+                    ontologyBindingSource, null, null, null, null, null);
+        }
+
         public GenerationView(UUID generationId, String status, String ontologyReleaseId,
                               String ontologyReleaseDigest, String promptVersion,
                               String promptCompiledDigest, String schemaDigest,
@@ -176,7 +195,8 @@ public class ExtractionDocumentController {
                               String projectReleaseDigest) {
             this(generationId, status, ontologyReleaseId, ontologyReleaseDigest, promptVersion,
                     promptCompiledDigest, schemaDigest, modelId, modelRevision, startedAt,
-                    extractionRunId, projectReleaseId, projectReleaseDigest, null, null);
+                    extractionRunId, projectReleaseId, projectReleaseDigest, null, null,
+                    null, null, null, null, null);
         }
 
         public GenerationView(UUID generationId, String status, String ontologyReleaseId,
@@ -186,7 +206,7 @@ public class ExtractionDocumentController {
                               UUID extractionRunId) {
             this(generationId, status, ontologyReleaseId, ontologyReleaseDigest, promptVersion,
                     promptCompiledDigest, schemaDigest, modelId, modelRevision, startedAt,
-                    extractionRunId, null, null, null, null);
+                    extractionRunId, null, null, null, null, null, null, null, null, null);
         }
     }
 

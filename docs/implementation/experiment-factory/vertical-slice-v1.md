@@ -32,6 +32,7 @@ and owner issues rather than being scored as passes.
 | Step | Implemented mechanism | Evidence in test |
 |---|---|---|
 | 1. Define | `ExperimentDefinitionLoader` loads/validates the versioned pinned definition (`experiment-v1.json`): fixture/gold SHA-256, ontology release/digest, regex policy, component pins, variants, deferred stages. Rejects tampered pins and unsafe graph/capture/hosted/training/sealed policy. | `definitionPinsFailClosedOnTamperedHash` |
+| 1b. Bind ontology | `OntologyBindingStage` resolves the authoritative Syntology binding before semantic stages, verifies it matches the pinned ontology definition, writes a stage artifact through `ContentStore`, and records exact binding identity/revision/provenance in the run manifest. | `SyntologyBindingSynfluxIntegrationTest`; reference test asserts `manifest.observed().ontologyBinding()` |
 | 2. Execute | Real `FixtureSourceWorkflow` composes existing `AcquireStage`, `ExtractionStage`, `SemanticChunkStage`, `PersistStage`; no alternate runner. Extraction stage receives the frozen canonical synthetic payload at the existing extraction seam. | `referenceVariantExecutesObservesEvaluatesPersistsAndRecordsManifest` |
 | 3. Observe | `ObservedPipelineStage` and recording stage wrappers write input/output payloads through existing `ContentStore` via `StageArtifactRecorder`; reads verify tenant/digest and round-trip bytes. `ChunkArtifactCodec` provides inspectable chunk artifact JSON. | Reference test asserts artifact digest on every observed output; failure test reads input artifact bytes. |
 | 4. Record | `ExperimentRunManifest` records requested pins vs observed execution, seven-value outcomes, artifact references, ProcessingRun/Operation/Workflow/IngestionRun identifiers, evaluation and deviations. `ExperimentEvidenceWriter` writes new `run-manifest.json`/`evaluation-report.json` without overwriting. | Reference/recovery tests assert linked IDs and auxiliary writes; `outcomeTaxonomyPreservesFailedStageEvidenceAndDeferredSkips` covers failure preservation. |
@@ -69,6 +70,9 @@ Implemented in `java/synflux` for the first reference slice (no new module/servi
 - `ExperimentRunManifest.java`, `ExperimentRunRecorder.java`, `ExperimentEvidenceWriter.java`
 - `evaluation/experiment-factory/synthetic-ingestion-v1/experiment-v1.json` (versioned experiment definition)
 - `java/synflux/src/test/java/org/synanton/synflux/lifecycle/ExperimentFactoryVerticalSliceTest.java`
+- `java/synflux/src/main/java/org/synanton/synflux/experiment/OntologyBindingStage.java`
+- `java/synflux/src/main/java/org/synanton/synflux/experiment/OntologyBindingObservation.java`
+- `java/synflux/src/test/java/org/synanton/synflux/integration/SyntologyBindingSynfluxIntegrationTest.java`
 
 Run the proof:
 

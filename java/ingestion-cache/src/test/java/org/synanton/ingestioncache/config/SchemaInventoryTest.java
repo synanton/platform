@@ -103,7 +103,17 @@ class SchemaInventoryTest {
             "knowledge_processing_runs.producer_version",
             "knowledge_processing_runs.input_source_version_ids",
             "source_versions.extraction_provider",
-            "tenant_provider_config.provider"
+            "tenant_provider_config.provider",
+            "source_versions.ontology_binding_id",
+            "source_versions.ontology_binding_revision",
+            "source_versions.ontology_binding_scope_type",
+            "source_versions.ontology_binding_scope_key",
+            "source_versions.ontology_binding_contract_version",
+            "quarantine_generations.ontology_binding_id",
+            "quarantine_generations.ontology_binding_revision",
+            "quarantine_generations.ontology_binding_scope_type",
+            "quarantine_generations.ontology_binding_scope_key",
+            "quarantine_generations.ontology_binding_contract_version"
         );
 
         // EWP-2 Migration 3 (V16): typed-envelope metadata on both outbox tables.

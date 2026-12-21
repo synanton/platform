@@ -40,6 +40,10 @@ import static org.assertj.core.api.Assertions.assertThat;
         "SYNFLUX_CONTENT_CACHE_BACKEND=filesystem",
         "SYNFLUX_CONTENT_CACHE_ROOT=/tmp/synflux-filter-test-cc",
         "EXTRACTION_CLIENT_ENABLED=false",
+        "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration,"
+                + "org.springframework.boot.autoconfigure.jdbc.JdbcTemplateAutoConfiguration,"
+                + "org.springframework.boot.autoconfigure.jdbc.DataSourceTransactionManagerAutoConfiguration,"
+                + "org.springframework.boot.autoconfigure.flyway.FlywayAutoConfiguration",
 })
 @ResourceLock("shared-test-databases")
 class TenantFilterRegistrationTest {

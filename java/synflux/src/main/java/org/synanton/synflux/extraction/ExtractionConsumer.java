@@ -339,7 +339,12 @@ public class ExtractionConsumer {
                                 ontologyRelease == null ? null : ontologyRelease.projectReleaseId(),
                                 ontologyRelease == null ? null : ontologyRelease.projectReleaseDigest(),
                                 ontologyRelease == null ? null : ontologyRelease.ontologyId(),
-                                ontologyRelease == null ? null : ontologyRelease.bindingSource());
+                                ontologyRelease == null ? null : ontologyRelease.bindingSource(),
+                                ontologyRelease == null ? null : ontologyRelease.bindingId(),
+                                ontologyRelease == null ? null : ontologyRelease.bindingRevision(),
+                                ontologyRelease == null ? null : ontologyRelease.bindingScopeType(),
+                                ontologyRelease == null ? null : ontologyRelease.bindingScopeKey(),
+                                ontologyRelease == null ? null : ontologyRelease.bindingContractVersion());
                         quarantineStore.createGeneration(generation);
                         quarantineStore.recordAudit(QuarantineAuditEvent.of(
                                 request.tenantId(), request.versionId(), extractionGeneration,
@@ -533,7 +538,12 @@ public class ExtractionConsumer {
                     persisted.get().projectReleaseId(),
                     persisted.get().projectReleaseDigest(),
                     persisted.get().ontologyId(),
-                    persisted.get().bindingSource());
+                    persisted.get().bindingSource(),
+                    persisted.get().bindingId(),
+                    persisted.get().bindingRevision(),
+                    persisted.get().bindingScopeType(),
+                    persisted.get().bindingScopeKey(),
+                    persisted.get().bindingContractVersion());
         }
         if (ontologyReleaseResolver == null) {
             return null;
@@ -545,7 +555,10 @@ public class ExtractionConsumer {
         cacheClient.markExtractionOntologyRelease(request,
                 new OntologyReleaseRef(release.releaseId(), release.releaseDigest(),
                         release.projectReleaseId(), release.projectReleaseDigest(),
-                        release.ontologyId(), release.bindingSource()));
+                        release.ontologyId(), release.bindingSource(),
+                        release.bindingId(), release.bindingRevision(),
+                        release.bindingScopeType(), release.bindingScopeKey(),
+                        release.bindingContractVersion()));
         return release;
     }
 

@@ -21,7 +21,8 @@ public record ExperimentRunManifest(
                 observed.startedAt(), observed.completedAt(), observed.overallOutcome(),
                 List.copyOf(observed.stages()), List.copyOf(observed.processingRunIds()),
                 observed.operationId(), observed.workflowId(), observed.ingestionRunId(),
-                observed.evaluation(), List.copyOf(observed.deviations()));
+                observed.evaluation(), List.copyOf(observed.deviations()),
+                observed.ontologyBinding());
     }
 
     public record Requested(
@@ -48,7 +49,23 @@ public record ExperimentRunManifest(
             String workflowId,
             String ingestionRunId,
             EvaluationReport evaluation,
-            List<String> deviations
+            List<String> deviations,
+            OntologyBindingObservation ontologyBinding
     ) {
+        public Observed(
+                String startedAt,
+                String completedAt,
+                ExperimentOutcome overallOutcome,
+                List<StageObservation> stages,
+                List<String> processingRunIds,
+                String operationId,
+                String workflowId,
+                String ingestionRunId,
+                EvaluationReport evaluation,
+                List<String> deviations
+        ) {
+            this(startedAt, completedAt, overallOutcome, stages, processingRunIds,
+                    operationId, workflowId, ingestionRunId, evaluation, deviations, null);
+        }
     }
 }
