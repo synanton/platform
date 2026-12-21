@@ -42,6 +42,25 @@ dependencies {
     testImplementation(platform(libs.testcontainers.bom))
     testImplementation(libs.testcontainers.junit)
     testImplementation(libs.testcontainers.cassandra)
+
+    // Cross-module integration tests start the real Syntology resolver context.
+    testImplementation(libs.spring.boot.starter.jdbc)
+    testImplementation(libs.spring.boot.starter.validation)
+    testImplementation(libs.flyway.core)
+    testImplementation(libs.h2)
+    testImplementation(libs.jena.arq)
+    testImplementation(libs.jena.tdb2)
+    testImplementation(libs.jena.shacl)
+    testImplementation(libs.hcl4j)
+    testImplementation(libs.json.canonicalization)
+    testImplementation(project(":java:eventing-outbox"))
+    testImplementation(files(
+        layout.projectDirectory.dir("../syntology/build/classes/java/main")
+    ))
+}
+
+tasks.named("compileTestJava") {
+    dependsOn(":java:syntology:compileJava")
 }
 
 tasks.test {

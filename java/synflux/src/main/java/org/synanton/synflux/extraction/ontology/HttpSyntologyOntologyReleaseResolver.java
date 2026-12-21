@@ -2,22 +2,24 @@ package org.synanton.synflux.extraction.ontology;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.net.URI;
-import java.net.URLEncoder;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.regex.Pattern;
 import org.synanton.common.jwt.ServiceTokenMinter;
-import org.springframework.web.util.UriUtils;
 
-/** Resolves the active or explicitly project-pinned Syntology ontology release for extraction. */
+/** Resolves the pinned Syntology ontology binding for extraction. */
 public final class HttpSyntologyOntologyReleaseResolver implements OntologyReleaseResolver {
+    public static final String BINDING_SOURCE_EXPLICIT_RUN = "EXPLICIT_RUN";
     public static final String BINDING_SOURCE_EXPLICIT_PROJECT_RELEASE = "EXPLICIT_PROJECT_RELEASE";
+    public static final String BINDING_SOURCE_WORKSPACE_DEFAULT = "WORKSPACE_DEFAULT";
     public static final String BINDING_SOURCE_LEGACY_ACTIVE_DEFAULT = "LEGACY_ACTIVE_DEFAULT";
+    public static final String SUPPORTED_BINDING_CONTRACT_VERSION = "ontology-binding-resolution-v1";
     private static final Pattern SHA256 = Pattern.compile("^[0-9a-f]{64}$");
     private static final Pattern PREFIXED_SHA256 = Pattern.compile("^sha256:[0-9a-f]{64}$");
 
@@ -51,111 +53,196 @@ public final class HttpSyntologyOntologyReleaseResolver implements OntologyRelea
     @Override
     public Optional<OntologyRelease> resolve(String tenantId) {
         try {
-            String path = projectReleaseId == null
-                    ? activePath(tenantId)
-                    : projectModulePath(tenantId);
-            HttpRequest.Builder builder = HttpRequest.newBuilder(URI.create(baseUrl + path))
+            HttpRequest.Builder builder = HttpRequest.newBuilder(
+                            URI.create(baseUrl + "/api/v1/ontology-bindings/resolve"))
                     .timeout(Duration.ofSeconds(15))
                     .header("X-Tenant-ID", tenantId)
-                    .GET();
+                    .header("Content-Type", "application/json")
+                    .POST(HttpRequest.BodyPublishers.ofString(
+                            mapper.writeValueAsString(requestBody()), StandardCharsets.UTF_8));
             if (tokenMinter != null) {
-                builder.header("Authorization", "Bearer " + tokenMinter.mint(tenantId, "synflux-extraction"));
+                builder.header("Authorization",
+                        "Bearer " + tokenMinter.mint(tenantId, "synflux-extraction"));
             }
             HttpResponse<String> response = client.send(builder.build(),
                     HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
-            if (response.statusCode() == 404) {
-                if (projectReleaseId != null) {
-                    throw explicitBindingFailure(response.body());
-                }
-                return Optional.empty();
-            }
             if (response.statusCode() / 100 != 2) {
-                throw new IllegalStateException("Syntology ontology release returned HTTP "
-                        + response.statusCode() + ": " + response.body());
+                return handleFailure(response.statusCode(), response.body());
             }
-            Map<?, ?> body = mapper.readValue(response.body(), Map.class);
-            if (projectReleaseId != null) {
-                return Optional.of(projectRelease(body));
-            }
-            String releaseId = string(body.get("releaseId"));
-            if (releaseId == null || releaseId.isBlank()) {
-                releaseId = string(body.get("versionRef"));
-            }
-            if (releaseId == null || releaseId.isBlank()) {
-                throw new IllegalStateException("Syntology active release has no release identity");
-            }
-            return Optional.of(new OntologyRelease(releaseId, string(body.get("releaseDigest")),
-                    null, null, ontologyId, BINDING_SOURCE_LEGACY_ACTIVE_DEFAULT));
+            return Optional.of(resolution(mapper.readValue(response.body(), Map.class), tenantId));
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            throw new IllegalStateException("Syntology ontology release lookup interrupted", e);
+            throw new IllegalStateException("Syntology ontology binding lookup interrupted", e);
         } catch (Exception e) {
             if (e instanceof IllegalStateException state) {
                 throw state;
             }
-            throw new IllegalStateException("Syntology ontology release lookup failed: " + baseUrl, e);
+            throw new IllegalStateException("Syntology ontology binding lookup failed: " + baseUrl, e);
         }
     }
 
-    private IllegalStateException explicitBindingFailure(String responseBody) {
-        String error = null;
+    private Map<String, Object> requestBody() {
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("legacyDefaultOntologyId", ontologyId);
+        if (projectReleaseId != null) {
+            Map<String, Object> legacySelection = new LinkedHashMap<>();
+            legacySelection.put("projectReleaseId", projectReleaseId);
+            legacySelection.put("ontologyId", ontologyId);
+            body.put("legacyProcessSelection", legacySelection);
+        }
+        return body;
+    }
+
+    private Optional<OntologyRelease> handleFailure(int status, String responseBody) {
+        String code = null;
+        String message = null;
         try {
             Map<?, ?> body = mapper.readValue(responseBody == null ? "{}" : responseBody, Map.class);
-            error = string(body.get("error"));
+            code = string(body.get("code"));
+            message = string(body.get("message"));
         } catch (Exception ignored) {
-            // Keep the failure closed with the generic explicit-binding diagnostic.
+            // Keep the failure closed with a generic stable diagnostic.
         }
-        if ("ontology_module_not_found".equals(error)) {
-            return new IllegalStateException(
-                    "Explicit project release ontology module not found: "
-                            + projectReleaseId + "/" + ontologyId);
+        if (status == 404 && "RESOURCE_NOT_FOUND".equals(code)) {
+            return Optional.empty();
         }
-        if ("project_release_not_found".equals(error)) {
-            return new IllegalStateException(
-                    "Explicit project release not found: " + projectReleaseId);
-        }
-        return new IllegalStateException(
-                "Explicit project release ontology-module binding could not be resolved: "
-                        + projectReleaseId + "/" + ontologyId);
+        throw new IllegalStateException(failureMessage(status, code, message));
     }
 
-    private OntologyRelease projectRelease(Map<?, ?> body) {
-        String releaseId = string(body.get("releaseId"));
-        String releaseDigest = string(body.get("releaseDigest"));
+    private String failureMessage(int status, String code, String message) {
+        String detail = switch (code == null ? "" : code) {
+            case "BINDING_PROJECT_RELEASE_NOT_FOUND" -> "Explicit project release not found";
+            case "BINDING_ONTOLOGY_MODULE_NOT_FOUND" ->
+                    "Explicit project release ontology module not found";
+            case "BINDING_REVOKED" -> "Ontology binding is revoked";
+            case "BINDING_AMBIGUOUS" -> "Ontology binding is ambiguous";
+            case "BINDING_DIGEST_MISMATCH" -> "Ontology binding target digest mismatch";
+            case "BINDING_TARGET_INVALID" -> "Ontology binding target is invalid";
+            case "BINDING_NOT_ACTIVE" -> "Ontology binding is not active";
+            case "RESOURCE_NOT_FOUND" -> "Ontology binding resource not found";
+            default -> "Ontology binding resolution failed";
+        };
+        String suffix = code == null || code.isBlank() ? "" : " [" + code + "]";
+        String safeMessage = message == null || message.isBlank() ? "" : ": " + message;
+        return detail + suffix + safeMessage + " (HTTP " + status + ")";
+    }
+
+    private OntologyRelease resolution(Map<?, ?> body, String tenantId) {
+        String source = string(body.get("bindingSource"));
+        if (source == null || source.isBlank()) {
+            source = string(body.get("source"));
+        }
+        String scopeType = string(body.get("scopeType"));
+        String scopeKey = string(body.get("scopeKey"));
+        String bindingId = string(body.get("bindingId"));
+        Long bindingRevision = longValue(body.get("bindingRevision"));
         String projectId = string(body.get("projectReleaseId"));
-        String projectDigest = string(body.get("projectReleaseDigest"));
+        String projectDigest = normalizeProjectDigest(string(body.get("projectReleaseDigest")));
         String resolvedOntology = string(body.get("ontologyId"));
-        if (releaseId == null || releaseId.isBlank() || releaseDigest == null || releaseDigest.isBlank()
-                || projectDigest == null || projectDigest.isBlank()) {
-            throw new IllegalStateException(
-                    "Syntology project release module response is missing digest evidence");
+        String releaseId = string(body.get("ontologyReleaseId"));
+        String releaseDigest = normalizeOntologyDigest(string(body.get("ontologyReleaseDigest")));
+        String contractVersion = string(body.get("contractVersion"));
+
+        if (source == null || source.isBlank()) {
+            throw new IllegalStateException("Syntology binding resolution response has no binding source");
         }
-        if (!SHA256.matcher(releaseDigest).matches()
-                || !PREFIXED_SHA256.matcher(projectDigest).matches()) {
+        if (!SUPPORTED_BINDING_CONTRACT_VERSION.equals(contractVersion)) {
             throw new IllegalStateException(
-                    "Syntology project release module response has invalid digest evidence");
+                    "Syntology binding resolution response has unsupported contract version: "
+                            + contractVersion);
         }
-        if (!projectReleaseId.equals(projectId) || !ontologyId.equals(resolvedOntology)) {
+        if (resolvedOntology == null || resolvedOntology.isBlank()
+                || releaseId == null || releaseId.isBlank()
+                || releaseDigest == null) {
             throw new IllegalStateException(
-                    "Syntology project release module response does not match the binding");
+                    "Syntology binding resolution response is missing ontology release identity");
+        }
+        if ((projectId == null || projectId.isBlank()) != (projectDigest == null)) {
+            throw new IllegalStateException(
+                    "Syntology binding resolution response has incomplete project release evidence");
+        }
+        if (projectReleaseId != null && !projectReleaseId.equals(projectId)) {
+            throw new IllegalStateException(
+                    "Syntology binding resolution response does not match the configured project release");
+        }
+        if (BINDING_SOURCE_WORKSPACE_DEFAULT.equals(source)) {
+            if (bindingId == null || bindingId.isBlank() || bindingRevision == null || bindingRevision <= 0
+                    || scopeType == null || scopeType.isBlank()
+                    || scopeKey == null || scopeKey.isBlank()
+                    || projectId == null || projectId.isBlank()) {
+                throw new IllegalStateException(
+                        "Syntology workspace binding response is missing binding identity or project release");
+            }
+            if (!"WORKSPACE_DEFAULT".equals(scopeType) || !tenantId.equals(scopeKey)) {
+                throw new IllegalStateException(
+                        "Syntology workspace binding response scope does not match the authenticated tenant");
+            }
+        } else if (BINDING_SOURCE_EXPLICIT_RUN.equals(source)
+                || BINDING_SOURCE_EXPLICIT_PROJECT_RELEASE.equals(source)
+                || BINDING_SOURCE_LEGACY_ACTIVE_DEFAULT.equals(source)) {
+            if (bindingId != null || bindingRevision != null || scopeType != null || scopeKey != null) {
+                throw new IllegalStateException(
+                        "Syntology non-persistent binding response unexpectedly carries binding identity");
+            }
+            if (!BINDING_SOURCE_LEGACY_ACTIVE_DEFAULT.equals(source)
+                    && (projectId == null || projectId.isBlank())) {
+                throw new IllegalStateException(
+                        "Syntology explicit binding response is missing project release identity");
+            }
+            if (BINDING_SOURCE_LEGACY_ACTIVE_DEFAULT.equals(source) && projectId != null) {
+                throw new IllegalStateException(
+                        "Syntology legacy binding response unexpectedly carries project release identity");
+            }
+        } else {
+            throw new IllegalStateException(
+                    "Syntology binding resolution response has unknown binding source: " + source);
         }
         return new OntologyRelease(releaseId, releaseDigest, projectId, projectDigest,
-                resolvedOntology, BINDING_SOURCE_EXPLICIT_PROJECT_RELEASE);
+                resolvedOntology, source, bindingId, bindingRevision, scopeType, scopeKey,
+                contractVersion);
     }
 
-    private String activePath(String tenantId) {
-        return "/v1/tenants/" + URLEncoder.encode(tenantId, StandardCharsets.UTF_8)
-                + "/active-ontology-version?ontologyId=" + URLEncoder.encode(ontologyId, StandardCharsets.UTF_8);
+    private static String normalizeOntologyDigest(String digest) {
+        if (digest == null) {
+            return null;
+        }
+        if (SHA256.matcher(digest).matches()) {
+            return digest;
+        }
+        if (PREFIXED_SHA256.matcher(digest).matches()) {
+            return digest.substring("sha256:".length());
+        }
+        throw new IllegalStateException(
+                "Syntology binding resolution response has invalid ontology release digest evidence");
     }
 
-    private String projectModulePath(String tenantId) {
-        return "/v1/tenants/" + pathSegment(tenantId)
-                + "/project-releases/" + pathSegment(projectReleaseId)
-                + "/ontology-modules/" + pathSegment(ontologyId);
+    private static String normalizeProjectDigest(String digest) {
+        if (digest == null) {
+            return null;
+        }
+        if (PREFIXED_SHA256.matcher(digest).matches()) {
+            return digest;
+        }
+        if (SHA256.matcher(digest).matches()) {
+            return "sha256:" + digest;
+        }
+        throw new IllegalStateException(
+                "Syntology binding resolution response has invalid project release digest evidence");
     }
 
-    private static String pathSegment(String value) {
-        return UriUtils.encodePathSegment(value, StandardCharsets.UTF_8);
+    private static Long longValue(Object value) {
+        if (value == null) {
+            return null;
+        }
+        if (value instanceof Number number) {
+            return number.longValue();
+        }
+        try {
+            return Long.parseLong(String.valueOf(value));
+        } catch (NumberFormatException e) {
+            throw new IllegalStateException(
+                    "Syntology binding resolution response has invalid binding revision");
+        }
     }
 
     private static String string(Object value) {

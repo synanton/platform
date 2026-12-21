@@ -37,6 +37,9 @@ import org.synanton.synflux.experiment.ExperimentOutcome;
 import org.synanton.synflux.experiment.ExperimentRunManifest;
 import org.synanton.synflux.experiment.ExperimentRunRecorder;
 import org.synanton.synflux.experiment.ObservedPipelineStage;
+import org.synanton.synflux.experiment.OntologyBindingStage;
+import org.synanton.synflux.extraction.ontology.OntologyRelease;
+import org.synanton.synflux.extraction.ontology.OntologyReleaseResolver;
 import org.synanton.synflux.experiment.StageArtifactRecorder;
 import org.synanton.synflux.experiment.StageObservation;
 import org.synanton.synflux.experiment.SyntheticIngestionEvaluator;
@@ -69,6 +72,7 @@ import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -103,6 +107,8 @@ class ExperimentFactoryVerticalSliceTest {
         ExperimentRunRecorder recorder = new ExperimentRunRecorder(
                 loaded, "reference-semantic-benchmark", "factory-slice-reference-1",
                 "test:authorization:factory-slice", CLOCK);
+        runBindingStage(loaded, "reference-semantic-benchmark", artifacts, recorder,
+                pinnedResolver(loaded));
         IngestionCacheClient cache = new IngestionCacheClient(SynfluxCassandraTestSupport.session());
         FixtureIngestionService lifecycle = new FixtureIngestionService(
                 cache, CLOCK, new IngestionEventConfig().ingestionEventTypes());
@@ -162,7 +168,7 @@ class ExperimentFactoryVerticalSliceTest {
         assertThat(manifest.requested().experimentId()).isEqualTo("synthetic-ingestion-v1");
         assertThat(manifest.requested().definitionSha256()).isEqualTo(loaded.definitionSha256());
         assertThat(manifest.requested().variantId()).isEqualTo("reference-semantic-benchmark");
-        assertThat(manifest.requested().components()).hasSize(4);
+        assertThat(manifest.requested().components()).hasSize(5);
         assertThat(manifest.observed().overallOutcome()).isEqualTo(ExperimentOutcome.PARTIAL);
         assertThat(manifest.observed().processingRunIds())
                 .containsExactly(processingRun.processingRunId().toString());
@@ -172,7 +178,20 @@ class ExperimentFactoryVerticalSliceTest {
         assertThat(manifest.observed().stages())
                 .filteredOn(stage -> stage.outcome() == ExperimentOutcome.SUCCEEDED)
                 .extracting(StageObservation::stageId)
-                .containsExactly("acquire", "extract", "chunk", "persist");
+                .containsExactly("binding-resolve", "acquire", "extract", "chunk", "persist");
+        assertThat(manifest.observed().ontologyBinding()).isNotNull();
+        assertThat(manifest.observed().ontologyBinding().bindingSource())
+                .isEqualTo("WORKSPACE_DEFAULT");
+        assertThat(manifest.observed().ontologyBinding().bindingId()).isEqualTo("binding-synthetic");
+        assertThat(manifest.observed().ontologyBinding().bindingRevision()).isEqualTo(1L);
+        assertThat(manifest.observed().ontologyBinding().ontologyReleaseId())
+                .isEqualTo(loaded.definition().ontology().releaseId());
+        assertThat(manifest.observed().ontologyBinding().ontologyReleaseDigest())
+                .isEqualTo(loaded.definition().ontology().releaseDigest());
+        assertThat(manifest.observed().ontologyBinding().artifact()).isNotNull();
+        assertThat(new String(artifacts.read(
+                manifest.observed().ontologyBinding().artifact()), java.nio.charset.StandardCharsets.UTF_8))
+                .contains("binding-synthetic");
         assertThat(manifest.observed().stages())
                 .filteredOn(stage -> stage.outcome() == ExperimentOutcome.SKIPPED)
                 .allSatisfy(stage -> assertThat(stage.diagnostic()).startsWith("NOT_RUN:"));
@@ -243,6 +262,8 @@ class ExperimentFactoryVerticalSliceTest {
         ExperimentRunRecorder recorder = new ExperimentRunRecorder(
                 loaded, "reference-semantic-benchmark", "factory-slice-recovery-1",
                 "test:authorization:factory-recovery", CLOCK);
+        runBindingStage(loaded, "reference-semantic-benchmark", artifacts, recorder,
+                pinnedResolver(loaded));
         IngestionCacheClient cache = new IngestionCacheClient(SynfluxCassandraTestSupport.session());
         FixtureIngestionService lifecycle = new FixtureIngestionService(
                 cache, CLOCK, new IngestionEventConfig().ingestionEventTypes());
@@ -302,6 +323,7 @@ class ExperimentFactoryVerticalSliceTest {
         assertThat(recovered.state()).isEqualTo("COMPLETED");
         assertThat(acquireCount).hasValue(1);
         assertThat(processingRun.status()).isEqualTo("COMPLETED");
+        assertThat(recorderObservationCount(recorder, "binding-resolve")).isEqualTo(1);
         assertThat(recorderObservationCount(recorder, "acquire")).isEqualTo(1);
         assertThat(recorderObservationCount(recorder, "extract")).isEqualTo(1);
         assertThat(recorderObservationCount(recorder, "chunk")).isEqualTo(1);
@@ -398,6 +420,7 @@ class ExperimentFactoryVerticalSliceTest {
         StageArtifactRecorder artifacts = new StageArtifactRecorder(contentStore, TENANT, "experiment:test");
         ExperimentRunRecorder recorder = new ExperimentRunRecorder(
                 loaded, variantId, "factory-slice-" + variantId, "test:authorization:factory-slice", CLOCK);
+        runBindingStage(loaded, variantId, artifacts, recorder, pinnedResolver(loaded));
         IngestionCacheClient cache = new IngestionCacheClient(SynfluxCassandraTestSupport.session());
         FixtureIngestionService lifecycle = new FixtureIngestionService(
                 cache, CLOCK, new IngestionEventConfig().ingestionEventTypes());
@@ -437,6 +460,32 @@ class ExperimentFactoryVerticalSliceTest {
         Path output = workDir.resolve("evidence");
         ExperimentEvidenceWriter.write(output, manifest);
         return manifest;
+    }
+
+    private static void runBindingStage(
+            ExperimentDefinitionLoader.LoadedExperiment loaded,
+            String variantId,
+            StageArtifactRecorder artifacts,
+            ExperimentRunRecorder recorder,
+            OntologyReleaseResolver resolver) {
+        ExperimentDefinition.ComponentPin pin =
+                loaded.pinsForVariant(variantId).get("binding-resolve");
+        OntologyBindingStage stage = new OntologyBindingStage(
+                "binding-resolve", pin, resolver, artifacts, recorder, CLOCK);
+        stage.apply(loaded.definition().ontology(),
+                new StageContext(TENANT, "binding-resolve", testProperties("semantic-benchmark")));
+    }
+
+    private static OntologyReleaseResolver pinnedResolver(
+            ExperimentDefinitionLoader.LoadedExperiment loaded) {
+        ExperimentDefinition.Ontology ontology = loaded.definition().ontology();
+        OntologyRelease release = new OntologyRelease(
+                ontology.releaseId(), ontology.releaseDigest(),
+                "project-release-synthetic", "sha256:" + "e".repeat(64),
+                ontology.ontologyId(), "WORKSPACE_DEFAULT",
+                "binding-synthetic", 1L, "WORKSPACE_DEFAULT", TENANT,
+                "ontology-binding-resolution-v1");
+        return tenant -> Optional.of(release);
     }
 
     private static ExperimentDefinitionLoader.LoadedExperiment loadDefinition() {

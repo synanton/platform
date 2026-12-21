@@ -17,6 +17,7 @@ public final class ExperimentRunRecorder {
     private final String startedAt;
     private final List<ExperimentDefinition.ComponentPin> resolvedComponents;
     private final List<StageObservation> observations = new ArrayList<>();
+    private OntologyBindingObservation ontologyBinding;
     private boolean deferredRecorded;
 
     public ExperimentRunRecorder(
@@ -42,6 +43,10 @@ public final class ExperimentRunRecorder {
 
     public void record(StageObservation observation) {
         observations.add(Objects.requireNonNull(observation));
+    }
+
+    public void recordOntologyBinding(OntologyBindingObservation observation) {
+        this.ontologyBinding = Objects.requireNonNull(observation);
     }
 
     public void recordDeferredStages() {
@@ -101,7 +106,8 @@ public final class ExperimentRunRecorder {
                         nullToEmpty(workflowId),
                         nullToEmpty(ingestionRunId),
                         evaluation,
-                        deviations == null ? List.of() : List.copyOf(deviations)));
+                        deviations == null ? List.of() : List.copyOf(deviations),
+                        ontologyBinding));
     }
 
     private ExperimentOutcome overallOutcome(EvaluationReport evaluation) {

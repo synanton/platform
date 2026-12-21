@@ -766,7 +766,9 @@ class ExtractionConsumerTest {
         cache.markExtractionOntologyRelease(request,
                 new OntologyReleaseRef("release-A", "a".repeat(64),
                         "project-release-A", "sha256:" + "c".repeat(64),
-                        "it-books", "EXPLICIT_PROJECT_RELEASE"));
+                        "it-books", "WORKSPACE_DEFAULT",
+                        "binding-A", 2L, "WORKSPACE_DEFAULT", tenant,
+                        "ontology-binding-resolution-v1"));
         OntologyReleaseResolver changedResolver = tenantId -> Optional.of(
                 new OntologyRelease("release-B", "b".repeat(64),
                         "project-release-B", "sha256:" + "f".repeat(64)));
@@ -788,7 +790,13 @@ class ExtractionConsumerTest {
                     assertThat(generation.projectReleaseDigest()).isEqualTo("sha256:" + "c".repeat(64));
                     assertThat(generation.ontologyId()).isEqualTo("it-books");
                     assertThat(generation.ontologyBindingSource())
-                            .isEqualTo("EXPLICIT_PROJECT_RELEASE");
+                            .isEqualTo("WORKSPACE_DEFAULT");
+                    assertThat(generation.ontologyBindingId()).isEqualTo("binding-A");
+                    assertThat(generation.ontologyBindingRevision()).isEqualTo(2L);
+                    assertThat(generation.ontologyBindingScopeType()).isEqualTo("WORKSPACE_DEFAULT");
+                    assertThat(generation.ontologyBindingScopeKey()).isEqualTo(tenant);
+                    assertThat(generation.ontologyBindingContractVersion())
+                            .isEqualTo("ontology-binding-resolution-v1");
                 });
     }
 
@@ -841,30 +849,30 @@ class ExtractionConsumerTest {
             throws Exception {
         String tenant = "tenant-project-binding-e2e-" + UUID.randomUUID();
         Fixture fixture = seed(tenant, "Halcyon-7 requires a helium leak check.");
-        java.util.concurrent.atomic.AtomicReference<String> modulePath =
+        java.util.concurrent.atomic.AtomicReference<String> requestedPath =
                 new java.util.concurrent.atomic.AtomicReference<>();
-        java.util.concurrent.atomic.AtomicReference<String> activePath =
+        java.util.concurrent.atomic.AtomicReference<String> requestBody =
                 new java.util.concurrent.atomic.AtomicReference<>();
         HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
-        server.createContext("/v1/tenants/" + tenant + "/project-releases/", exchange -> {
-            modulePath.set(exchange.getRequestURI().getPath());
-            byte[] body = ("{\"projectReleaseId\":\"project-release-e2e\","
+        server.createContext("/api/v1/ontology-bindings/resolve", exchange -> {
+            requestedPath.set(exchange.getRequestURI().getPath());
+            requestBody.set(new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
+            byte[] body = ("{\"bindingSource\":\"EXPLICIT_PROJECT_RELEASE\","
+                    + "\"scopeType\":null,\"scopeKey\":null,\"bindingId\":null,"
+                    + "\"bindingRevision\":null,"
+                    + "\"projectReleaseId\":\"project-release-e2e\","
                     + "\"projectReleaseDigest\":\"sha256:" + "b".repeat(64) + "\","
                     + "\"ontologyId\":\"it-books\","
-                    + "\"releaseId\":\"release-module-e2e\","
-                    + "\"releaseDigest\":\"" + "a".repeat(64) + "\"}")
+                    + "\"ontologyReleaseId\":\"release-module-e2e\","
+                    + "\"ontologyReleaseDigest\":\"" + "a".repeat(64) + "\","
+                    + "\"contractVersion\":\"ontology-binding-resolution-v1\","
+                    + "\"diagnostics\":[]}")
                     .getBytes(StandardCharsets.UTF_8);
             exchange.getResponseHeaders().add("Content-Type", "application/json");
             exchange.sendResponseHeaders(200, body.length);
             exchange.getResponseBody().write(body);
             exchange.close();
         });
-        server.createContext("/v1/tenants/" + tenant + "/active-ontology-version",
-                exchange -> {
-                    activePath.set(exchange.getRequestURI().getPath());
-                    exchange.sendResponseHeaders(500, -1);
-                    exchange.close();
-                });
         server.start();
         try {
             var resolver = new HttpSyntologyOntologyReleaseResolver(
@@ -882,9 +890,12 @@ class ExtractionConsumerTest {
                     new ExtractionConsumerProperties(true, tenant, 1, 5, 30, 5000L),
                     mock(GraphWriter.class), Clock.systemUTC(), quarantine, null, resolver).poll();
 
-            assertThat(modulePath.get()).isEqualTo("/v1/tenants/" + tenant
-                    + "/project-releases/project-release-e2e/ontology-modules/it-books");
-            assertThat(activePath.get()).isNull();
+            assertThat(requestedPath.get()).isEqualTo("/api/v1/ontology-bindings/resolve");
+            JsonNode request = new ObjectMapper().readTree(requestBody.get());
+            assertThat(request.path("legacyProcessSelection").path("projectReleaseId").asText())
+                    .isEqualTo("project-release-e2e");
+            assertThat(request.path("legacyProcessSelection").path("ontologyId").asText())
+                    .isEqualTo("it-books");
             QuarantineGeneration generation = quarantine.generations(
                     tenant, fixture.versionId()).getFirst();
             assertThat(generation.projectReleaseId()).isEqualTo("project-release-e2e");
@@ -896,11 +907,11 @@ class ExtractionConsumerTest {
             assertThat(generation.ontologyBindingSource())
                     .isEqualTo("EXPLICIT_PROJECT_RELEASE");
 
-            ExtractionRequestRow request = new ExtractionRequestRow(
+            ExtractionRequestRow requestRow = new ExtractionRequestRow(
                     tenant, CONNECTOR, SOURCE, RESOURCE, UUID.randomUUID(), fixture.versionId(),
                     fixture.contentRefId(), "{}", Instant.now(), Instant.now(), "PENDING", 0,
                     null, null, false);
-            var persisted = cache.readExtractionOntologyRelease(request).orElseThrow();
+            var persisted = cache.readExtractionOntologyRelease(requestRow).orElseThrow();
             assertThat(persisted.releaseId()).isEqualTo("release-module-e2e");
             assertThat(persisted.releaseDigest()).isEqualTo("a".repeat(64));
             assertThat(persisted.projectReleaseId()).isEqualTo("project-release-e2e");
@@ -908,6 +919,118 @@ class ExtractionConsumerTest {
                     .isEqualTo("sha256:" + "b".repeat(64));
             assertThat(persisted.ontologyId()).isEqualTo("it-books");
             assertThat(persisted.bindingSource()).isEqualTo("EXPLICIT_PROJECT_RELEASE");
+        } finally {
+            server.stop(0);
+        }
+    }
+
+    @Test
+    void workspaceBindingEndToEndPersistsImmutableBindingIdentityAndRevision() throws Exception {
+        String tenant = "tenant-workspace-binding-e2e-" + UUID.randomUUID();
+        Fixture fixture = seed(tenant, "Halcyon-7 requires a helium leak check.");
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/api/v1/ontology-bindings/resolve", exchange -> {
+            byte[] body = ("{\"bindingSource\":\"WORKSPACE_DEFAULT\","
+                    + "\"scopeType\":\"WORKSPACE_DEFAULT\",\"scopeKey\":\"" + tenant + "\","
+                    + "\"bindingId\":\"binding-workspace-e2e\",\"bindingRevision\":4,"
+                    + "\"projectReleaseId\":\"project-release-ws\","
+                    + "\"projectReleaseDigest\":\"sha256:" + "c".repeat(64) + "\","
+                    + "\"ontologyId\":\"it-books\","
+                    + "\"ontologyReleaseId\":\"release-ws\","
+                    + "\"ontologyReleaseDigest\":\"sha256:" + "d".repeat(64) + "\","
+                    + "\"contractVersion\":\"ontology-binding-resolution-v1\","
+                    + "\"diagnostics\":[]}")
+                    .getBytes(StandardCharsets.UTF_8);
+            exchange.getResponseHeaders().add("Content-Type", "application/json");
+            exchange.sendResponseHeaders(200, body.length);
+            exchange.getResponseBody().write(body);
+            exchange.close();
+        });
+        server.start();
+        try {
+            var resolver = new HttpSyntologyOntologyReleaseResolver(
+                    "http://127.0.0.1:" + server.getAddress().getPort(), "it-books",
+                    new ObjectMapper(), null);
+            QuarantineStore quarantine = new QuarantineStore(session);
+            ExtractionEngineAdapter adapter = mock(ExtractionEngineAdapter.class);
+            when(adapter.extract(any(), any())).thenReturn(new ExtractionResult(
+                    List.of(), List.of(), LlmUsage.NONE, List.of(), ExtractionIntegrity.CLEAN,
+                    new LlmProvenance("extraction-v2", "a".repeat(64), null, null, null)));
+
+            new ExtractionConsumer(cache, adapter,
+                    new ExtractionConsumerProperties(true, tenant, 1, 5, 30, 5000L),
+                    mock(GraphWriter.class), Clock.systemUTC(), quarantine, null, resolver).poll();
+
+            QuarantineGeneration generation = quarantine.generations(
+                    tenant, fixture.versionId()).getFirst();
+            assertThat(generation.ontologyReleaseId()).isEqualTo("release-ws");
+            assertThat(generation.ontologyReleaseDigest()).isEqualTo("d".repeat(64));
+            assertThat(generation.projectReleaseId()).isEqualTo("project-release-ws");
+            assertThat(generation.projectReleaseDigest()).isEqualTo("sha256:" + "c".repeat(64));
+            assertThat(generation.ontologyId()).isEqualTo("it-books");
+            assertThat(generation.ontologyBindingSource()).isEqualTo("WORKSPACE_DEFAULT");
+            assertThat(generation.ontologyBindingId()).isEqualTo("binding-workspace-e2e");
+            assertThat(generation.ontologyBindingRevision()).isEqualTo(4L);
+            assertThat(generation.ontologyBindingScopeType()).isEqualTo("WORKSPACE_DEFAULT");
+            assertThat(generation.ontologyBindingScopeKey()).isEqualTo(tenant);
+            assertThat(generation.ontologyBindingContractVersion())
+                    .isEqualTo("ontology-binding-resolution-v1");
+
+            ExtractionRequestRow requestRow = new ExtractionRequestRow(
+                    tenant, CONNECTOR, SOURCE, RESOURCE, UUID.randomUUID(), fixture.versionId(),
+                    fixture.contentRefId(), "{}", Instant.now(), Instant.now(), "PENDING", 0,
+                    null, null, false);
+            var persisted = cache.readExtractionOntologyRelease(requestRow).orElseThrow();
+            assertThat(persisted.releaseId()).isEqualTo("release-ws");
+            assertThat(persisted.releaseDigest()).isEqualTo("d".repeat(64));
+            assertThat(persisted.projectReleaseId()).isEqualTo("project-release-ws");
+            assertThat(persisted.projectReleaseDigest()).isEqualTo("sha256:" + "c".repeat(64));
+            assertThat(persisted.ontologyId()).isEqualTo("it-books");
+            assertThat(persisted.bindingSource()).isEqualTo("WORKSPACE_DEFAULT");
+            assertThat(persisted.bindingId()).isEqualTo("binding-workspace-e2e");
+            assertThat(persisted.bindingRevision()).isEqualTo(4L);
+            assertThat(persisted.bindingScopeType()).isEqualTo("WORKSPACE_DEFAULT");
+            assertThat(persisted.bindingScopeKey()).isEqualTo(tenant);
+            assertThat(persisted.bindingContractVersion()).isEqualTo("ontology-binding-resolution-v1");
+        } finally {
+            server.stop(0);
+        }
+    }
+
+    @Test
+    void resolverUnavailableFailsClosedWithoutGenerationOrOntologySubstitution() throws Exception {
+        String tenant = "tenant-resolver-unavailable-" + UUID.randomUUID();
+        Fixture fixture = seed(tenant, "Halcyon-7 requires a helium leak check.");
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/api/v1/ontology-bindings/resolve", exchange -> {
+            byte[] body = "{\"code\":\"DEPENDENCY_UNAVAILABLE\"}"
+                    .getBytes(StandardCharsets.UTF_8);
+            exchange.getResponseHeaders().add("Content-Type", "application/json");
+            exchange.sendResponseHeaders(503, body.length);
+            exchange.getResponseBody().write(body);
+            exchange.close();
+        });
+        server.start();
+        try {
+            var resolver = new HttpSyntologyOntologyReleaseResolver(
+                    "http://127.0.0.1:" + server.getAddress().getPort(), "it-books",
+                    new ObjectMapper(), null);
+            QuarantineStore quarantine = new QuarantineStore(session);
+            ExtractionEngineAdapter adapter = mock(ExtractionEngineAdapter.class);
+
+            new ExtractionConsumer(cache, adapter,
+                    new ExtractionConsumerProperties(true, tenant, 1, 5, 30, 5000L),
+                    mock(GraphWriter.class), Clock.systemUTC(), quarantine, null, resolver).poll();
+
+            assertThat(cache.readExtractionStatus(tenant, CONNECTOR, SOURCE, RESOURCE,
+                    fixture.versionId())).contains("EXTRACTION_FAILED");
+            assertThat(quarantine.generations(tenant, fixture.versionId())).isEmpty();
+            org.mockito.Mockito.verifyNoInteractions(adapter);
+            ExtractionRequestRow requestRow = new ExtractionRequestRow(
+                    tenant, CONNECTOR, SOURCE, RESOURCE, UUID.randomUUID(), fixture.versionId(),
+                    fixture.contentRefId(), "{}", Instant.now(), Instant.now(), "PENDING", 0,
+                    null, null, false);
+            assertThat(cache.readExtractionOntologyRelease(requestRow)).isEmpty();
         } finally {
             server.stop(0);
         }
