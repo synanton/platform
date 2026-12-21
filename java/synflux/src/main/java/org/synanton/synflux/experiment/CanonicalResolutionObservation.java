@@ -53,20 +53,32 @@ public record CanonicalResolutionObservation(
                 report.upstreamMentionExtractionStatus(),
                 report.outcomeCounts(),
                 report.results().stream().map(result -> new CandidateOutcome(
-                        result.mentionId(), result.outcome(), result.resolutionStatus(),
+                        result.mentionId(), result.surfaceForm(), result.proposedType(),
+                        result.outcome(), result.resolutionStatus(),
                         result.canonicalId(), result.canonicalLabel(), result.matchMethod(),
-                        result.reason())).toList(),
+                        result.reason(), result.sourceContentRefId(), result.sourceVersionId(),
+                        result.chunkOrdinal(), result.charStart(), result.charEnd(),
+                        result.context(), result.extractionGeneration())).toList(),
                 artifact);
     }
 
     public record CandidateOutcome(
             String mentionId,
+            String surfaceForm,
+            String proposedType,
             CanonicalResolutionOutcome outcome,
             String resolutionStatus,
             String canonicalId,
             String canonicalLabel,
             String matchMethod,
-            String reason
+            String reason,
+            String sourceContentRefId,
+            String sourceVersionId,
+            Integer chunkOrdinal,
+            Integer charStart,
+            Integer charEnd,
+            String context,
+            String extractionGeneration
     ) {
     }
 }

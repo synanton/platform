@@ -6,6 +6,7 @@ import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.api.parallel.ResourceLock;
 import org.synanton.contentcache.FileSystemContentStore;
 import org.synanton.extraction.client.ExtractionPlaneClient;
+import org.synanton.extraction.engine.regex.RegexExtractorAdapter;
 import org.synanton.extraction.v1.DocumentPayload;
 import org.synanton.extraction.v1.ExtractionResult;
 import org.synanton.extraction.v1.ExtractionStatus;
@@ -16,10 +17,14 @@ import org.synanton.ingestioncache.domain.ChunkRow;
 import org.synanton.ingestioncache.domain.IngestionRunRow;
 import org.synanton.ingestioncache.domain.KnowledgeProcessingRunRow;
 import org.synanton.ingestioncache.domain.OperationRow;
+import org.synanton.ingestioncache.domain.ExtractionResultRow;
+import org.synanton.ingestioncache.domain.SourceOutboxRow;
 import org.synanton.ingestioncache.domain.SourceRow;
+import org.synanton.ingestioncache.quarantine.QuarantineStore;
 import org.synanton.ingestioncache.domain.SourceVersionRow;
 import org.synanton.ingestioncache.domain.WorkflowStateRow;
 import org.synanton.synflux.SynfluxCassandraTestSupport;
+import org.synanton.synflux.config.ExtractionConsumerProperties;
 import org.synanton.synflux.config.SynfluxProperties;
 import org.synanton.synflux.document.CanonicalEvaluationFixtures;
 import org.synanton.synflux.domain.AcquiredDocument;
@@ -33,6 +38,10 @@ import org.synanton.synflux.experiment.CanonicalResolutionInput;
 import org.synanton.synflux.experiment.CanonicalResolutionOutcome;
 import org.synanton.synflux.experiment.CanonicalResolutionReport;
 import org.synanton.synflux.experiment.CanonicalResolutionStage;
+import org.synanton.synflux.experiment.MentionExtractionObservation;
+import org.synanton.synflux.experiment.MentionExtractionReport;
+import org.synanton.synflux.experiment.MentionExtractionRequest;
+import org.synanton.synflux.experiment.MentionExtractionStage;
 import org.synanton.synflux.experiment.TypedMentionCandidate;
 import org.synanton.synflux.experiment.EvaluationReport;
 import org.synanton.synflux.experiment.ExperimentDefinition;
@@ -44,6 +53,8 @@ import org.synanton.synflux.experiment.ExperimentRunManifest;
 import org.synanton.synflux.experiment.ExperimentRunRecorder;
 import org.synanton.synflux.experiment.ObservedPipelineStage;
 import org.synanton.synflux.experiment.OntologyBindingStage;
+import org.synanton.synflux.extraction.ExtractionConsumer;
+import org.synanton.synflux.extraction.graph.GraphWriter;
 import org.synanton.synflux.extraction.ontology.OntologyRelease;
 import org.synanton.synflux.extraction.ontology.OntologyReleaseResolver;
 import org.synanton.synflux.resolution.CanonicalCatalog;
@@ -167,8 +178,11 @@ class ExperimentFactoryVerticalSliceTest {
         byte[] chunkBytes = artifacts.read(chunkObservation.outputArtifact());
         EvaluationReport evaluation = new SyntheticIngestionEvaluator(loaded.definition())
                 .evaluate(loaded.goldBytes(), chunkBytes);
-        CanonicalResolutionReport canonicalReport = runCanonicalResolutionStage(
-                loaded, "reference-semantic-benchmark", artifacts, recorder, binding);
+        MentionAndCanonicalResult mentionAndCanonical = runMentionAndCanonicalResolution(
+                loaded, "reference-semantic-benchmark", cache, sourceVersion, binding,
+                artifacts, recorder);
+        CanonicalResolutionReport canonicalReport = mentionAndCanonical.canonicalReport();
+        MentionExtractionReport mentionReport = mentionAndCanonical.mentionReport();
         ExperimentRunManifest manifest = recorder.build(
                 CLOCK.instant().toString(), operation.operationId().toString(), state.workflowId().toString(),
                 run.runId().toString(), evaluation,
@@ -178,7 +192,7 @@ class ExperimentFactoryVerticalSliceTest {
         assertThat(manifest.requested().experimentId()).isEqualTo("synthetic-ingestion-v1");
         assertThat(manifest.requested().definitionSha256()).isEqualTo(loaded.definitionSha256());
         assertThat(manifest.requested().variantId()).isEqualTo("reference-semantic-benchmark");
-        assertThat(manifest.requested().components()).hasSize(6);
+        assertThat(manifest.requested().components()).hasSize(7);
         assertThat(manifest.observed().overallOutcome()).isEqualTo(ExperimentOutcome.PARTIAL);
         assertThat(manifest.observed().processingRunIds())
                 .containsExactly(processingRun.processingRunId().toString());
@@ -188,13 +202,14 @@ class ExperimentFactoryVerticalSliceTest {
         assertThat(manifest.observed().stages())
                 .filteredOn(stage -> stage.outcome() == ExperimentOutcome.SUCCEEDED)
                 .extracting(StageObservation::stageId)
-                .containsExactly("binding-resolve", "acquire", "extract", "chunk", "persist");
+                .containsExactly("binding-resolve", "acquire", "extract", "chunk", "persist",
+                        "mention-extraction");
         assertThat(manifest.observed().stages())
                 .filteredOn(stage -> "canonical-resolution".equals(stage.stageId()))
                 .singleElement()
                 .satisfies(stage -> {
                     assertThat(stage.outcome()).isEqualTo(ExperimentOutcome.PARTIAL);
-                    assertThat(stage.diagnostic()).contains("SYNTHETIC_CANDIDATE_INPUT");
+                    assertThat(stage.diagnostic()).contains("UPSTREAM_EXTRACTION_CONSUMER");
                 });
         assertThat(manifest.observed().ontologyBinding()).isNotNull();
         assertThat(manifest.observed().ontologyBinding().bindingSource())
@@ -209,12 +224,57 @@ class ExperimentFactoryVerticalSliceTest {
         assertThat(new String(artifacts.read(
                 manifest.observed().ontologyBinding().artifact()), java.nio.charset.StandardCharsets.UTF_8))
                 .contains("binding-synthetic");
+        assertThat(manifest.observed().mentionExtraction()).isNotNull();
+        MentionExtractionObservation mentionObservation = manifest.observed().mentionExtraction();
+        assertThat(mentionObservation.tenantId()).isEqualTo(TENANT);
+        assertThat(mentionObservation.contentRefId()).isEqualTo(sourceVersion.contentRefId().toString());
+        assertThat(mentionObservation.sourceVersionId()).isEqualTo(sourceVersion.versionId().toString());
+        assertThat(mentionObservation.extractionGeneration()).isNotBlank();
+        assertThat(mentionObservation.chunkCount()).isGreaterThan(0);
+        assertThat(mentionObservation.candidateCount()).isGreaterThan(0);
+        assertThat(mentionObservation.artifact()).isNotNull();
+        assertThat(artifacts.read(mentionObservation.artifact()))
+                .isEqualTo(ExperimentJson.bytes(mentionReport));
         assertThat(manifest.observed().canonicalResolution()).isNotNull();
         assertThat(manifest.observed().canonicalResolution().bindingId()).isEqualTo("binding-synthetic");
         assertThat(manifest.observed().canonicalResolution().bindingRevision()).isEqualTo(1L);
+        assertThat(manifest.observed().canonicalResolution().upstreamMentionExtractionStatus())
+                .isEqualTo("CONSUMED");
         assertThat(manifest.observed().canonicalResolution().outcomeCounts())
-                .containsEntry("RESOLVED", 1).containsEntry("UNRESOLVED", 1)
-                .containsEntry("AMBIGUOUS", 1).containsEntry("REJECTED", 1);
+                .containsKeys("RESOLVED", "UNRESOLVED", "AMBIGUOUS", "REJECTED");
+        assertThat(manifest.observed().canonicalResolution().outcomes())
+                .anySatisfy(outcome -> {
+                    assertThat(outcome.surfaceForm()).isEqualTo("distributed system");
+                    assertThat(outcome.outcome()).isEqualTo(CanonicalResolutionOutcome.RESOLVED);
+                })
+                .anySatisfy(outcome -> {
+                    assertThat(outcome.surfaceForm()).isEqualTo("Raft");
+                    assertThat(outcome.outcome()).isEqualTo(CanonicalResolutionOutcome.RESOLVED);
+                })
+                .anySatisfy(outcome -> {
+                    assertThat(outcome.surfaceForm()).isEqualTo("message");
+                    assertThat(outcome.outcome()).isEqualTo(CanonicalResolutionOutcome.REJECTED);
+                })
+                .anySatisfy(outcome -> {
+                    assertThat(outcome.surfaceForm()).isEqualTo("Consensus");
+                    assertThat(outcome.outcome()).isEqualTo(CanonicalResolutionOutcome.AMBIGUOUS);
+                })
+                .anySatisfy(outcome -> {
+                    assertThat(outcome.outcome()).isEqualTo(CanonicalResolutionOutcome.UNRESOLVED);
+                    assertThat(outcome.surfaceForm()).isNotBlank();
+                })
+                .allSatisfy(outcome -> {
+                    assertThat(outcome.sourceContentRefId())
+                            .isEqualTo(sourceVersion.contentRefId().toString());
+                    assertThat(outcome.sourceVersionId())
+                            .isEqualTo(sourceVersion.versionId().toString());
+                    assertThat(outcome.extractionGeneration())
+                            .isEqualTo(mentionObservation.extractionGeneration());
+                    assertThat(outcome.chunkOrdinal()).isNotNull().isGreaterThanOrEqualTo(0);
+                    assertThat(outcome.charStart()).isNotNull().isGreaterThanOrEqualTo(0);
+                    assertThat(outcome.charEnd()).isNotNull().isGreaterThan(outcome.charStart());
+                    assertThat(outcome.context()).isNotBlank();
+                });
         StageObservation canonicalObservation = manifest.observed().stages().stream()
                 .filter(stage -> "canonical-resolution".equals(stage.stageId()))
                 .findFirst().orElseThrow();
@@ -222,8 +282,6 @@ class ExperimentFactoryVerticalSliceTest {
                 .isEqualTo(canonicalObservation.outputArtifact());
         assertThat(artifacts.read(manifest.observed().canonicalResolution().artifact()))
                 .isEqualTo(ExperimentJson.bytes(canonicalReport));
-        assertThat(manifest.observed().canonicalResolution().upstreamMentionExtractionStatus())
-                .isEqualTo("NOT_RUN");
         assertThat(manifest.observed().stages())
                 .filteredOn(stage -> stage.outcome() == ExperimentOutcome.SKIPPED)
                 .allSatisfy(stage -> assertThat(stage.diagnostic()).startsWith("NOT_RUN:"));
@@ -277,10 +335,10 @@ class ExperimentFactoryVerticalSliceTest {
                 .isNotEqualTo(substituteObservation.outputArtifact().sha256());
         assertThat(reference.observed().evaluation().metrics().keySet())
                 .containsAll(substitute.observed().evaluation().metrics().keySet());
+        assertThat(reference.observed().mentionExtraction()).isNotNull();
+        assertThat(substitute.observed().mentionExtraction()).isNotNull();
         assertThat(reference.observed().canonicalResolution()).isNotNull();
         assertThat(substitute.observed().canonicalResolution()).isNotNull();
-        assertThat(substitute.observed().canonicalResolution().outcomes())
-                .isEqualTo(reference.observed().canonicalResolution().outcomes());
         assertThat(substitute.observed().processingRunIds()).hasSize(1);
         assertThat(substitute.observed().stages())
                 .filteredOn(stage -> "persist".equals(stage.stageId()))
@@ -369,7 +427,8 @@ class ExperimentFactoryVerticalSliceTest {
         byte[] chunkBytes = artifacts.read(chunkObservation.outputArtifact());
         EvaluationReport evaluation = new SyntheticIngestionEvaluator(loaded.definition())
                 .evaluate(loaded.goldBytes(), chunkBytes);
-        runCanonicalResolutionStage(loaded, "reference-semantic-benchmark", artifacts, recorder, binding);
+        runMentionAndCanonicalResolution(loaded, "reference-semantic-benchmark", cache,
+                sourceVersion, binding, artifacts, recorder);
         ExperimentRunManifest manifest = recorder.build(
                 CLOCK.instant().toString(), operation.operationId().toString(), recovered.workflowId().toString(),
                 run.runId().toString(), evaluation,
@@ -384,11 +443,13 @@ class ExperimentFactoryVerticalSliceTest {
                 .isEqualTo("PASS");
         assertThat(manifest.observed().processingRunIds())
                 .containsExactly(processingRun.processingRunId().toString());
+        assertThat(manifest.observed().mentionExtraction()).isNotNull();
         assertThat(manifest.observed().canonicalResolution()).isNotNull();
         assertThat(manifest.observed().canonicalResolution().bindingId()).isEqualTo("binding-synthetic");
         assertThat(manifest.observed().stages())
-                .filteredOn(stage -> "canonical-resolution".equals(stage.stageId()))
-                .hasSize(1);
+                .filteredOn(stage -> "mention-extraction".equals(stage.stageId())
+                        || "canonical-resolution".equals(stage.stageId()))
+                .hasSize(2);
     }
 
     @Test
@@ -498,7 +559,8 @@ class ExperimentFactoryVerticalSliceTest {
         byte[] chunkBytes = artifacts.read(chunkObservation.outputArtifact());
         EvaluationReport evaluation = new SyntheticIngestionEvaluator(loaded.definition())
                 .evaluate(loaded.goldBytes(), chunkBytes);
-        runCanonicalResolutionStage(loaded, variantId, artifacts, recorder, binding);
+        runMentionAndCanonicalResolution(loaded, variantId, cache, sourceVersion, binding,
+                artifacts, recorder);
         ExperimentRunManifest manifest = recorder.build(
                 CLOCK.instant().toString(), operation.operationId().toString(), state.workflowId().toString(),
                 run.runId().toString(), evaluation,
@@ -522,41 +584,79 @@ class ExperimentFactoryVerticalSliceTest {
                 new StageContext(TENANT, "binding-resolve", testProperties("semantic-benchmark")));
     }
 
-    private static CanonicalResolutionReport runCanonicalResolutionStage(
+    private static MentionAndCanonicalResult runMentionAndCanonicalResolution(
             ExperimentDefinitionLoader.LoadedExperiment loaded,
             String variantId,
+            IngestionCacheClient cache,
+            SourceVersionRow sourceVersion,
+            OntologyRelease binding,
             StageArtifactRecorder artifacts,
-            ExperimentRunRecorder recorder,
-            OntologyRelease binding) {
-        ExperimentDefinition.ComponentPin pin =
+            ExperimentRunRecorder recorder) {
+        SourceOutboxRow extractionEvent = cache.listExtractionOutbox(
+                        TENANT, "filesystem", SOURCE_ID, RESOURCE_ID)
+                .stream()
+                .filter(row -> sourceVersion.versionId().equals(row.sourceVersionId()))
+                .findFirst()
+                .orElseThrow();
+        cache.markSourceSearchProjected(extractionEvent, CLOCK.instant());
+        QuarantineStore quarantine = new QuarantineStore(SynfluxCassandraTestSupport.session());
+        new ExtractionConsumer(cache, new RegexExtractorAdapter(),
+                new ExtractionConsumerProperties(true, TENANT, 1, 5, 30, 5000L),
+                mock(GraphWriter.class), CLOCK, quarantine, null, tenant -> Optional.of(binding))
+                .poll();
+        List<ExtractionResultRow> extractionRows = cache.listExtractionResults(
+                TENANT, sourceVersion.contentRefId());
+        assertThat(extractionRows).isNotEmpty();
+        java.util.UUID extractionGeneration = extractionRows.stream()
+                .filter(row -> sourceVersion.versionId().equals(row.sourceVersionId()))
+                .map(ExtractionResultRow::extractionGeneration)
+                .filter(Objects::nonNull)
+                .findFirst()
+                .orElseThrow();
+
+        ExperimentDefinition.ComponentPin mentionPin =
+                loaded.pinsForVariant(variantId).get("mention-extraction");
+        MentionExtractionStage mentionStage = new MentionExtractionStage(
+                "mention-extraction", mentionPin, cache, artifacts, recorder, CLOCK);
+        MentionExtractionReport mentionReport = mentionStage.apply(
+                new MentionExtractionRequest(TENANT, sourceVersion.contentRefId(),
+                        sourceVersion.versionId(), extractionGeneration,
+                        cache.readChunks(TENANT, sourceVersion.contentRefId()).size()),
+                new StageContext(TENANT, "mention-extraction",
+                        testProperties("semantic-benchmark")));
+
+        ExperimentDefinition.ComponentPin canonicalPin =
                 loaded.pinsForVariant(variantId).get("canonical-resolution");
-        CanonicalResolutionStage stage = new CanonicalResolutionStage(
-                "canonical-resolution", pin, loaded.definition().ontology(), artifacts, recorder, CLOCK);
+        CanonicalResolutionStage canonicalStage = new CanonicalResolutionStage(
+                "canonical-resolution", canonicalPin, loaded.definition().ontology(),
+                artifacts, recorder, CLOCK);
         CanonicalCatalog catalog = canonicalCatalog();
         ExperimentDefinition.Ontology ontology = loaded.definition().ontology();
         CanonicalCatalogPin catalogPin = new CanonicalCatalogPin(
                 ontology.ontologyId(), ontology.releaseId(), ontology.releaseDigest(),
                 catalog.version(), catalog.digest());
         CanonicalResolutionInput input = new CanonicalResolutionInput(
-                TENANT, binding, catalog, catalogPin, List.of(
-                new TypedMentionCandidate("m-exact",
-                        "Think Python: How to Think Like a Computer Scientist", "Book"),
-                new TypedMentionCandidate("m-unresolved", "Data Structures", "DataStructure"),
-                new TypedMentionCandidate("m-ambiguous", "Model", "Algorithm"),
-                new TypedMentionCandidate("m-rejected", "Allen Downey", "Concept")));
-        return stage.apply(input, new StageContext(TENANT, "canonical-resolution",
-                testProperties("semantic-benchmark")));
+                TENANT, binding, catalog, catalogPin, mentionReport.candidates(),
+                MentionExtractionStage.UPSTREAM_MENTION_EXTRACTION_STATUS,
+                MentionExtractionStage.UPSTREAM_DIAGNOSTIC);
+        CanonicalResolutionReport canonicalReport = canonicalStage.apply(input,
+                new StageContext(TENANT, "canonical-resolution",
+                        testProperties("semantic-benchmark")));
+        return new MentionAndCanonicalResult(mentionReport, canonicalReport);
     }
 
     private static CanonicalCatalog canonicalCatalog() {
         return new CanonicalCatalog("it-books-canonical-v1", List.of(
-                new CanonicalConcept("canon:book:think-python",
-                        "Think Python: How to Think Like a Computer Scientist",
-                        "Book", List.of("Think Python")),
-                new CanonicalConcept("canon:author:allen-b-downey",
-                        "Allen B. Downey", "Author", List.of("Allen Downey")),
-                new CanonicalConcept("canon:concept:model-a", "Model A", "Algorithm", List.of("Model")),
-                new CanonicalConcept("canon:concept:model-b", "Model B", "Concept", List.of("Model"))));
+                new CanonicalConcept("canon:concept:distributed-system",
+                        "distributed system", "Concept", List.of()),
+                new CanonicalConcept("canon:algorithm:raft", "Raft", "Algorithm", List.of()),
+                new CanonicalConcept("canon:concept:node", "node", "Concept", List.of()),
+                new CanonicalConcept("canon:concept:message-mismatch",
+                        "message", "Algorithm", List.of()),
+                new CanonicalConcept("canon:concept:consensus-a",
+                        "Consensus A", "Concept", List.of("Consensus")),
+                new CanonicalConcept("canon:concept:consensus-b",
+                        "Consensus B", "Concept", List.of("Consensus"))));
     }
 
     private static OntologyReleaseResolver pinnedResolver(
@@ -686,6 +786,12 @@ class ExperimentFactoryVerticalSliceTest {
                 .filter(pin -> stageId.equals(pin.stageId()))
                 .findFirst()
                 .orElseThrow();
+    }
+
+    private record MentionAndCanonicalResult(
+            MentionExtractionReport mentionReport,
+            CanonicalResolutionReport canonicalReport
+    ) {
     }
 
     private static Path repoRoot() {

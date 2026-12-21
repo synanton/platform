@@ -13,11 +13,25 @@ public record CanonicalResolutionInput(
         OntologyRelease binding,
         CanonicalCatalog catalog,
         CanonicalCatalogPin catalogPin,
-        List<TypedMentionCandidate> candidates
+        List<TypedMentionCandidate> candidates,
+        String upstreamMentionExtractionStatus,
+        String upstreamMentionExtractionDiagnostic
 ) {
     public CanonicalResolutionInput {
         candidates = candidates == null
                 ? null
                 : Collections.unmodifiableList(new ArrayList<>(candidates));
+    }
+
+    public CanonicalResolutionInput(
+            String tenantId,
+            OntologyRelease binding,
+            CanonicalCatalog catalog,
+            CanonicalCatalogPin catalogPin,
+            List<TypedMentionCandidate> candidates
+    ) {
+        this(tenantId, binding, catalog, catalogPin, candidates,
+                CanonicalResolutionStage.UPSTREAM_MENTION_EXTRACTION_STATUS,
+                CanonicalResolutionStage.SYNTHETIC_INPUT_DIAGNOSTIC);
     }
 }

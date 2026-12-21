@@ -47,7 +47,14 @@ public record CanonicalResolutionReport(
             String reason,
             String strategyVersion,
             String catalogVersion,
-            String catalogDigest
+            String catalogDigest,
+            String sourceContentRefId,
+            String sourceVersionId,
+            Integer chunkOrdinal,
+            Integer charStart,
+            Integer charEnd,
+            String context,
+            String extractionGeneration
     ) {
     }
 }

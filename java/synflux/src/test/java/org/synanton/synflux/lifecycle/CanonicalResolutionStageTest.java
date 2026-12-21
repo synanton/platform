@@ -173,11 +173,13 @@ class CanonicalResolutionStageTest {
                         org.assertj.core.groups.Tuple.tuple("m-ambiguous", CanonicalResolutionOutcome.AMBIGUOUS),
                         org.assertj.core.groups.Tuple.tuple("m-rejected", CanonicalResolutionOutcome.REJECTED));
         assertThat(observation.artifact()).isEqualTo(stageObservation.outputArtifact());
+        assertThat(manifest.requested().components())
+                .extracting(ExperimentDefinition.ComponentPin::stageId)
+                .contains("mention-extraction");
         assertThat(manifest.observed().stages())
                 .filteredOn(stage -> "ontology-validation".equals(stage.stageId())
-                        || "evidence-binding".equals(stage.stageId())
-                        || "mention-extraction".equals(stage.stageId()))
-                .hasSize(3)
+                        || "evidence-binding".equals(stage.stageId()))
+                .hasSize(2)
                 .allSatisfy(stage -> {
                     assertThat(stage.outcome()).isEqualTo(ExperimentOutcome.SKIPPED);
                     assertThat(stage.diagnostic()).startsWith("NOT_RUN:");
@@ -370,6 +372,7 @@ class CanonicalResolutionStageTest {
                 .extracting(ExperimentDefinition.ComponentPin::stageId)
                 .doesNotContain(STAGE_ID)
                 .contains("binding-resolve", "acquire", "extract", "chunk", "persist");
+        assertThat(manifest.observed().mentionExtraction()).isNull();
         assertThat(manifest.observed().canonicalResolution()).isNull();
         assertThat(manifest.observed().processingRunIds()).containsExactly("processing-run-legacy");
         assertThat(manifest.observed().stages())

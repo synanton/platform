@@ -22,9 +22,11 @@ import org.synanton.extraction.engine.LlmProvenance;
 import org.synanton.extraction.engine.LlmUsage;
 import org.synanton.extraction.engine.PreEntity;
 import org.synanton.extraction.engine.TextSegment;
+import org.synanton.extraction.engine.regex.RegexExtractorAdapter;
 import org.synanton.ingestioncache.client.IngestionCacheClient;
 import org.synanton.ingestioncache.domain.ChunkRow;
 import org.synanton.ingestioncache.domain.ExtractionRequestRow;
+import org.synanton.ingestioncache.domain.ExtractionResultRow;
 import org.synanton.ingestioncache.domain.SourceIdentityRow;
 import org.synanton.ingestioncache.domain.SourceOutboxRow;
 import org.synanton.ingestioncache.domain.SourceRow;
@@ -41,6 +43,9 @@ import org.synanton.synflux.experiment.CanonicalResolutionOutcome;
 import org.synanton.synflux.experiment.CanonicalResolutionReport;
 import org.synanton.synflux.experiment.CanonicalResolutionStage;
 import org.synanton.synflux.experiment.ExperimentJson;
+import org.synanton.synflux.experiment.MentionExtractionReport;
+import org.synanton.synflux.experiment.MentionExtractionRequest;
+import org.synanton.synflux.experiment.MentionExtractionStage;
 import org.synanton.synflux.experiment.ExperimentDefinition;
 import org.synanton.synflux.experiment.ExperimentDefinitionLoader;
 import org.synanton.synflux.experiment.ExperimentOutcome;
@@ -48,7 +53,6 @@ import org.synanton.synflux.experiment.ExperimentRunManifest;
 import org.synanton.synflux.experiment.ExperimentRunRecorder;
 import org.synanton.synflux.experiment.OntologyBindingStage;
 import org.synanton.synflux.experiment.StageArtifactRecorder;
-import org.synanton.synflux.experiment.TypedMentionCandidate;
 import org.synanton.synflux.resolution.CanonicalCatalog;
 import org.synanton.synflux.resolution.CanonicalConcept;
 import org.synanton.synflux.extraction.ExtractionConsumer;
@@ -78,6 +82,7 @@ import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -191,7 +196,7 @@ class SyntologyBindingSynfluxIntegrationTest {
 
         Fixture fixture = seed(tenant, "Halcyon-7 requires a helium leak check.");
         QuarantineStore quarantine = new QuarantineStore(SynfluxCassandraTestSupport.session());
-        ExtractionEngineAdapter adapter = successfulAdapter();
+        ExtractionEngineAdapter adapter = new RegexExtractorAdapter();
         new ExtractionConsumer(cache(), adapter,
                 new ExtractionConsumerProperties(true, tenant, 1, 5, 30, 5000L),
                 mock(GraphWriter.class), Clock.systemUTC(), quarantine, null, resolver).poll();
@@ -224,7 +229,30 @@ class SyntologyBindingSynfluxIntegrationTest {
         assertThat(persisted.bindingScopeKey()).isEqualTo(generation.ontologyBindingScopeKey());
         assertThat(persisted.bindingContractVersion()).isEqualTo(generation.ontologyBindingContractVersion());
 
-        CanonicalCatalog catalog = canonicalCatalog();
+        List<ExtractionResultRow> extractionRows = cache().listExtractionResults(
+                tenant, fixture.contentRefId());
+        assertThat(extractionRows).isNotEmpty();
+        UUID extractionGeneration = extractionRows.stream()
+                .filter(row -> fixture.versionId().equals(row.sourceVersionId()))
+                .map(ExtractionResultRow::extractionGeneration)
+                .filter(Objects::nonNull)
+                .findFirst()
+                .orElseThrow();
+        ExperimentDefinition.ComponentPin mentionPin =
+                loaded.pinsForVariant("reference-semantic-benchmark").get("mention-extraction");
+        MentionExtractionStage mentionStage = new MentionExtractionStage(
+                "mention-extraction", mentionPin, cache(), artifacts, recorder,
+                Clock.fixed(Instant.parse("2026-12-21T10:00:00Z"), ZoneOffset.UTC));
+        MentionExtractionReport mentionReport = mentionStage.apply(
+                new MentionExtractionRequest(tenant, fixture.contentRefId(), fixture.versionId(),
+                        extractionGeneration,
+                        cache().readChunks(tenant, fixture.contentRefId()).size()),
+                new StageContext(tenant, "mention-extraction", synfluxProperties()));
+        assertThat(mentionReport.candidateCount()).isGreaterThan(0);
+
+        CanonicalCatalog catalog = new CanonicalCatalog("it-books-canonical-v1", List.of(
+                new CanonicalConcept("canon:concept:halcyon-7", "Halcyon-7", "Concept",
+                        List.of())));
         ExperimentDefinition.ComponentPin canonicalPin =
                 loaded.pinsForVariant("reference-semantic-benchmark").get("canonical-resolution");
         CanonicalResolutionStage canonicalStage = new CanonicalResolutionStage(
@@ -234,12 +262,9 @@ class SyntologyBindingSynfluxIntegrationTest {
                 tenant, resolved, catalog,
                 new CanonicalCatalogPin(pin.ontologyId(), pin.releaseId(), pin.releaseDigest(),
                         catalog.version(), catalog.digest()),
-                List.of(
-                        new TypedMentionCandidate("m-exact",
-                                "Think Python: How to Think Like a Computer Scientist", "Book"),
-                        new TypedMentionCandidate("m-unresolved", "Data Structures", "DataStructure"),
-                        new TypedMentionCandidate("m-ambiguous", "Model", "Algorithm"),
-                        new TypedMentionCandidate("m-rejected", "Allen Downey", "Concept")));
+                mentionReport.candidates(),
+                MentionExtractionStage.UPSTREAM_MENTION_EXTRACTION_STATUS,
+                MentionExtractionStage.UPSTREAM_DIAGNOSTIC);
         CanonicalResolutionReport canonicalReport = canonicalStage.apply(canonicalInput,
                 new StageContext(tenant, "canonical-resolution", synfluxProperties()));
 
@@ -264,6 +289,17 @@ class SyntologyBindingSynfluxIntegrationTest {
         });
         assertThat(new String(artifacts.read(manifest.observed().ontologyBinding().artifact()),
                 StandardCharsets.UTF_8)).contains(created.bindingId());
+        assertThat(manifest.observed().mentionExtraction()).isNotNull();
+        assertThat(manifest.observed().mentionExtraction().contentRefId())
+                .isEqualTo(fixture.contentRefId().toString());
+        assertThat(manifest.observed().mentionExtraction().sourceVersionId())
+                .isEqualTo(fixture.versionId().toString());
+        assertThat(manifest.observed().mentionExtraction().extractionGeneration())
+                .isEqualTo(extractionGeneration.toString());
+        assertThat(manifest.observed().mentionExtraction().candidateCount())
+                .isEqualTo(mentionReport.candidateCount());
+        assertThat(artifacts.read(manifest.observed().mentionExtraction().artifact()))
+                .isEqualTo(ExperimentJson.bytes(mentionReport));
         assertThat(manifest.observed().canonicalResolution()).isNotNull();
         assertThat(manifest.observed().canonicalResolution().bindingSource())
                 .isEqualTo("WORKSPACE_DEFAULT");
@@ -274,22 +310,33 @@ class SyntologyBindingSynfluxIntegrationTest {
         assertThat(manifest.observed().canonicalResolution().ontologyReleaseId()).isEqualTo(pin.releaseId());
         assertThat(manifest.observed().canonicalResolution().ontologyReleaseDigest())
                 .isEqualTo(pin.releaseDigest());
-        assertThat(manifest.observed().canonicalResolution().outcomeCounts())
-                .containsEntry("RESOLVED", 1).containsEntry("UNRESOLVED", 1)
-                .containsEntry("AMBIGUOUS", 1).containsEntry("REJECTED", 1);
+        assertThat(manifest.observed().canonicalResolution().upstreamMentionExtractionStatus())
+                .isEqualTo("CONSUMED");
         assertThat(manifest.observed().canonicalResolution().outcomes())
-                .extracting(stage -> stage.mentionId(), stage -> stage.outcome())
-                .containsExactly(
-                        org.assertj.core.groups.Tuple.tuple("m-exact", CanonicalResolutionOutcome.RESOLVED),
-                        org.assertj.core.groups.Tuple.tuple("m-unresolved", CanonicalResolutionOutcome.UNRESOLVED),
-                        org.assertj.core.groups.Tuple.tuple("m-ambiguous", CanonicalResolutionOutcome.AMBIGUOUS),
-                        org.assertj.core.groups.Tuple.tuple("m-rejected", CanonicalResolutionOutcome.REJECTED));
+                .anySatisfy(outcome -> {
+                    assertThat(outcome.surfaceForm()).isEqualTo("Halcyon-7");
+                    assertThat(outcome.proposedType()).isEqualTo("Concept");
+                    assertThat(outcome.outcome()).isEqualTo(CanonicalResolutionOutcome.RESOLVED);
+                    assertThat(outcome.sourceVersionId()).isEqualTo(fixture.versionId().toString());
+                    assertThat(outcome.extractionGeneration())
+                            .isEqualTo(extractionGeneration.toString());
+                })
+                .allSatisfy(outcome -> {
+                    assertThat(outcome.sourceContentRefId())
+                            .isEqualTo(fixture.contentRefId().toString());
+                    assertThat(outcome.sourceVersionId())
+                            .isEqualTo(fixture.versionId().toString());
+                    assertThat(outcome.extractionGeneration())
+                            .isEqualTo(extractionGeneration.toString());
+                    assertThat(outcome.charStart()).isNotNull().isGreaterThanOrEqualTo(0);
+                    assertThat(outcome.charEnd()).isNotNull().isGreaterThan(outcome.charStart());
+                    assertThat(outcome.context()).isNotBlank();
+                });
         assertThat(artifacts.read(manifest.observed().canonicalResolution().artifact()))
                 .isEqualTo(ExperimentJson.bytes(canonicalReport));
         assertThat(manifest.observed().stages()).anySatisfy(stage -> {
             assertThat(stage.stageId()).isEqualTo("canonical-resolution");
-            assertThat(stage.outcome()).isEqualTo(ExperimentOutcome.PARTIAL);
-            assertThat(stage.diagnostic()).contains("SYNTHETIC_CANDIDATE_INPUT");
+            assertThat(stage.diagnostic()).contains("UPSTREAM_EXTRACTION_CONSUMER");
         });
 
         actor(tenant, ACTOR);
@@ -453,17 +500,6 @@ class SyntologyBindingSynfluxIntegrationTest {
                 .hasMessageNotContaining(foreign.ontologyReleaseDigest());
     }
 
-    private static CanonicalCatalog canonicalCatalog() {
-        return new CanonicalCatalog("it-books-canonical-v1", List.of(
-                new CanonicalConcept("canon:book:think-python",
-                        "Think Python: How to Think Like a Computer Scientist",
-                        "Book", List.of("Think Python")),
-                new CanonicalConcept("canon:author:allen-b-downey",
-                        "Allen B. Downey", "Author", List.of("Allen Downey")),
-                new CanonicalConcept("canon:concept:model-a", "Model A", "Algorithm", List.of("Model")),
-                new CanonicalConcept("canon:concept:model-b", "Model B", "Concept", List.of("Model"))));
-    }
-
     private HttpSyntologyOntologyReleaseResolver resolver(String tenant) {
         return new HttpSyntologyOntologyReleaseResolver(
                 baseUrl, ONTOLOGY_ID, new ObjectMapper(), new ServiceTokenMinter(JWT_SECRET));
@@ -471,10 +507,6 @@ class SyntologyBindingSynfluxIntegrationTest {
 
     private static IngestionCacheClient cache() {
         return new IngestionCacheClient(SynfluxCassandraTestSupport.session());
-    }
-
-    private static ExtractionEngineAdapter successfulAdapter() {
-        return (segment, context) -> successfulResult();
     }
 
     private static ExtractionResult successfulResult() {

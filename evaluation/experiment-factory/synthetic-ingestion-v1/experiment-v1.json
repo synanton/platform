@@ -1,7 +1,7 @@
 {
   "schema_version": "experiment-factory-v1",
   "experiment_id": "synthetic-ingestion-v1",
-  "revision": 2,
+  "revision": 3,
   "question": "Can the existing Synflux local-real-demo path execute, observe, evaluate, substitute and recover the #936 synthetic fixture without changing frozen benchmark inputs or adding a second runner?",
   "fixture": {
     "fixture_version": "synthetic-ingestion-v1",
@@ -30,13 +30,14 @@
   },
   "pipeline": {
     "pipeline_id": "synflux-ingestion-wired-path",
-    "revision": 2,
+    "revision": 3,
     "stages": [
       "binding-resolve",
       "acquire",
       "extract",
       "chunk",
       "persist",
+      "mention-extraction",
       "canonical-resolution"
     ]
   },
@@ -77,6 +78,13 @@
       "implementation": "org.synanton.synflux.pipeline.stage.PersistStage"
     },
     {
+      "stage_id": "mention-extraction",
+      "component_id": "synflux-mention-extraction",
+      "version": "1",
+      "contract_version": "PipelineStage<MentionExtractionRequest,MentionExtractionReport>/v1",
+      "implementation": "org.synanton.synflux.experiment.MentionExtractionStage"
+    },
+    {
       "stage_id": "canonical-resolution",
       "component_id": "synflux-canonical-resolution",
       "version": "1",
@@ -103,16 +111,6 @@
     }
   ],
   "deferred_stages": [
-    {
-      "stage_id": "mention-extraction",
-      "reason": "regex mention extraction consumer is not wired into the existing local-real-demo ingestion workflow in this slice",
-      "owner_issue": "#992"
-    },
-    {
-      "stage_id": "mention-typing",
-      "reason": "downstream of mention extraction; remains NOT_RUN",
-      "owner_issue": "#992"
-    },
     {
       "stage_id": "relation-extraction",
       "reason": "relation candidates are NOT_EVALUATED in the existing #936 V6-A baseline",

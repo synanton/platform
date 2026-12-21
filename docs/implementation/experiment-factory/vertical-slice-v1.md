@@ -33,7 +33,8 @@ and owner issues rather than being scored as passes.
 |---|---|---|
 | 1. Define | `ExperimentDefinitionLoader` loads/validates the versioned pinned definition (`experiment-v1.json`): fixture/gold SHA-256, ontology release/digest, regex policy, component pins, variants, deferred stages. Rejects tampered pins and unsafe graph/capture/hosted/training/sealed policy. | `definitionPinsFailClosedOnTamperedHash` |
 | 1b. Bind ontology | `OntologyBindingStage` resolves the authoritative Syntology binding before semantic stages, verifies it matches the pinned ontology definition, writes a stage artifact through `ContentStore`, and records exact binding identity/revision/provenance in the run manifest. | `SyntologyBindingSynfluxIntegrationTest`; reference test asserts `manifest.observed().ontologyBinding()` |
-| 1c. Resolve candidates | `CanonicalResolutionStage` consumes typed synthetic mention candidates plus the resolved ontology-binding identity and a catalog pinned to that exact ontology release/digest, calls the existing `DeterministicEntityResolver`, records explicit `RESOLVED`/`UNRESOLVED`/`AMBIGUOUS`/`REJECTED` outcomes, and writes input/output artifacts plus manifest evidence. Upstream mention extraction remains deferred. | `CanonicalResolutionStageTest`; `SyntologyBindingSynfluxIntegrationTest`; reference test asserts `manifest.observed().canonicalResolution()` |
+| 1c. Extract/type mentions | `MentionExtractionStage` consumes persisted real `ExtractionResultRow` outputs from the existing `ExtractionConsumer`/`RegexExtractorAdapter` path, validates extraction/typing shape and exact source-version/generation identity, preserves mention ID, surface, proposed type, offsets, context and chunk provenance, and writes input/output artifacts plus `manifest.observed().mentionExtraction()`. | `MentionExtractionStageTest`; reference/recovery/variant Factory tests run real `ExtractionConsumer` + `RegexExtractorAdapter`; `SyntologyBindingSynfluxIntegrationTest` |
+| 1d. Resolve candidates | `CanonicalResolutionStage` consumes validated typed candidates (with source evidence for real upstream outputs) plus the resolved ontology-binding identity and a catalog pinned to that exact ontology release/digest, calls the existing `DeterministicEntityResolver`, records explicit `RESOLVED`/`UNRESOLVED`/`AMBIGUOUS`/`REJECTED` outcomes, and writes input/output artifacts plus manifest evidence. | `CanonicalResolutionStageTest`; `MentionExtractionStageTest`; `SyntologyBindingSynfluxIntegrationTest`; reference test asserts `manifest.observed().canonicalResolution()` |
 | 2. Execute | Real `FixtureSourceWorkflow` composes existing `AcquireStage`, `ExtractionStage`, `SemanticChunkStage`, `PersistStage`; no alternate runner. Extraction stage receives the frozen canonical synthetic payload at the existing extraction seam. | `referenceVariantExecutesObservesEvaluatesPersistsAndRecordsManifest` |
 | 3. Observe | `ObservedPipelineStage` and recording stage wrappers write input/output payloads through existing `ContentStore` via `StageArtifactRecorder`; reads verify tenant/digest and round-trip bytes. `ChunkArtifactCodec` provides inspectable chunk artifact JSON. | Reference test asserts artifact digest on every observed output; failure test reads input artifact bytes. |
 | 4. Record | `ExperimentRunManifest` records requested pins vs observed execution, seven-value outcomes, artifact references, ProcessingRun/Operation/Workflow/IngestionRun identifiers, evaluation and deviations. `ExperimentEvidenceWriter` writes new `run-manifest.json`/`evaluation-report.json` without overwriting. | Reference/recovery tests assert linked IDs and auxiliary writes; `outcomeTaxonomyPreservesFailedStageEvidenceAndDeferredSkips` covers failure preservation. |
@@ -47,8 +48,8 @@ The existing local-real-demo wiring does not yet connect the full semantic pipel
 deferred, and manifests record them as `SKIPPED` with `NOT_RUN` diagnostics and owners instead of fabricating
 results:
 
-- `mention-extraction`, `mention-typing`, `relation-extraction` — owner #992 (V6-A extraction quality / existing
-  consumer not wired in this slice)
+- `relation-extraction` — owner #992 (V6-A relation candidates remain `NOT_EVALUATED`; extraction/typing outputs are
+  now consumed by `mention-extraction` for canonical resolution)
 - `ontology-validation`, `evidence-binding` — owner #634 (knowledge lifecycle/admission wiring)
 - `graph-projection`, `retrieval` — owner #892 (downstream IT Books demonstration / isolated projection scope)
 
@@ -80,6 +81,11 @@ Implemented in `java/synflux` for the first reference slice (no new module/servi
 - `java/synflux/src/main/java/org/synanton/synflux/experiment/CanonicalCatalogPin.java`
 - `java/synflux/src/main/java/org/synanton/synflux/experiment/TypedMentionCandidate.java`
 - `java/synflux/src/test/java/org/synanton/synflux/lifecycle/CanonicalResolutionStageTest.java`
+- `java/synflux/src/main/java/org/synanton/synflux/experiment/MentionExtractionStage.java`
+- `java/synflux/src/main/java/org/synanton/synflux/experiment/MentionExtractionRequest.java`
+- `java/synflux/src/main/java/org/synanton/synflux/experiment/MentionExtractionReport.java`
+- `java/synflux/src/main/java/org/synanton/synflux/experiment/MentionExtractionObservation.java`
+- `java/synflux/src/test/java/org/synanton/synflux/lifecycle/MentionExtractionStageTest.java`
 
 Run the proof:
 
@@ -100,11 +106,11 @@ diagnostic capture.
   the existing `ContentStore`; recovery is the existing `FixtureSourceWorkflow`/lease path.
 - **Security:** #830 E-04b remains `UNKNOWN — ACCESS / EVIDENCE GAP`; diagnostic capture stays disabled. No
   production graph writes, model/hosted calls, training or sealed data were used.
-- **Scope honesty:** this proves the Factory mechanics on the wired #936 path plus independent deterministic
-  canonical resolution over synthetic candidate input. Mention extraction/typing/relation extraction remain
-  deferred under #992; ontology validation and evidence binding remain `SKIPPED`/`NOT_RUN` under #634. Turning the
-  test harness into a live local-real-demo/Compose runner with an authorized execution evidence packet remains a
-  separate bounded increment under #859.
+- **Scope honesty:** this proves the Factory mechanics on the wired #936 path plus real deterministic mention
+  extraction/typing output consumption into canonical resolution. Relation extraction remains deferred under #992;
+  ontology validation and evidence binding remain `SKIPPED`/`NOT_RUN` under #634. Turning the test harness into a
+  live local-real-demo/Compose runner with an authorized execution evidence packet remains a separate bounded
+  increment under #859.
 - **Next increment:** close deferred-stage wiring in the existing work owners first; only after the full #936
   pipeline evidence exists should the Platform decide which Factory contracts need to become general
   capabilities.
