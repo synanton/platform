@@ -3,7 +3,7 @@
 **Issue:** #1133
 **Grounding:** #1132 architecture-to-implementation gap assessment; #936 Synthetic Ingestion Benchmark v1
 **Status:** Implemented and tested reference slice; #1131 remains an unapproved proposal. This is wired-path proof, not a claim that the full #936 semantic pipeline is complete.
-**Date:** 2026-12-20
+**Date:** 2026-12-21
 
 ## What this slice proves
 
@@ -33,6 +33,7 @@ and owner issues rather than being scored as passes.
 |---|---|---|
 | 1. Define | `ExperimentDefinitionLoader` loads/validates the versioned pinned definition (`experiment-v1.json`): fixture/gold SHA-256, ontology release/digest, regex policy, component pins, variants, deferred stages. Rejects tampered pins and unsafe graph/capture/hosted/training/sealed policy. | `definitionPinsFailClosedOnTamperedHash` |
 | 1b. Bind ontology | `OntologyBindingStage` resolves the authoritative Syntology binding before semantic stages, verifies it matches the pinned ontology definition, writes a stage artifact through `ContentStore`, and records exact binding identity/revision/provenance in the run manifest. | `SyntologyBindingSynfluxIntegrationTest`; reference test asserts `manifest.observed().ontologyBinding()` |
+| 1c. Resolve candidates | `CanonicalResolutionStage` consumes typed synthetic mention candidates plus the resolved ontology-binding identity and a catalog pinned to that exact ontology release/digest, calls the existing `DeterministicEntityResolver`, records explicit `RESOLVED`/`UNRESOLVED`/`AMBIGUOUS`/`REJECTED` outcomes, and writes input/output artifacts plus manifest evidence. Upstream mention extraction remains deferred. | `CanonicalResolutionStageTest`; `SyntologyBindingSynfluxIntegrationTest`; reference test asserts `manifest.observed().canonicalResolution()` |
 | 2. Execute | Real `FixtureSourceWorkflow` composes existing `AcquireStage`, `ExtractionStage`, `SemanticChunkStage`, `PersistStage`; no alternate runner. Extraction stage receives the frozen canonical synthetic payload at the existing extraction seam. | `referenceVariantExecutesObservesEvaluatesPersistsAndRecordsManifest` |
 | 3. Observe | `ObservedPipelineStage` and recording stage wrappers write input/output payloads through existing `ContentStore` via `StageArtifactRecorder`; reads verify tenant/digest and round-trip bytes. `ChunkArtifactCodec` provides inspectable chunk artifact JSON. | Reference test asserts artifact digest on every observed output; failure test reads input artifact bytes. |
 | 4. Record | `ExperimentRunManifest` records requested pins vs observed execution, seven-value outcomes, artifact references, ProcessingRun/Operation/Workflow/IngestionRun identifiers, evaluation and deviations. `ExperimentEvidenceWriter` writes new `run-manifest.json`/`evaluation-report.json` without overwriting. | Reference/recovery tests assert linked IDs and auxiliary writes; `outcomeTaxonomyPreservesFailedStageEvidenceAndDeferredSkips` covers failure preservation. |
@@ -48,8 +49,7 @@ results:
 
 - `mention-extraction`, `mention-typing`, `relation-extraction` — owner #992 (V6-A extraction quality / existing
   consumer not wired in this slice)
-- `canonical-resolution`, `ontology-validation`, `evidence-binding` — owner #634 (knowledge lifecycle/admission
-  wiring)
+- `ontology-validation`, `evidence-binding` — owner #634 (knowledge lifecycle/admission wiring)
 - `graph-projection`, `retrieval` — owner #892 (downstream IT Books demonstration / isolated projection scope)
 
 Existing #936 source, gold, SHA256SUMS, ontology pins and historical V6-A/V6-B results are unchanged. This slice
@@ -73,6 +73,13 @@ Implemented in `java/synflux` for the first reference slice (no new module/servi
 - `java/synflux/src/main/java/org/synanton/synflux/experiment/OntologyBindingStage.java`
 - `java/synflux/src/main/java/org/synanton/synflux/experiment/OntologyBindingObservation.java`
 - `java/synflux/src/test/java/org/synanton/synflux/integration/SyntologyBindingSynfluxIntegrationTest.java`
+- `java/synflux/src/main/java/org/synanton/synflux/experiment/CanonicalResolutionStage.java`
+- `java/synflux/src/main/java/org/synanton/synflux/experiment/CanonicalResolutionInput.java`
+- `java/synflux/src/main/java/org/synanton/synflux/experiment/CanonicalResolutionReport.java`
+- `java/synflux/src/main/java/org/synanton/synflux/experiment/CanonicalResolutionObservation.java`
+- `java/synflux/src/main/java/org/synanton/synflux/experiment/CanonicalCatalogPin.java`
+- `java/synflux/src/main/java/org/synanton/synflux/experiment/TypedMentionCandidate.java`
+- `java/synflux/src/test/java/org/synanton/synflux/lifecycle/CanonicalResolutionStageTest.java`
 
 Run the proof:
 
@@ -93,9 +100,11 @@ diagnostic capture.
   the existing `ContentStore`; recovery is the existing `FixtureSourceWorkflow`/lease path.
 - **Security:** #830 E-04b remains `UNKNOWN — ACCESS / EVIDENCE GAP`; diagnostic capture stays disabled. No
   production graph writes, model/hosted calls, training or sealed data were used.
-- **Scope honesty:** this proves the Factory mechanics on the wired #936 path. Completing the deferred semantic
-  stages, and turning the test harness into a live local-real-demo/Compose runner with an authorized execution
-  evidence packet, remain separate bounded increments under #992/#634/#892/#859.
+- **Scope honesty:** this proves the Factory mechanics on the wired #936 path plus independent deterministic
+  canonical resolution over synthetic candidate input. Mention extraction/typing/relation extraction remain
+  deferred under #992; ontology validation and evidence binding remain `SKIPPED`/`NOT_RUN` under #634. Turning the
+  test harness into a live local-real-demo/Compose runner with an authorized execution evidence packet remains a
+  separate bounded increment under #859.
 - **Next increment:** close deferred-stage wiring in the existing work owners first; only after the full #936
   pipeline evidence exists should the Platform decide which Factory contracts need to become general
   capabilities.

@@ -22,7 +22,7 @@ public record ExperimentRunManifest(
                 List.copyOf(observed.stages()), List.copyOf(observed.processingRunIds()),
                 observed.operationId(), observed.workflowId(), observed.ingestionRunId(),
                 observed.evaluation(), List.copyOf(observed.deviations()),
-                observed.ontologyBinding());
+                observed.ontologyBinding(), observed.canonicalResolution());
     }
 
     public record Requested(
@@ -50,8 +50,27 @@ public record ExperimentRunManifest(
             String ingestionRunId,
             EvaluationReport evaluation,
             List<String> deviations,
-            OntologyBindingObservation ontologyBinding
+            OntologyBindingObservation ontologyBinding,
+            CanonicalResolutionObservation canonicalResolution
     ) {
+        public Observed(
+                String startedAt,
+                String completedAt,
+                ExperimentOutcome overallOutcome,
+                List<StageObservation> stages,
+                List<String> processingRunIds,
+                String operationId,
+                String workflowId,
+                String ingestionRunId,
+                EvaluationReport evaluation,
+                List<String> deviations,
+                OntologyBindingObservation ontologyBinding
+        ) {
+            this(startedAt, completedAt, overallOutcome, stages, processingRunIds,
+                    operationId, workflowId, ingestionRunId, evaluation, deviations,
+                    ontologyBinding, null);
+        }
+
         public Observed(
                 String startedAt,
                 String completedAt,
@@ -65,7 +84,7 @@ public record ExperimentRunManifest(
                 List<String> deviations
         ) {
             this(startedAt, completedAt, overallOutcome, stages, processingRunIds,
-                    operationId, workflowId, ingestionRunId, evaluation, deviations, null);
+                    operationId, workflowId, ingestionRunId, evaluation, deviations, null, null);
         }
     }
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": "experiment-factory-v1",
   "experiment_id": "synthetic-ingestion-v1",
-  "revision": 1,
+  "revision": 2,
   "question": "Can the existing Synflux local-real-demo path execute, observe, evaluate, substitute and recover the #936 synthetic fixture without changing frozen benchmark inputs or adding a second runner?",
   "fixture": {
     "fixture_version": "synthetic-ingestion-v1",
@@ -30,8 +30,15 @@
   },
   "pipeline": {
     "pipeline_id": "synflux-ingestion-wired-path",
-    "revision": 1,
-    "stages": ["binding-resolve", "acquire", "extract", "chunk", "persist"]
+    "revision": 2,
+    "stages": [
+      "binding-resolve",
+      "acquire",
+      "extract",
+      "chunk",
+      "persist",
+      "canonical-resolution"
+    ]
   },
   "components": [
     {
@@ -68,6 +75,13 @@
       "version": "1",
       "contract_version": "PipelineStage<ChunkedDocument,ChunkedDocument>/v1",
       "implementation": "org.synanton.synflux.pipeline.stage.PersistStage"
+    },
+    {
+      "stage_id": "canonical-resolution",
+      "component_id": "synflux-canonical-resolution",
+      "version": "1",
+      "contract_version": "PipelineStage<CanonicalResolutionInput,CanonicalResolutionReport>/v1",
+      "implementation": "org.synanton.synflux.experiment.CanonicalResolutionStage"
     }
   ],
   "variants": [
@@ -98,11 +112,6 @@
       "stage_id": "mention-typing",
       "reason": "downstream of mention extraction; remains NOT_RUN",
       "owner_issue": "#992"
-    },
-    {
-      "stage_id": "canonical-resolution",
-      "reason": "resolution consumer is disabled in the #936 baseline path",
-      "owner_issue": "#634"
     },
     {
       "stage_id": "relation-extraction",
