@@ -18,6 +18,7 @@ public final class ExperimentRunRecorder {
     private final List<ExperimentDefinition.ComponentPin> resolvedComponents;
     private final List<StageObservation> observations = new ArrayList<>();
     private OntologyBindingObservation ontologyBinding;
+    private CanonicalResolutionObservation canonicalResolution;
     private boolean deferredRecorded;
 
     public ExperimentRunRecorder(
@@ -47,6 +48,10 @@ public final class ExperimentRunRecorder {
 
     public void recordOntologyBinding(OntologyBindingObservation observation) {
         this.ontologyBinding = Objects.requireNonNull(observation);
+    }
+
+    public void recordCanonicalResolution(CanonicalResolutionObservation observation) {
+        this.canonicalResolution = Objects.requireNonNull(observation);
     }
 
     public void recordDeferredStages() {
@@ -107,7 +112,7 @@ public final class ExperimentRunRecorder {
                         nullToEmpty(ingestionRunId),
                         evaluation,
                         deviations == null ? List.of() : List.copyOf(deviations),
-                        ontologyBinding));
+                        ontologyBinding, canonicalResolution));
     }
 
     private ExperimentOutcome overallOutcome(EvaluationReport evaluation) {
